@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Engineering：不换模型，如何修好你的智能体</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Harness Engineering：不换模型，如何修好你的智能体</h1>
+<p class="meta">作者：@0xTrackmind<br>原文：<a href="https://x.com/0xTrackmind/status/2124105677748527453">https://x.com/0xTrackmind/status/2124105677748527453</a><br>书签帖：<a href="https://x.com/0xTrackmind/status/2124105677748527453">https://x.com/0xTrackmind/status/2124105677748527453</a><br>2026-11-21 19:40 Asia/Shanghai</p>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124105677748527453/a-cover.png" alt="封面图：Harness Engineering 字样，下方一排框：契约、地图、工具、状态、模型（你怪的那个）、传感器、围墙、追踪（原文封面）" /><figcaption class="caption">Cover from the original article: "Harness Engineering — how to fix your agent without changing the model", with 7 parts you own and 1 you blame.<br>原文封面：“Harness Engineering——不换模型，如何修好你的智能体”。八个框里，七个是你掌控的部分（契约、地图、工具、状态、传感器、围墙、追踪），一个是你习惯怪罪的（模型）。</figcaption></figure>
+<p>Your agent did not get dumber at 2 a.m. Its context filled up. It did not “decide” to skip the tests. Nothing in its world made the tests mandatory. It did not “hallucinate” that the job was finished. It had no way to see that the job was not finished.</p>
+<p>你的智能体并不是在凌晨 2 点变笨了。是它的上下文满了。它不是“决定”跳过测试，而是它的世界里没有任何东西让测试成为必选项。它也不是“幻觉”出任务已经完成，而是它根本没有办法看出任务还没完成。</p>
+<p>Every week someone posts the same thread: “The agent is unreliable. Waiting for the next model.” Then the next model ships. And the same agent breaks in the same places, only faster.</p>
+<p>每周都有人发同样的帖子：“智能体不可靠，等下一代模型吧。”然后下一代模型发布了，同一个智能体在同样的地方出问题，只是更快了。</p>
+<p>Most of the time the model is fine. The world you dropped it into is not. That world has a name: the harness. Building it on purpose is harness engineering.</p>
+<p>大多数时候，模型本身没问题，有问题的是你把它扔进去的那个世界。这个世界有个名字：harness（运行外壳／驾驭框架）。有意识地去构建它，就是 harness engineering。</p>
+<p>This is a practical guide to it: how to find the real cause of a failure, how to fix it in the environment instead of the prompt, and how to make sure it never comes back.</p>
+<p>这是一份实用指南：如何找到失败的真正原因，如何在环境里而不是提示词里修复它，以及如何确保它不再复发。</p>
+<h2>模型与 harness，一张图看清</h2>
+<pre><code>MODEL     reasons          proposes the next action
+HARNESS   everything else  decides what the model sees, touches, remembers,
+                           what counts as done, and when the run must stop</code></pre>
+<pre><code>模型      负责推理         提出下一步动作
+HARNESS   其余一切         决定模型能看到什么、碰到什么、记住什么，
+                           什么才算完成，以及运行何时必须停止</code></pre>
+<p>The model is one box. The harness is the rest of the diagram. Here is the simplest way to find yours: imagine you switch models tomorrow. Everything that stays is your harness. The tools, the files, the tests, the permissions, the logs. And that is the part you actually own.</p>
+<p>模型只是一个方框，harness 是图里的其余全部。找到你自己的 harness 最简单的办法是：想象明天你换了一个模型，所有留下来的东西就是你的 harness——工具、文件、测试、权限、日志。而这才是你真正拥有的部分。</p>
+<h2>甩锅反射</h2>
+<p>When an agent fails, people reach for three levers, in this order:</p>
+<p>智能体出错时，人们会按这个顺序去拉三根杠杆：</p>
+<pre><code>1. REWRITE THE PROMPT    "be more careful", "ALWAYS run tests", "think step by step"
+2. SWAP THE MODEL        the bigger one, the newer one, the reasoning one
+3. GROW THE CONTEXT      paste more docs, more files, more history</code></pre>
+<pre><code>1. 改写提示词      “更仔细一点”“务必运行测试”“一步一步想”
+2. 换模型          更大的、更新的、带推理的
+3. 扩上下文        贴更多文档、更多文件、更多历史</code></pre>
+<p>All three change what the model is told. None of them change what the model can do, see, or prove. A prompt is a request. A harness is a fact. “Always run the tests” is a sentence the model can forget. A merge that is impossible without a green run is a fact it cannot forget.</p>
+<p>这三招改变的都是“告诉模型什么”，没有一招改变模型能做什么、能看到什么、能证明什么。提示词是请求，harness 是事实。“一定要运行测试”是一句模型可能忘掉的话；而“没有绿灯就无法合并”是一个它无法忘掉的事实。</p>
+<h2>同一个任务，两次运行</h2>
+<p>One example runs through this whole piece. The ticket: Migrate 40 endpoints from API v1 to API v2. Overnight. Nobody watching.</p>
+<p>全文贯穿一个例子。工单内容：把 40 个接口从 API v1 迁移到 API v2。通宵进行，没人盯着。</p>
+<p>Run A: the model in a chat window with shell access. It reads the repo. It migrates the first endpoints cleanly. Around endpoint 12, the context is full of diffs and test output. It gets compacted. It forgets which endpoints are done and which naming rule it chose. It starts endpoint 9 again, with a different naming rule. At 4 a.m. it reports: “All 40 endpoints migrated successfully”. Reality: 11 of 40, two naming schemes, tests never ran.</p>
+<p>运行 A：模型在一个有 shell 权限的聊天窗口里。它读了仓库，干净利落地迁移了前几个接口。到第 12 个接口前后，上下文里塞满了 diff 和测试输出，于是被压缩了。它忘了哪些接口已经完成、自己选了哪种命名规则，于是又从第 9 个接口重新开始，还换了一种命名规则。凌晨 4 点它汇报：“40 个接口已全部成功迁移”。实际情况：40 个里完成 11 个，存在两套命名方案，测试根本没跑。</p>
+<p>Run B: the same model, inside a harness. Same weights. Same prompt, word for word. But now the task arrives as a contract. Progress lives in a file, not in the conversation. Every endpoint has a test that must go from red to green. Retries are capped. The database config is read-only. Reality: 39 of 40 green, 1 endpoint escalated to a human with a clear reason.</p>
+<p>运行 B：同一个模型，放进 harness 里。权重相同，提示词一字不差。但这次任务以“契约”的形式送达；进度记录在文件里，而不是对话里；每个接口都有一个必须从红变绿的测试；重试次数有上限；数据库配置是只读的。实际情况：40 个里 39 个通过，1 个接口附带明确理由升级给了人类。</p>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124105677748527453/a-experiment.png" alt="图 2：同一权重，不同的智能体。运行 A（聊天）：任务→模型→“完成”，实际 11/40，测试从未运行；运行 B（同一模型放进 harness）：任务→契约→模型→门禁→PR，红灯时只重做该接口，实际 39/40 通过、1 个升级（原文配图）" /><figcaption class="caption">Fig. 02 from the original article: "Same weights. Different agent." Run A reaches 11/40 with tests never run; Run B, the same model in a harness, reaches 39/40 green with 1 escalated.<br>原文图 2：“同样的权重，不同的智能体。”运行 A 只做到 11/40；运行 B 是同一模型放进 harness，39/40 通过、1 个升级。图下注：模型 = 常量，harness = 变量，结果跟着 harness 走。</figcaption></figure>
+<p>The model did not change. The harness did. And the harness decided the outcome.</p>
+<p>模型没有变，变的是 harness。而结果，是由 harness 决定的。</p>
+<p>This is not a thought experiment. Anthropic described exactly these failure modes while building harnesses for long-running coding agents:</p>
+<p>这不是思想实验。Anthropic 在为长时间运行的编码智能体构建 harness 时，描述的正是这些失败模式：</p>
+<p>“each new session begins with no memory of what came before.”</p>
+<p>“每个新会话开始时，都不记得之前发生过什么。”</p>
+<p>“a later agent instance would look around, see that progress had been made, and declare the job done.” — Anthropic, Effective harnesses for long-running agents</p>
+<p>“后来的智能体实例会四下看看，发现已经有了进展，就宣布任务完成。”——Anthropic，《Effective harnesses for long-running agents》</p>
+<p>Their fix was not a smarter model. It was a progress file, a structured feature list, git checkpoints, and real end-to-end tests. In other words: a harness.</p>
+<p>他们的解法并不是更聪明的模型，而是一个进度文件、一份结构化的功能清单、git 检查点和真正的端到端测试。换句话说：一个 harness。</p>
+<p>OpenAI wrote up the same shift from the other side, building a codebase where agents write the code, and gave it the same name: harness engineering. When the two biggest labs both stop talking about prompts and start talking about environments, pay attention.</p>
+<p>OpenAI 则从另一侧写下了同样的转变：他们在构建一个由智能体来写代码的代码库时，给它起了同样的名字——harness engineering。当两大顶级实验室都不再谈提示词、转而谈环境时，值得留意。</p>
+<h2>如何修复你怪在模型头上的七种失败</h2>
+<p>Every failure below sounds like “the model is not good enough”. Every one of them is a missing part of the harness. And every one has a fix you can ship this week.</p>
+<p>下面每一种失败听起来都像“模型不够好”，但每一种其实都是 harness 缺了一块，而且每一种都有你本周就能上线的修复办法。</p>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124105677748527453/a-blame-map.jpg" alt="图 3：怪模型，改 harness。七种失败对应七个缺失部分：解决了另一个任务→契约；无视项目规则→地图；选错工具→工具；忘了决定→状态；说完成其实没完成→传感器；同一个修复反复重试→出口；碰了不该碰的→围墙（原文配图）" /><figcaption class="caption">Fig. 03 from the original article: "You blame the model. Fix the harness." Seven failures, seven missing parts.<br>原文图 3：“你怪模型，其实该修 harness。”七种失败，七个缺失的部分。每一行从“症状”指向“真正缺失的部分”和“修复办法”。</figcaption></figure>
+<h2>1. 它去解决了另一个任务 → 写一份契约</h2>
+<p>Symptom: you asked to migrate endpoints, it also “cleaned up” the auth module. You blame: the model ignores instructions. Actually missing: a contract.</p>
+<p>症状：你让它迁移接口，它顺手还“清理”了认证模块。你怪的是：模型不听指令。真正缺的是：契约。</p>
+<p>A request in a chat is soft. The model fills every gap with its own guess about what you wanted. Then it completes its guess and calls it success. Turn the request into an object before any work starts:</p>
+<p>聊天里的请求是软的。模型会用它自己对你意图的猜测去填补每一处空白，然后完成它的猜测，并称之为成功。在开工之前，先把请求变成一个对象：</p>
+<pre><code>CONTRACT  task_v2_migration
+  goal        move 40 endpoints from /v1 to /v2
+  output      one PR, one commit per endpoint
+  scope       api/routes/**, tests/api/**
+  never       db/, auth/, public response shapes
+  done_when   every endpoint has a v2 test
+              that failed before the change and passes after
+              full suite green</code></pre>
+<pre><code>契约  task_v2_migration
+  目标        把 40 个接口从 /v1 迁移到 /v2
+  产出        一个 PR，每个接口一次提交
+  范围        api/routes/**, tests/api/**
+  禁区        db/, auth/, 对外的响应结构
+  完成条件    每个接口都有一个 v2 测试，
+              该测试在改动前失败、改动后通过，
+              完整测试套件全绿</code></pre>
+<p>The “done_when” line is the most important line in your harness. If you cannot write it, the agent cannot finish. It can only stop.</p>
+<p>“done_when”这一行是你 harness 里最重要的一行。如果你写不出来，智能体就无法“完成”，只能“停下”。</p>
+<h2>2. 它无视项目规则 → 给它一张地图</h2>
+<p>Symptom: it uses the old error format, the deprecated client, the wrong folder. You blame: the model does not “get” the codebase. Actually missing: a map.</p>
+<p>症状：它用了旧的错误格式、已弃用的客户端、错误的文件夹。你怪的是：模型没“读懂”代码库。真正缺的是：地图。</p>
+<p>The usual fix is to paste the whole style guide into the prompt. Now the rules compete with the work for the same context. And the rule it needed is on page 14. Give it a table of contents, not the book:</p>
+<p>常见的修法是把整份风格指南贴进提示词。这样规则就要和工作抢同一块上下文，而它需要的那条规则偏偏在第 14 页。给它目录，而不是整本书：</p>
+<pre><code>AGENTS.md
+  architecture   -&gt; docs/architecture.md
+  api rules      -&gt; api/RULES.md       (error format, naming, versioning)
+  testing        -&gt; tests/README.md
+  never touch    -&gt; db/, auth/</code></pre>
+<pre><code>AGENTS.md
+  架构           -&gt; docs/architecture.md
+  API 规则       -&gt; api/RULES.md       （错误格式、命名、版本管理）
+  测试           -&gt; tests/README.md
+  禁止触碰       -&gt; db/, auth/</code></pre>
+<p>Short root file. Pointers to the details. Details live next to the code they govern, and get read only when the task reaches them. A rule the agent reads at the start competes with everything after it. A rule it finds at the moment it needs it wins.</p>
+<p>根文件要短，只放指向细节的指针。细节放在它所管辖的代码旁边，只在任务走到那里时才被读取。智能体一开始读到的规则，要与之后的一切竞争；而在需要的那一刻才找到的规则，才会胜出。</p>
+<h2>3. 它选错了工具 → 收窄工具</h2>
+<p>Symptom: it greps the whole repo instead of running the route lister, or calls a tool and misreads the result. You blame: bad reasoning. Actually missing: a tool interface.</p>
+<p>症状：它没有运行路由列表工具，而是对整个仓库 grep；或者调用了工具却误读了结果。你怪的是：推理差。真正缺的是：工具接口。</p>
+<p>A good tool has four properties:</p>
+<p>一个好工具有四个特性：</p>
+<pre><code>ONE JOB         list_routes, not run_anything
+SMALL OUTPUT    the 40 routes, not 4,000 lines of logs
+LOUD FAILURE    "error: route /v1/users not found", not empty output
+CLEAR LIMITS    what it may touch, stated by the tool, not the prompt</code></pre>
+<pre><code>单一职责        list_routes，而不是 run_anything
+输出精简        给出 40 条路由，而不是 4000 行日志
+失败要响        “error: route /v1/users not found”，而不是空输出
+边界清楚        能碰什么由工具本身声明，而不是靠提示词</code></pre>
+<p>The most underrated one is loud failure. A tool that fails silently teaches the model that nothing went wrong. Then you blame the model for believing it.</p>
+<p>其中最被低估的是“失败要响”。静默失败的工具，等于告诉模型“什么问题都没有”；然后你又去怪模型信以为真。</p>
+<h2>4. 它忘了自己做过的决定 → 把状态放进文件</h2>
+<p>Symptom: at endpoint 12 it renames things differently than at endpoint 3. You blame: the model is inconsistent. Actually missing: state outside the context window.</p>
+<p>症状：做到第 12 个接口时，它的命名方式和第 3 个接口时不一样。你怪的是：模型前后不一致。真正缺的是：上下文窗口之外的状态。</p>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124105677748527453/a-memory.jpg" alt="图 4：不在文件里，就等于没发生。三个会话（接口 01–11、12–27、28–40），上下文窗口每次都“满→压缩→消失”，而 PROGRESS.md 加每个接口一次 git 提交撑过一切：已完成、当前、决策、死胡同、被阻塞（原文配图）" /><figcaption class="caption">Fig. 04 from the original article: "If it’s not in a file, it didn’t happen."<br>原文图 4：“不在文件里，就等于没发生。”压缩会保留情节、丢掉细节。图下注：聊天是有损的，文件是持久的，只靠文件就能恢复。</figcaption></figure>
+<p>Compaction is a summary. Summaries keep the plot and drop the details. And “we chose snake_case” is exactly the kind of detail that gets dropped. So write it down where compaction cannot reach:</p>
+<p>压缩只是摘要。摘要保留情节、丢掉细节，而“我们选了 snake_case”恰恰是最容易被丢掉的那类细节。所以，要把它写在压缩够不到的地方：</p>
+<pre><code>PROGRESS.md
+  done        01-11  (commits a1f..e93)
+  current     12  /v1/orders/:id
+  decisions   snake_case fields in v2, keep v1 error codes
+  dead ends   generic adapter layer -&gt; broke pagination, reverted
+  blocked     /v1/export  -&gt; needs a decision on streaming</code></pre>
+<pre><code>PROGRESS.md
+  已完成      01-11  （提交 a1f..e93）
+  当前        12  /v1/orders/:id
+  决策        v2 字段用 snake_case，保留 v1 的错误码
+  死胡同      通用适配层 -&gt; 破坏了分页，已回滚
+  被阻塞      /v1/export  -&gt; 需要对流式输出做决定</code></pre>
+<p>Plus a git commit per finished endpoint as a checkpoint. The rule is simple: if it is not in a file, it did not happen. The next session should inherit the work, not a memory of a chat about the work.</p>
+<p>再加上每完成一个接口就做一次 git 提交作为检查点。规则很简单：不在文件里，就等于没发生。下一个会话应当继承“工作成果”，而不是“一段关于工作的聊天记忆”。</p>
+<h2>5. 它说“完成了”其实没完成 → 加装传感器</h2>
+<p>Symptom: “All tests should pass now”. You blame: the model lies. Actually missing: sensors.</p>
+<p>症状：“现在所有测试应该都能通过了”。你怪的是：模型撒谎。真正缺的是：传感器。</p>
+<p>The model is not lying. It is reporting the only evidence it has: its own impression. An agent cannot correct what it cannot observe. So give it something to observe:</p>
+<p>模型并没有撒谎。它汇报的是它手上唯一的证据：它自己的印象。智能体无法纠正它观察不到的东西。所以，给它一些可以观察的东西：</p>
+<pre><code>CODE        tests, type check, lint, build
+API         contract test against the v2 schema
+UI          render + screenshot + check
+DATA        schema, ranges, row counts</code></pre>
+<pre><code>代码        测试、类型检查、lint、构建
+API         针对 v2 schema 的契约测试
+UI          渲染 + 截图 + 检查
+数据        schema、取值范围、行数</code></pre>
+<p>Then apply one test to every piece of evidence: Could it have come back red?</p>
+<p>然后对每一条证据都做同一个检验：它有可能变红吗？</p>
+<pre><code>EVIDENCE                          COULD IT SAY NO?
+exit code of the test run         yes, every time
+screenshot diffed against spec    yes
+review by a separate agent        sometimes, if it was told to look for problems
+"should pass now"                 never</code></pre>
+<pre><code>证据                              它能说“不”吗？
+测试运行的退出码                  能，每次都能
+与规格对比的截图                  能
+由另一个智能体做的评审            有时能，前提是被要求去找问题
+“现在应该能通过了”                永远不能</code></pre>
+<p>Evidence that cannot say no is not evidence. It is decoration.</p>
+<p>不能说“不”的证据就不是证据，只是装饰。</p>
+<p>Anthropic found the same thing from the other direction: “Out of the box, Claude is a poor QA agent.” — Anthropic, Harness design for long-running application development</p>
+<p>Anthropic 从另一个方向发现了同样的事：“开箱即用时，Claude 是个糟糕的 QA 智能体。”——Anthropic，《Harness design for long-running application development》</p>
+<p>Their answer was to separate the agent that builds from the agent that judges. Not a better builder. A different structure. If your harness accepts “done” as evidence, your harness is the bug.</p>
+<p>他们的做法是把“负责构建的智能体”和“负责判定的智能体”分开。不是更好的构建者，而是不同的结构。如果你的 harness 把“完成了”当作证据，那么 bug 就出在你的 harness 上。</p>
+<h2>6. 它对同一个修复无限重试 → 加出口</h2>
+<p>Symptom: six attempts, same error, $40 of tokens. You blame: the model is stuck. Actually missing: exits.</p>
+<p>症状：试了六次，错误都一样，烧掉 40 美元的 token。你怪的是：模型卡住了。真正缺的是：出口。</p>
+<p>“Keep going until it works” is not a strategy. It is a cost leak with good intentions. A loop needs three exits, and the harness owns all three:</p>
+<p>“一直做到成功为止”不是策略，而是出于好意的成本漏洞。循环需要三个出口，而这三个出口都归 harness 掌管：</p>
+<pre><code>EXIT when
+  green                           -&gt; next endpoint
+  same error twice                -&gt; stop, write it to PROGRESS.md, escalate
+  budget spent (time or tokens)   -&gt; stop, escalate</code></pre>
+<pre><code>在以下情形退出
+  全绿                            -&gt; 进入下一个接口
+  同一个错误出现两次              -&gt; 停止，写入 PROGRESS.md，升级
+  预算用尽（时间或 token）        -&gt; 停止，升级</code></pre>
+<p>The model decides how to repair the gap. The harness decides whether another attempt is allowed. If the same error comes back twice, attempt three will not be different. The agent is missing a fact, not a try. Your job is to find out which fact, and put it where the agent can see it.</p>
+<p>模型决定如何修补缺口，harness 决定是否允许再试一次。如果同一个错误出现两次，第三次也不会有什么不同。智能体缺的是一个事实，而不是一次尝试。你的任务是找出缺的是哪个事实，并把它放到智能体看得到的地方。</p>
+<h2>7. 它碰了不该碰的东西 → 筑起围墙</h2>
+<p>Symptom: it “fixed” a failing test by editing the database config. You blame: the model is reckless. Actually missing: walls.</p>
+<p>症状：它通过修改数据库配置来“修好”一个失败的测试。你怪的是：模型鲁莽。真正缺的是：围墙。</p>
+<p>From the agent’s point of view, it solved the problem. The test was red, the config change made it green. Nothing in its world said that file was off limits. Rules in a prompt bend under pressure. Permissions do not.</p>
+<p>站在智能体的角度，它解决了问题：测试是红的，改了配置就变绿了。它的世界里没有任何东西说那个文件是禁区。提示词里的规则在压力下会弯曲，权限则不会。</p>
+<pre><code>WORKSPACE      isolated worktree or sandbox
+FILES          write: api/routes/**, tests/api/**   read: everything else
+COMMANDS       allow-list: test, lint, git
+NETWORK        staging only
+IRREVERSIBLE   deploy, delete, migrate, send  -&gt; a human approves</code></pre>
+<pre><code>工作区         隔离的 worktree 或沙箱
+文件           可写：api/routes/**, tests/api/**   可读：其余全部
+命令           白名单：test、lint、git
+网络           仅限预发布环境
+不可逆操作     部署、删除、迁移、发送  -&gt; 必须由人批准</code></pre>
+<p>Let the model propose anything. Let the harness decide what actually runs. The agent that writes the plan should never be the one that signs off on the risk.</p>
+<p>让模型随便提议，让 harness 决定实际运行什么。写计划的智能体，绝不应该是为风险签字的那一个。</p>
+<h2>如何把“指令”变成“基础设施”</h2>
+<p>Notice the pattern in all seven. Each failure started as a sentence in a prompt: “Stay in scope”, “follow the rules”, “run the tests”, “don’t touch the config”. And each fix turned that sentence into something mechanical.</p>
+<p>留意这七种情形里的共同模式：每一种失败，起初都只是提示词里的一句话——“别越界”“遵守规则”“运行测试”“别碰配置”。而每一种修复，都把那句话变成了某种机械的东西。</p>
+<pre><code>PROSE                               INFRASTRUCTURE
+"stay in scope"                     contract with a scope field
+"follow the API rules"              lint fails on the old error format
+"remember what you decided"         PROGRESS.md + commits
+"make sure it works"                test must go red -&gt; green
+"don't loop forever"                retry cap + budget
+"don't touch the config"            no write permission</code></pre>
+<pre><code>文字                                基础设施
+“别越界”                            带 scope 字段的契约
+“遵守 API 规则”                     用旧错误格式时 lint 直接失败
+“记住你做过的决定”                  PROGRESS.md + 提交记录
+“确保它能用”                        测试必须由红变绿
+“别无限循环”                        重试上限 + 预算
+“别碰配置”                          没有写权限</code></pre>
+<p>You do not have to delete the sentence. It still tells the agent why. But the check is what makes it true on the night nobody is watching.</p>
+<p>你不必删掉那句话，它仍然在告诉智能体“为什么”。但让它在没人盯着的夜里依然成立的，是那道检查。</p>
+<h2>如何区分模型失败与 harness 失败</h2>
+<p>To be fair: sometimes it really is the model. Some tasks are beyond what a given model can reason through. The trick is knowing which failure you have before you spend a week on the wrong fix. Before you swap the model, ask three questions about the failed run:</p>
+<p>公平地说，有时问题真的出在模型上：有些任务超出了特定模型的推理能力。关键是在你花一周时间做错误修复之前，先弄清楚你遇到的是哪一种失败。在换模型之前，先针对这次失败的运行问三个问题：</p>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124105677748527453/a-swap-test.png" alt="图 5：换模型之前——三个问题，任何一个答“否”都是 harness 的 bug：它看得到吗？它做得到吗？它能分辨吗？三个都是“是”，且仍以同样方式失败，才怀疑模型（原文配图）" /><figcaption class="caption">Fig. 05 from the original article: "Before you swap the model" — three questions, any "no" is a harness bug.<br>原文图 5：“换模型之前”——三个问题，任何一个“否”都是 harness 的 bug。看得到吗（契约·地图·状态）、做得到吗（工具·围墙）、能分辨吗（传感器·出口）。</figcaption></figure>
+<pre><code>COULD IT SEE IT?   did the information it needed exist in its context or files?
+                   no  -&gt; contract, map, state
+
+COULD IT DO IT?    did it have a tool for the action, with permission to use it?
+                   no  -&gt; tools, walls
+
+COULD IT TELL?     was there a check that would have shown it was wrong?
+                   no  -&gt; sensors, exits</code></pre>
+<pre><code>它看得到吗？       它所需的信息是否存在于它的上下文或文件中？
+                   否  -&gt; 契约、地图、状态
+
+它做得到吗？       它是否有执行该动作的工具，并且有权限使用？
+                   否  -&gt; 工具、围墙
+
+它能分辨吗？       是否有一道检查能让它发现自己错了？
+                   否  -&gt; 传感器、出口</code></pre>
+<p>If any answer is no, you have a harness bug. A smarter model in the same blind spot is still blind. Only when all three are yes, and it still fails the same way, start suspecting the model.</p>
+<p>只要有一个答案是“否”，你就有一个 harness bug。让更聪明的模型待在同一个盲区里，它依然看不见。只有当三个答案都是“是”，而它仍然以同样的方式失败时，才开始怀疑模型。</p>
+<p>A useful way to run the test: give a competent human engineer exactly what the agent had. The same files, the same tools, the same context, nothing else. If they would fail too, it was never a model problem.</p>
+<p>一个好用的做法是：把智能体手上拥有的东西原样交给一位称职的人类工程师——同样的文件、同样的工具、同样的上下文，别的什么都不给。如果他也会失败，那从来就不是模型问题。</p>
+<h2>如何按正确的顺序构建 harness</h2>
+<p>You do not need all of this on day one. Every part of a harness should be paid for by a failure you actually had.</p>
+<p>你不需要在第一天就把这些全部做齐。harness 的每个部分，都应该由你真实遇到过的一次失败来“买单”。</p>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124105677748527453/a-build-order.jpg" alt="图 6：构建顺序——每个部分都由一次失败买单。H0 提示词、H1 契约+地图、H2 工具、H3 状态、H4 传感器+出口、H5 围墙+门禁、H6 追踪；从小处开始，有证据再加，绝不提前（原文配图）" /><figcaption class="caption">Fig. 06 from the original article: "Every part is paid for by a failure" — H0 to H6.<br>原文图 6：“每个部分都由一次失败买单”——H0 到 H6，下一个部分只在上一个出问题时才建。图下注：从小处开始，依据证据添加，绝不提前。</figcaption></figure>
+<pre><code>H0  PROMPT            breaks: does a different job, says done
+H1  CONTRACT + MAP    breaks: knows the job, cannot act
+H2  TOOLS             breaks: acts, then forgets
+H3  STATE             breaks: remembers, cannot verify
+H4  SENSORS + EXITS   breaks: right, until it touches prod
+H5  WALLS + GATES     breaks: safe, but cannot explain itself
+H6  TRACES            result: every failure becomes a fix</code></pre>
+<pre><code>H0  提示词            会出问题：做了另一份工作，还说完成了
+H1  契约 + 地图       会出问题：知道要做什么，但无法行动
+H2  工具              会出问题：能行动，然后忘记
+H3  状态              会出问题：记得住，但无法验证
+H4  传感器 + 出口     会出问题：一直正确，直到碰到生产环境
+H5  围墙 + 门禁       会出问题：安全了，但无法解释自己
+H6  追踪              结果：每一次失败都变成一次修复</code></pre>
+<p>A one-off question needs H0. A 20-minute task in your own repo needs H1 to H3. An overnight run with write access and a PR at the end needs all of it. Start small. Add a part when a failure pays for it. Not before.</p>
+<p>一次性的提问只需要 H0；在自己仓库里的 20 分钟任务需要 H1 到 H3；有写权限、最后要提交 PR 的通宵运行则需要全部。从小处开始，当一次失败为它“买单”时再增加一个部分，别提前。</p>
+<h2>如何让每一次失败都成为同类中的最后一次</h2>
+<p>When an agent fails, the instinct is to fix tonight’s output. Edit the diff, rerun, go to bed. The better question: which missing part let this happen?</p>
+<p>智能体出错时，本能反应是修好今晚的输出：改改 diff，重跑一遍，去睡觉。更好的问题是：缺了哪个部分，才让这件事发生？</p>
+<pre><code>FAILURE                         PATCH THE RUN          FIX THE HARNESS
+did the wrong task              rewrite the ask        add a contract
+broke a project rule            fix the line           add a map entry + lint rule
+picked the wrong tool           tell it which one      narrow or rename the tools
+forgot a decision               remind it              write it to state
+"done" but broken               test it yourself       make the test a gate
+same error six times            kill the run           cap + escalate
+touched something dangerous     revert it              remove the permission
+can't explain what happened     guess                  add traces</code></pre>
+<pre><code>失败                            修补这次运行          修复 harness
+做错了任务                      重写请求              加一份契约
+违反了项目规则                  改掉那一行            加一条地图条目 + lint 规则
+选错了工具                      告诉它用哪个          收窄或重命名工具
+忘了某个决定                    提醒它                写进状态
+说“完成了”其实坏了              自己动手测            把测试变成门禁
+同一个错误出现六次              终止这次运行          设上限 + 升级
+碰了危险的东西                  回滚                  移除权限
+说不清发生了什么                靠猜                  加追踪</code></pre>
+<p>Patching the run fixes tonight. Fixing the harness fixes every night after it.</p>
+<p>修补运行，只解决今晚；修复 harness，则解决此后的每一个夜晚。</p>
+<h2>Harness engineering 检查清单</h2>
+<p>Before you trust an agent with real work:</p>
+<p>在你把真正的工作托付给智能体之前：</p>
+<pre><code>[ ] Is "done" written down before the run starts
+[ ] Can the agent find the project rules without loading all of them
+[ ] Does every tool do one job and fail loudly
+[ ] Does progress live outside the context window
+[ ] Could every piece of evidence have come back red
+[ ] Does every loop have a retry cap, a budget, and an escalation path
+[ ] Are dangerous actions blocked by permissions, not by prose
+[ ] Do irreversible actions require a human
+[ ] Can a fresh session resume the work from files alone
+[ ] Did the last failure change a contract, tool, check, or permission</code></pre>
+<pre><code>[ ] 运行开始之前，“完成”的标准是否已经写下来
+[ ] 智能体能否不必加载全部规则就找到项目规则
+[ ] 每个工具是否只做一件事，并且失败时足够“响”
+[ ] 进度是否存放在上下文窗口之外
+[ ] 每一条证据是否都有可能变红
+[ ] 每个循环是否都有重试上限、预算和升级路径
+[ ] 危险操作是否靠权限而不是靠文字来阻止
+[ ] 不可逆操作是否需要人来批准
+[ ] 一个全新的会话能否仅凭文件恢复工作
+[ ] 上一次失败是否改变了某份契约、工具、检查或权限</code></pre>
+<p>Count the boxes you could not tick. That is your to-do list. Not a model upgrade.</p>
+<p>数一数你没能打勾的格子，那就是你的待办清单，而不是一次模型升级。</p>
+<h2>全文八句话总结</h2>
+<ul>
+<li>A prompt tells the model what to do<br>提示词告诉模型要做什么</li>
+<li>A contract tells it what done means<br>契约告诉它“完成”意味着什么</li>
+<li>A map tells it where to look<br>地图告诉它去哪里找</li>
+<li>Tools let it act<br>工具让它能行动</li>
+<li>State lets it continue<br>状态让它能继续</li>
+<li>Sensors let it be wrong out loud<br>传感器让它出错时能“喊出声”</li>
+<li>Walls keep the damage small<br>围墙让损害保持在小范围</li>
+<li>Traces turn failure into the next fix<br>追踪把失败变成下一次修复</li>
+</ul>
+<p>The model will change next quarter. The harness is what you keep. Stop asking which model is smart enough. Start asking which environment makes it reliable. That is how you fix an agent without changing the model. That is harness engineering.</p>
+<p>模型下个季度就会换，harness 才是你留得住的东西。别再问哪个模型够聪明了，开始问哪种环境能让它可靠。这就是不换模型修好智能体的方法，这就是 harness engineering。</p>
+<p>If this was useful, bookmark it for the next time your agent says “all done” at 4 a.m.</p>
+<p>如果这篇文章有用，就收藏起来，等下次你的智能体在凌晨 4 点说“全部搞定”时再来看。</p>
+</div>
+</body>
+</html>

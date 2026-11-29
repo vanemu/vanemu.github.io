@@ -1,5 +1,5 @@
 {
-  "count": 56,
+  "count": 64,
   "items": [
     {
       "id": "2103142706134294775",
@@ -448,6 +448,70 @@
       "public_path": "articles/2123789428862660980.html",
       "url": "https://x.com/i/article/2123757028350791680",
       "tweet_url": "https://x.com/KobeissiLetter/status/2123789428862660980"
+    },
+    {
+      "id": "2126324185626734795",
+      "title_zh": "/goal 提示词：对整个代码库做架构降熵与复杂度治理",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/2126324185626734795.html",
+      "public_path": "articles/2126324185626734795.html",
+      "url": "https://x.com/Khazix0918/status/2126324185626734795",
+      "tweet_url": "https://x.com/Khazix0918/status/2126324185626734795"
+    },
+    {
+      "id": "wechat-Cx4glqRTxpIbUv6MiAA-9w",
+      "title_zh": "后 AI 时代最重要的问题",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/wechat-Cx4glqRTxpIbUv6MiAA-9w.html",
+      "public_path": "articles/wechat-Cx4glqRTxpIbUv6MiAA-9w.html",
+      "url": "https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w",
+      "tweet_url": "https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w"
+    },
+    {
+      "id": "2126009136550949009",
+      "title_zh": "我不再用 Figma 了：如何把你的 Grok Bot 变成世界级设计师",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/2126009136550949009.html",
+      "public_path": "articles/2126009136550949009.html",
+      "url": "https://x.com/i/article/2125700440226738176",
+      "tweet_url": "https://x.com/felixleezd/status/2126009136550949009"
+    },
+    {
+      "id": "2125110224143171669",
+      "title_zh": "两个优化用户体验与产品动效的 Prompt",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/2125110224143171669.html",
+      "public_path": "articles/2125110224143171669.html",
+      "url": "https://x.com/Khazix0918/status/2125110224143171669",
+      "tweet_url": "https://x.com/Khazix0918/status/2125110224143171669"
+    },
+    {
+      "id": "2124636606959345776",
+      "title_zh": "超级智能正在到来",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/2124636606959345776.html",
+      "public_path": "articles/2124636606959345776.html",
+      "url": "https://x.com/alexandr_wang/status/2124636606959345776",
+      "tweet_url": "https://x.com/alexandr_wang/status/2124636606959345776"
+    },
+    {
+      "id": "2124222002076733869",
+      "title_zh": "pstack 的 /poteto-mode 提示词：让重复错误无法再发生",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/2124222002076733869.html",
+      "public_path": "articles/2124222002076733869.html",
+      "url": "https://x.com/RayFernando1337/status/2124222002076733869",
+      "tweet_url": "https://x.com/RayFernando1337/status/2124222002076733869"
+    },
+    {
+      "id": "2124105677748527453",
+      "title_zh": "Harness Engineering：不换模型，如何修好你的智能体",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/2124105677748527453.html",
+      "public_path": "articles/2124105677748527453.html",
+      "url": "https://x.com/0xTrackmind/status/2124105677748527453",
+      "tweet_url": "https://x.com/0xTrackmind/status/2124105677748527453"
+    },
+    {
+      "id": "2111743649826456019",
+      "title_zh": "如何用 Grok Bot 运营一人公司：7 天搭建指南",
+      "local_html": "/workspace/x-bookmarks/longform_batch17/2111743649826456019.html",
+      "public_path": "articles/2111743649826456019.html",
+      "url": "https://x.com/0xfuckpoverty/status/2111743649826456019",
+      "tweet_url": "https://x.com/0xfuckpoverty/status/2111743649826456019"
     }
   ]
 }
