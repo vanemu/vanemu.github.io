@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Felix Lee 讲他如何把一个 Grok Bot 设成团队的“首席设计工程师”：它从分析数据里找出流失最陡的“悬崖”，先质疑需求、写成 Linear 工单，再在 Paper 里做 A/B/C 三个方案并只推荐一个，等他在聊天里批准后才交给工程，上线 14 天后再回头检查效果。作者称已和它一起上线 100 个设计实验，一次改动后互动增长 22%、流量增长 10%。">
+<meta name="author" content="Felix Lee（@felixleezd）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2126009136550949009.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="我不再用 Figma 了：如何把你的 Grok Bot 变成世界级设计师">
+<meta property="og:description" content="Felix Lee 讲他如何把一个 Grok Bot 设成团队的“首席设计工程师”：它从分析数据里找出流失最陡的“悬崖”，先质疑需求、写成 Linear 工单，再在 Paper 里做 A/B/C 三个方案并只推荐一个，等他在聊天里批准后才交给工程，上线 14 天后再回头检查效果。作者称已和它一起上线 100 个设计实验，一次改动后互动增长 22%、流量增长 10%。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2126009136550949009.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2126009136550949009/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2126009136550949009/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Felix Lee（@felixleezd）">
+<meta property="article:published_time" content="2026-11-26T17:44:12.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我不再用 Figma 了：如何把你的 Grok Bot 变成世界级设计师">
+<meta name="twitter:description" content="Felix Lee 讲他如何把一个 Grok Bot 设成团队的“首席设计工程师”：它从分析数据里找出流失最陡的“悬崖”，先质疑需求、写成 Linear 工单，再在 Paper 里做 A/B/C 三个方案并只推荐一个，等他在聊天里批准后才交给工程，上线 14 天后再回头检查效果。作者称已和它一起上线 100 个设计实验，一次改动后互动增长 22%、流量增长 10%。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2126009136550949009/cover.jpg">
 <title>我不再用 Figma 了：如何把你的 Grok Bot 变成世界级设计师</title>
 <style>
 body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
@@ -35,13 +52,19 @@ th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
 
 .pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
 .pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>我不再用 Figma 了：如何把你的 Grok Bot 变成世界级设计师</h1>
 <p class="meta">作者：Felix Lee（@felixleezd）<br>原文（X Article）：<a href="https://x.com/i/article/2125700440226738176">https://x.com/i/article/2125700440226738176</a><br>书签帖：<a href="https://x.com/felixleezd/status/2126009136550949009">https://x.com/felixleezd/status/2126009136550949009</a><br>英文标题：How to turn your Grok Bot into a world-class designer<br>2026-11-27 01:44 Asia/Shanghai</p>
-<figure class="fig"><img src="https://pbs.twimg.com/media/HYCT8IGasAAzsuE.jpg" alt="封面" loading="lazy"><p class="caption">封面</p></figure>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2126009136550949009/cover.jpg" alt="封面"><p class="caption">封面</p></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>Felix Lee 讲他如何把一个 Grok Bot 设成团队的“首席设计工程师”：它从分析数据里找出流失最陡的“悬崖”，先质疑需求、写成 Linear 工单，再在 Paper 里做 A/B/C 三个方案并只推荐一个，等他在聊天里批准后才交给工程，上线 14 天后再回头检查效果。作者称已和它一起上线 100 个设计实验，一次改动后互动增长 22%、流量增长 10%。</p><p><strong>值得关注：</strong></p><ol><li>核心观点：设计本身最容易自动化，价值在设计之前的思考；bot 负责“勤勉”，人只保留“做决定”。</li><li>先质疑需求：例子里 94.6% 的人没打开预约面板，但打开的人约 70% 完成预约，所以该修的是入口而不是整个预约流程。</li><li>工单里“删除”放在第一位，每个方案以一行 Deletes: 开头——最便宜的修复通常是拿掉东西。</li><li>单向门要设硬性关卡：没有人工批准不交给工程；没有真正的问题、也没有到期回读时，bot 保持安静。</li><li>对过期啦的启发：可以用同样的循环盯住关键漏斗（如添加物品、开通会员），每周只带回一个问题。</li></ol></section>
+
 <section class="pair"><p class="en">I don&#x27;t use Figma anymore.</p><p class="zh">我不再用 Figma 了。</p></section>
 <section class="pair"><p class="en">Grok Bot is our chief design engineer. This is the full guide to what it does, and how it thinks.</p><p class="zh">Grok Bot 是我们的首席设计工程师。这是一份完整指南，讲它做什么，以及它如何思考。</p></section>
 <section class="pair"><p class="en">[EMBED POST: https://x.com/poteto/status/2123159537016533493]</p><p class="zh">[嵌入帖子：https://x.com/poteto/status/2123159537016533493]</p></section>
@@ -69,7 +92,7 @@ th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
 <section class="pair"><p class="en">The loop starts in our analytics, not in a design file.</p><p class="zh">这个循环从我们的分析工具开始，而不是设计文件。</p></section>
 <section class="pair"><p class="en">The bot reads our funnels and looks for the sharpest drop-off. I call it a cliff: the single step where the most people leave. It is told to bring back one problem, not a list. A list of ten problems is a report. One problem is a decision I can make.</p><p class="zh">bot 读取我们的漏斗，寻找最陡的流失点。我管它叫“悬崖”：流失人数最多的那一步。它被要求只带回一个问题，而不是一份清单。十个问题的清单是报告，一个问题才是我能做的决定。</p></section>
 <section class="pair"><p class="en">This is what it found. Of everyone who viewed a mentor profile in 30 days, 94.6% left without ever opening the booking sheet.</p><p class="zh">它发现的是：30 天内查看过导师主页的所有人里，94.6% 从未打开预约面板就离开了。</p></section>
-<figure class="fig"><img src="https://pbs.twimg.com/media/HYAi3fSbYAAUDTN.png" alt="Amplitude 悬崖图：导师主页 → 打开预约，近 30 天仅 5.4% 打开，94.6% 从未打开" loading="lazy"><p class="caption">Amplitude 悬崖图：导师主页 → 打开预约，近 30 天仅 5.4% 打开，94.6% 从未打开</p></figure>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HYAi3fSbYAAUDTN.png" alt="Amplitude 悬崖图：导师主页 → 打开预约，近 30 天仅 5.4% 打开，94.6% 从未打开"><p class="caption">Amplitude 悬崖图：导师主页 → 打开预约，近 30 天仅 5.4% 打开，94.6% 从未打开</p></figure>
 <section class="pair"><p class="en">I have looked at that funnel many times. I knew it leaked. What I had never done is sit down, pull the exact numbers, and write them where the team could see them. The bot did, because that is its job and it has no other.</p><p class="zh">这个漏斗我看过很多次，也知道它在漏。但我从没坐下来拉出精确数字、写到团队看得见的地方。bot 做了，因为这是它的工作，它没有别的事。</p></section>
 <section class="pair"><h2 class="en">2. It questions the requirement before it designs anything</h2><h2 class="zh">2. 在设计之前，它先质疑需求</h2></section>
 <section class="pair"><p class="en">This is the part I&#x27;d want you to notice.</p><p class="zh">这是我希望你留意的部分。</p></section>
@@ -79,20 +102,20 @@ th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
 <section class="pair"><p class="en">That one observation changes the whole project. It turns &quot;redesign booking&quot; (weeks) into &quot;fix the entry&quot; (days). Half of bad design work is a good solution to a problem that wasn&#x27;t real, and no amount of craft in the design file fixes that. The order matters: question the requirement, then delete, then simplify. Design comes after all three.</p><p class="zh">这一个观察改变了整个项目：它把“重新设计预约”（数周）变成“修复入口”（数天）。一半糟糕的设计工作，都是为一个并不真实的问题给出了很好的解法，再精湛的设计手艺也救不回来。顺序很重要：先质疑需求，再删除，再简化，设计排在这三步之后。</p></section>
 <section class="pair"><h2 class="en">3. It writes the problem down</h2><h2 class="zh">3. 它把问题写下来</h2></section>
 <section class="pair"><p class="en">Next it writes a Linear ticket a stranger could understand: the problem in plain language, the evidence, the requirement check, and then three lists. What to delete. What to keep. What to simplify.</p><p class="zh">接着它写一张陌生人也能看懂的 Linear 工单：用平实语言描述问题、证据、需求核查，然后是三份清单：删什么、留什么、简化什么。</p></section>
-<figure class="fig"><img src="https://pbs.twimg.com/media/HYB1ovIa0AAPywq.jpg" alt="工单中的“删除 / 保留 / 简化”清单" loading="lazy"><p class="caption">工单中的“删除 / 保留 / 简化”清单</p></figure>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HYB1ovIa0AAPywq.jpg" alt="工单中的“删除 / 保留 / 简化”清单"><p class="caption">工单中的“删除 / 保留 / 简化”清单</p></figure>
 <section class="pair"><p class="en">Delete comes first on purpose. The cheapest fix is usually removing something, and designers (me included) reach for adding. Making the bot argue for less before it argues for more is the most useful constraint I gave it.</p><p class="zh">“删除”被刻意放在第一位。最便宜的修复通常是拿掉某样东西，而设计师（包括我）总习惯去加。让 bot 先论证“少”、再论证“多”，是我给它的最有用的约束。</p></section>
 <section class="pair"><h2 class="en">4. It designs three options in Paper</h2><h2 class="zh">4. 它在 Paper 里设计三个方案</h2></section>
 <section class="pair"><p class="en">Then it opens Paper and designs. Not wireframes, and not a description of a design. Real screens, in our colours and our components, because it reads our existing files first and matches them.</p><p class="zh">然后它打开 Paper 开始设计。不是线框图，也不是对设计的文字描述，而是用我们的配色和组件做出的真实界面，因为它会先读取我们已有的文件并与之保持一致。</p></section>
 <section class="pair"><p class="en">This is the bot building all three options, sped up six times. Nobody is touching the canvas.</p><p class="zh">这是 bot 搭建全部三个方案的过程（六倍速）。没有人在碰画布。</p></section>
 <figure class="fig"><video controls preload="none" poster="https://pbs.twimg.com/amplify_video_thumb/2125834578011262976/img/c3748Wqp6zBQZlC0.jpg" src="https://video.twimg.com/amplify_video/2125834578011262976/vid/avc1/1148x720/QXANMUXQFed0Oiyj.mp4"></video><p class="caption">视频：bot 在 Paper 中搭建三个方案（六倍速）</p></figure>
 <section class="pair"><p class="en">Three options, A, B and C. Each opens with a &quot;Deletes:&quot; line naming what it removes. Each carries a short note explaining the reasoning. And exactly one is marked as recommended.</p><p class="zh">三个方案：A、B、C。每个都以一行“Deletes:”开头，说明删掉了什么；每个都附一条简短说明解释理由；并且恰好有一个被标为推荐。</p></section>
-<figure class="fig"><img src="https://pbs.twimg.com/media/HYB1dfGaEAAbujS.jpg" alt="A、B、C 三个方案的界面" loading="lazy"><p class="caption">A、B、C 三个方案的界面</p></figure>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HYB1dfGaEAAbujS.jpg" alt="A、B、C 三个方案的界面"><p class="caption">A、B、C 三个方案的界面</p></figure>
 <section class="pair"><p class="en">That last rule matters more than it looks. A bot that hands you three equal options has done half the job and handed the hard half back. I want an opinion I can disagree with.</p><p class="zh">最后这条规则比看上去重要得多。一个递给你三个同等方案的 bot 只做了一半工作，把难的那一半又丢回给你。我要的是一个我可以反对的明确意见。</p></section>
 <section class="pair"><h2 class="en">5. It stops, and waits for me</h2><h2 class="zh">5. 它停下来，等我</h2></section>
 <section class="pair"><p class="en">The designs go back into the ticket, and the bot messages me once with its recommendation and the reason.</p><p class="zh">设计稿回填到工单里，bot 只给我发一次消息，附上它的推荐和理由。</p></section>
-<figure class="fig"><img src="https://pbs.twimg.com/media/HYB1sHIakAAs3xX.jpg" alt="bot 在聊天中的推荐：选 B，并说明理由，等待批准" loading="lazy"><p class="caption">bot 在聊天中的推荐：选 B，并说明理由，等待批准</p></figure>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HYB1sHIakAAs3xX.jpg" alt="bot 在聊天中的推荐：选 B，并说明理由，等待批准"><p class="caption">bot 在聊天中的推荐：选 B，并说明理由，等待批准</p></figure>
 <section class="pair"><p class="en">Then it stops. Nothing reaches engineering, and nothing goes to any other bot, until I approve in chat. This is the one-way door from earlier, and it is written into the bot as a hard gate.</p><p class="zh">然后它就停下。在我于聊天中批准之前，不会有任何东西交给工程，也不会交给任何其他 bot。这就是前面说的单向门，被作为硬性关卡写进了 bot。</p></section>
-<figure class="fig"><img src="https://pbs.twimg.com/media/HYAjCa2aIAAMevV.jpg" alt="“信任一个 Grok Bot”：它读取悬崖、写工单、画三个方案；创始人在聊天中说 yes 之后才交给工程。没有关卡就不上线" loading="lazy"><p class="caption">“信任一个 Grok Bot”：它读取悬崖、写工单、画三个方案；创始人在聊天中说 yes 之后才交给工程。没有关卡就不上线</p></figure>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HYAjCa2aIAAMevV.jpg" alt="“信任一个 Grok Bot”：它读取悬崖、写工单、画三个方案；创始人在聊天中说 yes 之后才交给工程。没有关卡就不上线"><p class="caption">“信任一个 Grok Bot”：它读取悬崖、写工单、画三个方案；创始人在聊天中说 yes 之后才交给工程。没有关卡就不上线</p></figure>
 <section class="pair"><p class="en">When I say yes, it rewrites the ticket for the approved design only, records why the other two were rejected so nobody proposes them again next month, and hands the work to our engineering bot.</p><p class="zh">我说 yes 之后，它只针对获批的设计重写工单，记录另外两个方案为何被否决（免得下个月又有人提出），然后把工作交给我们的工程 bot。</p></section>
 <section class="pair"><p class="en">My whole contribution is usually one word. The word is the job.</p><p class="zh">我的全部贡献通常只有一个词，而这个词就是这份工作。</p></section>
 <section class="pair"><h2 class="en">6. It comes back to check its own work</h2><h2 class="zh">6. 它回头检查自己的成果</h2></section>
@@ -142,7 +165,7 @@ If there is no real cliff and no readout is due, stay quiet.</pre><pre>为 [产�
 <section class="pair"><h2 class="en">Try it</h2><h2 class="zh">试试看</h2></section>
 <section class="pair"><p class="en">Two ways in.</p><p class="zh">有两种入门方式。</p></section>
 <section class="pair"><p class="en">Already on Grok Bot? Add my Chief Design Engineer template, then connect your own analytics, tracker and design tool: https://x.ai/bot/1SnvqJd1RMwYsWdwh8kYI</p><p class="zh">已经在用 Grok Bot？添加我的“首席设计工程师”模板，然后接入你自己的分析工具、工单系统和设计工具：https://x.ai/bot/1SnvqJd1RMwYsWdwh8kYI</p></section>
-<figure class="fig"><img src="https://pbs.twimg.com/media/HYAjD9ba8AAZY6U.jpg" alt="“Chief Design Engineer” 模板卡片" loading="lazy"><p class="caption">“Chief Design Engineer” 模板卡片</p></figure>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HYAjD9ba8AAZY6U.jpg" alt="“Chief Design Engineer” 模板卡片"><p class="caption">“Chief Design Engineer” 模板卡片</p></figure>
 <section class="pair"><p class="en">Not on Grok Bot yet? It&#x27;s $30 a month, and my referral link 🎁 gives you your first 2 weeks free: https://grok.com/refer/bot?code=AVSQDE294XXV</p><p class="zh">还没用 Grok Bot？每月 30 美元，我的推荐链接 🎁 可让你前 2 周免费：https://grok.com/refer/bot?code=AVSQDE294XXV</p></section>
 <section class="pair"><p class="en">(It&#x27;s a referral, so I get a free usage reset if you stay.)</p><p class="zh">（这是推荐链接，如果你留下来，我会获得一次免费的用量重置。）</p></section>
 <section class="pair"><p class="en">Final thought... In February I wrote that I used to feel like half a builder. Then I learned to build, and found the next bottleneck. It was me. There were always more problems in the data than hours to look at them.</p><p class="zh">最后的想法……2 月我写过，我过去觉得自己只是半个建造者。后来我学会了动手做，却发现下一个瓶颈是我自己：数据里的问题永远比我能看的时间多。</p></section>
