@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="小墨同学整理了 5 个节省 Grok Bot 额度的方法，部分来自 Cursor 官方人员在社区的建议：定期新建会话、把任务分流给其他 CLI、优先用 CLI 和 API 而不是浏览器、限制任务范围避免无限重试，以及用 Token Optimizer 检查浪费。">
+<meta name="author" content="@xiaomovps（小墨同学）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2116875018911010829-v2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Grok Bot 30 刀额度不够用？5 个省额度方法">
+<meta property="og:description" content="小墨同学整理了 5 个节省 Grok Bot 额度的方法，部分来自 Cursor 官方人员在社区的建议：定期新建会话、把任务分流给其他 CLI、优先用 CLI 和 API 而不是浏览器、限制任务范围避免无限重试，以及用 Token Optimizer 检查浪费。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2116875018911010829-v2.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2116875018911010829/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2116875018911010829/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="@xiaomovps（小墨同学）">
+<meta property="article:published_time" content="2026-11-01T12:48:28.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grok Bot 30 刀额度不够用？5 个省额度方法">
+<meta name="twitter:description" content="小墨同学整理了 5 个节省 Grok Bot 额度的方法，部分来自 Cursor 官方人员在社区的建议：定期新建会话、把任务分流给其他 CLI、优先用 CLI 和 API 而不是浏览器、限制任务范围避免无限重试，以及用 Token Optimizer 检查浪费。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2116875018911010829/cover.jpg">
+<title>Grok Bot 30 刀额度不够用？5 个省额度方法</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .35em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+.fig.lead img{display:block;width:100%;max-width:100%;height:auto;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Grok Bot 30 刀额度不够用？5 个省额度方法</h1>
+<div class="meta">作者：@xiaomovps（小墨同学）<br/>原文：<a href="https://x.com/xiaomovps/status/2116875018911010829">https://x.com/xiaomovps/status/2116875018911010829</a></div>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2116875018911010829/cover.jpg" alt="" style="display:block;width:100%;max-width:680px;height:auto;border:0;" /></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>小墨同学整理了 5 个节省 Grok Bot 额度的方法，部分来自 Cursor 官方人员在社区的建议：定期新建会话、把任务分流给其他 CLI、优先用 CLI 和 API 而不是浏览器、限制任务范围避免无限重试，以及用 Token Optimizer 检查浪费。</p><p><strong>值得关注：</strong></p><ol><li>不同任务用独立会话，减少长上下文消耗；新建会话不是删除 Bot。</li><li>简单任务可以交给其他 CLI 或便宜模型；但新套餐里 Cursor 和 Grok Bot 可能共用额度，不一定真省。</li><li>GitHub 用 gh、文件同步用 rclone，比让 Bot 开浏览器一步步点省得多。</li><li>下任务时说清范围，失败几次就停下汇报；写代码先确认方案再执行。</li><li>Routine 不要设太频繁，多个 Bot 之间少互相通信——这些都和你现在跑的定时任务直接相关。</li></ol></section>
+
+<figure class="fig"><img src="https://pbs.twimg.com/media/HWCmmtcagAEwyDR?format=jpg&amp;name=orig" alt="" style="display:block;width:100%;max-width:680px;height:auto;border:0;" /></figure>
+<p>Grok Bot 30 刀会员额度不够用？分享 5 个省额度的方法🔥</p>
+<p>最近很多朋友都在抱怨，30 美元的 Grok Bot 会员额度是真的不够用，100 美元的套餐又有点太贵了</p>
+<p>我这里整理了几个自己平时节约额度的玩法，还有 Cursor 官方人员在社区分享的一些建议</p>
+<p>1、定期新建会话｜减少上下文消耗</p>
+<p>这个很多人可能不知道，Grok Bot 的会话越长，需要处理的历史上下文就可能越多</p>
+<p>所以我建议不同任务尽量使用独立会话，没必要所有事情都放在一个聊天里面</p>
+<p>注意是新建会话，不是删除原来的 Bot，记忆和配置不用每次重新折腾</p>
+<p>2、使用其他 CLI｜分流任务</p>
+<p>这个我之前就分享过，可以在 Grok Bot 里面安装 Pi Agent，再搭配 OpenRouter 的免费模型，处理一些简单任务</p>
+<p>如果你还有 Claude Code、Codex 等独立订阅，也可以让它们承担重任务</p>
+<p>不过要注意，新整合套餐里的 Cursor 和 Grok Bot 可能使用共享额度，不一定能真正省下来</p>
+<p>3、优先使用 CLI 和 API｜减少浏览器操作</p>
+<p>这个也是我比较推荐的方式</p>
+<p>比如管理 GitHub 直接用 gh CLI，同步文件使用 rclone，没必要每次都让 Grok Bot 打开浏览器，一步步点击</p>
+<p>浏览器操作需要反复读取页面、截图和执行，任务步骤越多，额度消耗也可能越大</p>
+<p>4、限制任务范围｜避免无限重试</p>
+<p>Cursor 官方人员也提到过，很多用户的额度其实都消耗在长任务和反复执行上</p>
+<p>我建议下发任务的时候，提前说清楚执行范围，失败几次就停下来汇报，不要让它一直尝试</p>
+<p>尤其是写代码，最好先确认方案，再让它执行</p>
+<p>5、Token Optimizer｜检查额度浪费</p>
+<p>社区还有人专门制作了一个 Token Optimizer Bot</p>
+<p>可以帮你检查其他 Bot 的工作方式，找出一些高消耗的操作，建议改用 CLI、脚本或者连接器</p>
+<p>我觉得这个思路不错，不过具体能省多少，还需要根据自己的使用情况判断</p>
+<p>另外我之前也分享过，Routine 不要设置得太频繁，多个 Bot 之间也尽量减少不必要的互相通信，这些都是容易忽略的额度消耗</p>
+<p>我个人的建议是，让 Grok Bot 主要负责管理和调度，简单任务交给便宜的模型，复杂任务再交给对应的 Coding Agent</p>
+<p>这样既能发挥 Grok Bot 的优势，也不至于把所有额度都消耗在一个 Agent 上</p>
+<p>30 美元的套餐其实可以先这样优化一下，实在不够用，再考虑升级 100 美元</p>
+</div>
+</body>
+</html>
