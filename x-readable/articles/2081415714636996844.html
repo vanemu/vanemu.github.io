@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dan Koe 反对“记住读过的一切”的执念：学习是一个控制论式的输出过程，有了有意义的目标才会产生误差信号，进而过滤出相关的知识并记住它。他主张用“项目”代替泛泛学习，并把笔记系统改造成为创作服务的“第二潜意识”（摘录簿），文中还给出了 Claude Code + Obsidian 的搭建方法和一套写作流程。">
+<meta name="author" content="Dan Koe（@thedankoe）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2081415714636996844.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="如何记住你读过的一切（别再试图记住了）">
+<meta property="og:description" content="Dan Koe 反对“记住读过的一切”的执念：学习是一个控制论式的输出过程，有了有意义的目标才会产生误差信号，进而过滤出相关的知识并记住它。他主张用“项目”代替泛泛学习，并把笔记系统改造成为创作服务的“第二潜意识”（摘录簿），文中还给出了 Claude Code + Obsidian 的搭建方法和一套写作流程。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2081415714636996844.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2081415714636996844/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2081415714636996844/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Dan Koe（@thedankoe）">
+<meta property="article:published_time" content="2026-07-26T16:25:51.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何记住你读过的一切（别再试图记住了）">
+<meta name="twitter:description" content="Dan Koe 反对“记住读过的一切”的执念：学习是一个控制论式的输出过程，有了有意义的目标才会产生误差信号，进而过滤出相关的知识并记住它。他主张用“项目”代替泛泛学习，并把笔记系统改造成为创作服务的“第二潜意识”（摘录簿），文中还给出了 Claude Code + Obsidian 的搭建方法和一套写作流程。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2081415714636996844/cover.jpg">
+<title>如何记住你读过的一切（别再试图记住了）</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.pair{display:block}
+ol.bl,ul.bl{padding-left:1.4em}
+ol.bl li p,ul.bl li p{margin:0 0 .3em}
+ol.bl li .zh,ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+blockquote p{margin:0 0 .4em;white-space:normal}
+hr{border:0;border-top:1px solid #ddd;margin:1.6em 0}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>如何记住你读过的一切（别再试图记住了）</h1>
+<p class="meta">作者：Dan Koe（@thedankoe）<br>原文（X Article）：<a href="https://x.com/i/article/2081403718071971840">https://x.com/i/article/2081403718071971840</a><br>原帖：<a href="https://x.com/thedankoe/status/2081415714636996844">https://x.com/thedankoe/status/2081415714636996844</a><br>英文标题：How to remember everything you read (stop trying)<br>2026-07-27 00:25 Asia/Shanghai</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2081415714636996844/cover.jpg" alt="封面"><p class="caption">封面</p></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>Dan Koe 反对“记住读过的一切”的执念：学习是一个控制论式的输出过程，有了有意义的目标才会产生误差信号，进而过滤出相关的知识并记住它。他主张用“项目”代替泛泛学习，并把笔记系统改造成为创作服务的“第二潜意识”（摘录簿），文中还给出了 Claude Code + Obsidian 的搭建方法和一套写作流程。</p><p><strong>值得关注：</strong></p><ol><li>学习链条：目标 → 误差信号 → 过滤器 → 相关性 → 记忆留存；没有目标，读得再多也留不下来。</li><li>不要“先学再做”：先选一个具体项目（一首歌、一个动画），只学推进项目所需的那一小块特定知识。</li><li>Claude Code + Obsidian 的 80/20 做法：一个“保存想法”技能、一个“处理收件箱”技能（打标签、归档、加反向链接），再让 Claude 帮你定分类体系——可直接用于 Mu 的知识管理工作流。</li><li>选题 = “已被验证表现好的话题” × “你自己好奇的话题”；写作按 头脑倾倒 → 提纲（问题—洞见—方案）→ 草稿。</li><li>AI 用来消除摩擦（找结构、给方向、查资料），而不是替你表达观点；这和把 X 长文做成可读版、在 Instapaper 慢读高亮的做法正好呼应。文中有较多 Eden 推广。</li></ol></section>
+<blockquote><p class="en">If you need to remember it, it’s not important. If it’s important, you will remember it.</p><p class="zh">如果你需要刻意去记住它，它就不重要；如果它重要，你自然会记住。</p></blockquote>
+<section class="pair"><p class="en">For some reason, it’s become an obsession to remember everything you read. There are hundreds of videos about it with millions of views.</p><p class="zh">不知为何，“记住读过的一切”成了一种执念。关于这件事的视频有几百个，播放量动辄数百万。</p></section>
+<section class="pair"><p class="en">People feel like if they don’t retain the knowledge from what they read, they&#x27;re a failure, or they wasted your time, when that’s not the point of reading at all. </p><p class="zh">人们觉得，如果没能记住读到的知识，自己就是失败者，或者浪费了时间——可这根本不是阅读的意义。</p></section>
+<section class="pair"><p class="en">Why would you want to memorize every word of a book in the first place?</p><p class="zh">你为什么一开始就想记住一本书的每一个字？</p></section>
+<section class="pair"><p class="en">I know why.</p><p class="zh">我知道为什么。</p></section>
+<section class="pair"><p class="en">You want to sound smart.</p><p class="zh">你想听起来很聪明。</p></section>
+<section class="pair"><p class="en">It’s an unconscious status symbol for you.</p><p class="zh">对你来说，这是一种无意识的地位象征。</p></section>
+<section class="pair"><p class="en">You want to impress others with your articulation and intelligence, but you don’t realize that sounding smart comes from understanding, not memorization, and understanding requires a much different approach to learning. It also doesn’t help that schools tested you on your ability to memorize. You studied for hours just so you could pencil in the right answer. That’s not how life works.</p><p class="zh">你想用表达能力和智力打动别人，却没意识到听起来聪明来自理解，而不是记忆，而理解需要一种截然不同的学习方式。学校以背诵能力来考你，这也没帮上什么忙。你学几个小时，只为了在答题卡上涂对答案。现实生活可不是这样运作的。</p></section>
+<section class="pair"><p class="en">I get it.</p><p class="zh">我懂。</p></section>
+<section class="pair"><p class="en">You want to acquire knowledge so that you can make better decisions and work yourself into a more advantageous life situation with more money and power so you don&#x27;t have to worry about your day-to-day survival. Everyone wants that, but memorizing facts is the least effective way to get there.</p><p class="zh">你想获取知识，好做出更好的决定，把自己推向一个更有利的处境——更多的钱和权力，不用再为日常生存发愁。每个人都想要这个，但背诵事实是通往那里最低效的方式。</p></section>
+<section class="pair"><p class="en">That’s what we’ll talk about first - how to acquire knowledge in a way that actually sticks, so you can create a better future for yourself.</p><p class="zh">这就是我们首先要谈的：如何以真正能留下来的方式获取知识，从而为自己创造更好的未来。</p></section>
+<section class="pair"><p class="en">Then, we’ll talk about why your note-taking system, bookmarks, and even your precious “second brain” (the sex doll for mental masturbators) are largely useless.</p><p class="zh">然后，我们会谈为什么你的笔记系统、书签，甚至你珍爱的“第二大脑”（精神自慰者的充气娃娃）大多毫无用处。</p></section>
+<hr>
+<section class="pair"><p class="en">Skip to the rest of the article if you&#x27;re allergic to self-promotion:</p><p class="zh">如果你对自我推广过敏，可以直接跳到文章的其余部分：</p></section>
+<section class="pair"><p class="en">Speaking of second brain, we just added Library, Reader, and Highlights to Eden. Now, not only can you research creators’ top content and find your next viral topic (and schedule posts to be published), but you can build an interconnected library of posts, links, and ideas that Eden organizes for you - and allows you to search based on meaning rather than just keywords.</p><p class="zh">说到第二大脑，我们刚刚给 Eden 加上了 Library（资料库）、Reader（阅读器）和 Highlights（高亮）。现在你不仅能研究创作者的热门内容、找到下一个爆款选题（并排程发布），还能建立一个由帖子、链接和想法组成、由 Eden 帮你整理的互联资料库——并且可以按语义而不只是关键词来搜索。</p></section>
+<section class="pair"><p class="en">And, you can save any Substack article, X article, or YouTube video, read the transcript, and highlight so you never lose an idea.</p><p class="zh">而且你可以保存任何 Substack 文章、X 文章或 YouTube 视频，阅读文字稿并高亮，永远不丢失一个想法。</p></section>
+<section class="pair"><p class="en">We haven&#x27;t fully started blasting Eden in public yet, but our users have been vocal about how much of a game-changer it is for creatives and creators.</p><p class="zh">我们还没开始在公开场合大力推 Eden，但用户们都在说它对创意人和创作者来说是颠覆性的。</p></section>
+<section class="pair"><p class="en"><a href="https://eden.so/?utm_source=thedankoe&amp;utm_medium=social&amp;utm_campaign=social_evergreen&amp;utm_content=x_article">Get 4 months and the Creator Bootcamp free (normally $499) here.</a></p><p class="zh">在这里可以免费获得 4 个月使用期和“创作者训练营”（原价 499 美元）。</p></section>
+<section class="pair"><h2 class="en">How to actually learn anything fast</h2><h2 class="zh">如何真正快速学会任何东西</h2></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HOKpWn6asAAvW21.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">Most people have no idea how to learn.</p><p class="zh">大多数人根本不知道如何学习。</p></section>
+<section class="pair"><p class="en">Because most people have no idea what the learning process is.</p><p class="zh">因为大多数人根本不知道学习过程是什么。</p></section>
+<section class="pair"><p class="en">The reason most learning fails is that there is no negative feedback loop.</p><p class="zh">大多数学习之所以失败，是因为没有负反馈回路。</p></section>
+<section class="pair"><p class="en">Think of it like this.</p><p class="zh">这样想吧。</p></section>
+<section class="pair"><p class="en">If you don’t have the goal of getting in shape (and I’m talking a deep intrinsically generated goal not a superficial goal you’re pursuing to fit in, like a new years resolution) then a night of heavy drinking and partying won’t register as a problem (negative feedback), because it doesn’t impact your non-existent goal of performing on your morning run or gym session the next day. You can go to work just fine with a hangover because you don’t give a shit about how well you do at your job.</p><p class="zh">如果你没有练好身材的目标（我说的是一个深刻的、由内而生的目标，而不是像新年决心那样为了合群而追求的表面目标），那么一晚上的酗酒狂欢就不会被你视为问题（负反馈），因为它不会影响你那个根本不存在的“第二天晨跑或健身表现好”的目标。你带着宿醉照样能上班，因为你根本不在乎工作做得好不好。</p></section>
+<section class="pair"><p class="en">Learning is a cybernetic process.</p><p class="zh">学习是一个控制论过程。</p></section>
+<section class="pair"><p class="en">Cybernetics sounds like something relating to cyborgs, but it stems from the Greek word kybernētēs, meaning steersman or helmsman. The person who steers the ship.</p><p class="zh">“控制论（cybernetics）”听起来像和赛博格有关，但它源自希腊语 kybernētēs，意思是舵手——掌舵驾船的人。</p></section>
+<section class="pair"><p class="en">The word “cybernetics” was chosen because the helmsman is the perfect image of a feedback system. The helmsman doesn’t just point the ship in a direction once, he constantly reads the current state (wind, waves, heading), compares it against the intended course, and adjusts. In other words, the process of trial and error, and so few people have the direction that allows them to notice errors in their life.</p><p class="zh">之所以选用“控制论”这个词，是因为舵手是反馈系统的完美意象。舵手不会只把船指向一个方向就完事，而是不断读取当前状态（风、浪、航向），与预定航线比较，然后调整。换句话说，就是试错的过程——而很少有人拥有能让他们注意到生活中错误的方向。</p></section>
+<section class="pair"><p class="en">Cybernetics illustrates the properties of intelligent systems.</p><p class="zh">控制论阐明了智能系统的特性。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HOKpbUVa8AAxV_N.jpg" alt="配图"></figure>
+<ol class="bl">
+<li><p class="en">Reference signal (the goal) – The system holds a target state.</p><p class="zh">参考信号（目标）——系统保持一个目标状态。</p></li>
+<li><p class="en">Sensor (perception) – The system reads its current state.</p><p class="zh">传感器（感知）——系统读取自身当前状态。</p></li>
+<li><p class="en">Comparator (the gap) – The system computes the difference between target and current state. The difference is the error signal.</p><p class="zh">比较器（差距）——系统计算目标状态与当前状态之间的差，这个差就是误差信号。</p></li>
+<li><p class="en">Actuator (behavior) – The system acts to reduce the error.</p><p class="zh">执行器（行为）——系统采取行动来减小误差。</p></li>
+</ol>
+<section class="pair"><p class="en">Like how a thermostat turns on the heat when it gets too cold, or how your pancreas releases insulin when blood sugar rises.</p><p class="zh">就像恒温器在太冷时开启暖气，或者你的胰腺在血糖升高时释放胰岛素。</p></section>
+<section class="pair"><p class="en">That exposes the issue nicely.</p><p class="zh">这就很好地暴露了问题所在。</p></section>
+<section class="pair"><p class="en">When most people try to learn something new, they focus on content. They hoard material and try to absorb it with spaced repetition, flashcards, courses, and learning the fundamentals. They assume learning is an input process.</p><p class="zh">大多数人尝试学新东西时，都把重点放在内容上。他们囤积资料，试图用间隔重复、抽认卡、课程和学基础来吸收。他们认为学习是一个输入过程。</p></section>
+<section class="pair"><p class="en">In reality, learning is an output process, because output demands input.</p><p class="zh">实际上，学习是一个输出过程，因为输出会倒逼输入。</p></section>
+<section class="pair"><p class="en">A goal creates the error signal.</p><p class="zh">目标制造误差信号。</p></section>
+<section class="pair"><p class="en">The error signal creates the filter.</p><p class="zh">误差信号制造过滤器。</p></section>
+<section class="pair"><p class="en">The filter creates relevance (most people fill their mind with noise and things they will never use).</p><p class="zh">过滤器制造相关性（大多数人用噪音和永远用不上的东西塞满头脑）。</p></section>
+<section class="pair"><p class="en">The relevance creates retention.</p><p class="zh">相关性制造记忆留存。</p></section>
+<section class="pair"><p class="en">A person who has been conditioned their entire life to have the nearly unconscious goal of going to school and getting a job will naturally learn and behave in that direction. The destiny they were assigned will inevitably come true.</p><p class="zh">一个一辈子都被训练成拥有“上学、找工作”这种近乎无意识目标的人，自然会朝那个方向学习和行动。分配给他们的命运必然会成真。</p></section>
+<section class="pair"><p class="en">The person who is deeply conditioned to go down the default path will not even notice money-making opportunities outside of a job, because their brain is filtering it out. The big life goals they were assigned at birth dictate their behavior and learning. They are a puppet of someone else’s ideals. They are not in control of their life.</p><p class="zh">一个被深度规训去走默认道路的人，甚至注意不到工作以外的赚钱机会，因为他的大脑会把这些过滤掉。他们出生时就被分配的人生大目标，主导着他们的行为和学习。他们是别人理想的木偶，并没有掌控自己的人生。</p></section>
+<section class="pair"><p class="en">But if you consciously create your own frame, by knowing exactly what you don’t want out of life and comparing it to an evolving vision of what you do want out of life, you are only then able to sense when you are off track, notice the error, correct the direction you are heading, and learn as a byproduct.</p><p class="zh">但如果你有意识地创建自己的框架——清楚地知道你不想从人生中得到什么，并把它和一个不断演进的、你想要什么的愿景进行比较——只有这样，你才能察觉自己何时偏离了轨道，注意到误差，纠正前进方向，并顺带学会东西。</p></section>
+<section class="pair"><p class="en">Makes sense, but what do you actually do?</p><p class="zh">道理懂了，但具体该怎么做？</p></section>
+<section class="pair"><p class="en">Step 1) Become obsessed with a meaningful goal.</p><p class="zh">第 1 步）痴迷于一个有意义的目标。</p></section>
+<section class="pair"><p class="en">The way you become obsessed is to look at your current actions and realize where your life will end up if you don’t change.</p><p class="zh">变得痴迷的方法，是审视你当前的行动，意识到如果不改变，你的人生会落到什么地步。</p></section>
+<section class="pair"><p class="en">For most people, that outcome is not pretty.</p><p class="zh">对大多数人来说，那个结局并不好看。</p></section>
+<section class="pair"><p class="en">Sit with that image, let it fill you with potent emotion, and redirect that emotional energy toward a better direction for your life.</p><p class="zh">和那幅画面待在一起，让它在你心中激起强烈的情绪，然后把这股情绪能量导向一个更好的人生方向。</p></section>
+<section class="pair"><p class="en">Only then can you actually align the goals you pursue with the aim of your future. Only then does a useful learning process start, the opposite of schooling, where your learning is determined by the direction and goals society sets for you.</p><p class="zh">只有这样，你追求的目标才能真正与你的未来方向一致；只有这样，一个有用的学习过程才会开始——与学校教育相反，在学校里，你学什么由社会为你设定的方向和目标决定。</p></section>
+<section class="pair"><p class="en">Being extreme changes your brain and enhances neuroplasticity. In my eyes, you’re better off making an extreme change than making a lot of small changes.</p><p class="zh">极端的改变会改变你的大脑、增强神经可塑性。在我看来，做一次极端的改变，好过做很多小改变。</p></section>
+<section class="pair"><p class="en">Burn the boats. Change your life.</p><p class="zh">破釜沉舟，改变你的人生。</p></section>
+<section class="pair"><p class="en">2) Don’t start learning.</p><p class="zh">2）不要开始“学习”。</p></section>
+<section class="pair"><p class="en">The life you want lies at the end of a series of meaningful projects.</p><p class="zh">你想要的生活，就在一系列有意义项目的尽头。</p></section>
+<section class="pair"><p class="en">Your mind is to be treated as a project. As is your body, relationships, and financial situation. A project is simply a structured set of goals and milestones. A project creates a frame for your learning (by filtering unimportant noise). Anything that does not directly move the project forward is not worth learning (right now), because you won’t retain it anyway.</p><p class="zh">你的头脑应该被当作一个项目来对待，你的身体、人际关系和财务状况也是。项目只是一组结构化的目标和里程碑。项目为你的学习创建了一个框架（通过过滤不重要的噪音）。任何不能直接推进项目的东西，（现在）都不值得学，因为反正你也记不住。</p></section>
+<section class="pair"><p class="en">In other words, when you want to learn something new, don’t start learning, take the first step toward the goal instead.</p><p class="zh">换句话说，当你想学新东西时，不要开始学习，而是朝目标迈出第一步。</p></section>
+<section class="pair"><p class="en">3) Seek specific knowledge.</p><p class="zh">3）寻求特定知识。</p></section>
+<blockquote><p class="en">I ultimately think that everyone should be figuring out what it is that they uniquely do best—that aligns with who they are fundamentally, and that gives them authenticity, that brings them specific knowledge, that gives them competitive advantage, that makes them irreplaceable. And they should just lean into that. And sometimes you don’t know what that is until you do it.<br><br>– Naval</p><p class="zh">我最终认为，每个人都应该弄清楚自己独一无二最擅长做的是什么——它与你本质上是谁相契合，给你真实感，带给你特定知识，给你竞争优势，让你不可替代。然后就全力投入其中。而有时候，你不去做就不知道那是什么。<br><br>—— 纳瓦尔</p></blockquote>
+<section class="pair"><p class="en">Schools teach general knowledge, or knowledge required to do a job.</p><p class="zh">学校教的是通用知识，或者做一份工作所需的知识。</p></section>
+<section class="pair"><p class="en">They do not teach how to navigate your own path. They narrow you into one area of study, which by nature does not prepare you to direct your own work through the path of entrepreneurship - or simply doing what you want to do.</p><p class="zh">学校不教你如何走出自己的路。它们把你收窄到一个研究领域，而这在本质上就无法让你准备好通过创业——或者干脆做自己想做的事——来主导自己的工作。</p></section>
+<section class="pair"><p class="en">Self-education is the process of learning what’s necessary to achieve self-generated goals. Again, no hoarding general knowledge to feel like you’re learning.</p><p class="zh">自学是学习实现自我生成之目标所需之物的过程。再说一次，不是为了感觉自己在学习而囤积通用知识。</p></section>
+<section class="pair"><p class="en">As an example, let’s say I want to learn After Effects - the animation software.</p><p class="zh">举个例子，假设我想学 After Effects——那款动画软件。</p></section>
+<section class="pair"><p class="en">It would be stupid to go and watch a bunch of general After Effects tutorials and learn every little thing about the software.</p><p class="zh">去看一大堆通用的 After Effects 教程、把软件的每个小细节都学一遍，是愚蠢的。</p></section>
+<section class="pair"><p class="en">Instead, you need a vision for the project you want to build.</p><p class="zh">相反，你需要对你想做的项目有一个愿景。</p></section>
+<section class="pair"><p class="en">You start the project with the knowledge you have, and if you don’t have knowledge, then you find a specific tutorial that is as similar to the project you want to create as it can be.</p><p class="zh">你用已有的知识开始这个项目；如果没有知识，就找一个和你想做的项目尽可能相似的具体教程。</p></section>
+<section class="pair"><p class="en">Now, since you have a filter (what you want to create), most of the tutorial will be useless, but you will find one little technique that allows you to at least start the project.</p><p class="zh">现在，因为你有了过滤器（你想创造的东西），教程的大部分内容都会是无用的，但你会找到一个小技巧，至少能让你开始这个项目。</p></section>
+<section class="pair"><p class="en">You apply that and then repeat until you’ve stacked so many techniques that when you go to create your next project, then the next, it becomes easier and easier.</p><p class="zh">你应用它，然后重复，直到积累了足够多的技巧，等你做下一个项目、再下一个项目时，就会越来越容易。</p></section>
+<section class="pair"><p class="en">Same with learning the guitar or an instrument.</p><p class="zh">学吉他或其他乐器也一样。</p></section>
+<section class="pair"><p class="en">You don’t go and study music theory.</p><p class="zh">你不会先去学乐理。</p></section>
+<section class="pair"><p class="en">You choose a song you want to play.</p><p class="zh">你选一首想弹的歌。</p></section>
+<section class="pair"><p class="en">Then you learn the first chord of the song. Then the second. Then the third. And eventually you learn to tune it a specific way, and you pick up little hacks that allow you to play better.</p><p class="zh">然后学这首歌的第一个和弦，然后第二个，然后第三个。最终你学会以特定方式调音，并学到一些让你弹得更好的小窍门。</p></section>
+<section class="pair"><p class="en">After learning a few songs, you feel as if you could then create your own simple song.</p><p class="zh">学会几首歌之后，你会觉得自己可以创作一首简单的歌了。</p></section>
+<section class="pair"><p class="en">That is how you learn.</p><p class="zh">这才是学习的方式。</p></section>
+<section class="pair"><h2 class="en">The Second Subconscious (Delete Your Note-Taking System)</h2><h2 class="zh">第二潜意识（删掉你的笔记系统）</h2></section>
+<section class="pair"><p class="en">I’ve tried all the systems before, and I loved them. I started with Roam Research, and it completely changed how I write. I built a knowledge base of potent ideas, and pulled from those every time I sat down to put words on a screen.</p><p class="zh">各种系统我都试过，也都很喜欢。我从 Roam Research 开始，它彻底改变了我的写作方式。我建立了一个由有力想法组成的知识库，每次坐下来往屏幕上敲字时都从中取材。</p></section>
+<section class="pair"><p class="en">A few years ago, I even built Kortex, which wasn’t meant to be second-brain software, but that’s what it ended up being before it inevitably failed. Well, it didn’t really fail, but it painfully evolved into Eden, which has become the best tool on the market to find what’s trending on social media (for creators), and capture ideas from anywhere (for creatives).</p><p class="zh">几年前，我甚至做了 Kortex。它本意并不是第二大脑软件，但在不可避免地失败之前，它最终成了那样。嗯，其实也不算失败，它痛苦地演化成了 Eden，如今已成为市场上寻找社交媒体热点（面向创作者）、从任何地方捕捉想法（面向创意人）的最佳工具。</p></section>
+<section class="pair"><p class="en">So, I’m not here to say that second brains are useless.</p><p class="zh">所以，我不是来说第二大脑没用的。</p></section>
+<section class="pair"><p class="en">I simply think they’re misused.</p><p class="zh">我只是认为它们被误用了。</p></section>
+<section class="pair"><p class="en">You bookmark and take notes just for them to never be seen again. You quite literally wasted your time thinking you were learning when you could have been actually learning, as we discussed.</p><p class="zh">你加书签、做笔记，然后它们就再也不见天日。正如我们讨论过的，你本可以真正学习，却实实在在地浪费了时间，还以为自己在学习。</p></section>
+<section class="pair"><p class="en">In the past, people didn’t have a popularized “second brain” that markets well. They had a commonplace book.</p><p class="zh">过去，人们没有一个营销得很好的流行“第二大脑”，他们有的是“摘录簿（commonplace book）”。</p></section>
+<section class="pair"><p class="en">Marcus Aurelius’ book, Meditations, is essentially a private commonplace book with notes to himself and digested philosophy. It was never meant to be published.</p><p class="zh">马可·奥勒留的《沉思录》本质上就是一本私人摘录簿，里面是写给自己的笔记和消化过的哲学。它从未打算出版。</p></section>
+<section class="pair"><p class="en">Leonardo da Vinci filled thousands of notebook pages with sketches, observations, questions, and borrowed ideas.</p><p class="zh">列奥纳多·达·芬奇在数千页笔记本上写满了草图、观察、问题和借来的想法。</p></section>
+<section class="pair"><p class="en">Mark Twain, H.P. Lovecraft, Thomas Jefferson, Ronald Reagan, Montaigne, Rick Rubin, and many more each had some variation of this.</p><p class="zh">马克·吐温、H.P. 洛夫克拉夫特、托马斯·杰斐逊、罗纳德·里根、蒙田、里克·鲁宾等许多人，都有某种形式的摘录簿。</p></section>
+<section class="pair"><p class="en">But there is one major difference between the everyday second brain stan and them.</p><p class="zh">但普通的第二大脑爱好者和他们之间有一个重大区别。</p></section>
+<section class="pair"><p class="en">Their collection of ideas were fuel for their creations.</p><p class="zh">他们收集的想法是他们创作的燃料。</p></section>
+<section class="pair"><p class="en">Their inventions, writing, and music would not be what they are today, and I would go as far as saying you wouldn’t even know who those famous people are if they didn’t have some variation of a commonplace book.</p><p class="zh">没有某种形式的摘录簿，他们的发明、文字和音乐就不会是今天的样子。我甚至敢说，你可能根本不会知道这些名人是谁。</p></section>
+<section class="pair"><p class="en">When you create something, your subconscious spits out relevant ideas that contribute to the quality of the creation, but it’s still limited in processing power, and sometimes it decides to not help you at all, leaving you in a creative rut.</p><p class="zh">当你创作时，潜意识会吐出相关的想法来提升作品质量，但它的处理能力有限，有时它干脆决定不帮你，让你陷入创作瓶颈。</p></section>
+<section class="pair"><p class="en">A metaphor that Seneca used was to gather pollen from many flowers, then digest it into your own honey.</p><p class="zh">塞涅卡用过一个比喻：从许多花朵上采集花粉，然后酿成你自己的蜜。</p></section>
+<section class="pair"><p class="en">In modern terms, steal like an artist.</p><p class="zh">用现代的话说：像艺术家一样偷师。</p></section>
+<section class="pair"><p class="en">This is the antidote to writers block. You don’t have ideas for your writing, content, or videos because you don’t have a repository of ideas to pull from. Every single thing I’ve written in this letter is from articles, videos, social posts, random ideas, and highlights I’ve saved before.</p><p class="zh">这就是写作瓶颈的解药。你之所以想不出写作、内容或视频的点子，是因为你没有一个可以取材的想法库。我在这封信里写的每一样东西，都来自我以前保存的文章、视频、社交帖子、零散想法和高亮。</p></section>
+<section class="pair"><p class="en">I think you get it, but how do we actually build this?</p><p class="zh">我想你明白了，但我们具体如何搭建它？</p></section>
+<section class="pair"><p class="en">How do we create a digital commonplace book, or second subconscious, that we can build throughout our lives that doesn’t turn into a cluttered note-taking app where your ideas go to die?</p><p class="zh">我们如何打造一本可以伴随一生的数字摘录簿——或者说“第二潜意识”——而不让它变成一个杂乱的、让想法死去的笔记应用？</p></section>
+<section class="pair"><p class="en">Step 1) Choose The Right Software, Or Create Your Own AI System</p><p class="zh">第 1 步）选对软件，或者搭建你自己的 AI 系统</p></section>
+<blockquote><p class="en">Don’t get breathless about how “smart” AI is. It’s dumber than a sack of wet hammers.<br><br>Leverage, instead, its ability to do rapid input and output for simple tasks on large datasets.<br><br>– Devon Eriksen</p><p class="zh">别对 AI 有多“聪明”大惊小怪，它比一袋湿锤子还蠢。<br><br>相反，要利用它在大型数据集上对简单任务进行快速输入输出的能力。<br><br>—— Devon Eriksen</p></blockquote>
+<section class="pair"><p class="en">Most note-taking and “second brain” software still require manual upkeep.</p><p class="zh">大多数笔记和“第二大脑”软件仍然需要手动维护。</p></section>
+<section class="pair"><p class="en">Some of them have an AI chat tacked on, which is absolutely useful, but they’re missing the most useful application of them all: making it so your ideas don’t disappear into the void - because your creative work depends on your ability to resurface them.</p><p class="zh">有些加了一个 AI 聊天功能，这当然有用，但它们缺少了最有用的那个应用：让你的想法不会消失在虚空中——因为你的创作取决于你能否让它们重新浮现。</p></section>
+<section class="pair"><p class="en">You have 2 options here.</p><p class="zh">这里你有两个选择。</p></section>
+<section class="pair"><p class="en">Our goal is to have somewhere to drop ideas and easily be able to resurface the right ones for our project.</p><p class="zh">我们的目标是有一个地方可以随手丢进想法，并能轻松为项目调出正确的那些。</p></section>
+<ul class="bl">
+<li><p class="en">Option 1 - Use a combination like Claude Code + Obsidian to store your knowledge in one place and retrieve ideas with AI</p><p class="zh">选项 1：用 Claude Code + Obsidian 这样的组合，把知识存在一个地方，并用 AI 检索想法</p></li>
+<li><p class="en">Option 2 - Use a software like MyMind or Eden, which auto-tags, categorizes, and embeds your knowledge in “meaning space” so it can connect seemingly unrelated ideas to birth novel insights</p><p class="zh">选项 2：用 MyMind 或 Eden 这样的软件，它们会自动打标签、分类，并把你的知识嵌入“语义空间”，从而连接看似无关的想法，催生新颖的洞见</p></li>
+</ul>
+<section class="pair"><p class="en">There are plenty of tutorials on the internet for option 1. It’s very popular right now because people swapped their precious collection of Notion templates for a collection of Claude skills (a fad that will fade as they all do), but here’s the 80/20 of how to do it yourself:</p><p class="zh">网上有大量选项 1 的教程。它现在非常流行，因为人们把珍藏的 Notion 模板换成了一堆 Claude 技能（这股风潮也会像所有风潮一样消退），不过下面是自己动手的 80/20 做法：</p></section>
+<ol class="bl">
+<li><p class="en">Download Obsidian and Claude</p><p class="zh">下载 Obsidian 和 Claude</p></li>
+<li><p class="en">Open Claude Code or Claude Cowork and select your Obsidian vault folder on your computer as the folder you’re working in</p><p class="zh">打开 Claude Code 或 Claude Cowork，把电脑上的 Obsidian 仓库文件夹选为工作目录</p></li>
+<li><p class="en">Create a “save an idea” skill - ask claude to create a skill that creates a note in an inbox folder with a clear title</p><p class="zh">创建一个“保存想法”技能——让 Claude 做一个技能，在收件箱文件夹里创建一条标题清晰的笔记</p></li>
+<li><p class="en">Create a “process my inbox” skill - ask claude to create a skill that goes through your inbox folder, add tags, move it to the right folder, and add backlinks to other related notes within the vault</p><p class="zh">创建一个“处理收件箱”技能——让 Claude 做一个技能，遍历收件箱文件夹，添加标签，移到正确的文件夹，并为仓库内其他相关笔记添加反向链接</p></li>
+<li><p class="en">Ask Claude to help you define your taxonomy so it knows what tags/categories to use</p><p class="zh">让 Claude 帮你定义分类体系，让它知道该用哪些标签/类别</p></li>
+</ol>
+<section class="pair"><p class="en">That allows you to capture ideas, notes, and knowledge into a time-tested note-taking tool.</p><p class="zh">这样你就能把想法、笔记和知识捕捉进一个久经考验的笔记工具里。</p></section>
+<section class="pair"><p class="en">Then, you can ask Claude at anytime to “Search my vault for everything related to [idea I’m writing about].”</p><p class="zh">然后你可以随时让 Claude“在我的仓库里搜索与 [我正在写的想法] 相关的一切”。</p></section>
+<section class="pair"><p class="en">That works for finding most ideas, but good writing and creative work come from novel connections, not keyword search or the AI brainstorming synonyms to find related matches.</p><p class="zh">这对找到大多数想法都有效，但好的写作和创作来自新颖的连接，而不是关键词搜索，也不是 AI 头脑风暴出同义词来找相关匹配。</p></section>
+<section class="pair"><p class="en">If you don’t want to do all of that manually, then you can use a software like MyMind, which allows you to save any link or idea to one big and searchable library.</p><p class="zh">如果你不想手动做这一切，可以用 MyMind 这样的软件，它能把任何链接或想法存进一个可搜索的大资料库。</p></section>
+<section class="pair"><p class="en">Eden does the same thing (you can capture anything fast into your library), but takes it a step further. When you save a link, like a Substack article or YouTube video, it transcribes it, and allows you to highlight it. Plus, you can integrate with Kindle to pull all previous highlights in - which are potent creative fuel.</p><p class="zh">Eden 也做同样的事（你可以把任何东西快速收进资料库），但更进一步。当你保存一个链接，比如一篇 Substack 文章或一个 YouTube 视频，它会转写内容并允许你高亮。此外，你还可以连接 Kindle，把过去的所有高亮导入——这些是强劲的创作燃料。</p></section>
+<section class="pair"><p class="en">The way MyMind and Eden differ from Obsidian and Claude is that everything you add to your library is automatically tagged, categorized, and embedded. So you can do the same search that Claude allows you to do, without wasting precious AI usage (Eden also has an MCP if you do want to build and access your knowledge base with Claude.) Plus, if you’re a writer or creator, Eden has an outlier search feed where you can find what social posts are performing in your niche and save them straight to your library.</p><p class="zh">MyMind 和 Eden 与 Obsidian + Claude 的不同之处在于：你加入资料库的一切都会被自动打标签、分类和嵌入。所以你可以做和 Claude 同样的搜索，而不必浪费宝贵的 AI 用量（如果你确实想用 Claude 构建和访问知识库，Eden 也有 MCP）。另外，如果你是写作者或创作者，Eden 有一个异常值搜索信息流，你可以在里面找到细分领域中表现突出的社交帖子，并直接存进资料库。</p></section>
+<section class="pair"><p class="en">I am not entirely sure if MyMind does this, but with Eden, it also differs in that it can search based on meaning.</p><p class="zh">我不完全确定 MyMind 是否能做到，但 Eden 的另一个不同之处是它能按语义搜索。</p></section>
+<section class="pair"><p class="en">Obsidian can show you “what’s related,” Eden can show you “what’s nearby” because each idea is embedded with ~1500 numbers that act as GPS coordinates for an idea. They can be found even if they share zero of the same words. This is what allows you to just drop an idea in and forget about it, because you know you will find it exactly when you need it.</p><p class="zh">Obsidian 能告诉你“什么是相关的”，Eden 能告诉你“什么就在附近”，因为每个想法都被嵌入了约 1500 个数字，它们就像一个想法的 GPS 坐标。即使两个想法没有一个相同的词，也能被找到。这就是你可以把想法丢进去然后忘掉它的原因，因为你知道在需要它的时候一定能找到。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HOKrEGFaEAAW8Zn.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">It can pull up novel connections without re-searching through your entire knowledge base every time, costing hundreds of thousands of AI tokens.</p><p class="zh">它能调出新颖的连接，而不必每次都重新搜索整个知识库、耗费几十万个 AI token。</p></section>
+<section class="pair"><p class="en">You probably don’t want to maintain a vector database, an embedding API, indexing scripts, re-embedding when notes change, keeping the index in sync when files are renamed or deleted, and caching so you don’t re-pay for unchanged content.</p><p class="zh">你大概不想去维护向量数据库、嵌入 API、索引脚本，不想在笔记变化时重新嵌入、在文件重命名或删除时保持索引同步，也不想为了避免为未改变的内容重复付费而做缓存。</p></section>
+<section class="pair"><p class="en">All of the tools do this for free, but if you want a true “second subconscious” that you can research while writing, creating, or building projects - <a href="https://eden.so/?utm_source=thedankoe&amp;utm_medium=social&amp;utm_campaign=social_evergreen&amp;utm_content=x_article">Eden may be worth trying out</a>.</p><p class="zh">这些工具都免费帮你做了这些，但如果你想要一个真正能在写作、创作或做项目时研究的“第二潜意识”，Eden 或许值得一试。</p></section>
+<section class="pair"><p class="en">Step 2) Capture The Ideas That Best Represent Your Ideal Mind</p><p class="zh">第 2 步）捕捉最能代表你理想头脑的想法</p></section>
+<section class="pair"><p class="en">Now that you have a place to drop ideas without worrying about organization (because you only organize things if you want to find them later, which we just solved), you don’t just dump everything in their.</p><p class="zh">现在你有了一个可以丢想法、不用操心整理的地方（因为整理只是为了以后能找到，而这个问题我们刚刚解决了），但你不能把所有东西都往里倒。</p></section>
+<section class="pair"><p class="en">When AI can create anything, curation matters more than ever.</p><p class="zh">当 AI 能创造任何东西时，筛选比以往任何时候都重要。</p></section>
+<section class="pair"><p class="en">You need a curated space for ideas that spark inspiration. The opposite of an endless fire hose of noise we call a social media feed.</p><p class="zh">你需要一个精心筛选、能激发灵感的想法空间——与我们称之为社交媒体信息流的无尽噪音水龙头正好相反。</p></section>
+<section class="pair"><p class="en">As a writer, creator, or someone trying to do independent work (meaning you need to build an audience by attracting them to the ideas you put out), people don’t follow you for your content anymore.</p><p class="zh">作为写作者、创作者，或者试图做独立工作的人（意味着你需要靠发布的想法吸引受众），人们已经不再因为你的内容而关注你了。</p></section>
+<section class="pair"><p class="en">There’s Google, AI, and plenty of information that can be found at the click of a button.</p><p class="zh">有 Google、有 AI，还有大量一键可得的信息。</p></section>
+<section class="pair"><p class="en">They follow you for your point of view. Your opinion. Your interpretation. Your personality. Your story. And all of those things are downstream of the ideas that compose your worldview. The ideas you use to make sense of the world.</p><p class="zh">他们关注的是你的视角、你的观点、你的诠释、你的个性、你的故事。而所有这些，都源于构成你世界观的那些想法——你用来理解世界的想法。</p></section>
+<section class="pair"><p class="en">As an example, when I get into a conversation about the nature of reality, my mind jumps to ideas about history, integral theory, spiral dynamics, and more - because I’ve deemed these the most useful lens from which I can view that conversation from. It makes the most sense out of the other ideas I’ve heard that tend to fall flat.</p><p class="zh">举个例子，当我陷入一场关于现实本质的对话时，我的头脑会跳到历史、整合理论、螺旋动力学等想法上——因为我认定这些是看待那场对话最有用的镜头。比起我听过的那些往往站不住脚的想法，它们最能把事情讲通。</p></section>
+<section class="pair"><p class="en">Those are the ideas you capture.</p><p class="zh">这些就是你要捕捉的想法。</p></section>
+<section class="pair"><p class="en">You curate a large set of knowledge that would best represent your ideal mind.</p><p class="zh">你筛选出一大套最能代表你理想头脑的知识。</p></section>
+<section class="pair"><p class="en">Because that’s what your fancy note-taking system was meant to be, right?</p><p class="zh">因为这本来就是你那花哨的笔记系统该做的事，对吧？</p></section>
+<section class="pair"><p class="en">You just never got around to solidifying those ideas as a part of yourself, usually through the act of thinking, writing, and sharing in public so that you can receive feedback from the market and let the best ideas win.</p><p class="zh">你只是从来没有把这些想法真正固化为自己的一部分——通常要通过思考、写作和公开分享来实现，这样你才能从市场获得反馈，让最好的想法胜出。</p></section>
+<section class="pair"><p class="en">How do you do this?</p><p class="zh">怎么做到？</p></section>
+<section class="pair"><p class="en">You read more books. You let your curiosity guide you. You reject doomscrolling and embrace curated lists of authors and thinkers who are dedicated to producing good ideas. You make time for “research,” because as a writer or creator, that’s 80% of your job.</p><p class="zh">多读书。让好奇心引导你。拒绝无止境地刷负面消息，拥抱那些致力于产出好想法的作者和思想家的精选列表。为“研究”留出时间，因为作为写作者或创作者，那占你工作的 80%。</p></section>
+<section class="pair"><p class="en">The rest of your job is just synthesizing that “research” into something that’s beneficial to other people.</p><p class="zh">你剩下的工作，只是把这些“研究”综合成对他人有益的东西。</p></section>
+<section class="pair"><p class="en">Step 3) Build Your Ideal Mind Through The Act Of Creation</p><p class="zh">第 3 步）通过创造来构建你的理想头脑</p></section>
+<section class="pair"><p class="en">Let’s close the loop.</p><p class="zh">我们来闭合这个回路。</p></section>
+<section class="pair"><p class="en">We have the system for capturing and retrieving knowledge.</p><p class="zh">我们有了捕捉和检索知识的系统。</p></section>
+<section class="pair"><p class="en">But now we need the project to apply it too so that it doesn’t go to waste.</p><p class="zh">但现在我们需要一个项目来应用它，免得它被浪费。</p></section>
+<section class="pair"><p class="en">And, we still aren’t capturing specific knowledge because we don’t have a reason to learn. We aren’t giving our mind the frame from which it can effectively signal that ideas are important enough to capture, as we discussed.</p><p class="zh">而且，我们仍然没有在捕捉特定知识，因为我们没有学习的理由。正如之前讨论的，我们没有给头脑提供一个框架，让它能有效地标示哪些想法重要到值得捕捉。</p></section>
+<section class="pair"><p class="en">That’s the entire goal we’re after, right?</p><p class="zh">这正是我们追求的整个目标，对吧？</p></section>
+<section class="pair"><p class="en">We want to be smarter. We want to retain and remember what we learn. We want to sound articulate. For superficial reasons, maybe, but also because the outcome of our lives depend on the decisions that we make, and our level of smartness and ability to articulate our own value absolutely contribute positively to that.</p><p class="zh">我们想变得更聪明，想留住并记住所学的东西，想表达得清楚有力。也许出于肤浅的理由，但也因为我们人生的结果取决于我们做出的决定，而我们的聪明程度和表达自身价值的能力，绝对会对此产生积极的影响。</p></section>
+<section class="pair"><p class="en">I can’t tell you what to create.</p><p class="zh">我无法告诉你该创造什么。</p></section>
+<section class="pair"><p class="en">But if you’re interested in writing, I can give you a part of my process that recently helped someone else.</p><p class="zh">但如果你对写作感兴趣，我可以分享我流程中最近帮到别人的一部分。</p></section>
+<section class="pair"><p class="en">For something like writing a Substack article, YouTube script, or X article, here’s what I would do:</p><p class="zh">比如写一篇 Substack 文章、YouTube 脚本或 X 文章，我会这样做：</p></section>
+<section class="pair"><p class="en">1) Choose a topic.</p><p class="zh">1）选一个话题。</p></section>
+<section class="pair"><p class="en">Obviously.</p><p class="zh">显而易见。</p></section>
+<section class="pair"><p class="en">The best topics are the ones that lie at the intersection of performance and excitement.</p><p class="zh">最好的话题，位于“表现”与“兴奋”的交集。</p></section>
+<section class="pair"><p class="en">Performance = topics that have already proven to do well.</p><p class="zh">表现 = 已被证明表现良好的话题。</p></section>
+<section class="pair"><p class="en">You find these by saving social posts that have gone viral, or using a <a href="https://eden.so/">research tool</a> that allows you to find outlier content and study creator’s top posts.</p><p class="zh">你可以通过保存爆过的社交帖子，或者用研究工具寻找异常值内容、研究创作者的热门帖子来找到它们。</p></section>
+<section class="pair"><p class="en">(This article I’m writing now is based on “How to remember everything you read,” a topic that has gone viral more times than I can count, but I applied my own contrarian perspective to it).</p><p class="zh">（我现在写的这篇文章，就是基于“如何记住你读过的一切”——一个火过无数次的话题，只不过我加上了自己的反向视角。）</p></section>
+<section class="pair"><p class="en">Excitement = topics and ideas that you want to explore more out of curiosity.</p><p class="zh">兴奋 = 你出于好奇想进一步探索的话题和想法。</p></section>
+<section class="pair"><p class="en">Your job is to pair the topic you want to write about (that probably wouldn’t do well on social media) with a topic that has already proven do well, so that you can write about what you want and increase it’s potential to actually gain traction.</p><p class="zh">你的任务是把你想写的话题（它在社交媒体上大概表现不会好）和一个已被证明表现良好的话题配对，这样你既能写想写的东西，又能提高它真正获得关注的可能性。</p></section>
+<section class="pair"><p class="en">That’s where most beginners fail.</p><p class="zh">这正是大多数新手失败的地方。</p></section>
+<section class="pair"><p class="en">2) Braindump → Outline → Draft</p><p class="zh">2）头脑倾倒 → 提纲 → 草稿</p></section>
+<section class="pair"><p class="en">Don’t start writing yet.</p><p class="zh">先别开始写。</p></section>
+<section class="pair"><p class="en">Writer’s don’t just open one page and then expect all of the ideas to linearly fall into place.</p><p class="zh">写作者不会打开一页纸，就指望所有想法线性地各就各位。</p></section>
+<section class="pair"><p class="en">Start with a braindump. Write down all potential ideas that could fit under the topic you’re writing. Look through your notes, ideas, and links and add them inside it too.</p><p class="zh">先做一次头脑倾倒：写下所有可能属于这个话题的想法，翻看你的笔记、想法和链接，也把它们加进去。</p></section>
+<section class="pair"><p class="en">Then, start to add some structure with an outline. Take all the ideas in your braindump and try to fit them into a general storytelling framework: Problem → Insight → Solution.</p><p class="zh">然后用提纲加一些结构。把头脑倾倒里的所有想法，试着套进一个通用的叙事框架：问题 → 洞见 → 解决方案。</p></section>
+<section class="pair"><p class="en">Organize ideas under each of those sections in the outline.</p><p class="zh">在提纲的每个部分下面组织想法。</p></section>
+<section class="pair"><p class="en">Then, have your outline, ideas, and library of knowledge open and ready to pull from as you string together the ideas in the form of an actual draft.</p><p class="zh">然后，把提纲、想法和知识库都打开，随时取用，把想法串成一份真正的草稿。</p></section>
+<section class="pair"><p class="en">3) Use AI to remove friction, not write for you.</p><p class="zh">3）用 AI 消除摩擦，而不是替你写。</p></section>
+<section class="pair"><p class="en">I’ll write about my thoughts on AI writing in a future letter, but when I say “don’t use AI for writing,” I’m actually saying “don’t use AI to articulate your own beliefs and opinions.”</p><p class="zh">我会在之后的信里写我对 AI 写作的看法，但当我说“不要用 AI 写作”时，我真正的意思是“不要用 AI 来表达你自己的信念和观点”。</p></section>
+<section class="pair"><p class="en">Now that Substack has their AI writing estimator, people are going to start pointing out how certain accounts use AI in their writing. I’ve had a few point out that some of my articles have AI writing in them.</p><p class="zh">既然 Substack 推出了 AI 写作检测，人们会开始指出哪些账号在写作中用了 AI。已经有几个人指出我的一些文章里有 AI 写的内容。</p></section>
+<section class="pair"><p class="en">Don’t be dense.</p><p class="zh">别犯傻。</p></section>
+<section class="pair"><p class="en">Yes, I copy paste straight from AI when providing pure information - like explanations of Greuter’s 9 stages of ego development, the same information you’d get from a Google search. I’m not going to waste my breath trying to rewrite it in my own words, because that doesn’t need to happen. It’s a disservice to myself and the reader.</p><p class="zh">是的，在提供纯信息时我会直接从 AI 复制粘贴——比如解释格鲁特（Cook-Greuter）的自我发展 9 阶段，这和你用 Google 搜到的信息一样。我不会浪费口舌用自己的话重写一遍，因为没这个必要。那对我自己和读者都是一种亏待。</p></section>
+<section class="pair"><p class="en">I think there is value in struggling to articulate your own thoughts and beliefs, which is something the anti-AI people can’t seem to do very well as they are kept narrow minded by their new religion.</p><p class="zh">我认为努力表达自己的想法和信念是有价值的，而反 AI 的人似乎并不太擅长这一点，因为他们被自己的新宗教困在了狭隘的思维里。</p></section>
+<section class="pair"><p class="en">When I say “use AI to remove friction,” I am talking about using it like you would a course or mentor or editor while you are learning the skill.</p><p class="zh">当我说“用 AI 消除摩擦”时，我指的是在学习这项技能时，像用一门课程、一位导师或一位编辑那样使用它。</p></section>
+<section class="pair"><p class="en">If you don’t know how to structure your article, ask for a list of structures that your ideas could fit into.</p><p class="zh">如果你不知道文章该怎么组织，就让它列出几种你的想法可以套用的结构。</p></section>
+<section class="pair"><p class="en">If you don’t know what to write next, ask for a few directions the article can go.</p><p class="zh">如果你不知道接下来写什么，就让它给出文章可以走的几个方向。</p></section>
+<section class="pair"><p class="en">If you don’t understand something, research it, like any writer would in the past with a less efficient method of scouring through the internet for the right information.</p><p class="zh">如果你不懂某样东西，就去研究它——就像过去任何写作者那样，只不过他们用的是在网上翻找正确信息这种效率更低的方法。</p></section>
+<section class="pair"><p class="en">All in all, I trust that you have a brain.</p><p class="zh">总而言之，我相信你有脑子。</p></section>
+<section class="pair"><p class="en">You are ultimately the one who decides what gets published.</p><p class="zh">最终决定发布什么的是你。</p></section>
+<section class="pair"><p class="en">If it doesn’t represent the values, ideas, and beliefs you want it to, then refine it until it does.</p><p class="zh">如果它没有体现你想要的价值观、想法和信念，那就打磨到它能体现为止。</p></section>
+<section class="pair"><p class="en">I’ll leave it at that, because I have much more to say that I’ll save for another letter.</p><p class="zh">就说到这里吧，我还有很多要说，留到下一封信。</p></section>
+<section class="pair"><p class="en">– Dan</p><p class="zh">—— Dan</p></section>
+<section class="pair"><p class="en">If you want to write but don’t know where to start, what to write about, or anything about how to grow on social media, <a href="https://eden.so/bootcamp/?utm_source=thedankoe&amp;utm_medium=social&amp;utm_campaign=bootcamp_evergreen&amp;utm_content=x_article">consider joining the bootcamp here.</a></p><p class="zh">如果你想写作，却不知道从哪里开始、写什么，或者完全不了解如何在社交媒体上增长，可以考虑在这里加入训练营。</p></section>
+<p class="note">原文：<a href="https://x.com/thedankoe/status/2081415714636996844">https://x.com/thedankoe/status/2081415714636996844</a>（Dan Koe，X Article）。中文为可读版译文，英中段落交错排列。</p>
+</div>
+</body>
+</html>
