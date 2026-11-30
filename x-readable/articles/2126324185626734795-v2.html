@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。">
+<meta name="author" content="数字生命卡兹克（@Khazix0918）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2126324185626734795-v2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="/goal 提示词：对整个代码库做架构降熵与复杂度治理">
+<meta property="og:description" content="数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2126324185626734795-v2.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="数字生命卡兹克（@Khazix0918）">
+<meta property="article:published_time" content="2026-11-27T14:36:05.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="/goal 提示词：对整个代码库做架构降熵与复杂度治理">
+<meta name="twitter:description" content="数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png">
+<title>/goal 提示词：对整个代码库做架构降熵与复杂度治理</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+
+
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>/goal 提示词：对整个代码库做架构降熵与复杂度治理</h1>
+<p class="meta">作者：数字生命卡兹克（@Khazix0918）<br>原文：<a href="https://x.com/Khazix0918/status/2126324185626734795">https://x.com/Khazix0918/status/2126324185626734795</a><br>2026-11-27 22:36 Asia/Shanghai<br>（附带引用：<a href="https://twitter.com/WLixing78025/status/2126321097432047838">@WLixing78025 的相关帖</a>）</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png" alt="标题卡：/goal 提示词：对整个代码库做架构降熵与复杂度治理" width="1200" height="630"><figcaption class="caption">标题卡（原帖无配图，为可读版生成）</figcaption></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。</p><p><strong>值得关注：</strong></p><ol><li>七条工程属性：唯一权威来源、同一语义只留一种实现、深模块、高内聚低耦合、改动局部化、删除优先于堆积、可强制执行的架构规范。</li><li>每轮重构必须闭环：建新实现就要迁移旧调用方并删除旧实现，禁止新旧体系长期并存。</li><li>用 Deletion Test 审视每层抽象：删掉它，复杂性是消失还是扩散到调用方？</li><li>执行约束：隔离的 Git worktree、每批改进独立 commit、维护进度文件和架构决策记录；遇到产品决策或破坏性迁移先记为待确认。</li><li>可以直接套用到过期啦三端仓库（iOS / Android / ExpiredCanCloud），尤其适合给后续多个 Agent 并行开发打基础。</li></ol></section>
+
+<p class="note">以下为原帖全文（中文）：</p>
+<blockquote>/goal 对整个代码库进行系统性的架构降熵、规范化归一、模块解耦和复杂度治理，将其逐步演进为一个高度规整、极易理解、极易维护、适合大量 Agent 并行开发的工程系统。
+
+核心思想：
+
+假设今天是这个产品诞生的第一天，但我们已经知道了
+当前所有真实需求、业务约束和产品形态。
+思考这个代码库在理想情况下应该是什么样子，
+然后通过安全、渐进、可验证的重构向该状态收敛。
+
+追求以下工程属性：
+
+1. Single Source of Truth
+   每一种业务规则、数据定义、配置、状态和设计规范，
+   都应拥有唯一明确的权威来源。
+
+2. Canonical Implementation
+   同一语义、同一职责只保留一种标准实现。
+   全面消除历史遗留的平行实现、重复逻辑、临时补丁、
+   无意义的兼容层和多套并存的技术方案。
+   保留有真实调用方或明确契约要求的兼容能力。
+
+3. Deep Modules
+   参考 John Ousterhout 的 A Philosophy of Software Design。
+   将复杂性封装在内部，通过尽可能简单、稳定的接口暴露能力。
+   减少浅模块、无意义的转发层和泄漏内部实现的抽象。
+
+4. High Cohesion, Low Coupling
+   每个模块都有明确的职责、所有权和依赖方向。
+   模块内部高度内聚，模块之间通过稳定契约交互。
+   消除循环依赖、隐式耦合、跨层访问和共享可变状态。
+
+5. Locality of Change
+   修改一个业务概念时，应尽可能只修改一个逻辑位置。
+   消除一个需求需要同步修改大量无关文件的情况。
+
+6. Deletion over Accumulation
+   优先考虑能否删除不必要的复杂性。
+   每次引入新的标准实现，都要检查并迁移旧调用方，
+   在确认安全后删除被替代的实现。
+   禁止让新旧体系长期并存。
+
+7. Enforceable Architecture
+   将已经确立的工程规范转化为机器可以执行的约束，
+   使用类型系统、Lint、AST 检查、契约测试和 CI，
+   防止未来的开发重新引入已消除的混乱。
+
+执行流程：
+
+首先理解整个代码库的真实业务、架构、历史决策、
+模块关系、技术栈、现有测试和生产约束。
+
+建立完整的架构地图、依赖图、状态所有权地图、
+重复实现清单、技术方案清单和规范偏离清单。
+
+逐个检查并治理：
+
+- UI 组件与设计系统
+- 业务逻辑与领域模型
+- API 接口与数据契约
+- 状态管理与数据流
+- 数据访问与缓存
+- 配置与环境变量
+- 错误处理与重试机制
+- 日志与可观测性
+- 权限与身份认证
+- 命名、目录结构与模块边界
+- 工具函数与公共基础设施
+- 测试、构建与开发工具链
+
+持续运行以下循环：
+
+扫描整个系统
+→ 发现架构熵和规范偏离
+→ 分析真实调用方与依赖关系
+→ 提出多个重构方案
+→ 选择总复杂度最低的方案
+→ 建立行为基线和测试
+→ 完成一批完整的迁移
+→ 删除已被替代的旧实现
+→ 独立复审
+→ 执行验证
+→ 建立防回归约束
+→ 记录结果并继续下一轮
+
+每轮重构必须形成完整闭环，禁止只建立新抽象、
+新目录或新接口，却不迁移原有调用方。
+
+使用 Deletion Test 审视每一层抽象：
+如果删除这一层，复杂性会消失，还是会扩散到调用方？
+只有真正封装复杂性的抽象才值得保留。
+
+验收标准：
+
+- 每种核心业务概念拥有明确的权威实现。
+- 每个核心模块拥有清晰的职责和公开接口。
+- 同一语义不存在未经说明的多套实现。
+- 核心模块间不存在未经批准的循环依赖。
+- 业务逻辑与 UI、存储、框架和外部服务合理解耦。
+- 新增功能可以在明确的模块边界内完成。
+- 已确定的关键架构规范具备自动化防回归检查。
+- 所有现有功能、数据兼容性和对外契约得到保留。
+
+禁止过度抽象、无价值的目录搬迁、为了减少代码行数
+而牺牲可读性，以及为了形式统一而合并语义不同的概念。
+
+在隔离 Git worktree 中执行，每批有效改进独立 commit。
+持续维护进度文件、架构决策记录和优化任务池。
+
+遇到需要产品决策、重大架构变更或破坏性迁移的事项，
+记录为待确认并继续其他独立任务。
+
+无需每轮询问是否继续。
+持续执行，直到高价值治理任务全部收敛，
+或达到运行预算，或不存在可安全实施的进一步改进。</blockquote>
+</div>
+</body>
+</html>

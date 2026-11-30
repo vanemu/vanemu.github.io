@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="这篇指南教独立创始人用 Grok Bot 搭一个“一人公司”：先定三条规则，写一份由六个短文件组成的手册，再在 7 天内依次“雇用”幕僚长、客服、审核员、内容、调研和运营财务六个 Bot。核心观点是 Bot 让劳动变便宜，但判断依然是你的工作。">
+<meta name="author" content="@0xfuckpoverty">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2111743649826456019-v2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="如何用 Grok Bot 运营一人公司：7 天搭建指南">
+<meta property="og:description" content="这篇指南教独立创始人用 Grok Bot 搭一个“一人公司”：先定三条规则，写一份由六个短文件组成的手册，再在 7 天内依次“雇用”幕僚长、客服、审核员、内容、调研和运营财务六个 Bot。核心观点是 Bot 让劳动变便宜，但判断依然是你的工作。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2111743649826456019-v2.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2111743649826456019/c-cover.png">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2111743649826456019/c-cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="@0xfuckpoverty">
+<meta property="article:published_time" content="2026-10-18T08:58:15.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何用 Grok Bot 运营一人公司：7 天搭建指南">
+<meta name="twitter:description" content="这篇指南教独立创始人用 Grok Bot 搭一个“一人公司”：先定三条规则，写一份由六个短文件组成的手册，再在 7 天内依次“雇用”幕僚长、客服、审核员、内容、调研和运营财务六个 Bot。核心观点是 Bot 让劳动变便宜，但判断依然是你的工作。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2111743649826456019/c-cover.png">
+<title>如何用 Grok Bot 运营一人公司：7 天搭建指南</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>如何用 Grok Bot 运营一人公司：7 天搭建指南</h1>
+<p class="meta">作者：@0xfuckpoverty<br>原文：<a href="https://x.com/0xfuckpoverty/status/2111743649826456019">https://x.com/0xfuckpoverty/status/2111743649826456019</a><br>书签帖：<a href="https://x.com/0xfuckpoverty/status/2111743649826456019">https://x.com/0xfuckpoverty/status/2111743649826456019</a><br>2026-10-18 16:58 Asia/Shanghai</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2111743649826456019/c-cover.png" alt="封面图：“7 天、6 个 Bot、1 位创始人”，从第 1 天锁定权限到第 7 天 Penny 就位，创始人最后点“批准”（原文封面）" /><figcaption class="caption">Cover from the original article: "7 days. 6 bots. 1 founder."<br>原文封面：“7 天，6 个 Bot，1 位创始人。”从第 1 天（锁定权限）、第 2 天（手册）到第 7 天（Penny），顶端是点“批准”的创始人。</figcaption></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>这篇指南教独立创始人用 Grok Bot 搭一个“一人公司”：先定三条规则，写一份由六个短文件组成的手册，再在 7 天内依次“雇用”幕僚长、客服、审核员、内容、调研和运营财务六个 Bot。核心观点是 Bot 让劳动变便宜，但判断依然是你的工作。</p><p><strong>值得关注：</strong></p><ol><li>三条规则：独立账号最小权限（共用电脑不是安全边界）；任何不可逆操作都要你亲手点；业务知识放在你自己拥有的文件里。</li><li>手册六个文件：company / voice / never / faq / policies / customers；同一件事纠正两次就写进手册。</li><li>客服 Bot 是最稳妥的早期收益：只出草稿，涉及退款、法律、愤怒客户或 FAQ 没有答案时一律升级给人。</li><li>审核员 Kit 在草稿到你面前前先按 never / voice / policies 预检，你读的就是预检过的稿。</li><li>和过期啦的客服、财务对账流程高度相关；文中也提醒测试版额度是每周共享池，多 Bot 群聊很耗额度。</li></ol></section>
+
+<p>Six bots. One handbook. Three rules that keep you the CEO.</p>
+<p>六个 Bot，一本手册，三条让你始终当家的规则。</p>
+<p>Most solo founders do not have a time problem. They have a switching problem.</p>
+<p>大多数独立创始人并不缺时间，缺的是切换成本的解法。</p>
+<p>Inbox, CRM, support, content, invoices, research. Six jobs, one person, forty open tabs.</p>
+<p>收件箱、CRM、客服、内容、发票、调研。六份工作，一个人，四十个打开的标签页。</p>
+<p>Grok Bot is built for exactly that. And the people who get value from it are not the ones with the cleverest prompts. They are the ones who set it up like a small company: roles, rules, and a rhythm.</p>
+<p>Grok Bot 正是为此而生。而真正从中获益的人，并不是提示词写得最巧的人，而是把它当作一家小公司来搭建的人：有角色、有规则、有节奏。</p>
+<p>This is the setup, day by day.</p>
+<p>下面就是逐日的搭建步骤。</p>
+<h2>Grok Bot 到底是什么</h2>
+<p>A Bot is a named, persistent AI teammate you message like a colleague. Each one has a role, runs on a cloud computer with a browser, a terminal and a filesystem, and keeps working when your laptop is closed.</p>
+<p>Bot 是一个有名字、可持续存在的 AI 队友，你可以像给同事发消息一样联系它。每个 Bot 都有自己的角色，运行在带浏览器、终端和文件系统的云端电脑上，即使你合上笔记本它也会继续工作。</p>
+<p>Bots can run routines on a schedule, follow reusable skills (written procedures), connect to tools like Gmail, Calendar, Drive, Notion and GitHub, and work together in group chats of two to six Bots.</p>
+<p>Bot 可以按计划运行例行任务，遵循可复用的技能（成文的操作流程），连接 Gmail、日历、Drive、Notion、GitHub 等工具，还能在 2 到 6 个 Bot 的群聊里协作。</p>
+<p>It is included from The X Subscription’s Premium tier ($30/month). Usage comes from a weekly pool shared with Grok and Cursor, and xAI does not publish exact numbers. Check the current docs before you commit, because this is a beta and details change.</p>
+<p>它包含在 X 订阅的 Premium 档（每月 30 美元）中。用量来自与 Grok 和 Cursor 共享的每周额度池，xAI 并未公布确切数字。投入之前请先查看最新文档，因为目前还是测试版，细节会变。</p>
+<h2>三条规则</h2>
+<p>Everything below depends on these. Set them before you hire anyone.</p>
+<p>下面的一切都依赖这三条。在“雇用”任何 Bot 之前先设好。</p>
+<p>Rule 1: Separate accounts, minimum access.</p>
+<p>规则一：独立账号，最小权限。</p>
+<p>Your Bots share one computer. xAI’s own docs say not to treat separate Bots as security boundaries. So whatever one Bot can reach, assume all of them can.</p>
+<p>你的 Bot 们共用一台电脑。xAI 官方文档明确说，不要把不同的 Bot 当作安全边界。所以，只要有一个 Bot 能碰到的东西，就假设所有 Bot 都能碰到。</p>
+<ul>
+<li>Create a dedicated email for your Bots.<br>为 Bot 创建专用邮箱。</li>
+<li>Use limited seats in your CRM and help desk.<br>在 CRM 和客服系统里使用受限席位。</li>
+<li>Read access by default. Write access only where the job needs it.<br>默认只读；只有工作确实需要的地方才给写权限。</li>
+<li>No banking logins, no card details, no payment admin. Ever.<br>不给银行登录、不给银行卡信息、不给支付管理权限。永远不给。</li>
+</ul>
+<p>Rule 2: Anything irreversible needs your click.</p>
+<p>规则二：任何不可逆的操作都需要你亲自点一下。</p>
+<p>Sending, publishing, refunding, deleting, signing, paying. Bots prepare. You press the button.</p>
+<p>发送、发布、退款、删除、签署、付款。Bot 负责准备，按下按钮的是你。</p>
+<p>Reading and drafting flow freely. Anything that leaves the building, spends money, or destroys data stops for you. Note that “Require Approval” rules override “Always Allow”, so use that to your advantage.</p>
+<p>阅读和起草可以自由进行。凡是会“走出门”、花钱或毁数据的操作，都要停下来等你。注意，“需要批准”的规则会覆盖“始终允许”，善用这一点。</p>
+<p>Rule 3: Your knowledge lives in files you own.</p>
+<p>规则三：你的知识存放在你自己拥有的文件里。</p>
+<p>Reviews of the docs report that Grok Bot’s memory cannot be inspected or exported item by item. So keep your business knowledge in a Drive folder, Notion or GitHub, and connect the Bots to it.</p>
+<p>据文档评测所述，Grok Bot 的记忆无法逐条查看或导出。因此，请把业务知识放在 Drive 文件夹、Notion 或 GitHub 里，再让 Bot 去连接它。</p>
+<h2>手册（30 分钟，杠杆最大）</h2>
+<p>One folder, six short files:</p>
+<p>一个文件夹，六个短文件：</p>
+<pre><code>handbook/
+  company.md     what we sell, to whom, for how much
+  voice.md       how we write, with 5 real examples
+  never.md       claims, phrases and topics we avoid
+  faq.md         every customer question + approved answer
+  policies.md    refunds, response times, escalation
+  customers.md   ideal customer, in detail</code></pre>
+<pre><code>handbook/
+  company.md     我们卖什么、卖给谁、卖多少钱
+  voice.md       我们怎么写作，附 5 个真实例子
+  never.md       我们避免的说法、措辞和话题
+  faq.md         每个客户问题 + 经批准的答案
+  policies.md    退款、响应时限、升级流程
+  customers.md   理想客户，越详细越好</code></pre>
+<p>Two habits make it work:</p>
+<p>两个习惯让它真正管用：</p>
+<p>Be concrete. “No exclamation marks, answer in the first sentence” works. “Be professional” does not.</p>
+<p>要具体。“不用感叹号，第一句就给出答案”管用；“要专业”不管用。</p>
+<p>If you correct a Bot twice for the same thing, the fix goes into the handbook. A correction that lives only in chat is a correction you will repeat forever.</p>
+<p>如果同一件事你纠正了 Bot 两次，就把修正写进手册。只存在于聊天里的纠正，注定要你无限重复。</p>
+<h2>团队：六个 Bot</h2>
+<p>Brief (Chief of Staff). Every weekday at 07:00 it reads the other Bots’ output and your calendar, then sends one brief under 200 words: decisions needed first, meetings with one-line prep, key numbers, anything that looks off. Report only, no actions.</p>
+<p>Brief（幕僚长）。每个工作日 07:00，它会读取其他 Bot 的产出和你的日历，然后发送一份不到 200 字的简报：先列需要你做的决定，再列会议及一句话准备要点，然后是关键数字和任何看起来不对劲的地方。只汇报，不执行操作。</p>
+<p>Scout (Research and leads). Monday: checks competitor pricing pages and changelogs, scans public discussion of your category, writes one weekly file with links. Every claim needs a source, and anything unverified is marked. Daily: enriches new leads with a two-line summary and fit score.</p>
+<p>Scout（调研与线索）。每周一：检查竞品的定价页和更新日志，扫描公开平台上对你所在品类的讨论，写出一份带链接的周文件。每个论断都要有来源，未经核实的要标注。每天：为新线索补充两行摘要和匹配度评分。</p>
+<p>Quill (Content). Friday: turns your one long-form piece into a newsletter section, a thread, three standalone posts and a short script, all saved as drafts. It writes in your voice. It cannot have your experiences, so the ideas stay yours.</p>
+<p>Quill（内容）。每周五：把你的一篇长文改写成一段新闻简报内容、一条长串帖子、三条独立短帖和一份短视频脚本，全部存为草稿。它用你的口吻写作，但它没有你的经历，所以想法仍然得出自你。</p>
+<p>Helm (Support). Triages tickets and drafts replies from faq.md and policies.md. Hard rule in its skill: if a ticket mentions a refund, a legal issue or an angry customer, or the FAQ has no answer, it writes an escalation note instead. It never invents a policy.</p>
+<p>Helm（客服）。对工单分流，并依据 faq.md 和 policies.md 起草回复。它的技能里有一条硬规则：只要工单涉及退款、法律问题或愤怒的客户，或者 FAQ 里没有答案，就改为写一份升级说明。它绝不自己编造政策。</p>
+<p>Penny (Ops and cash). On the 1st of each month it reads exports (read-only), categorizes expenses, reconciles payouts against invoices, lists renewals in the next 30 days. Every total is computed with code and checked against the source files. No estimates.</p>
+<p>Penny（运营与现金）。每月 1 日，它读取导出数据（只读），给支出分类，把打款与发票对账，并列出未来 30 天内的续费项目。每个合计数都用代码计算，并与源文件核对，不做估算。</p>
+<p>Kit (Reviewer). The one most setups skip. Kit checks every draft from Quill, Helm and Scout against never.md, voice.md and policies.md before it reaches you, and attaches a one-line verdict: “clean”, or “broke rule X”. You stop reading raw drafts and start reading pre-checked ones.</p>
+<p>Kit（审核员）。大多数人搭建时会跳过的一个。Kit 会在 Quill、Helm 和 Scout 的草稿送到你面前之前，对照 never.md、voice.md 和 policies.md 逐份检查，并附上一句结论：“没问题”，或“违反规则 X”。你不再读原始草稿，而是读已经预检过的草稿。</p>
+<h2>7 天搭建计划</h2>
+<p>Day 1. Lock it down. Subscribe to Premium. Create the Bot email and limited seats. Set the approval rules from Rule 2.</p>
+<p>第 1 天：锁定权限。订阅 Premium，创建 Bot 邮箱和受限席位，按规则二设置批准规则。</p>
+<p>Day 2. Write the handbook. All six files, rough is fine. Real examples beat adjectives.</p>
+<p>第 2 天：写手册。六个文件都写出来，粗糙也没关系。真实例子胜过形容词。</p>
+<p>Day 3. Hire Brief. Run the morning brief manually first, then schedule it.</p>
+<p>第 3 天：雇用 Brief。先手动跑一次晨间简报，再设成定时任务。</p>
+<p>Day 4. Hire Helm. Support is the safest early win: repeated questions, existing answers, drafts only. Count the minutes it saves.</p>
+<p>第 4 天：雇用 Helm。客服是最稳妥的早期收益：问题重复、答案现成、只出草稿。算一算它帮你省了多少分钟。</p>
+<p>Day 5. Hire Kit. Point it at Helm’s drafts. Tune it until it catches the mistakes you would have caught.</p>
+<p>第 5 天：雇用 Kit。让它审 Helm 的草稿，不断调校，直到它能抓出你本来会抓出的错误。</p>
+<p>Day 6. Hire Quill and Scout. One routine each. Resist adding more.</p>
+<p>第 6 天：雇用 Quill 和 Scout。各配一个例行任务，别忍不住多加。</p>
+<p>Day 7. Hire Penny, then review. Run the month’s books once manually with her and check every number. Then open your Usage page and see which routines cost the most.</p>
+<p>第 7 天：雇用 Penny，然后复盘。和她一起手动跑一遍当月账目，核对每个数字。然后打开用量页面，看哪些例行任务最耗额度。</p>
+<p>Group chats come last. Multi-Bot workflows burn usage fast, so reserve them for work that really crosses roles, like a competitor price change that triggers a Scout report, a Quill draft and a Helm FAQ update in one pass.</p>
+<p>群聊放在最后。多 Bot 工作流消耗额度很快，所以只留给真正跨角色的工作，比如一次竞品调价同时触发 Scout 的报告、Quill 的草稿和 Helm 的 FAQ 更新。</p>
+<h2>你的一周，自动运转</h2>
+<ul>
+<li>Weekdays 07:00: Brief sends the morning queue<br>工作日 07:00：Brief 发送晨间待办队列</li>
+<li>Weekdays 08:00: Scout enriches new leads<br>工作日 08:00：Scout 补充新线索信息</li>
+<li>Weekdays 09:00: Helm triages overnight tickets, Kit reviews<br>工作日 09:00：Helm 分流隔夜工单，Kit 审核</li>
+<li>Monday 06:00: Scout’s competitor report<br>周一 06:00：Scout 的竞品报告</li>
+<li>Friday 10:00: Quill’s content drafts<br>周五 10:00：Quill 的内容草稿</li>
+<li>Friday 16:00: Brief’s weekly review<br>周五 16:00：Brief 的每周复盘</li>
+<li>1st of month: Penny’s books<br>每月 1 日：Penny 的账目</li>
+</ul>
+<p>Your job shrinks to three things: approve the queue, do the work only you can do, review Friday’s summary.</p>
+<p>你的工作缩减为三件事：批准队列、做只有你能做的事、审阅周五的总结。</p>
+<h2>坦率的局限</h2>
+<ul>
+<li>It is a beta. Build processes that tolerate surprises.<br>这是测试版。搭建能容忍意外的流程。</li>
+<li>The shared computer is not a security boundary. Design access around that.<br>共用的电脑不是安全边界。围绕这一点设计访问权限。</li>
+<li>Usage is a weekly pool. Bloated routines and swarms can exhaust it mid-task.<br>用量是每周额度池。臃肿的例行任务和多 Bot 群体作战可能在任务中途耗尽额度。</li>
+<li>Browser automation gets blocked by CAPTCHAs and logins. Prefer connectors and plugins when they exist.<br>浏览器自动化会被验证码和登录拦住。有连接器和插件时优先使用它们。</li>
+<li>Skills drafted from a screen recording are first drafts. Review and test them before trusting them.<br>由屏幕录制生成的技能只是初稿。信任之前要先审阅和测试。</li>
+</ul>
+<h2>真正的重点</h2>
+<p>Bots make the labor cheap: researching, drafting, categorizing, summarizing, preparing.</p>
+<p>Bot 让“劳动”变得廉价：调研、起草、分类、总结、准备。</p>
+<p>They do not make the judgment cheap. What to build, who for, what to say, when to say no. That is still your job, and it is now most of your job.</p>
+<p>但它们不会让“判断”变得廉价：做什么、为谁做、说什么、何时说不。这仍然是你的工作，而且现在已经是你工作的大头。</p>
+<p>Set it up with structure, and one person runs like a small company. Set it up without it, and one person becomes a very busy approver of chaos.</p>
+<p>有结构地搭建，一个人就能像一家小公司那样运转；没有结构，一个人就会变成一个忙得团团转、专门批准混乱的审批员。</p>
+<p>Write the handbook tonight. Hire Brief tomorrow.</p>
+<p>今晚写手册，明天雇用 Brief。</p>
+</div>
+</body>
+</html>
