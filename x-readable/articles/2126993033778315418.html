@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="左子祯分享一条可直接交给 AI 助手（需能在电脑上执行命令）的长提示词，让它按顺序逐项诊断家里的 Wi-Fi 和网络，找出真正的瓶颈并一步步指导修复。提示词覆盖 Wi-Fi 状态与信道、延迟与路由跳数、DNS 解析速度、吞吐量与 Bufferbloat，并要求改完后按同样口径重测出对比表。">
+<meta name="author" content="左子祯（@zuozizhen）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2126993033778315418.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="提示词：全面诊断家里的 Wi-Fi 与网络瓶颈">
+<meta property="og:description" content="左子祯分享一条可直接交给 AI 助手（需能在电脑上执行命令）的长提示词，让它按顺序逐项诊断家里的 Wi-Fi 和网络，找出真正的瓶颈并一步步指导修复。提示词覆盖 Wi-Fi 状态与信道、延迟与路由跳数、DNS 解析速度、吞吐量与 Bufferbloat，并要求改完后按同样口径重测出对比表。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2126993033778315418.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2126993033778315418/cover.png">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2126993033778315418/cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="左子祯（@zuozizhen）">
+<meta property="article:published_time" content="2026-11-29T10:53:51.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="提示词：全面诊断家里的 Wi-Fi 与网络瓶颈">
+<meta name="twitter:description" content="左子祯分享一条可直接交给 AI 助手（需能在电脑上执行命令）的长提示词，让它按顺序逐项诊断家里的 Wi-Fi 和网络，找出真正的瓶颈并一步步指导修复。提示词覆盖 Wi-Fi 状态与信道、延迟与路由跳数、DNS 解析速度、吞吐量与 Bufferbloat，并要求改完后按同样口径重测出对比表。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2126993033778315418/cover.png">
+<title>提示词：全面诊断家里的 Wi-Fi 与网络瓶颈</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>提示词：全面诊断家里的 Wi-Fi 与网络瓶颈</h1>
+<p class="meta">作者：左子祯（@zuozizhen）<br>原文：<a href="https://x.com/zuozizhen/status/2126993033778315418">https://x.com/zuozizhen/status/2126993033778315418</a><br>2026-11-29 18:53 Asia/Shanghai<br>（附带引用：<a href="https://twitter.com/zuozizhen/status/2126623310020751764">@zuozizhen 的相关帖</a>）</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2126993033778315418/cover.png" alt="标题卡：提示词：全面诊断家里的 Wi-Fi 与网络瓶颈" width="1200" height="630"><figcaption class="caption">标题卡（原帖无配图，为可读版生成）</figcaption></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>左子祯分享一条可直接交给 AI 助手（需能在电脑上执行命令）的长提示词，让它按顺序逐项诊断家里的 Wi-Fi 和网络，找出真正的瓶颈并一步步指导修复。提示词覆盖 Wi-Fi 状态与信道、延迟与路由跳数、DNS 解析速度、吞吐量与 Bufferbloat，并要求改完后按同样口径重测出对比表。</p><p><strong>值得关注：</strong></p><ol><li>关键要求：所有测试必须严格一项一项顺序执行，避免互相干扰导致测速失真。</li><li>会检查系统代理、TUN 网卡（sing-box / Clash / Surge）和 Tailscale 是否接管默认路由与 DNS，并绑定物理网卡绕过代理再测一次。</li><li>排查双层 / 多层 NAT（光猫加多级路由），并对比 1.1.1.1、8.8.8.8 与路由器 DNS 的冷查询速度。</li><li>用 networkQuality -v 测吞吐与响应度，把代理节点瓶颈和家庭宽带、路由器瓶颈区分开。</li><li>输出要求值得借鉴：保存原始数据作基线、按影响排序瓶颈、改 IPv6 或静态 IP 前先提醒对 NAS 的影响、改后重测出前后对比表。</li></ol></section>
+
+<p class="note">以下为原帖全文（中文）：</p>
+<blockquote>提示词 👉
+
+帮我全面诊断家里的 Wi-Fi 和网络，找出真正的瓶颈，并一步步指导我修好。
+重要要求：下面这些测试必须严格一项一项顺序执行，不要同时跑，避免互相干扰导致延迟和测速失真。
+
+1. Wi-Fi 与本机网络状态：
+检查我的 Wi-Fi 连接情况，包括频段、信道、信道宽度、信号、噪声、信噪比、协商速率、接口错包统计以及 IPv6 状态。扫描周围 Wi-Fi 网络，列出 5GHz 和 2.4GHz 的占用情况，明确告诉我哪些信道最空闲。同时检查本机是否开启了系统代理、TUN 虚拟网卡（如 sing-box、Clash、Surge）或组网工具（如 Tailscale），说明它们是否接管了默认路由和 DNS。
+
+2. 链路延迟与路由跳数（各 30 个包）：
+ping 我的路由器网关和 1.1.1.1（各 30 个包），再做一次 5 跳的 traceroute。如果检测到本机开了代理或 TUN，额外绑定物理网卡（如 en0）绕过 TUN 再测一次真实的 1.1.1.1 延迟和前 5 跳路径，帮我排查是否存在双层或多层 NAT（光猫加多级路由）。
+
+3. DNS 解析速度对比（排除缓存干扰）：
+对比 1.1.1.1、8.8.8.8 和路由器自带 DNS 的解析速度（同时测常见国内外域名和未缓存的随机子域名冷查询）。如果存在本地 DNS 劫持或代理分流拖慢，请直接指出来。
+
+4. 吞吐量与响应度（Bufferbloat 检测）：
+运行 networkQuality -v。如果本机有代理或 TUN，再顺序补测一次绑定物理网卡的 networkQuality -v -I &lt;物理接口&gt;，以及国内直连上下行峰值，帮我把代理节点瓶颈和家庭宽带、路由器真实瓶颈彻底区分开。
+
+输出与协作要求：
+把全部原始数据汇总给我留作基线；按影响从大到小列出真正的瓶颈，不要盲目怪 Wi-Fi；分别告诉我电脑端和路由器端要改什么（如果涉及改 IPv6 或静态 IP，提前提醒对局域网 NAS 或媒体服务的影响）；问我路由器型号、宽带签约速率、代理软件名称和是否方便动光猫，再给我精确到具体菜单位置的修改步骤；我改完之后，按完全相同的顺序和口径重跑一遍全部测试，给我做一张改前和改后的对比表。</blockquote>
+
+</div>
+</body>
+</html>

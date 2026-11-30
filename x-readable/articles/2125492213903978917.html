@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Addy Osmani 介绍 Claude Code 团队新推出的 Claude Ship：用 Code Review、PR Steward（测试版）和 Claude Approvals（测试版）三个智能体，接管 PR 开出之后的审查、修 CI、解冲突、回应评论和按策略批准这些收尾工作。文章按“先在自己的 PR 上试、再逐步交给全队”的顺序，讲了 /code-review、/ship、/steward 的用法和批准策略文件怎么写。">
+<meta name="author" content="Addy Osmani（@addyosmani）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2125492213903978917.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="用 Claude Code 把改动真正交出去：Claude Ship 实用指南">
+<meta property="og:description" content="Addy Osmani 介绍 Claude Code 团队新推出的 Claude Ship：用 Code Review、PR Steward（测试版）和 Claude Approvals（测试版）三个智能体，接管 PR 开出之后的审查、修 CI、解冲突、回应评论和按策略批准这些收尾工作。文章按“先在自己的 PR 上试、再逐步交给全队”的顺序，讲了 /code-review、/ship、/steward 的用法和批准策略文件怎么写。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2125492213903978917.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2125492213903978917/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2125492213903978917/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Addy Osmani（@addyosmani）">
+<meta property="article:published_time" content="2026-11-25T07:30:08.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 Claude Code 把改动真正交出去：Claude Ship 实用指南">
+<meta name="twitter:description" content="Addy Osmani 介绍 Claude Code 团队新推出的 Claude Ship：用 Code Review、PR Steward（测试版）和 Claude Approvals（测试版）三个智能体，接管 PR 开出之后的审查、修 CI、解冲突、回应评论和按策略批准这些收尾工作。文章按“先在自己的 PR 上试、再逐步交给全队”的顺序，讲了 /code-review、/ship、/steward 的用法和批准策略文件怎么写。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2125492213903978917/cover.jpg">
+<title>用 Claude Code 把改动真正交出去：Claude Ship 实用指南</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>用 Claude Code 把改动真正交出去：Claude Ship 实用指南</h1>
+<p class="meta">作者：Addy Osmani（@addyosmani）<br>原文（X Article）：<a href="https://x.com/i/article/2125456204969512961">https://x.com/i/article/2125456204969512961</a><br>书签帖：<a href="https://x.com/addyosmani/status/2125492213903978917">https://x.com/addyosmani/status/2125492213903978917</a><br>英文标题：A practical guide to shipping with Claude Code<br>2026-11-25 15:30 Asia/Shanghai</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2125492213903978917/cover.jpg" alt="封面"><p class="caption">封面</p></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>Addy Osmani 介绍 Claude Code 团队新推出的 Claude Ship：用 Code Review、PR Steward（测试版）和 Claude Approvals（测试版）三个智能体，接管 PR 开出之后的审查、修 CI、解冲突、回应评论和按策略批准这些收尾工作。文章按“先在自己的 PR 上试、再逐步交给全队”的顺序，讲了 /code-review、/ship、/steward 的用法和批准策略文件怎么写。</p><p><strong>值得关注：</strong></p><ol><li>推送前先在当前分支跑 /code-review，在 bug 变成评审意见或红灯之前就抓住它。</li><li>/ship 会像 git add -A 一样提交未提交改动，运行前务必先看 git status。</li><li>PR Steward 只负责让 PR 保持绿灯，不批准、不合并；每次推送都会评论改了什么、怎么撤回。</li><li>Claude Approvals 读取默认分支的 .claude/approvals.yml，建议先用 observe 观察模式，再逐步收紧；关键路径保留无条件的人工签字。</li><li>落到自己（过期啦 iOS / Android / ExpiredCanCloud）：把同事反复提醒的规则写进 CLAUDE.md 或 skill，比每次口头纠正更省事；调用智能体的人仍对改动负责。</li></ol></section>
+
+<section class="pair"><p class="en">We just launched Claude Ship which can review your pull requests, work on fixes and approve the ones your team&#x27;s policy allows. You may have a custom skill or workflow for these steps, but we wanted to offer an alternative. This guide walks through them based on my experience on the Claude Code team.</p><p class="zh">我们刚发布了 Claude Ship：它可以审查你的 pull request、跟进修复，并在团队策略允许时批准改动。你也许已经有自己的 skill 或工作流来做这些事，但我们想提供另一种选择。这篇指南基于我在 Claude Code 团队的经验，把这些步骤走一遍。</p></section>
+<section class="pair"><p class="en">When you open a pull request, there&#x27;s usually a bunch of follow-up work to be done:</p><p class="zh">一旦你开了 pull request，通常还有一堆收尾工作：</p></section>
+<section class="pair"><p class="en">CI fails</p><p class="zh">CI 失败了</p></section>
+<section class="pair"><p class="en">A review comes back with six comments</p><p class="zh">评审回来，带着六条评论</p></section>
+<section class="pair"><p class="en">A main merge creates a conflict</p><p class="zh">主分支一合并，出现了冲突</p></section>
+<section class="pair"><p class="en">They&#x27;re all tiny little tasks, but each one takes you off your focus work.</p><p class="zh">这些都是小任务，但每一件都会把你从专注的工作里拉开。</p></section>
+<section class="pair"><p class="en">On our team an agent commonly does this follow-up work. For example, it can pick up an issue a reviewer found, so when the author gets back, the PR has already been updated once.</p><p class="zh">在我们团队，这类收尾工作常常由智能体来做。比如评审指出了一个问题，它可以先接住；等作者回来时，PR 往往已经被更新过一轮。</p></section>
+<section class="pair"><p class="en">In my experience this is a more productive and enjoyable way to code. It minimizes context switching and keeps me in a flow state.</p><p class="zh">以我的经验，这样写代码更高效，也更愉快。它减少了上下文切换，让我保持在心流里。</p></section>
+<section class="pair"><p class="en">We&#x27;ve talked about the process the Claude Code team uses for code review <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">here</a>, and about the verification process underneath it <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">here</a>.</p><p class="zh">我们曾在<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">这里</a>谈过 Claude Code 团队的代码审查流程，也在<a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">这里</a>谈过它底层的验证过程。</p></section>
+<section class="pair"><p class="en">Claude Ship is for a developer or tech lead whose team works on GitHub and who doesn&#x27;t have admin privileges. You can start on your own right now by running a few commands, and save what you learn to files in your repo for the team to review. Admins only need to get involved if your team wants agents doing this automatically on the team&#x27;s PRs.</p><p class="zh">Claude Ship 面向团队在 GitHub 上协作、但自己没有管理员权限的开发者或技术负责人。你现在就可以自己先跑几条命令开始用，把学到的东西存进仓库里的文件，交给团队审阅。只有当团队希望智能体自动处理全队的 PR 时，才需要管理员介入。</p></section>
+<section class="pair"><p class="en">You&#x27;re still the architect of the process, so you&#x27;re defining what to build, how to build it, and what the bar for merging is.</p><p class="zh">流程的架构师仍然是你：要构建什么、怎么构建、合并的标准是什么，都由你来定义。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8mBBna8AAXacN.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><h2 class="en">The post-PR process</h2><h2 class="zh">PR 提交之后的流程</h2></section>
+<section class="pair"><p class="en">After you&#x27;ve opened a PR, you want to find issues, address issues, and make a final decision on if the change can be merged.</p><p class="zh">开完 PR 之后，你要做的是：发现问题、处理问题，并最终决定这次改动能不能合并。</p></section>
+<section class="pair"><p class="en">Claude Ship is three agents that tackle this work: Code Review, PR Steward (beta), and Claude Approvals (beta).</p><p class="zh">Claude Ship 由三个智能体来承接这些工作：Code Review、PR Steward（测试版）和 Claude Approvals（测试版）。</p></section>
+<section class="pair"><p class="en">Code Review does an in-depth review of pull requests against the codebase through multiple lenses. It collects findings, adversarially verifies them, categorizes them and posts them to a PR.</p><p class="zh">Code Review 会从多个视角，对照代码库对 pull request 做深入审查。它收集发现、对抗式地核验、分类，然后发到 PR 上。</p></section>
+<section class="pair"><p class="en">PR Steward works to keep a PR green, but is designed not to approve or merge pull requests. It jumps in on failing CI checks, merge conflicts and review feedback from Code Review, other review tools, or team members. After every push, it comments with what it changed and how to undo it.</p><p class="zh">PR Steward 的工作是让 PR 保持绿灯，但它被设计成不负责批准或合并。它会介入失败的 CI、合并冲突，以及来自 Code Review、其他审查工具或团队成员的反馈。每次推送之后，它会评论自己改了什么、以及如何撤回。</p></section>
+<section class="pair"><p class="en">From there, Claude Approvals applies an approval policy that the team writes as a file in the repository. Claude can approve routine changes on its own if the policy allows it, or can require deeper human sign-off for certain scenarios. It works like a smarter CODEOWNERS file. Teams can have Claude Approvals consider a variety of signals in its decision-making process, including Code Review findings or their own classifiers.</p><p class="zh">再往后，Claude Approvals 会应用团队写在仓库文件里的批准策略。如果策略允许，Claude 可以自行批准日常改动；在某些情形下，也可以要求更深入的人工签字。它像一份更聪明的 CODEOWNERS。团队可以让它在决策时参考多种信号，包括 Code Review 的发现，或团队自己的分类器。</p></section>
+<section class="pair"><p class="en">Code Review is generally available, and the other two are in beta. /ship is a command you run yourself in Claude Code to try Claude Ship on your own pull requests. It comes with the latest version of Claude Code, and it works even before an admin has turned on any of the agents.</p><p class="zh">Code Review 已正式可用，另外两个仍是测试版。/ship 是你在 Claude Code 里自己运行的命令，用来在自己的 pull request 上试用 Claude Ship。它随最新版 Claude Code 提供，即使管理员还没开启任何智能体，它也能用。</p></section>
+<section class="pair"><p class="en">You can partially automate the first two steps today. The last step is a decision that you set in your branch protections and (if your team adopts one) your policy file. Here is how it breaks down using the three agents that are part of Claude Ship:</p><p class="zh">今天你就可以部分自动化前两步。最后一步是一个决策，写在分支保护规则里，以及（如果团队采用的话）策略文件里。下面按 Claude Ship 的三个智能体拆开说明：</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8nGvVawAAkzwg.png" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><h2 class="en">On your own PRs</h2><h2 class="zh">先在你自己的 PR 上用</h2></section>
+<section class="pair"><h3 class="en">Getting started today with /code-review</h3><h3 class="zh">今天就从 /code-review 开始</h3></section>
+<section class="pair"><p class="en">If you only do one thing from this post, review your branch before you push it. Any bugs you catch at this point are less likely to come back later as review comments or failed checks that pull you off of your next task. At the Claude Code prompt, enter this command:</p><p class="zh">如果这篇里你只做一件事，请在推送之前先审查自己的分支。这时抓住的 bug，更不容易在后面变成把你从下一份工作里拉开的评审意见或失败检查。在 Claude Code 提示符下输入这条命令：</p></section>
+<pre><code>/code-review</code></pre>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8lD9GboAAhcdF.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><p class="en">It reviews the commits on your branch and your uncommitted changes for correctness bugs. A few variations to keep in mind:</p><p class="zh">它会审查你分支上的提交，以及尚未提交的改动，查找正确性方面的问题。下面这些变体值得记住：</p></section>
+<pre><code>/code-review high 1234       # review PR 1234 at high effort
+/code-review --fix           # apply the findings to your working tree
+/code-review --comment 1234  # post the findings on the PR
+/code-review ultra           # run a deeper review in the cloud</code></pre>
+<section class="pair"><p class="en">The effort range goes from low to max, with low returning only the findings the review is most sure about and higher levels giving you a broader set (including some it&#x27;s less sure about). The command remembers your last effort, so enter a new one if the risk level changes.</p><p class="zh">力度范围从 low 到 max。low 只返回审查最有把握的发现，更高档位会给出更广的集合（也包括一些它没那么确定的）。这条命令会记住你上次的力度，如果风险水平变了，就重新指定一档。</p></section>
+<section class="pair"><p class="en">A few caveats:</p><p class="zh">几点提醒：</p></section>
+<section class="pair"><p class="en">You will want to take extra care when using the ultra setting, which runs in the cloud, needs a login at <a href="https://claude.ai">claude.ai</a>, and can be billed separately from your plan. Read the <a href="https://code.claude.com/docs/en/ultrareview">ultrareview docs</a> before trying it.</p><p class="zh">使用 ultra 档时要格外小心：它在云端运行，需要登录 <a href="https://claude.ai">claude.ai</a>，计费也可能和你的套餐分开。试用前先读 <a href="https://code.claude.com/docs/en/ultrareview">ultrareview 文档</a>。</p></section>
+<section class="pair"><p class="en">Edits made by --fix during a background review may not be caught by /rewind. Commit first if you want an easy way back.</p><p class="zh">后台审查里由 --fix 做出的修改，不一定能被 /rewind 捕获。如果你想留一条容易退回的路，先提交。</p></section>
+<section class="pair"><p class="en">Local /code-review reads your CLAUDE.md files, but not REVIEW.md. This matters later.</p><p class="zh">本地的 /code-review 会读 CLAUDE.md，但不会读 REVIEW.md。这一点后面会用到。</p></section>
+<section class="pair"><p class="en">The first thing you should do is run /code-review a few times to understand what it catches and where it gets things wrong. You&#x27;ll use this later.</p><p class="zh">你该做的第一件事，是多跑几次 /code-review，弄清它能抓住什么、又会在哪里弄错。后面还会用到这些感觉。</p></section>
+<section class="pair"><h3 class="en">Run /ship for your next PR</h3><h3 class="zh">下一次 PR 就跑 /ship</h3></section>
+<section class="pair"><p class="en">Once you&#x27;re ready, type:</p><p class="zh">准备好了之后，输入：</p></section>
+<pre><code>/ship</code></pre>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8lMk4a8AA8XbR.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><p class="en">If you don&#x27;t have a PR for your branch yet, /ship will:</p><p class="zh">如果你的分支还没有对应的 PR，/ship 会：</p></section>
+<section class="pair"><p class="en">Commit your pending changes. It behaves as if you had run git add -A, so it will respect your .gitignore. It will create a branch if necessary, and it will use your session to write the commit message. You will be notified of this before the commit, and can abort by hitting Esc.</p><p class="zh">提交你尚未提交的改动。行为相当于 git add -A，因此会尊重 .gitignore。必要时会创建分支，并用当前会话撰写提交说明。提交前会通知你，按 Esc 即可中止。</p></section>
+<section class="pair"><p class="en">Push and create the PR as you.</p><p class="zh">以你的身份推送并创建 PR。</p></section>
+<section class="pair"><p class="en">Perform a code review using /code-review, unless the commit has already been reviewed by Code Review. If the code review reports any issues, it will fix the ones it judges as valid for you.</p><p class="zh">用 /code-review 做一次代码审查，除非这次提交已经被 Code Review 审查过。如果审查报告了问题，它会替你修复它判断为有效的那些。</p></section>
+<section class="pair"><p class="en">Watch the PR for up to seven days. It will work on failing checks, conflicts, and review comments, and will exit if the PR is merged or closed.</p><p class="zh">最多盯着这条 PR 七天。它会处理失败的检查、冲突和评审评论；如果 PR 被合并或关闭，它就会退出。</p></section>
+<section class="pair"><p class="en">The first step, where /ship commits your pending changes as if you had run git add -A, sometimes catches people by surprise, so be sure to run git status before running /ship.</p><p class="zh">第一步（/ship 像 git add -A 一样提交未提交改动）有时会让人措手不及，所以跑 /ship 之前一定要先看 git status。</p></section>
+<section class="pair"><p class="en">The command will not commit changes that touch files with names that look like secrets, or files that set rules, like CLAUDE.md, REVIEW.md, or anything in the .claude/ or .github/ directories. You will need to make these commits manually beforehand.</p><p class="zh">如果改动碰到文件名看起来像密钥的文件，或会设定规则的文件（如 CLAUDE.md、REVIEW.md，以及 .claude/ 或 .github/ 目录下的任何内容），这条命令不会替你提交。这些提交需要你事先手动完成。</p></section>
+<section class="pair"><p class="en">Also, if you are working in a public repository, the command will not commit any changes for you. You will need to commit any pending changes manually before you can proceed, and if the PR already exists, it won&#x27;t include your pending changes.</p><p class="zh">另外，如果你在公共仓库里工作，这条命令不会替你提交任何改动。你需要先手动提交未提交的改动才能继续；如果 PR 已经存在，它也不会把这些未提交改动包含进去。</p></section>
+<section class="pair"><h3 class="en">Optional: specifying effort level, PR, or bot</h3><h3 class="zh">可选：指定力度、PR 或机器人</h3></section>
+<pre><code>/ship high            # run at high effort
+/ship 41              # work on pull request #41
+/ship +my-lint-bot    # also read comments from my-lint-bot
+/ship stop            # end the watch</code></pre>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8mVp7akAEu8Xq.png" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><p class="en">The command will by default read comments by you, people with write access, and the Claude GitHub App. You can specify additional bots in the form +name. If that bot comments, it will be treated as an assertion to check against the code.</p><p class="zh">默认情况下，这条命令会读取你、有写权限的人，以及 Claude GitHub App 的评论。你可以用 +name 的形式指定额外的机器人。如果那个机器人发表了评论，它会被当作一条要对着代码核验的断言。</p></section>
+<section class="pair"><h2 class="en">Letting Claude watch the PR</h2><h2 class="zh">让 Claude 盯着这条 PR</h2></section>
+<section class="pair"><p class="en">Claude watches the PR as you, on your machine, and uses your quota. Closing your laptop stops it, so keep the session open and the machine awake. You&#x27;ll also need to be logged in to the GitHub CLI (run gh auth login first), and it only watches a PR that you opened.</p><p class="zh">Claude 会以你的身份、在你的机器上盯着这条 PR，并消耗你的额度。合上笔记本它就会停，所以要保持会话开着、机器不休眠。你还需要登录 GitHub CLI（先运行 gh auth login），而且它只盯你自己开的 PR。</p></section>
+<section class="pair"><p class="en">For anything other than auto mode, the watch stops at every prompt and requires your response. It won&#x27;t watch in bypass-permissions mode. Note that on Windows, /ship opens the PR and reviews, but the watch doesn&#x27;t start.</p><p class="zh">除了 auto 模式以外，监视会在每个提示处停下来，等你回应。它不会在 bypass-permissions 模式下监视。注意：在 Windows 上，/ship 会打开 PR 并做审查，但监视不会启动。</p></section>
+<section class="pair"><p class="en">Ensure that the watch has its own checkout. You need to leave the branch checked out. If you&#x27;re just going to jump straight into your next task, then make sure to use a separate worktree for one of them.</p><p class="zh">确保这次监视有自己的 checkout。你需要让该分支保持检出状态。如果你马上要做下一件事，请给其中一边单独准备一个 worktree。</p></section>
+<section class="pair"><p class="en">If the watch fails to start, Claude will explain why but still review the PR. For example, you can&#x27;t run a watch if you have a PreToolUse or PermissionRequest hook on Bash in the .claude/settings.json of your repo.</p><p class="zh">如果监视启动失败，Claude 会解释原因，但仍然会审查这条 PR。例如，如果你在仓库的 .claude/settings.json 里给 Bash 加了 PreToolUse 或 PermissionRequest hook，就无法运行监视。</p></section>
+<section class="pair"><p class="en">Additionally, the watch uses up model turns while you&#x27;re away, so it counts against your plan usage or API bill. The first time you use it, it&#x27;s a good idea to be near your machine to make sure usage is within your expectations.</p><p class="zh">此外，你不在的时候监视仍会消耗模型回合，因此会计入套餐用量或 API 账单。第一次使用时，最好人在机器旁边，确认用量符合预期。</p></section>
+<section class="pair"><h3 class="en">Only run the watch on repos you trust</h3><h3 class="zh">只在你信任的仓库上运行监视</h3></section>
+<section class="pair"><p class="en">The watch will merge the base branch into yours when necessary and then run commands like your tests. In other words, anyone who has the ability to land changes on the base branch has the ability to run commands on your machine during the watch. Only run the watch locally on a repo where you trust everyone who can land changes on the base branch.</p><p class="zh">必要时，监视会把基线分支合并进你的分支，然后运行测试之类的命令。换句话说，任何有能力把改动落到基线分支上的人，都有能力在监视期间在你的机器上跑命令。只在你信任所有能向基线分支合入改动的人的仓库上，本地运行监视。</p></section>
+<section class="pair"><p class="en">Claude is told never to merge the PR, and Claude Code also constrains the gh and git commands it can run during an unattended turn, preventing direct merging or force-pushing. The watch&#x27;s own commits also leave out the files that set the rules: .github/, CODEOWNERS, CLAUDE.md, .claude/, git hooks, etc.</p><p class="zh">Claude 被要求绝不合并这条 PR；Claude Code 也会约束无人值守回合里能运行的 gh 和 git 命令，防止直接合并或强制推送。监视自己产生的提交，也会排除那些设定规则的文件：.github/、CODEOWNERS、CLAUDE.md、.claude/、git hooks 等。</p></section>
+<section class="pair"><p class="en">However, this doesn&#x27;t protect against all vectors. For example, the test script also runs under your credentials, and if you type a message during a turn, that will allow the constraints to be lifted for that turn. Additionally, if auto-merge is enabled, a fix from the watch could end up being what allows GitHub to merge.</p><p class="zh">不过，这并不能防住所有路径。例如测试脚本也会在你的凭证下运行；如果你在某个回合中输入消息，该回合的约束就会被放开。此外，如果开启了自动合并，监视做出的一次修复，最终可能正好让 GitHub 完成合并。</p></section>
+<section class="pair"><p class="en">Furthermore, the commits and pushes made by Claude during the watch are not affected by git hooks in your repo, so make sure any checks that need to be present are added to CI and branch rules.</p><p class="zh">还有，Claude 在监视期间做出的提交和推送，不受仓库里 git hooks 的影响，所以任何必须存在的检查，都要加到 CI 和分支规则里。</p></section>
+<section class="pair"><p class="en">For the full terms of the watch, run /ship terms in the product before your first time using it.</p><p class="zh">监视的完整条款，请在第一次使用前，在产品里运行 /ship terms。也可参考<a href="https://code.claude.com/docs/en/ship-command#what-claude-does-during-a-watch">这份说明</a>。</p></section>
+<section class="pair"><h3 class="en">/steward for existing PRs</h3><h3 class="zh">已有 PR 可以用 /steward</h3></section>
+<section class="pair"><p class="en">Many PRs don&#x27;t need another review, but need someone to see them through to merge. If you have such a PR, check out the branch and run:</p><p class="zh">许多 PR 不再需要多一次审查，但需要有人盯到合并。如果你有这样的 PR，检出该分支并运行：</p></section>
+<pre><code>/steward 41</code></pre>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8u0iLaAAAT0-F.png" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><p class="en">It will run just the watch component of /ship. It will watch the PR you opened and work on things like failing checks, conflicts, and comments, without reviewing it first.</p><p class="zh">它只会运行 /ship 里的监视部分。它会盯着你开的这条 PR，处理失败的检查、冲突和评论，而不会先做审查。</p></section>
+<section class="pair"><p class="en">If you don&#x27;t specify a PR number, it will watch the PR for the current branch. It will take the same +name bots, and the same caveats as before apply.</p><p class="zh">如果不指定 PR 编号，它会盯着当前分支对应的 PR。同样支持 +name 机器人，前面的注意事项同样适用。</p></section>
+<section class="pair"><p class="en">However, if a PR is already labeled Steward, it will not run the local watch. And if it is unable to run a watch, /steward will not do anything.</p><p class="zh">不过，如果一条 PR 已经被贴上 Steward 标签，它就不会启动本地监视。如果无法运行监视，/steward 什么也不会做。</p></section>
+<section class="pair"><p class="en">If you want to stop the watch, you can use either /steward stop or /ship stop. Since a session can only run one watch at a time, starting a new one will terminate the previous one.</p><p class="zh">如果要停止监视，可以用 /steward stop 或 /ship stop。一个会话同一时间只能运行一次监视，启动新的会终止上一次。</p></section>
+<section class="pair"><p class="en">Don&#x27;t confuse /steward with PR Steward, which is a team service that runs as claude[bot] after being enabled by an admin. The /steward command runs as you, in your session.</p><p class="zh">不要把 /steward 和 PR Steward 搞混。后者是管理员启用后、以 claude[bot] 身份运行的团队服务；/steward 命令则以你的身份、在你的会话里运行。</p></section>
+<section class="pair"><p class="en">A PR that has red checks is a good place to start. A PR that gets stuck in a conflict loop is also a good candidate. On the flip side, a PR that&#x27;s in the middle of a design debate is a bad one because that&#x27;s your debate to settle.</p><p class="zh">检查项已经变红的 PR，是很好的起点。陷入冲突循环的 PR 也适合。反过来，正处在设计争论中的 PR 就不合适——那场争论该由你来裁定。</p></section>
+<section class="pair"><h3 class="en">Claude escalates bigger calls to you</h3><h3 class="zh">更大的判断，Claude 会升级给你</h3></section>
+<section class="pair"><p class="en">As part of the watch, Claude is told to make small changes and elevate the bigger ones. Things like:</p><p class="zh">作为监视的一部分，Claude 被要求只做小改动，并把更大的事项升级给你。例如：</p></section>
+<section class="pair"><p class="en">A request to redesign something, like a new API or a bigger scope</p><p class="zh">要求重新设计某样东西，比如新的 API，或范围明显变大</p></section>
+<section class="pair"><p class="en">A security issue it wasn&#x27;t able to resolve</p><p class="zh">它未能解决的安全问题</p></section>
+<section class="pair"><p class="en">It also pushes at most 3 times for a given issue, and then reports the attempted solutions.</p><p class="zh">对同一个问题，它最多推送 3 次，然后汇报尝试过的方案。</p></section>
+<section class="pair"><p class="en">That&#x27;s roughly equivalent to our claim in the <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">verification blog post</a>: if we keep running the same check and it keeps failing after three rounds, then the approach is probably wrong.</p><p class="zh">这大致相当于我们在<a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">验证博文</a>里的主张：如果同一项检查连跑三轮都失败，方法本身很可能就不对。</p></section>
+<section class="pair"><p class="en">At this point, it escalates to the author of the code.</p><p class="zh">到了这一步，它会升级给代码的作者。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8laXIa0AA-q5I.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><h2 class="en">In your repo</h2><h2 class="zh">写进你的仓库</h2></section>
+<section class="pair"><p class="en">As you get a few PRs under your belt, you&#x27;ll start to notice patterns. For instance:</p><p class="zh">等你自己跑过几条 PR，就会开始注意到一些规律。比如：</p></section>
+<section class="pair"><p class="en">The same comment from the same reviewer</p><p class="zh">同一位评审反复提出同一条意见</p></section>
+<section class="pair"><p class="en">A setup instruction that Claude has to figure out</p><p class="zh">Claude 每次都要重新摸索的启动说明</p></section>
+<section class="pair"><p class="en">A flaky check</p><p class="zh">一条不稳定的检查</p></section>
+<section class="pair"><p class="en">You can start to write these down for your team, in one of a few files, depending on which tool needs to read it:</p><p class="zh">你可以把这些写下来给团队看，放到不同文件里，取决于哪个工具需要读取：</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8l5xYbsAAkNej.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><h3 class="en">Repeat comments become review rules</h3><h3 class="zh">反复出现的评论，变成审查规则</h3></section>
+<section class="pair"><p class="en">Let&#x27;s say you get asked by a peer twice to make sure a new query contains a tenant check. If you use local review, you can write this down in CLAUDE.md, since /ship uses /code-review to review. And if you have Code Review on your repository, the review-only rules can go in the root REVIEW.md:</p><p class="zh">比方说，同事两次提醒你：新查询必须包含租户校验。如果用的是本地审查，你可以写进 CLAUDE.md，因为 /ship 会用 /code-review 来审查。如果仓库启用了 Code Review，仅用于审查的规则可以放在根目录的 REVIEW.md：</p></section>
+<pre><code># Review instructions
+
+## What Important means here
+
+Wrong results, leaked data or anything that blocks a rollback.
+Style and naming are Nit at most.
+
+## Always check
+- Database queries are scoped to the caller&#x27;s tenant.
+- New API routes have an integration test.
+
+## Keep it quiet
+- Report at most five Nits.
+- Skip generated files and lockfiles.
+- Behavior claims need a file and line.</code></pre>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8lWHea0AAeyiE.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><p class="en">Code Review won&#x27;t read the REVIEW.md file from the PR being reviewed. It will also only respect some instructions, like excluding paths and limiting nits, when the default branch is protected.</p><p class="zh">Code Review 不会读取正在被审查的那条 PR 里的 REVIEW.md。而且只有在默认分支受保护时，它才会遵守部分指令，例如排除路径、限制 nit 的数量。</p></section>
+<section class="pair"><p class="en">Not every comment should be elevated. On our team, we have a principle that a pattern has to be repeated on at least 2 PRs to be considered for a rule. A person then approves the PR that adds the rule. That&#x27;s a good bar to adopt. You should also be deleting rules as needed.</p><p class="zh">不是每条评论都该升格成规则。我们团队有一条原则：一种模式至少在 2 条 PR 上重复出现，才考虑写成规则。然后由人来批准那条新增规则的 PR。这是一条值得采用的门槛。规则该删的时候，也要删。</p></section>
+<section class="pair"><h3 class="en">Repeat setup becomes verify skills</h3><h3 class="zh">反复出现的准备步骤，变成 verify skill</h3></section>
+<section class="pair"><p class="en">If you find yourself constantly telling Claude how to boot up the app and navigate to specific pages, you should just write it down. Create .claude/skills/verify/SKILL.md. This can be in the root or in the directory of the code.</p><p class="zh">如果你发现自己总在告诉 Claude 怎么启动应用、怎么走到特定页面，那就直接写下来。创建 .claude/skills/verify/SKILL.md。它可以放在仓库根目录，也可以放在对应代码的目录里。</p></section>
+<pre><code>---
+name: verify
+description: Run the web app and exercise a change end to end. Use before committing.
+---</code></pre>
+<section class="pair"><p class="en">1. Start the stack with npm run dev:stack.</p><p class="zh">1. 用 npm run dev:stack 启动整个技术栈。</p></section>
+<section class="pair"><p class="en">2. Wait for /healthz on port 3000 to return 200.</p><p class="zh">2. 等待 3000 端口的 /healthz 返回 200。</p></section>
+<section class="pair"><p class="en">3. Sign in with the seeded test account.</p><p class="zh">3. 用预置的测试账号登录。</p></section>
+<section class="pair"><p class="en">4. Exercise the changed flow in the browser and take a screenshot.</p><p class="zh">4. 在浏览器里走一遍改动后的流程，并截图。</p></section>
+<section class="pair"><p class="en">5. Report the steps you ran and what you saw. Don&#x27;t report success without them.</p><p class="zh">5. 汇报你执行的步骤以及看到了什么。没有这些内容，就不要报告成功。</p></section>
+<section class="pair"><p class="en">Be sure to customize the commands.</p><p class="zh">务必要按自己的项目改这些命令。</p></section>
+<section class="pair"><p class="en">Have Claude run it a few times, and fix any flaky behaviors. People ignore verification they don&#x27;t trust.</p><p class="zh">让 Claude 多跑几次，并把不稳定的行为修掉。人们不会信任自己信不过的验证。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8nOrmaEAAKERL.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><h3 class="en">Repeat PR maintenance becomes steward rules</h3><h3 class="zh">反复出现的 PR 维护，变成 steward 规则</h3></section>
+<section class="pair"><p class="en">This one can be easy to miss. The local watch reads the .claude/skills/steward/SKILL.md file from your working directory, whereas PR Steward, which runs in Anthropic&#x27;s cloud, reads it from the default branch. Here&#x27;s an example:</p><p class="zh">这一点很容易被忽略。本地监视读取的是工作目录里的 .claude/skills/steward/SKILL.md；而运行在 Anthropic 云端的 PR Steward，读取的是默认分支上的同一文件。下面是一个例子：</p></section>
+<pre><code>---
+name: steward
+description: House rules for looking after PRs in this repository
+user-invocable: false
+disable-model-invocation: true
+---</code></pre>
+<section class="pair"><p class="en">- Regenerate the lockfile with npm install; don&#x27;t edit it by hand.</p><p class="zh">- 用 npm install 重新生成 lockfile，不要手改。</p></section>
+<section class="pair"><p class="en">- `e2e-nightly` is flaky. Re-run it once before looking for a cause.</p><p class="zh">- `e2e-nightly` 不稳定。先重跑一次，再去找原因。</p></section>
+<section class="pair"><p class="en">- Run npm test and npm run lint before pushing a fix.</p><p class="zh">- 推送修复之前，先跑 npm test 和 npm run lint。</p></section>
+<section class="pair"><p class="en">- Leave comments about API design to the author.</p><p class="zh">- 关于 API 设计的评论，留给作者处理。</p></section>
+<section class="pair"><p class="en">In that example, the two settings at the top keep it out of the / menu and out of the skills that Claude picks on its own.</p><p class="zh">在这个例子里，顶部的两项设置让它不会出现在 / 菜单里，也不会被 Claude 自行挑选的 skill 选中。</p></section>
+<section class="pair"><p class="en">The steward file can&#x27;t change the watch&#x27;s restrictions. However, anyone who can merge to the repository can edit the file, so review changes to it as carefully as you would review any changes to CI.</p><p class="zh">steward 文件改不了监视本身的限制。不过，任何能向仓库合并的人都可以改这个文件，所以审查对它的改动时，要像审查 CI 改动一样小心。</p></section>
+<section class="pair"><p class="en">If your team turns on PR Steward later, those guidelines will apply in Anthropic&#x27;s cloud once they&#x27;re on the default branch.</p><p class="zh">如果团队稍后开启 PR Steward，这些指南一旦进入默认分支，就会在 Anthropic 的云端生效。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8kvmhasAAJQk6.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><h2 class="en">Across your team&#x27;s PRs</h2><h2 class="zh">推广到团队的 PR</h2></section>
+<section class="pair"><h3 class="en">Standardizing the post-PR process</h3><h3 class="zh">把 PR 提交之后的流程标准化</h3></section>
+<section class="pair"><p class="en">Once you&#x27;ve run /ship on a few of your own PRs, you&#x27;ll have a good sense of what Claude Ship could do across your team&#x27;s PRs. The rest of this post is for when you have that conversation with your admins, so it covers what you should ask them for, and how to roll it out safely.</p><p class="zh">等你在自己的几条 PR 上跑过 /ship，就会比较清楚 Claude Ship 能在团队的 PR 上做什么。文章余下部分，是为你和管理员谈这件事时准备的：该向他们要什么，以及如何安全地推广。</p></section>
+<section class="pair"><p class="en">To get started, you&#x27;ll need to ask your administrators for a single repository, a few volunteers, and a limited amount of time to test Claude Ship on your own pull requests.</p><p class="zh">起步时，你需要向管理员要：一个仓库、几位志愿者，以及一段有限的时间，在你们自己的 pull request 上试验 Claude Ship。</p></section>
+<section class="pair"><p class="en">Agree on your budget constraints ahead of time.</p><p class="zh">事先就预算约束达成一致。</p></section>
+<section class="pair"><p class="en">Protect the default branch of the repository. A repository admin can set up this requirement, ensuring that any updates require a PR with an approval on the latest push, and that the Claude GitHub App is not on the bypass list.</p><p class="zh">保护仓库的默认分支。仓库管理员可以设置这项要求：任何更新都必须通过一条对最新推送有批准的 PR，并且 Claude GitHub App 不在绕过名单上。</p></section>
+<section class="pair"><p class="en">Enable Code Review for this repository. An Owner, the admin role in your Claude organization, can enable Code Review.</p><p class="zh">为这个仓库启用 Code Review。Owner（你们 Claude 组织里的管理员角色）可以开启它。</p></section>
+<section class="pair"><p class="en">Enable PR Steward in Manual mode. The same Owner can enable PR Steward to kick in when a user with write access comments @claude steward, or when authors opt in for it to kick in automatically. Comment @claude stop to stop Steward.</p><p class="zh">以 Manual 模式启用 PR Steward。同一位 Owner 可以让它在有写权限的用户评论 @claude steward 时介入，或在作者选择自动启用时介入。评论 @claude stop 即可停止 Steward。</p></section>
+<section class="pair"><p class="en">Create an observe mode approval policy. This file acts like any other file; you can create it in your own PR, but since merging this file enables Approvals for the repository, clear it with an Owner first.</p><p class="zh">创建一份观察模式（observe mode）的批准策略。这个文件和其他文件一样，你可以在自己的 PR 里创建；但因为合并它会为整个仓库启用 Approvals，先和 Owner 确认。</p></section>
+<section class="pair"><p class="en">PR Steward is designed not to approve or merge pull requests, so make sure you use branch protection to require the approvals you want before merging.</p><p class="zh">PR Steward 被设计成不批准、不合并 pull request，所以请务必用分支保护，在合并前要求你想要的那些批准。</p></section>
+<section class="pair"><p class="en">PR Steward reads the comments from reviewers and performs some actions based on them. Like any text-parsing agent, it can be fooled by what people say. Make sure you use it only in repositories with trusted collaborators, and check the changes made by PR Steward on comments from untrusted users.</p><p class="zh">PR Steward 会读取评审者的评论并据此执行一些动作。和任何解析文本的智能体一样，它可能被人们写下的内容骗到。请只在协作者可信的仓库里使用，并对不信任用户评论所引发的 PR Steward 改动加以检查。</p></section>
+<section class="pair"><h3 class="en">Configure your first approval policy</h3><h3 class="zh">配置你的第一份批准策略</h3></section>
+<section class="pair"><p class="en">For approval policies, Claude Approvals reads from the .claude/approvals.yml file on the default branch. A simple first policy could be:</p><p class="zh">批准策略方面，Claude Approvals 读取的是默认分支上的 .claude/approvals.yml。一份简单的起步策略可以是：</p></section>
+<pre><code># .claude/approvals.yml
+
+version: 1
+mode: observe
+
+rules:
+- purpose: &quot;A change takes two people.&quot;
+paths: [&quot;**&quot;]
+verdict: { claude: comments, seats: 2 }
+advisory: [claude/code_review]
+
+- purpose: &quot;A change to the review rules takes two people.&quot;
+paths: [&quot;**/.claude/**&quot;, &quot;**/REVIEW.md&quot;, &quot;**/CLAUDE.md&quot;, &quot;**/CODEOWNERS&quot;, &quot;.github/**&quot;]
+nested: inherit
+
+verdict: { claude: comments, seats: 2 }</code></pre>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8k0e8bcAAgzk4.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><p class="en">seats is the number of people who have to approve, and the author can take one of those seats.</p><p class="zh">seats 是必须批准的人数，作者可以占用其中一个名额。</p></section>
+<section class="pair"><p class="en">There&#x27;s one catch here, which is that after the watch has merged the base branch, the most recent commit will be a merge commit, and nobody sits in the author&#x27;s seat for it. So the PR author should comment @claude approve.</p><p class="zh">这里有一个陷阱：监视把基线分支合并进来之后，最新提交会变成一条合并提交，这时没有人占据作者那个名额。所以 PR 作者应当评论 @claude approve。</p></section>
+<section class="pair"><p class="en">When a rule&#x27;s verdict is claude: comments, Claude won&#x27;t approve. If more than one rule matches, the strictest one wins. In observe mode, the check will print the outcome but not approve.</p><p class="zh">当一条规则的结论是 claude: comments 时，Claude 不会批准。如果多条规则同时匹配，最严格的那条生效。在观察模式下，检查会打印结果，但不会真正批准。</p></section>
+<section class="pair"><p class="en">Make sure to keep the advisory line. Once the policy file is on the default branch, Code Review will only start automatically on PRs that match a rule that names it, so without that line your automatic reviews stop. Advisory reviews don&#x27;t affect the verdict, and they run according to your existing settings. A policy that names Code Review can start billed reviews, even where Code Review is turned off.</p><p class="zh">务必保留 advisory 那一行。策略文件进入默认分支之后，Code Review 只会在匹配到点名它的规则的 PR 上自动启动，没有那一行，自动审查就会停。咨询性审查不影响结论，并按你现有设置运行。一份点名了 Code Review 的策略，即使在 Code Review 已关闭的地方，也可能启动会计费的审查。</p></section>
+<section class="pair"><p class="en">To see where a passing Claude review could lower what a path needs, you can swap the advisory line for an override and update the rule&#x27;s purpose to match (for example, &quot;When Claude&#x27;s review passes, one is enough and Claude approves.&quot;).</p><p class="zh">如果想看看“Claude 审查通过后，某条路径需要的条件可以降低多少”，可以把 advisory 行换成 override，并更新该规则的 purpose 使之匹配（例如：“当 Claude 的审查通过时，一位批准就够了，并且 Claude 会批准。”）。</p></section>
+<pre><code>override:
+      - { if: &quot;claude/code_review = pass&quot;, verdict: { claude: approves, seats: 1 } }</code></pre>
+<section class="pair"><p class="en">Because the override also names Code Review, automatic review will still be triggered for those pull requests. When the review passes, the override takes the rule&#x27;s decision and replaces it with one seat plus Claude&#x27;s approval. The author can fill that one seat, so the check can now report that Claude would have approved. But text in a pull request can sway Claude&#x27;s review, and when it does, this override lowers what that pull request needs.</p><p class="zh">因为这条 override 也点名了 Code Review，那些 pull request 仍会触发自动审查。审查通过后，override 会拿走原规则的决定，替换成“一个名额 + Claude 的批准”。作者可以填上那一个名额，于是检查现在可以报告：Claude 本会批准。但 pull request 里的文本可能影响 Claude 的审查；一旦发生这种情况，这条 override 就会降低该 PR 所需的门槛。</p></section>
+<section class="pair"><p class="en">If there are some paths that need to always require a human, put them in a rule without an override (next section, step 1). Tell the budget owner before you merge this, as a policy configured like this will start billed Code Reviews, even in observe mode, whenever you push, regardless of your Code Review settings.</p><p class="zh">如果有些路径必须始终要有人看，把它们放进一条没有 override 的规则（下一节第 1 步）。合并前先告知预算负责人：这样配置的策略，即使处于观察模式，每次推送也会启动会计费的 Code Review，而不管你现有的 Code Review 设置如何。</p></section>
+<section class="pair"><p class="en">You can also build your own classifiers for questions like &quot;is this PR related to a migration?&quot; Custom classifiers live in .claude/classifiers/&lt;name&gt;/def.yml on the default branch, and each run is billed, even in observe mode. Start out by focusing on paths and the Code Review result.</p><p class="zh">你也可以为“这条 PR 是否和一次迁移有关？”这类问题构建自己的分类器。自定义分类器放在默认分支的 .claude/classifiers/&lt;name&gt;/def.yml，每次运行都会计费，观察模式也不例外。起步时先关注路径和 Code Review 的结果。详见<a href="https://code.claude.com/docs/en/approvals-classifiers#add-a-custom-classifier">分类器文档</a>。</p></section>
+<section class="pair"><h3 class="en">Monitoring and transitioning to enforcement</h3><h3 class="zh">监测，并过渡到强制执行</h3></section>
+<section class="pair"><p class="en">Our team uses the same process as observe mode for our own internal commit gate. It logs the decisions it would have made in observe mode, so we can analyze false positives before making them mandatory. You will see the decisions in the Claude Approvals check and the associated comment.</p><p class="zh">我们团队把自己的内部提交门禁也按观察模式来跑。它会记录在观察模式下本会做出的决定，这样我们能在变成强制之前分析误报。你会在 Claude Approvals 检查和对应的评论里看到这些决定。</p></section>
+<section class="pair"><p class="en">Keep in mind that you only get the value of observe mode if you actually monitor it. After a week or two of having it in place, revisit the merged PRs and see how the decisions compare to your reviewers&#x27; behavior.</p><p class="zh">记住：只有你真的去监测，观察模式才有价值。上线一两周后，回看已合并的 PR，比较这些决定和评审者的实际行为。</p></section>
+<section class="pair"><p class="en">The first two rows apply once you&#x27;ve added the override.</p><p class="zh">一旦你加入了 override，下面表格的前两行就会适用。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8nx_wa0AAHx1G.jpg" alt="配图"><p class="caption">配图</p></figure>
+<section class="pair"><p class="en">Go through a few example PRs. How would you have decided? Which rule made the decision? What would you change? Pay the most attention to the second row, and fix those before you relax any rules.</p><p class="zh">拿几条示例 PR 走一遍。你会怎么决定？是哪条规则做的决定？你会改什么？最要盯紧第二行，先把那些修好，再考虑放宽任何规则。</p></section>
+<section class="pair"><p class="en">One thing to know before you enforce: Claude&#x27;s approvals count as real approvals on GitHub. If a ruleset only needs one approval, Claude&#x27;s can be enough on its own. So read your policy and your branch rules together.</p><p class="zh">强制执行前要知道一件事：Claude 的批准在 GitHub 上算作真正的批准。如果规则集只需要一个批准，Claude 的批准单独就可能够了。所以要把你的策略和分支规则放在一起读。</p></section>
+<section class="pair"><p class="en">If you use auto-merge, and have policies that only the author can fulfill (like the override above), you can have PRs that get merged without anyone doing anything. Decide explicitly whether that&#x27;s OK for each path, and write it down.</p><p class="zh">如果你使用自动合并，又有一些只需作者就能满足的策略（比如上面的 override），就可能出现没有任何人动手、PR 却被合并的情况。对每条路径明确决定这是否可以接受，并写下来。</p></section>
+<section class="pair"><p class="en">Then lock it down in this order:</p><p class="zh">然后按这个顺序收紧：</p></section>
+<section class="pair"><p class="en">Use a rule without an if or override for paths where you always need a second set of eyes. No classifier result can override it, and nested: inherit carries it into subdirectories that have their own policies.</p><p class="zh">对那些你始终需要第二双眼睛的路径，使用一条没有 if 或 override 的规则。任何分类器结果都不能覆盖它；nested: inherit 会把它带进拥有自己策略的子目录。</p></section>
+<pre><code>- purpose: &quot;Auth, billing and CI take a person who isn&#x27;t an author.&quot;
+    paths: [&quot;src/auth/**&quot;, &quot;src/billing/**&quot;, &quot;.github/**&quot;]
+    nested: inherit
+    verdict:
+      claude: comments
+      seats: [{ count: 1, from: [humans, &quot;!pr/authors&quot;] }]</code></pre>
+<section class="pair"><p class="en">Remove mode: observe and merge. Now Claude can approve wherever the rules say it approves.</p><p class="zh">去掉 mode: observe 并合并。此后，规则说 Claude 可以批准的地方，它就可以批准。</p></section>
+<section class="pair"><p class="en">About five minutes later, comment @claude approvals rerun on open PRs, so any stale results get cleaned up. Reruns can charge for classifiers again.</p><p class="zh">大约五分钟后，在仍打开的 PR 上评论 @claude approvals rerun，清掉过期结果。重新运行可能再次对分类器计费。</p></section>
+<section class="pair"><p class="en">Ask a repository admin to make the Claude Approvals check required, and to pick the Claude app as its source. Until then, your PR can get merged regardless of what the check says.</p><p class="zh">请仓库管理员把 Claude Approvals 检查设为必需，并选择 Claude 应用作为其来源。在此之前，无论检查结果如何，你的 PR 都可能被合并。</p></section>
+<section class="pair"><p class="en">Claude Ship and the local commands use AI, and they can miss bugs, security problems, and other issues, so keep all your existing tests, scanners, and reviewers.</p><p class="zh">Claude Ship 和这些本地命令都使用 AI，它们可能漏掉 bug、安全问题和其他缺陷，所以请保留你现有的全部测试、扫描器和评审者。</p></section>
+<section class="pair"><h2 class="en">Things to try this week</h2><h2 class="zh">这周可以试的几件事</h2></section>
+<section class="pair"><p class="en">I&#x27;d like to make it clear that for the Claude Code team, the person who called the agent is responsible for a change. It&#x27;s as if they typed it themselves.</p><p class="zh">我想说清楚：在 Claude Code 团队，调用智能体的那个人，要对改动负责。就好像这些字是他们自己打出来的。</p></section>
+<section class="pair"><p class="en">Your team should still be responsible for the PR scope, design, evidence, and rules for when it can merge. With these principles in mind, here is where you can get started:</p><p class="zh">团队仍然要对 PR 的范围、设计、证据，以及何时可以合并的规则负责。本着这些原则，你可以从这里开始：</p></section>
+<section class="pair"><p class="en">Today: Run /code-review on your current branch. Make a note of what it got wrong and what it missed.</p><p class="zh">今天：在当前分支上运行 /code-review。记下它哪里弄错了、又漏掉了什么。</p></section>
+<section class="pair"><p class="en">Next PR: In a repository where you trust everyone who can merge, try /ship, and stick around. Try /steward on an existing PR, in a different terminal and git checkout.</p><p class="zh">下一条 PR：在一个你信任所有能合并的人的仓库里，试一次 /ship，并留在旁边。再在另一条已有 PR 上试 /steward，用不同的终端和 git checkout。</p></section>
+<section class="pair"><p class="en">By Friday: Create a small PR with the rule you repeated most, in your CLAUDE.md, REVIEW.md, or a skill. Do the commit yourself, since /ship will not commit rule files. Share the PR and the example observe-mode policy with your team.</p><p class="zh">周五之前：把你重复得最多的那条规则，写成一条小 PR，放进 CLAUDE.md、REVIEW.md 或某个 skill。提交要自己做，因为 /ship 不会提交规则文件。把这条 PR 和示例观察模式策略分享给团队。</p></section>
+<section class="pair"><p class="en">If you do so, I would love to know which rule file was most impactful, and which tasks you chose to keep doing yourself.</p><p class="zh">如果你这么做了，我很想知道哪一份规则文件最有用，以及哪些任务你选择继续自己做。</p></section>
+<figure class="fig"><img src="https://pbs.twimg.com/media/HX8k4GqbEAAlt3F.jpg" alt="配图"><p class="caption">配图</p></figure>
+</div>
+</body>
+</html>

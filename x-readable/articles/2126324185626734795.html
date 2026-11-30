@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。">
+<meta name="author" content="数字生命卡兹克（@Khazix0918）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2126324185626734795.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="/goal 提示词：对整个代码库做架构降熵与复杂度治理">
+<meta property="og:description" content="数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2126324185626734795.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="数字生命卡兹克（@Khazix0918）">
+<meta property="article:published_time" content="2026-11-27T14:36:05.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="/goal 提示词：对整个代码库做架构降熵与复杂度治理">
+<meta name="twitter:description" content="数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png">
 <title>/goal 提示词：对整个代码库做架构降熵与复杂度治理</title>
 <style>
 body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
@@ -35,12 +52,19 @@ th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
 
 .pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
 .pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>/goal 提示词：对整个代码库做架构降熵与复杂度治理</h1>
 <p class="meta">作者：数字生命卡兹克（@Khazix0918）<br>原文：<a href="https://x.com/Khazix0918/status/2126324185626734795">https://x.com/Khazix0918/status/2126324185626734795</a><br>2026-11-27 22:36 Asia/Shanghai<br>（附带引用：<a href="https://twitter.com/WLixing78025/status/2126321097432047838">@WLixing78025 的相关帖</a>）</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2126324185626734795/cover.png" alt="标题卡：/goal 提示词：对整个代码库做架构降熵与复杂度治理" width="1200" height="630"><figcaption class="caption">标题卡（原帖无配图，为可读版生成）</figcaption></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>数字生命卡兹克分享一条 /goal 长提示词，让编码智能体对整个代码库做持续的架构降熵、规范归一、模块解耦和复杂度治理。核心思路是：假设今天是产品诞生第一天、但已知道全部真实需求，想清楚理想形态，再通过安全、渐进、可验证的重构逐步收敛过去。</p><p><strong>值得关注：</strong></p><ol><li>七条工程属性：唯一权威来源、同一语义只留一种实现、深模块、高内聚低耦合、改动局部化、删除优先于堆积、可强制执行的架构规范。</li><li>每轮重构必须闭环：建新实现就要迁移旧调用方并删除旧实现，禁止新旧体系长期并存。</li><li>用 Deletion Test 审视每层抽象：删掉它，复杂性是消失还是扩散到调用方？</li><li>执行约束：隔离的 Git worktree、每批改进独立 commit、维护进度文件和架构决策记录；遇到产品决策或破坏性迁移先记为待确认。</li><li>可以直接套用到过期啦三端仓库（iOS / Android / ExpiredCanCloud），尤其适合给后续多个 Agent 并行开发打基础。</li></ol></section>
+
 <p class="note">以下为原帖全文（中文）：</p>
 <blockquote>/goal 对整个代码库进行系统性的架构降熵、规范化归一、模块解耦和复杂度治理，将其逐步演进为一个高度规整、极易理解、极易维护、适合大量 Agent 并行开发的工程系统。
 

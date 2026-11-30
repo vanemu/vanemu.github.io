@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ray Fernando 分享他在 pstack 里用的 /poteto-mode 提示词：让智能体先从 git log、过往 bug 修复和 review 意见里找出人和智能体反复犯的错，再让每个错误“不可能再发生”，而不是写成文档。提示词给出了修复手段的优先级，以及如何用形式化模型和真实测试替换锁死实现的单元测试。">
+<meta name="author" content="Ray Fernando（@RayFernando1337）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2124222002076733869.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="pstack 的 /poteto-mode 提示词：让重复错误无法再发生">
+<meta property="og:description" content="Ray Fernando 分享他在 pstack 里用的 /poteto-mode 提示词：让智能体先从 git log、过往 bug 修复和 review 意见里找出人和智能体反复犯的错，再让每个错误“不可能再发生”，而不是写成文档。提示词给出了修复手段的优先级，以及如何用形式化模型和真实测试替换锁死实现的单元测试。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2124222002076733869.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2124222002076733869/cover.png">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2124222002076733869/cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Ray Fernando（@RayFernando1337）">
+<meta property="article:published_time" content="2026-11-21T19:22:46.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="pstack 的 /poteto-mode 提示词：让重复错误无法再发生">
+<meta name="twitter:description" content="Ray Fernando 分享他在 pstack 里用的 /poteto-mode 提示词：让智能体先从 git log、过往 bug 修复和 review 意见里找出人和智能体反复犯的错，再让每个错误“不可能再发生”，而不是写成文档。提示词给出了修复手段的优先级，以及如何用形式化模型和真实测试替换锁死实现的单元测试。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2124222002076733869/cover.png">
 <title>pstack 的 /poteto-mode 提示词：让重复错误无法再发生</title>
 <style>
 body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
@@ -21,12 +38,19 @@ li{margin:0 0 .45em;}
 pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
 
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>pstack 的 /poteto-mode 提示词：让重复错误无法再发生</h1>
 <p class="meta">作者：Ray Fernando（@RayFernando1337）<br>原文：<a href="https://x.com/RayFernando1337/status/2124222002076733869">https://x.com/RayFernando1337/status/2124222002076733869</a><br>书签帖：<a href="https://x.com/RayFernando1337/status/2124222002076733869">https://x.com/RayFernando1337/status/2124222002076733869</a><br>2026-11-22 03:22 Asia/Shanghai</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2124222002076733869/cover.png" alt="标题卡：pstack 的 /poteto-mode 提示词：让重复错误无法再发生" width="1200" height="630"><figcaption class="caption">标题卡（原帖无配图，为可读版生成）</figcaption></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>Ray Fernando 分享他在 pstack 里用的 /poteto-mode 提示词：让智能体先从 git log、过往 bug 修复和 review 意见里找出人和智能体反复犯的错，再让每个错误“不可能再发生”，而不是写成文档。提示词给出了修复手段的优先级，以及如何用形式化模型和真实测试替换锁死实现的单元测试。</p><p><strong>值得关注：</strong></p><ol><li>修复优先级：先改架构，再用类型，再写报错时直接指出改法的 lint，最后才补测试。</li><li>删掉复述代码的注释；有意义的注释要把背后的约束写进代码（/no-comments）。</li><li>并发、重试、状态机出过真实故障的地方，写能回放该故障并失败的形式化模型，放进 CI。</li><li>保留所有守护安全或合规行为的测试；每一步只提交一个可验证的 PR，并先证明检查能抓到一个真实的历史错误。</li><li>很适合拿来扫一遍过期啦的提醒 / 同步逻辑；文末引用 Lauren Tan 的提醒：形式化验证也可能“把假的证明成真的”。</li></ol></section>
+
 <p>Sharing my pstack NSWF prompt. Your repo will never be the same...in a good way of course:</p>
 <p>分享我在 pstack 里用的 NSWF 提示词。用完之后，你的仓库不会再是原来的样子——当然，是往好的方向变：</p>
 <p>Use /poteto-mode on this repo.</p>

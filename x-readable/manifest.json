@@ -1,5 +1,5 @@
 {
-  "count": 64,
+  "count": 67,
   "items": [
     {
       "id": "2103142706134294775",
@@ -512,6 +512,30 @@
       "public_path": "articles/2111743649826456019.html",
       "url": "https://x.com/0xfuckpoverty/status/2111743649826456019",
       "tweet_url": "https://x.com/0xfuckpoverty/status/2111743649826456019"
+    },
+    {
+      "id": "2125492213903978917",
+      "title_zh": "用 Claude Code 把改动真正交出去：Claude Ship 实用指南",
+      "local_html": "/workspace/x-readable-batch18/articles/2125492213903978917.html",
+      "public_path": "articles/2125492213903978917.html",
+      "url": "https://x.com/i/article/2125456204969512961",
+      "tweet_url": "https://x.com/addyosmani/status/2125492213903978917"
+    },
+    {
+      "id": "2073977106447634474",
+      "title_zh": "如何从零构建自己的大模型：GPT 与 Claude 背后的五步流水线",
+      "local_html": "/workspace/x-readable-batch18/articles/2073977106447634474.html",
+      "public_path": "articles/2073977106447634474.html",
+      "url": "https://x.com/i/article/2073973224455733248",
+      "tweet_url": "https://x.com/RahulTechX/status/2073977106447634474"
+    },
+    {
+      "id": "2126993033778315418",
+      "title_zh": "提示词：全面诊断家里的 Wi-Fi 与网络瓶颈",
+      "local_html": "/workspace/x-readable-batch18/articles/2126993033778315418.html",
+      "public_path": "articles/2126993033778315418.html",
+      "url": "https://x.com/zuozizhen/status/2126993033778315418",
+      "tweet_url": "https://x.com/zuozizhen/status/2126993033778315418"
     }
   ]
 }
