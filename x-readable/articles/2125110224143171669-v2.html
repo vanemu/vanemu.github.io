@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="数字生命卡兹克分享自己做产品时用的两条 Prompt：一条按“复杂留给系统，不留给用户”的原则审查并修复整个项目的用户体验，另一条把全项目动效提升到苹果那种细腻、丝滑的水准。两条都采用“AI 审查并直接修复 → 自己亲手用一遍 → 再让另一个模型审查 → 合并上线”的流程。">
+<meta name="author" content="数字生命卡兹克（@Khazix0918）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2125110224143171669-v2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="两个优化用户体验与产品动效的 Prompt">
+<meta property="og:description" content="数字生命卡兹克分享自己做产品时用的两条 Prompt：一条按“复杂留给系统，不留给用户”的原则审查并修复整个项目的用户体验，另一条把全项目动效提升到苹果那种细腻、丝滑的水准。两条都采用“AI 审查并直接修复 → 自己亲手用一遍 → 再让另一个模型审查 → 合并上线”的流程。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2125110224143171669-v2.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2125110224143171669/cover.png">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2125110224143171669/cover.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="数字生命卡兹克（@Khazix0918）">
+<meta property="article:published_time" content="2026-11-24T06:12:14.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="两个优化用户体验与产品动效的 Prompt">
+<meta name="twitter:description" content="数字生命卡兹克分享自己做产品时用的两条 Prompt：一条按“复杂留给系统，不留给用户”的原则审查并修复整个项目的用户体验，另一条把全项目动效提升到苹果那种细腻、丝滑的水准。两条都采用“AI 审查并直接修复 → 自己亲手用一遍 → 再让另一个模型审查 → 合并上线”的流程。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2125110224143171669/cover.png">
+<title>两个优化用户体验与产品动效的 Prompt</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>两个优化用户体验与产品动效的 Prompt</h1>
+<p class="meta">作者：数字生命卡兹克（@Khazix0918）<br>原文：<a href="https://x.com/Khazix0918/status/2125110224143171669">https://x.com/Khazix0918/status/2125110224143171669</a><br>书签帖：<a href="https://x.com/Khazix0918/status/2125110224143171669">https://x.com/Khazix0918/status/2125110224143171669</a><br>2026-11-24 14:12 Asia/Shanghai</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2125110224143171669/cover.png" alt="标题卡：两个优化用户体验与产品动效的 Prompt" width="1200" height="630"><figcaption class="caption">标题卡（原帖无配图，为可读版生成）</figcaption></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>数字生命卡兹克分享自己做产品时用的两条 Prompt：一条按“复杂留给系统，不留给用户”的原则审查并修复整个项目的用户体验，另一条把全项目动效提升到苹果那种细腻、丝滑的水准。两条都采用“AI 审查并直接修复 → 自己亲手用一遍 → 再让另一个模型审查 → 合并上线”的流程。</p><p><strong>值得关注：</strong></p><ol><li>UX 八条检查清单：系统能判断的不留给用户、此刻没用的不出现、能替人做的直接做、同一件事处处一样、按下有回应再按能收回、不打断人、常用的好做而会丢东西的难误碰、界面自己说明自己。</li><li>找动效问题不按部件列，而按“状态变化”找：出现、消失、移动、数值跳动、加载、完成、出错……逐一问用户看不看得懂。</li><li>好动效的标准：解释发生了什么而非装饰；全项目一套曲线和节奏；克制、跟手、可打断；不付性能代价并尊重“减少动态效果”。</li><li>流程上用一个模型当方案 / 文案 / 交互顾问，另一个模型做最终审查。</li><li>可以直接拿来审过期啦的添加、提醒、删除等高频操作，尤其是“会丢东西的难误碰”这一条。</li></ol></section>
+
+<p>分享两个最近我自己做产品用来优化用户体验和产品动效的 Prompt，我觉得效果还挺不错的。</p>
+<h2>1. 用户体验：复杂应该留给系统</h2>
+<p>复杂应该留给我们系统，不要留给用户，用户体验至高无上。</p>
+<p>按这条原则审查我们整个项目，同时也让 Gemini 当整个的方案、文案、交互顾问，重点看：</p>
+<ul>
+<li>系统能判断的，不留给用户</li>
+<li>此刻没用的，就不出现</li>
+<li>能替人做的，就直接做</li>
+<li>同一件事，处处一样</li>
+<li>按下去有回应，再按能收回</li>
+<li>不打断人手上的事</li>
+<li>常用的好做，会丢东西的难误碰</li>
+<li>界面自己说明自己</li>
+</ul>
+<p>然后直接修好，修完亲手用一遍确认，再用 GPT 帮忙做一下审查。最后直接合并上线。</p>
+<h2>2. 产品动效：做到苹果那种细腻、丝滑的水准</h2>
+<p>把项目的动效整体做到苹果那种细腻、丝滑的水准。你自己审查整个项目，同时也让 Gemini 当整个的方案、文案、交互顾问，审完直接做。</p>
+<p>怎么找：不要按部件去列，按“状态变化”去找。界面上任何东西的状态一变——出现、消失、移动、变大小、换内容、换图标、数值跳动、按下、悬停、加载、完成、出错——都问一句：这个变化用户看得懂吗？是突然跳过去的，还是有来有去、交代清楚了？顺着这个思路，大到页面切换，小到一个图标、一个数字、一个勾，都在范围里。</p>
+<p>好动效的标准：</p>
+<ul>
+<li>动效是在解释发生了什么：东西从哪来、到哪去、和什么有关，而不是装饰。</li>
+<li>整个项目一套语言：同一类变化用同一种曲线和节奏，项目里已有的统一下来，不要每处自己发明。</li>
+<li>克制：快、轻、不抢戏；用户反复做的操作要更快，宁可少动也不乱动。</li>
+<li>跟手、可打断：拖动和调整大小时直接跟手，动画进行中再次操作也能自然接上。</li>
+<li>不付性能代价：只动必要的东西，长内容里也要稳定满帧，自己量过再交付。</li>
+<li>不引入新问题：不抖、不闪、不重排、不溢出，尊重系统的“减少动态效果”。</li>
+<li>手机、窄窗口、宽屏、深浅色都要成立。</li>
+</ul>
+<p>做完以后让 GPT 进行一下审查，最后直接合并上线。</p>
+</div>
+</body>
+</html>
