@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Avid 用约 27 分钟和公开仓库 Serein-Bot，把「真正的私人助手」写成套在模型外面的技术栈：托盘（事件收件箱）、闹钟、笔记本、刻度盘（何时行动/询问/停止）和桌子（发件箱），外加名牌、交接便条、30 分钟一轮的安静检查，以及夜间整理。助手大部分时间在睡，只有事件就绪才跑一轮、写下发生的事再睡。Serein 是 Mac 应用，pa-guide-build 里的文件才是可带走的资产；模型是租的，文件要自己拥有。原文里部分提示词和命令块在公开接口的纯文本中未返回，可读版未补写。">
+<meta name="author" content="Avid（@Av1dlive）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2125281837673226340.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="2026 人人该用的 AI 私人助手技术栈（搭建指南）">
+<meta property="og:description" content="Avid 用约 27 分钟和公开仓库 Serein-Bot，把「真正的私人助手」写成套在模型外面的技术栈：托盘（事件收件箱）、闹钟、笔记本、刻度盘（何时行动/询问/停止）和桌子（发件箱），外加名牌、交接便条、30 分钟一轮的安静检查，以及夜间整理。助手大部分时间在睡，只有事件就绪才跑一轮、写下发生的事再睡。Serein 是 Mac 应用，pa-guide-build 里的文件才是可带走的资产；模型是租的，文件要自己拥有。原文里部分提示词和命令块在公开接口的纯文本中未返回，可读版未补写。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2125281837673226340.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2125281837673226340/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2125281837673226340/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Avid（@Av1dlive）">
+<meta property="article:published_time" content="2026-11-24T17:34:10.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 人人该用的 AI 私人助手技术栈（搭建指南）">
+<meta name="twitter:description" content="Avid 用约 27 分钟和公开仓库 Serein-Bot，把「真正的私人助手」写成套在模型外面的技术栈：托盘（事件收件箱）、闹钟、笔记本、刻度盘（何时行动/询问/停止）和桌子（发件箱），外加名牌、交接便条、30 分钟一轮的安静检查，以及夜间整理。助手大部分时间在睡，只有事件就绪才跑一轮、写下发生的事再睡。Serein 是 Mac 应用，pa-guide-build 里的文件才是可带走的资产；模型是租的，文件要自己拥有。原文里部分提示词和命令块在公开接口的纯文本中未返回，可读版未补写。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2125281837673226340/cover.jpg">
+<title>2026 人人该用的 AI 私人助手技术栈（搭建指南）</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.pair{display:block}
+ol.bl,ul.bl{padding-left:1.4em}
+ol.bl li p,ul.bl li p{margin:0 0 .3em}
+ol.bl li .zh,ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+blockquote p{margin:0 0 .4em;white-space:normal}
+hr{border:0;border-top:1px solid #ddd;margin:1.6em 0}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+pre.pair{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;white-space:pre-wrap;}
+pre.pair .en{margin:0 0 .4rem;color:#444}pre.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>2026 人人该用的 AI 私人助手技术栈（搭建指南）</h1>
+<p class="meta">Avid（@Av1dlive）　发布（北京时间）：2026-11-25 01:34<br>原帖：<a href="https://x.com/Av1dlive/status/2125281837673226340">https://x.com/Av1dlive/status/2125281837673226340</a><br>X Article：<a href="https://x.com/i/article/2125221811772391424">https://x.com/i/article/2125221811772391424</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>Avid 用约 27 分钟和公开仓库 Serein-Bot，把「真正的私人助手」写成套在模型外面的技术栈：托盘（事件收件箱）、闹钟、笔记本、刻度盘（何时行动/询问/停止）和桌子（发件箱），外加名牌、交接便条、30 分钟一轮的安静检查，以及夜间整理。助手大部分时间在睡，只有事件就绪才跑一轮、写下发生的事再睡。Serein 是 Mac 应用，pa-guide-build 里的文件才是可带走的资产；模型是租的，文件要自己拥有。原文里部分提示词和命令块在公开接口的纯文本中未返回，可读版未补写。</p>
+<ol>
+<li>不要做必须盯着的聊天机器人。每 30 分钟看一次、没事就回 NOTHING，有短结果才 UPDATE，必须你回答才写 NEEDS INPUT: 并停下。沉默规则就是产品。</li><li>应用和模型是租金，文件是资产。SOUL.md / USER.md / AUTONOMY.md、笔记本、交接便条、Hall Pass 规则换 Claude Code、Codex 或别的 harness 都能带走。这和把 Grok Bot 的记忆、例程写成可迁移文件是同一思路。</li><li>先装正版仓库 https://github.com/codejunkie99/Serein-Bot（SereinBot 那个地址是 404）。付费始终留在你手里；新安装默认「只问有风险的步骤」。</li><li>交接便条是压缩或换 harness 前必须写下的阶段合同，要用确切 ID。名牌是身份和家规，不要和当前任务状态混在一起，否则家规会被夜间整理当成待办归档。</li><li>Hall Pass 是有范围、会过期的句柄，真密钥留在钥匙串/保险库，只经代理注入。先放一个常驻请求（早间简报、提醒、监视），保持「只问有风险的步骤」，看第一次无人值守是 NOTHING 还是真有话要说。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125281837673226340/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">i&#x27;m going to show you how to build your own grok bot from scratch... step by step, with the code and diagrams behind each choice.</p><p class="zh">我要一步一步向你展示，如何从零搭建自己的 grok bot……每一步背后都有代码和示意图。</p></section>
+<section class="pair"><p class="en">all it takes is this article and 27 mins.</p><p class="zh">你只需要这篇文章，再加上 27 分钟。</p></section>
+<section class="pair"><p class="en">TLDR; if you don&#x27;t wanna read all this yap, just grab this GitHub repo and give it to your agent ➡️ https://github.com/codejunkie99/Serein-Bot</p><p class="zh">TLDR；如果你不想读完这些唠叨，直接拿这个 GitHub 仓库交给你的智能体 ➡️ https://github.com/codejunkie99/Serein-Bot</p></section>
+<section class="pair"><p class="en">the article begins now 👇</p><p class="zh">正文现在开始 👇</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280624739266560.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">The problem is that most assistants wait for you to type.</p><p class="zh">问题在于，大多数助手都在等你打字。</p></section>
+<section class="pair"><p class="en">Some only work while you sit in the chat.</p><p class="zh">有的只有你坐在聊天里时才工作。</p></section>
+<section class="pair"><p class="en">Some forget everything after a compact or a handoff.</p><p class="zh">有的在一次压缩或一次交接之后，就把一切忘掉。</p></section>
+<section class="pair"><p class="en">Others talk every time they check in, or stay running as a process.</p><p class="zh">还有的每次报到都要说话，或者作为一个进程一直开着。</p></section>
+<section class="pair"><p class="en">The result is the same: a chatbot you have to babysit, not a personal assistant.</p><p class="zh">结果是一样的：一个你必须盯着的聊天机器人，而不是一个私人助手。</p></section>
+<section class="pair"><p class="en">You do not need a bigger prompt, or a model that never sleeps.</p><p class="zh">你不需要一个更大的提示词，也不需要一个永不睡觉的模型。</p></section>
+<section class="pair"><p class="en">You need a stack around the model that checks in every 30 minutes, and stays quiet unless something actually matters.</p><p class="zh">你需要的是套在模型外面的一套技术栈：每 30 分钟检查一次，除非真有要紧的事，否则保持安静。</p></section>
+<section class="pair"><p class="en">Anthropic&#x27;s Building always-on agents, written by William Hu, calls the five parts of that loop an event inbox, timers, memory, permissions, and an outbox. Our names are the Tray, Alarms, the Notebook, the Dial, and the Desk.</p><p class="zh">Anthropic 由 William Hu 撰写的《Building always-on agents》，把这个循环的五个部分叫做事件收件箱、定时器、记忆、权限和发件箱。我们的名字是托盘（Tray）、闹钟（Alarms）、笔记本（Notebook）、刻度盘（Dial）和桌子（Desk）。</p></section>
+<section class="pair"><p class="en">That means building:</p><p class="zh">也就是要建造：</p></section>
+<section class="pair"><p class="en">a Tray where every wake-up lands, and Alarms that write it</p><p class="zh">一个让每一次醒来都落进去的托盘，以及往里面写入的闹钟</p></section>
+<section class="pair"><p class="en">a Notebook that survives a compact, a handoff, and a night of sleep, plus a Handoff Note and a Nameplate</p><p class="zh">一份能熬过压缩、交接和一夜睡眠的笔记本，外加一份交接便条（Handoff Note）和一块名牌（Nameplate）</p></section>
+<section class="pair"><p class="en">a Dial, a Hall Pass, and a quiet Desk that decide what it may do and what you hear</p><p class="zh">一个刻度盘、一张通行证（Hall Pass），以及一张安静的桌子，用来决定它可以做什么、以及你会听到什么</p></section>
+<section class="pair"><p class="en">a 30 minute Round with a silence rule, and a Night Sweep that turns the day&#x27;s log into current state</p><p class="zh">一轮带沉默规则的 30 分钟检查（Round），以及一次把当天日志收成当前状态的夜间整理（Night Sweep）</p></section>
+<section class="pair"><p class="en">The assistant is not &quot;always on&quot; as a process. Anthropic says that phrase is just the user experience. The agent spends most of its time asleep. A run starts when an event is ready, the agent does the work, it saves what happened, and it goes back to sleep. The cycle repeats.</p><p class="zh">助手并不是作为一个进程「始终在线」。Anthropic 说，那个说法只是用户体验。智能体大部分时间在睡觉。当一个事件就绪时，一轮才开始，智能体把工作做完，把发生的事存下来，然后回去睡觉。这个周期重复进行。</p></section>
+<section class="pair"><p class="en">If you want to understand what you are installing and why each piece exists, keep reading.</p><p class="zh">如果你想理解自己在安装什么、以及每一块为什么存在，请继续读。</p></section>
+<section class="pair"><h2 class="en">The shape of the full stack</h2><h2 class="zh">完整技术栈的形状</h2></section>
+<section class="pair"><p class="en">Here is the whole thing first, because the shape matters more than any one file.</p><p class="zh">先把整件事摊开，因为形状比任何一个文件都更重要。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280624995172353.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">There are two layers. Serein is the Mac app. The add-on folder sits next to it (or next to Claude Code or Codex) and holds the portable files.</p><p class="zh">有两层。Serein 是那个 Mac 应用。附加文件夹就放在它旁边（或放在 Claude Code 或 Codex 旁边），里面是可带走的文件。</p></section>
+<section class="pair"><p class="en">What already ships in Serein-Bot (from the public repo and its docs, not from a wish list):</p><p class="zh">Serein-Bot 里已经自带的东西（来自公开仓库和它的文档，不是愿望清单）：</p></section>
+<section class="pair"><p class="en">A Mac app that talks to the AI apps you already have, each with its own account.</p><p class="zh">一个 Mac 应用，能和你已经在用的 AI 应用对话，每个都用各自的账号。</p></section>
+<section class="pair"><p class="en">The in-app ask shortcut ⌘E, and a global summon that defaults to ⌥Space.</p><p class="zh">应用内提问快捷键 ⌘E，以及默认是 ⌥Space 的全局召唤。</p></section>
+<section class="pair"><p class="en">Up to three tasks at once, each in its own process with its own permissions.</p><p class="zh">最多同时三个任务，每个在自己的进程里，有自己的权限。</p></section>
+<section class="pair"><p class="en">Approval levels: Every step, Only risky steps (the default on a new install), and Allow all. Paying always stays with you.</p><p class="zh">批准级别：每一步都问（Every step）、只问有风险的步骤（Only risky steps，新安装的默认值），以及全部允许（Allow all）。付费始终留在你手里。</p></section>
+<section class="pair"><p class="en">Undo for project turns, stored as private Git trees under refs/serein/turns/. Serein never commits or pushes those refs.</p><p class="zh">项目回合的撤销，作为私有 Git 树存在 refs/serein/turns/ 下。Serein 从不提交或推送这些引用。</p></section>
+<section class="pair"><p class="en">History, projects, and conversations in ~/Library/Application Support/Serein/Library.</p><p class="zh">历史、项目和对话在 ~/Library/Application Support/Serein/Library。</p></section>
+<section class="pair"><p class="en">Plugins: a SKILL.md, or a sandboxed MCP server. See docs/PLUGINS-GUIDE.md.</p><p class="zh">插件：一份 SKILL.md，或一个沙箱化的 MCP 服务器。见 docs/PLUGINS-GUIDE.md。</p></section>
+<section class="pair"><p class="en">Relay: check-ins, a daily brief, schedules, goals, watches, loopback webhooks, quiet hours, and unattended marks (NOTHING, NOTHING NEW, NEEDS INPUT:).</p><p class="zh">Relay：报到、每日简报、日程、目标、监视、回环 webhook、安静时段，以及无人值守标记（NOTHING、NOTHING NEW、NEEDS INPUT:）。</p></section>
+<section class="pair"><p class="en">Memory in SQLite, with remember, recall, forget, and share tools.</p><p class="zh">记忆在 SQLite 里，带有记住、回忆、忘记和分享工具。</p></section>
+<section class="pair"><p class="en">A persona you edit in Settings (name, a line about you, house rules).</p><p class="zh">一份你在设置里编辑的人设（名字、一句关于你的话、家规）。</p></section>
+<section class="pair"><p class="en">Secrets in the Mac Keychain (SecretVault).</p><p class="zh">密钥在 Mac 钥匙串里（SecretVault）。</p></section>
+<section class="pair"><p class="en">Optional computers: Docker on this Mac, Serein&#x27;s built-in computer, a virtual Mac, E2B, Daytona, or your own machine over SSH. Hosted and own computers are opt-in.</p><p class="zh">可选的电脑：这台 Mac 上的 Docker、Serein 内置电脑、一台虚拟 Mac、E2B、Daytona，或通过 SSH 使用你自己的机器。托管电脑和自有电脑都是可选开启的。</p></section>
+<section class="pair"><p class="en">What you add in pa-guide-build (this is the builder kit, tested on the box):</p><p class="zh">你在 pa-guide-build 里添加的东西（这是搭建套件，在这台机器上测试过）：</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280624852480001.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">The same point from the agent stack guide, pointed at a personal assistant:</p><p class="zh">把智能体技术栈指南里的同一观点，对准一个私人助手：</p></section>
+<section class="pair"><p class="en">The app and the model are rent. The files are the asset.</p><p class="zh">应用和模型是租金。文件是资产。</p></section>
+<section class="pair"><p class="en">You can swap Claude Code for Codex tomorrow and keep SOUL.md, the Notebook, the Handoff Note, and the Hall Pass rules. Serein can stay the Mac front door. The companion folder can travel with any harness that reads Markdown.</p><p class="zh">你明天可以把 Claude Code 换成 Codex，仍保留 SOUL.md、笔记本、交接便条和 Hall Pass 规则。Serein 可以继续当 Mac 上门。这份配套文件夹可以跟着任何能读 Markdown 的 harness 走。</p></section>
+<section class="pair"><h2 class="en">The idea in one page</h2><h2 class="zh">一页纸说清这个想法</h2></section>
+<section class="pair"><p class="en">You are not building a bigger prompt.</p><p class="zh">你不是在做一个更大的提示词。</p></section>
+<section class="pair"><p class="en">You are building a thin loop with five surrounding parts, then teaching that loop when to speak.</p><p class="zh">你是在做一个带五个外围部分的薄循环，然后教这个循环什么时候该开口。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280625884299264.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">The Tray. The durable list where every wake-up lands: a message from you, a webhook, a due Alarm, a check-in.</p><p class="zh">托盘。那份持久的清单，每一次醒来都落在这里：你的一条消息、一个 webhook、一个到期的闹钟、一次报到。</p></section>
+<section class="pair"><p class="en">Anthropic calls this the event inbox. Do not let each source call the agent directly.</p><p class="zh">Anthropic 称之为事件收件箱。不要让每个来源直接呼叫智能体。</p></section>
+<section class="pair"><p class="en">Two events at once start competing runs. A crash can lose an event.</p><p class="zh">两个事件同时到来，会启动互相竞争的运行。一次崩溃可能会丢掉一个事件。</p></section>
+<section class="pair"><p class="en">The Tray is the source of truth. One worker at a time. Batch pending events when you can.</p><p class="zh">托盘是真相来源。一次一个工人。能把待处理事件打成批就打成批。</p></section>
+<section class="pair"><p class="en">Alarms. Follow-ups and repeating schedules. A due Alarm writes the Tray.</p><p class="zh">闹钟。后续跟进和重复日程。到期的闹钟写入托盘。</p></section>
+<section class="pair"><p class="en">Anthropic calls these timers. This is how the assistant becomes proactive.</p><p class="zh">Anthropic 称之为定时器。助手就是这样变得主动的。</p></section>
+<section class="pair"><p class="en">A follow-up is a deadline the agent sets for itself. A schedule is a recurring task.</p><p class="zh">一次跟进是智能体给自己设的截止日期。一份日程是一项重复任务。</p></section>
+<section class="pair"><p class="en">An Alarm does not start a run on its own. A scheduler fires what is due, writes an event to the Tray, and wakes the worker.</p><p class="zh">闹钟不会自己启动一轮。调度器触发到期的事项，往托盘写一个事件，并叫醒工人。</p></section>
+<section class="pair"><p class="en">The Notebook. The files that survive a compact, a handoff, and a night of sleep.</p><p class="zh">笔记本。那些能熬过压缩、交接和一夜睡眠的文件。</p></section>
+<section class="pair"><p class="en">Anthropic&#x27;s memory rule of thumb: store only what the agent cannot look up again. If it already lives in a calendar or an issue tracker, save a pointer.</p><p class="zh">Anthropic 的记忆经验法则：只存智能体无法再查到的东西。如果它已经住在日历或问题追踪器里，就存一个指针。</p></section>
+<section class="pair"><p class="en">Load a small set of files at the start of every run: your instructions, your notes, recent messages, and task progress.</p><p class="zh">在每一轮开始时加载一小套文件：你的指令、你的笔记、最近的消息，以及任务进展。</p></section>
+<section class="pair"><p class="en">When a session gets too long, compact it or start a new one, but write a Handoff Note first. Both options lose detail.</p><p class="zh">当一个会话太长时，压缩它或新开一个，但要先写一份交接便条。两种做法都会丢掉细节。</p></section>
+<section class="pair"><p class="en">The Dial. The rule for when the assistant acts, asks, or stops. This is the risk.</p><p class="zh">刻度盘。关于助手何时行动、何时询问、何时停止的规则。这就是风险所在。</p></section>
+<section class="pair"><p class="en">A background run holds your access and works unattended.</p><p class="zh">一轮后台运行握着你的访问权限，并在无人值守的情况下工作。</p></section>
+<section class="pair"><p class="en">For each tool call, the agent should proceed, block, or wait for approval.</p><p class="zh">对每一次工具调用，智能体应当继续、拦住，或等待批准。</p></section>
+<section class="pair"><p class="en">Secrets sit in a vault, and move only with a Hall Pass: a scoped, expiring handle. The real secret stays in the vault.</p><p class="zh">密钥放在保险库里，只随一张通行证移动：一个有范围、会过期的句柄。真正的密钥留在保险库里。</p></section>
+<section class="pair"><p class="en">Anthropic describes a credential proxy outside the agent&#x27;s environment.</p><p class="zh">Anthropic 描述的是一个在智能体环境之外的凭证代理。</p></section>
+<section class="pair"><p class="en">The wait is a deferred tool call: the run ends, the session is saved mid-call, your answer comes back as a Tray event, and the worker can do other work in the meantime.</p><p class="zh">等待是一次延迟的工具调用：这一轮结束，会话在调用中途被保存，你的答复作为托盘事件回来，工人在此期间可以做别的工作。</p></section>
+<section class="pair"><p class="en">The Desk. Where a finished run leaves a short notice, or stays silent.</p><p class="zh">桌子。一轮结束后留下一条短通知的地方，或者保持沉默的地方。</p></section>
+<section class="pair"><p class="en">Anthropic calls this the outbox. Background work should not stream a step-by-step trace at you.</p><p class="zh">Anthropic 称之为发件箱。后台工作不应当把一步一步的轨迹流式推给你。</p></section>
+<section class="pair"><p class="en">A run ends in one of three ways: a message on the Desk, a decision that nothing needs to be sent, or a request for approval.</p><p class="zh">一轮以三种方式之一结束：桌子上的一条消息、一个「没有什么需要发出去」的决定，或一个请求批准。</p></section>
+<section class="pair"><p class="en">Start quiet. Earn attention over time.</p><p class="zh">从安静开始。用时间去赚取注意力。</p></section>
+<section class="pair"><p class="en">The five parts sit on a few more files and jobs you will build.</p><p class="zh">这五个部分坐落在你还要建造的另外几份文件和几项工作上。</p></section>
+<section class="pair"><p class="en">The Nameplate. Who the assistant is and who you are, loaded at the start of every run.</p><p class="zh">名牌。助手是谁、你是谁，在每一轮开始时加载。</p></section>
+<section class="pair"><p class="en">The Handoff Note. Written before a compact or a handoff, with open loops and exact IDs.</p><p class="zh">交接便条。在压缩或交接之前写下，带上未完成的循环和确切的 ID。</p></section>
+<section class="pair"><p class="en">The Round. The 30-minute check that fires due Alarms into the Tray and applies the silence rule: NOTHING if nothing needs you, UPDATE for a short outcome, NEEDS INPUT: if you must answer.</p><p class="zh">一轮检查（Round）。那场 30 分钟的检查，把到期的闹钟打进托盘，并套用沉默规则：不需要你时就 NOTHING，有短结果就 UPDATE，必须你回答就写 NEEDS INPUT: 并停下。</p></section>
+<section class="pair"><p class="en">Night Sweep. The nightly job that turns the day&#x27;s log into current state.</p><p class="zh">夜间整理（Night Sweep）。把当天日志收成当前状态的夜间工作。</p></section>
+<section class="pair"><p class="en">Serein already implements a lot of this on the Mac: Relay check-ins, schedules, goals, watches, webhooks, approval cards, a Keychain vault, and SQLite memory.</p><p class="zh">Serein 已经在 Mac 上实现了其中很多：Relay 报到、日程、目标、监视、webhook、批准卡片、钥匙串保险库，以及 SQLite 记忆。</p></section>
+<section class="pair"><p class="en">The add-on folder is for the pieces you still have to file yourself, and for any CLI agent not running inside Serein.</p><p class="zh">附加文件夹是为那些你仍须自己归档的部分，以及任何不在 Serein 内部运行的命令行智能体准备的。</p></section>
+<section class="pair"><h2 class="en">The files nobody shows you (and the prompts to generate them)</h2><h2 class="zh">没有人拿给你看的那些文件（以及用来生成它们的提示词）</h2></section>
+<section class="pair"><p class="en">Every guide shows you a folder tree. Here is what actually goes in the files that make or break the stack.</p><p class="zh">每篇指南都会给你看一棵文件夹树。下面才是那些会让这套技术栈成立或失败的文件里，真正该放什么。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280627222335488.jpg" alt="配图"></figure>
+<section class="pair"><h3 class="en">AGENTS.md</h3><h3 class="zh">AGENTS.md</h3></section>
+<section class="pair"><p class="en">This is the first file a CLI agent should read. It is a map, not an encyclopedia. The copy in the companion folder tells the agent to load identity, current state, and the recap, and to reply NOTHING when a background run has nothing to say.</p><p class="zh">这是命令行智能体应当读的第一份文件。它是一张地图，不是一部百科。配套文件夹里的文本告诉智能体去加载身份、当前状态和复盘，并在一轮后台运行无话可说时回复 NOTHING。</p></section>
+<pre class="pair"><div class="en">Prompt to generate yours:</div><div class="zh">用来生成你自己那份的提示词：</div></pre>
+<section class="pair"><h3 class="en">SOUL.md and USER.md</h3><h3 class="zh">SOUL.md 和 USER.md</h3></section>
+<section class="pair"><p class="en">This is the Nameplate. Every harness in the chain loads these files at the start of every run. They map to Anthropic&#x27;s &quot;user instructions&quot; and &quot;user notes.&quot; The user will not always be around to steer, so the instructions have to carry over.</p><p class="zh">这就是名牌。链条里的每一个 harness 都在每一轮开始时加载这些文件。它们对应 Anthropic 的「用户指令」和「用户笔记」。用户不会总在旁边掌舵，所以这些指令必须能被带走。</p></section>
+<section class="pair"><p class="en">Keep secrets out of both files. If a fact already lives in another system, store a pointer.</p><p class="zh">两份文件里都不要放密钥。如果一个事实已经住在另一个系统里，就存一个指针。</p></section>
+<pre class="pair"><div class="en">Prompt to generate yours:</div><div class="zh">用来生成你自己那份的提示词：</div></pre>
+<section class="pair"><h3 class="en">AUTONOMY.md</h3><h3 class="zh">AUTONOMY.md</h3></section>
+<section class="pair"><p class="en">This file says when to act, when to ask, and when to stop. In this guide it is tied to the three levels in Serein-Bot&#x27;s docs/permissions-and-safety.md.</p><p class="zh">这份文件说明何时行动、何时询问、何时停止。在本指南里，它与 Serein-Bot 的 docs/permissions-and-safety.md 中的三个级别绑定。</p></section>
+<section class="pair"><p class="en">Paying always stays with you, at every level. Clicking and typing on sites, and acting in Mac apps, stay off until you turn them on.</p><p class="zh">付费在每一个级别都始终留在你手里。在网站上点击和打字，以及在 Mac 应用里操作，默认关闭，直到你打开它们。</p></section>
+<section class="pair"><p class="en">The full file lives at pa-guide-build/identity/AUTONOMY.md. The short version:</p><p class="zh">完整文件在 pa-guide-build/identity/AUTONOMY.md。简短版本是：</p></section>
+<section class="pair"><p class="en">Every step: ask before each action on the Mac and before a task starts.</p><p class="zh">每一步都问：在 Mac 上的每个动作之前，以及一个任务开始之前，都要问。</p></section>
+<section class="pair"><p class="en">Only risky steps: Serein&#x27;s default on a new install. Routine work goes ahead. Ask before you send, post, buy, delete, sign out, or use Terminal or System Settings.</p><p class="zh">只问有风险的步骤：Serein 在新安装上的默认值。常规工作继续进行。在发送、发帖、购买、删除、退出登录，或使用终端或系统设置之前要问。</p></section>
+<section class="pair"><p class="en">Allow all: go ahead, still inside the task&#x27;s grants. Pay and passwords still go to a secure card.</p><p class="zh">全部允许：继续做，但仍在该任务的授权范围内。付费和密码仍然走安全卡片。</p></section>
+<section class="pair"><p class="en">If you are not inside Serein, treat Only risky steps as the default.</p><p class="zh">如果你不在 Serein 内部，把「只问有风险的步骤」当作默认。</p></section>
+<pre class="pair"><div class="en">Prompt to generate yours:</div><div class="zh">用来生成你自己那份的提示词：</div></pre>
+<section class="pair"><h3 class="en">The Handoff Note template</h3><h3 class="zh">交接便条模板</h3></section>
+<section class="pair"><p class="en">Anthropic is direct about this: if a session becomes too long, you can compact older messages or start a new session. Both lose detail, so anything that needs to persist should be saved to the Notebook along the way. The Handoff Note is that save.</p><p class="zh">Anthropic 说得很直接：如果一个会话变得太长，你可以压缩较旧的消息，或新开一个会话。两种做法都会丢掉细节，所以任何需要留下来的东西，都应当沿途存进笔记本。交接便条就是那一次保存。</p></section>
+<section class="pair"><p class="en">Fill every section. Use exact IDs, not &quot;the email&quot; or &quot;that task.&quot;</p><p class="zh">填完每一个部分。使用确切的 ID，不要写「那封邮件」或「那个任务」。</p></section>
+<pre class="pair"><div class="en">Prompt to write one from a live run:</div><div class="zh">用来从一次正在进行的运行中写下一份的提示词：</div></pre>
+<section class="pair"><p class="en">Or run the script:</p><p class="zh">或者运行这个脚本：</p></section>
+<section class="pair"><h2 class="en">1) Install Serein, then add the file stack</h2><h2 class="zh">1) 安装 Serein，然后加上文件栈</h2></section>
+<section class="pair"><p class="en">Do not clone codejunkie99/SereinBot. That URL 404s. The real repo is codejunkie99/Serein-Bot.</p><p class="zh">不要去克隆 codejunkie99/SereinBot。那个地址会 404。真正的仓库是 codejunkie99/Serein-Bot。</p></section>
+<section class="pair"><p class="en">Download the signed, notarized build from serein.pro/#download. Expected: Serein installs on macOS 14 or later (Apple Silicon or Intel). A release build updates itself from GitHub Releases.</p><p class="zh">从 serein.pro/#download 下载已签名、已公证的构建。预期：Serein 可安装在 macOS 14 或更新版本上（Apple Silicon 或 Intel）。发行版构建会从 GitHub Releases 自行更新。</p></section>
+<section class="pair"><p class="en">If you would rather build from source, install the Xcode command-line tools, Swift, and Python 3, then run:</p><p class="zh">如果你更想从源码构建，先安装 Xcode 命令行工具、Swift 和 Python 3，然后运行：</p></section>
+<section class="pair"><p class="en">The first build downloads Sparkle 2.10.0 and the transcribe.cpp 0.4.2 framework that runs dictation. A build from source does not auto-update. Expected: dist/Serein.app opens, and python3 scripts/verify_package.py exits 0.</p><p class="zh">第一次构建会下载 Sparkle 2.10.0，以及负责听写的 transcribe.cpp 0.4.2 框架。从源码构建的版本不会自动更新。预期：dist/Serein.app 能打开，且 python3 scripts/verify_package.py 退出码为 0。</p></section>
+<section class="pair"><p class="en">Open Serein. On Connect an AI app, pick an app and complete its sign-in, or choose Set up later.</p><p class="zh">打开 Serein。在「连接一个 AI 应用」上，选一个应用并完成登录，或选择稍后再设置。</p></section>
+<section class="pair"><p class="en">On Let Serein work in your apps, grant Accessibility and Screen Recording only if you want Serein to click, type, and read a named app&#x27;s window. Otherwise skip this step.</p><p class="zh">在「让 Serein 在你的应用里工作」上，只有当你希望 Serein 点击、打字并读取某个指定应用的窗口时，才授予辅助功能和屏幕录制。否则跳过这一步。</p></section>
+<section class="pair"><p class="en">Press ⌘E. Type Remind me at 5 pm to stretch. and send it. Expected: the reminder appears in chat.</p><p class="zh">按 ⌘E。输入 Remind me at 5 pm to stretch. 并发送。预期：提醒出现在聊天里。</p></section>
+<section class="pair"><p class="en">Copy the pa-guide-build folder next to the app, or give the prompt at the end of this article to your agent and have it recreate the folder.</p><p class="zh">把 pa-guide-build 文件夹复制到应用旁边，或把本文末尾的提示词交给你的智能体，让它重建这个文件夹。</p></section>
+<section class="pair"><p class="en">In a terminal, initialize the memory repo:</p><p class="zh">在终端里，初始化记忆仓库：</p></section>
+<pre class="pair"><div class="en">Expected: git -C memory log -1 --oneline shows the seed commit.</div><div class="zh">预期：git -C memory log -1 --oneline 显示出那次种子提交。</div></pre>
+<section class="pair"><p class="en">The next sections explain why each remaining piece exists, then give the command that runs it.</p><p class="zh">接下来的几节会说明剩下每一块为什么存在，然后给出运行它的命令。</p></section>
+<section class="pair"><h2 class="en">2) The Round: a 30 minute check-in that knows how to stay quiet</h2><h2 class="zh">2) 一轮检查：一场知道如何保持安静的 30 分钟报到</h2></section>
+<section class="pair"><p class="en">This is the piece most chatbots never build.</p><p class="zh">这是大多数聊天机器人从未建造的那一块。</p></section>
+<section class="pair"><p class="en">The Round script (scripts/heartbeat.py) is that 30-minute check. A scheduler wakes, looks at Alarms, and writes due work into the Tray. One worker reads the Tray, with a lock, so two runs cannot overwrite each other. If the worker dies mid-run, the events stay pending and the next worker retries. That is Anthropic&#x27;s event-inbox advice, shrunk to a script.</p><p class="zh">一轮检查的脚本（scripts/heartbeat.py）就是那场 30 分钟的检查。调度器醒来，查看闹钟，并把到期的工作写入托盘。一个工人在有锁的情况下读取托盘，这样两轮就不能互相覆盖。如果工人在中途死掉，事件仍保持待处理，下一个工人会重试。那就是 Anthropic 的事件收件箱建议，被收成了一个脚本。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280625888575488.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">Then the silence rule:</p><p class="zh">然后是沉默规则：</p></section>
+<section class="pair"><p class="en">If nothing needs you, the reply is exactly NOTHING.</p><p class="zh">如果没有什么需要你，回复恰好是 NOTHING。</p></section>
+<section class="pair"><p class="en">If there is a short outcome, it writes an UPDATE.</p><p class="zh">如果有一个短结果，它写下一行 UPDATE。</p></section>
+<section class="pair"><p class="en">If you must answer, it writes NEEDS INPUT: and stops.</p><p class="zh">如果你必须回答，它写下 NEEDS INPUT: 并停下。</p></section>
+<section class="pair"><p class="en">Those marks match Serein&#x27;s own unattended wording (NOTHING, NOTHING NEW, NEEDS INPUT:). Older OpenClaw talk tracks used NO_REPLY. Use one mark and stick to it.</p><p class="zh">这些标记与 Serein 自己的无人值守措辞一致（NOTHING、NOTHING NEW、NEEDS INPUT:）。更早的 OpenClaw 讨论区用过 NO_REPLY。选定一种标记并坚持用它。</p></section>
+<section class="pair"><p class="en">Serein already has Relay check-ins. In the Serein-Bot source, RelayProactive.Level maps like this:</p><p class="zh">Serein 已经有 Relay 报到。在 Serein-Bot 源码里，RelayProactive.Level 的对应关系是这样的：</p></section>
+<section class="pair"><p class="en">The 30 minute cadence in this guide is a tighter builder default, the interval OpenClaw talks often use. It is not the interval Serein Free ships for always (1 hour). Pass --minutes or set HEARTBEAT_MINUTES if you want them to match.</p><p class="zh">本指南里的 30 分钟节奏是一个更紧的搭建默认值，也是 OpenClaw 讨论里常用的间隔。它不是 Serein Free 为 always 提供的间隔（1 小时）。如果你希望它们一致，传入 --minutes 或设置 HEARTBEAT_MINUTES。</p></section>
+<section class="pair"><p class="en">From pa-guide-build, run:</p><p class="zh">在 pa-guide-build 里运行：</p></section>
+<pre class="pair"><div class="en">Expected: if an Alarm is already due, the script writes a Tray event and prints an UPDATE line that names the event id. If the Tray is clear and nothing is due, it prints exactly:</div><div class="zh">预期：如果已有闹钟到期，脚本会写一个托盘事件，并打印一行点出该事件 id 的 UPDATE。如果托盘是空的、也没有到期事项，它会恰好打印：</div></pre>
+<section class="pair"><p class="en">Run the same command again.</p><p class="zh">再运行一次同样的命令。</p></section>
+<pre class="pair"><div class="en">Expected: NOTHING, if nothing new is due.</div><div class="zh">预期：NOTHING，如果没有新的到期事项。</div></pre>
+<section class="pair"><p class="en">To confirm the off switch, run python3 scripts/heartbeat.py --mode off.</p><p class="zh">要确认关闭开关，运行 python3 scripts/heartbeat.py --mode off。</p></section>
+<pre class="pair"><div class="en">Expected: NOTHING, and no Tray work.</div><div class="zh">预期：NOTHING，并且没有托盘工作。</div></pre>
+<section class="pair"><p class="en">When I ran this on the box at 5:49 PM IST (Asia/Calcutta) on 24 Nov 2026, a seeded follow-up that was already due became evt_0001 and the first run printed an UPDATE. The second run printed NOTHING. Mode off printed NOTHING and did no work. A later pending ask printed NEEDS INPUT: and named evt_ask_0001.</p><p class="zh">当我在 2026 年 11 月 24 日下午 5:49 IST（Asia/Calcutta）在这台机器上运行时，一条已经到期的预置跟进变成了 evt_0001，第一轮打印了 UPDATE。第二轮打印了 NOTHING。关闭模式打印了 NOTHING 并且没有做事。后来一条待处理的询问打印了 NEEDS INPUT:，并点出了 evt_ask_0001。</p></section>
+<section class="pair"><p class="en">If you install the cron, edit the path first. The example is in cron/heartbeat.cron:</p><p class="zh">如果你要安装 cron，先改路径。例子在 cron/heartbeat.cron：</p></section>
+<section class="pair"><p class="en">A launchd example for a Mac is in cron/heartbeat.plist.example. Serein already has its own Relay. Do not run both at the same cadence unless you have a reason.</p><p class="zh">给 Mac 用的 launchd 例子在 cron/heartbeat.plist.example。Serein 已经有自己的 Relay。除非你有理由，不要按同一节奏同时跑两者。</p></section>
+<section class="pair"><h2 class="en">3) The Notebook: a git repo of Markdown, plus what Serein already stores</h2><h2 class="zh">3) 笔记本：一个 Markdown 的 git 仓库，加上 Serein 已经存储的东西</h2></section>
+<section class="pair"><p class="en">Serein already keeps notes in SQLite, with provenance, recall, a journal, and a tidy pass. Leave that in place.</p><p class="zh">Serein 已经把笔记放在 SQLite 里，带有来源、回忆、一份日志，以及一次整理。把那些留在原地。</p></section>
+<section class="pair"><p class="en">What Serein does not ship is the Notebook as a git repo of Markdown, with a timeline that coarsens from hourly to daily to weekly. That is the add-on.</p><p class="zh">Serein 没有附带的，是作为 Markdown git 仓库的笔记本，其时间线会从每小时收成每天、再收到每周。那就是附加部分。</p></section>
+<section class="pair"><p class="en">The companion scripts store memory as Markdown the agent can commit, roll the timeline up, and write a recap before context is compacted.</p><p class="zh">配套脚本把记忆存成智能体可以提交的 Markdown，把时间线向上汇总，并在上下文被压缩之前写一份复盘。</p></section>
+<section class="pair"><p class="en">Hourly notes live in memory/hourly/YYYY-MM-DDTHH.md.</p><p class="zh">每小时笔记放在 memory/hourly/YYYY-MM-DDTHH.md。</p></section>
+<section class="pair"><p class="en">From pa-guide-build, run:</p><p class="zh">在 pa-guide-build 里运行：</p></section>
+<pre class="pair"><div class="en">Expected: memory/daily/YYYY-MM-DD.md and memory/weekly/YYYY-Www.md exist, and git -C memory log -1 --oneline shows a rollup commit.</div><div class="zh">预期：memory/daily/YYYY-MM-DD.md 和 memory/weekly/YYYY-Www.md 存在，且 git -C memory log -1 --oneline 显示出一次汇总提交。</div></pre>
+<section class="pair"><p class="en">When I ran it on the box, this produced memory/daily/2026-11-23.md (2 hourly notes), memory/daily/2026-11-24.md (3 hourly notes), and memory/weekly/2026-W48.md, then committed:</p><p class="zh">我在这台机器上运行时，它生成了 memory/daily/2026-11-23.md（2 条每小时笔记）、memory/daily/2026-11-24.md（3 条每小时笔记）和 memory/weekly/2026-W48.md，然后提交了：</p></section>
+<section class="pair"><p class="en">Anthropic&#x27;s other memory rule still applies. Load a small set at the start of every run, and use prompt caching if your agent supports it. The load order in AGENTS.md is that set.</p><p class="zh">Anthropic 的另一条记忆规则仍然适用。在每一轮开始时只加载一小套，如果你的智能体支持提示词缓存，就使用它。AGENTS.md 里的加载顺序就是那一套。</p></section>
+<section class="pair"><p class="en">If you keep day-to-day notes in Serein&#x27;s SQLite, still write the open loops and the IDs down before context is cut. That is the next section, not an afterthought.</p><p class="zh">即使你把日常笔记放在 Serein 的 SQLite 里，仍然要在上下文被切断之前，把未完成的循环和那些 ID 写下来。那是下一节，不是事后补充。</p></section>
+<section class="pair"><h2 class="en">4) The Handoff Note, so the next harness can pick up</h2><h2 class="zh">4) 交接便条，好让下一个 harness 能接上</h2></section>
+<section class="pair"><p class="en">The Handoff Note is the file written before a compact or a handoff, with open loops and exact IDs.</p><p class="zh">交接便条是在压缩或交接之前写下的那份文件，带有未完成的循环和确切的 ID。</p></section>
+<section class="pair"><p class="en">If you compact without it, the next run, or a different agent, gets a summary with the IDs missing. If you start a new session without it, you lose the open loops. Anthropic says both options lose detail. The Handoff Note is how you stop that.</p><p class="zh">如果你不写它就压缩，下一轮或另一个智能体得到的就是一份缺了 ID 的摘要。如果你不写它就新开会话，你会丢掉那些未完成的循环。Anthropic 说两种做法都会丢掉细节。交接便条就是你阻止这件事的方式。</p></section>
+<section class="pair"><p class="en">scripts/recap.py reads the Tray, the Alarms, the Hall Pass files, and memory/progress/. It skips README.md. It writes memory/working/RECAP.md.</p><p class="zh">scripts/recap.py 读取托盘、闹钟、Hall Pass 文件，以及 memory/progress/。它会跳过 README.md。它写入 memory/working/RECAP.md。</p></section>
+<section class="pair"><p class="en">From pa-guide-build, run python3 scripts/recap.py.</p><p class="zh">在 pa-guide-build 里运行 python3 scripts/recap.py。</p></section>
+<pre class="pair"><div class="en">Expected: memory/working/RECAP.md lists open loops, exact IDs, finished work, and next actions.</div><div class="zh">预期：memory/working/RECAP.md 列出未完成的循环、确切 ID、已完成的工作，以及下一步行动。</div></pre>
+<section class="pair"><p class="en">When I ran it after the Round tests, it listed the still-scheduled timer tim_sched_0001, the open loop on task_weekly_report, the finished collection work, and the next action: wait for the user&#x27;s edits, then store the final copy.</p><p class="zh">我在一轮检查的测试之后运行它时，它列出了仍在调度中的定时器 tim_sched_0001、task_weekly_report 上未完成的循环、已完成的收集工作，以及下一步：等待用户的修改，然后存下最终稿。</p></section>
+<section class="pair"><p class="en">Give the next harness that file, plus the Nameplate files, plus memory/current/STATE.md if a Night Sweep has already run.</p><p class="zh">把那份文件交给下一个 harness，外加名牌文件，如果夜间整理已经跑过，再加上 memory/current/STATE.md。</p></section>
+<section class="pair"><p class="en">If you are chaining Claude Code and Codex on purpose, this is the packet that crosses the boundary. OpenClaw can already route a turn to Codex or Claude by model. That is not the same as a stage contract. The Handoff Note is the stage contract you can actually write today.</p><p class="zh">如果你是有意把 Claude Code 和 Codex 串起来，这就是跨过边界的那一包。OpenClaw 已经能按模型把一轮路由到 Codex 或 Claude。那和一份阶段合同不是一回事。交接便条才是你今天真正能写下的阶段合同。</p></section>
+<section class="pair"><h2 class="en">5) The Nameplate, loaded by every harness in the chain</h2><h2 class="zh">5) 名牌，由链条里的每一个 harness 加载</h2></section>
+<section class="pair"><p class="en">SOUL.md, USER.md, and AUTONOMY.md should be compaction-immune. They are small, they load first, and they are not the same thing as the recap.</p><p class="zh">SOUL.md、USER.md 和 AUTONOMY.md 应当对压缩免疫。它们很小，最先加载，并且和复盘不是同一件事。</p></section>
+<section class="pair"><p class="en">The Handoff Note is about the current work. The Nameplate is about who the assistant is, who you are, and when it is allowed to act. If you mix them, a long task will overwrite your house rules, or a Night Sweep will treat a standing instruction as a leftover to-do.</p><p class="zh">交接便条关于当前的工作。名牌关于助手是谁、你是谁，以及它被允许何时行动。如果你把它们混在一起，一个长任务会覆盖你的家规，或者一次夜间整理会把一条常设指令当成剩余待办。</p></section>
+<section class="pair"><p class="en">Serein already has a persona in Settings (RelayPersona: a name, a line about you, standing house rules). Use that inside Serein. Use the Markdown files for every other harness in the chain, and keep the wording in sync.</p><p class="zh">Serein 已经在设置里有一个人设（RelayPersona：一个名字、一句关于你的话、常设家规）。在 Serein 内部用那个。对链条里的其他每一个 harness 使用这些 Markdown 文件，并保持措辞同步。</p></section>
+<section class="pair"><h2 class="en">6) The Dial, tied to Serein&#x27;s approval levels</h2><h2 class="zh">6) 刻度盘，与 Serein 的批准级别绑定</h2></section>
+<section class="pair"><p class="en">Background agents fail in a predictable way: they either ask about everything, or they send, delete, or pay when they should have stopped.</p><p class="zh">后台智能体的失败方式是可预期的：它们要么对一切都要问，要么在本该停下的时候发送、删除或付款。</p></section>
+<section class="pair"><p class="en">Serein already has the product version of this, as approval cards and the three levels above. The add-on is the file a CLI agent can read when it is not inside Serein, plus the deferred-call habit from Anthropic: if you must ask, end the run, write the recap, and wait. Do not sit in a loop holding a lock.</p><p class="zh">Serein 已经有了这件事的产品版本，也就是批准卡片和上面的三个级别。附加部分是一份命令行智能体在不在 Serein 内部时可以阅读的文件，外加 Anthropic 的延迟调用习惯：如果你必须询问，就结束这一轮，写好复盘，然后等待。不要占着锁坐在循环里。</p></section>
+<section class="pair"><p class="en">The orange cards in that board are the human gate. Paying and passwords never go around it.</p><p class="zh">那块看板上的橙色卡片就是人工门。付费和密码永远不能绕过它。</p></section>
+<figure class="fig"><video controls playsinline preload="metadata" poster="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280625871728640.jpg" src="https://blog.vanemu.com/x-readable/media/2125281837673226340/2125280625871728640.mp4"></video><p class="caption">配图（视频）</p></figure>
+<section class="pair"><h2 class="en">7) The Hall Pass</h2><h2 class="zh">7) 通行证（Hall Pass）</h2></section>
+<section class="pair"><p class="en">A Hall Pass is a scoped, expiring handle. The real secret stays in the vault. Do not pass real logins from one agent to the next. Anthropic describes a credential proxy outside the agent&#x27;s environment. The agent sends a request without credentials. The proxy injects the real ones before forwarding.</p><p class="zh">通行证是一个有范围、会过期的句柄。真正的密钥留在保险库里。不要把真实登录凭证从一个智能体传到下一个。Anthropic 描述的是一个在智能体环境之外的凭证代理。智能体发出一份不含凭证的请求。代理在转发之前注入真正的凭证。</p></section>
+<section class="pair"><p class="en">Serein already keeps secret values in the Mac Keychain. The add-on script is a small pattern you can run and read. It is not a replacement for Serein&#x27;s SecretVault.</p><p class="zh">Serein 已经把密钥值放在 Mac 钥匙串里。附加脚本是一个你可以运行和阅读的小模式。它不是 Serein 的 SecretVault 的替代品。</p></section>
+<pre class="pair"><div class="en">Store a stand-in secret (use a fake value):</div><div class="zh">存一个替代密钥（使用一个假值）：</div></pre>
+<pre class="pair"><div class="en">Expected: the value is written under secrets/keychain/ with mode 600.</div><div class="zh">预期：该值被写在 secrets/keychain/ 下，权限为 600。</div></pre>
+<pre class="pair"><div class="en">Issue a 15 minute Hall Pass:</div><div class="zh">签发一张 15 分钟的通行证：</div></pre>
+<pre class="pair"><div class="en">Expected: leases/lease_0001.json exists and contains an id, a scope, an expiry, a handle, and the secret&#x27;s name. It does not contain the secret.</div><div class="zh">预期：leases/lease_0001.json 存在，并包含一个 id、一个范围、一个到期时间、一个句柄，以及该密钥的名字。它不包含密钥本身。</div></pre>
+<section class="pair"><p class="en">Run python3 scripts/lease.py inspect lease_0001.</p><p class="zh">运行 python3 scripts/lease.py inspect lease_0001。</p></section>
+<pre class="pair"><div class="en">Expected: status is active.</div><div class="zh">预期：状态是 active。</div></pre>
+<section class="pair"><p class="en">Run python3 scripts/lease.py redeem lease_0001 without --proxy.</p><p class="zh">在不带 --proxy 的情况下运行 python3 scripts/lease.py redeem lease_0001。</p></section>
+<pre class="pair"><div class="en">Expected: the command refuses and does not print the secret.</div><div class="zh">预期：命令拒绝执行，并且不打印密钥。</div></pre>
+<section class="pair"><p class="en">Run python3 scripts/lease.py redeem lease_0001 --proxy.</p><p class="zh">运行 python3 scripts/lease.py redeem lease_0001 --proxy。</p></section>
+<pre class="pair"><div class="en">Expected: the output says the secret was injected and reports only the secret length, not the value.</div><div class="zh">预期：输出说密钥已被注入，并且只报告密钥长度，不报告值。</div></pre>
+<section class="pair"><p class="en">On the box, a 1 second lease was refused as expired, and a revoked lease was refused as revoked. The secret string never appeared in the lease file or in the proxy output.</p><p class="zh">在这台机器上，一张 1 秒的租约因过期被拒绝，一张已撤销的租约因已撤销被拒绝。密钥字符串从未出现在租约文件或代理输出里。</p></section>
+<section class="pair"><p class="en">The orange card in that board is the key gate: injection happens only in the proxy, only while the Hall Pass is valid.</p><p class="zh">那块看板上的橙色卡片是关键的门：注入只发生在代理里，并且只在通行证仍然有效时发生。</p></section>
+<section class="pair"><h2 class="en">8) Night Sweep</h2><h2 class="zh">8) 夜间整理</h2></section>
+<section class="pair"><p class="en">Night Sweep is the nightly job that turns the day&#x27;s log into current state. Anthropic&#x27;s name for this is dreaming: an offline job that reviews past sessions, replaces outdated entries, and finds patterns that only show up across many runs. Published teardowns of always-on assistants describe a similar job: coarsen the day&#x27;s log and write a current-state file. Rohan Adwankar&#x27;s Muse teardown mentions a dreams/ folder.</p><p class="zh">夜间整理是把当天日志收成当前状态的夜间工作。Anthropic 给它的名字是做梦：一项离线工作，回顾过去的会话，替换过时的条目，并找出只有跨许多次运行才会出现的模式。已发表的常在线助手拆解也描述过类似的工作：把当天日志变粗，并写一份当前状态文件。Rohan Adwankar 的 Muse 拆解提到过一个 dreams/ 文件夹。</p></section>
+<section class="pair"><p class="en">scripts/dream.py is a small, deterministic version. It does not call a model. It reads the daily note, the recap, progress files, and today&#x27;s outbox, then writes memory/current/STATE.md. The previous state is kept as STATE.prev.md. You can later swap the assemble step for a model pass.</p><p class="zh">scripts/dream.py 是一个小型的、确定性的版本。它不调用模型。它读取每日笔记、复盘、进展文件和今天的发件箱，然后写入 memory/current/STATE.md。上一份状态被保留为 STATE.prev.md。你以后可以把组装这一步换成一次模型处理。</p></section>
+<section class="pair"><p class="en">From pa-guide-build, run:</p><p class="zh">在 pa-guide-build 里运行：</p></section>
+<pre class="pair"><div class="en">Expected: memory/current/STATE.md exists and lists open loops, finished work, and what was already told to the user.</div><div class="zh">预期：memory/current/STATE.md 存在，并列出未完成的循环、已完成的工作，以及已经告诉过用户的事。</div></pre>
+<section class="pair"><p class="en">When I ran it on the box after the Round tests, the Night Sweep state recorded three Desk rows from that day: 1 NOTHING, 1 UPDATE, 1 NEEDS INPUT. It kept the open weekly-report loop and pointed the next run at the recap and the daily note, not the raw log.</p><p class="zh">我在一轮检查的测试之后在这台机器上运行它时，夜间整理的状态记录了那天的三行桌子记录：1 条 NOTHING、1 条 UPDATE、1 条 NEEDS INPUT。它保留了未完成的 weekly-report 循环，并把下一轮指向复盘和每日笔记，而不是原始日志。</p></section>
+<section class="pair"><p class="en">If you install the nightly cron, edit the path first. The example in cron/dream.cron runs rollup, recap, and dream together at 02:15, if the machine clock is set to Asia/Calcutta:</p><p class="zh">如果你要安装夜间 cron，先改路径。cron/dream.cron 里的例子会在 02:15 一起运行 rollup、recap 和 dream，前提是机器时钟设为 Asia/Calcutta：</p></section>
+<section class="pair"><h2 class="en">Verify</h2><h2 class="zh">验证</h2></section>
+<section class="pair"><p class="en">Finish a first win in one sitting. Work from pa-guide-build for the add-on commands.</p><p class="zh">在一次坐下来的时间里完成一个首胜。附加命令从 pa-guide-build 里做。</p></section>
+<section class="pair"><h3 class="en">In Serein</h3><h3 class="zh">在 Serein 里</h3></section>
+<section class="pair"><p class="en">Open Serein. Expected: the app window appears.</p><p class="zh">打开 Serein。预期：应用窗口出现。</p></section>
+<section class="pair"><p class="en">On Connect an AI app, pick an app and complete its sign-in, or choose Set up later.</p><p class="zh">在「连接一个 AI 应用」上，选一个应用并完成登录，或选择稍后再设置。</p></section>
+<section class="pair"><p class="en">Press ⌘E. Type Remind me at 5 pm to stretch. and send it. Expected: the reminder appears in chat.</p><p class="zh">按 ⌘E。输入 Remind me at 5 pm to stretch. 并发送。预期：提醒出现在聊天里。</p></section>
+<section class="pair"><p class="en">Open Settings &gt; Assistants &gt; Asks first. Leave the level on Only risky steps. Expected: the three levels are visible, and Only risky steps is selected on a new install.</p><p class="zh">打开设置 &gt; 助手 &gt; 先询问。把级别留在「只问有风险的步骤」。预期：三个级别都可见，并且新安装上选中的是「只问有风险的步骤」。</p></section>
+<section class="pair"><p class="en">Confirm history exists at ~/Library/Application Support/Serein/Library.</p><p class="zh">确认历史存在于 ~/Library/Application Support/Serein/Library。</p></section>
+<section class="pair"><h3 class="en">In the add-on folder</h3><h3 class="zh">在附加文件夹里</h3></section>
+<section class="pair"><p class="en">Run python3 scripts/rollup.py. Expected: daily and weekly Markdown files exist under memory/, and git -C memory log -1 --oneline shows a rollup commit.</p><p class="zh">运行 python3 scripts/rollup.py。预期：memory/ 下存在每日和每周的 Markdown 文件，且 git -C memory log -1 --oneline 显示出一次汇总提交。</p></section>
+<section class="pair"><p class="en">Run python3 scripts/heartbeat.py --mode always --minutes 30. Expected: an UPDATE if an Alarm is due, or NOTHING if the Tray is clear.</p><p class="zh">运行 python3 scripts/heartbeat.py --mode always --minutes 30。预期：如果有闹钟到期就是 UPDATE，如果托盘是空的就是 NOTHING。</p></section>
+<section class="pair"><p class="en">Run python3 scripts/heartbeat.py --mode always --minutes 30 again. Expected: NOTHING, if nothing new is due.</p><p class="zh">再运行一次 python3 scripts/heartbeat.py --mode always --minutes 30。预期：NOTHING，如果没有新的到期事项。</p></section>
+<section class="pair"><p class="en">Run python3 scripts/recap.py. Expected: memory/working/RECAP.md exists and lists open loops and exact IDs.</p><p class="zh">运行 python3 scripts/recap.py。预期：memory/working/RECAP.md 存在，并列出未完成的循环和确切 ID。</p></section>
+<section class="pair"><p class="en">Run python3 scripts/lease.py put-secret mail_imap --value &#x27;example-not-real&#x27;. Expected: the file is stored under secrets/keychain/ with mode 600.</p><p class="zh">运行 python3 scripts/lease.py put-secret mail_imap --value &#x27;example-not-real&#x27;。预期：文件被存在 secrets/keychain/ 下，权限为 600。</p></section>
+<section class="pair"><p class="en">Run python3 scripts/lease.py issue mail_imap --scope &quot;imap:read:inbox&quot; --ttl 15m. Expected: leases/lease_0001.json exists and does not contain example-not-real.</p><p class="zh">运行 python3 scripts/lease.py issue mail_imap --scope &quot;imap:read:inbox&quot; --ttl 15m。预期：leases/lease_0001.json 存在，并且不包含 example-not-real。</p></section>
+<section class="pair"><p class="en">Run python3 scripts/lease.py redeem lease_0001 --proxy. Expected: the output says the secret was injected and does not print example-not-real.</p><p class="zh">运行 python3 scripts/lease.py redeem lease_0001 --proxy。预期：输出说密钥已被注入，并且不打印 example-not-real。</p></section>
+<section class="pair"><p class="en">Run python3 scripts/dream.py. Expected: memory/current/STATE.md exists.</p><p class="zh">运行 python3 scripts/dream.py。预期：memory/current/STATE.md 存在。</p></section>
+<section class="pair"><h2 class="en">Give this to your agent</h2><h2 class="zh">把这些交给你的智能体</h2></section>
+<pre class="pair"><div class="en">Repo: https://github.com/codejunkie99/Serein-Bot</div><div class="zh">仓库：https://github.com/codejunkie99/Serein-Bot</div></pre>
+<section class="pair"><p class="en">The add-on scripts are the ones in this article. Recreate pa-guide-build next to the app (or on its own), then run the commands.</p><p class="zh">附加脚本就是这篇文章里的那些。在应用旁边（或单独）重建 pa-guide-build，然后运行这些命令。</p></section>
+<section class="pair"><h2 class="en">What you own now</h2><h2 class="zh">你现在拥有的东西</h2></section>
+<section class="pair"><p class="en">You own the files: the Nameplate, the Dial, the Notebook, the Handoff Note, the Hall Pass rules, and the Night Sweep state.</p><p class="zh">你拥有这些文件：名牌、刻度盘、笔记本、交接便条、Hall Pass 规则，以及夜间整理的状态。</p></section>
+<section class="pair"><p class="en">You still rent the models. Serein runs on the AI accounts you already pay for. Each provider&#x27;s charges apply when a task is sent to that app.</p><p class="zh">你仍然在租用模型。Serein 运行在你已经付费的那些 AI 账号上。当一个任务被发送到那个应用时，各家供应商的收费仍然适用。</p></section>
+<section class="pair"><p class="en">You also own the silence rule. An assistant that cannot stay quiet is only a stream of notifications.</p><p class="zh">你也拥有沉默规则。一个不能保持安静的助手，只是一串通知。</p></section>
+<section class="pair"><p class="en">The next step is a real one: put one standing request on a schedule (a morning brief, a reminder, a watch), leave the approval level on Only risky steps, and see whether the first unattended run writes NOTHING or actually has something to say.</p><p class="zh">下一步是认真的一步：把一个常驻请求放到日程上（一份早间简报、一个提醒、一次监视），把批准级别留在「只问有风险的步骤」，然后看第一次无人值守的运行是写下 NOTHING，还是真有话要说。</p></section>
+<section class="pair"><h2 class="en">What to watch out for</h2><h2 class="zh">需要当心的事</h2></section>
+<section class="pair"><h3 class="en">Two wake-ups at once</h3><h3 class="zh">两次醒来叠在一起</h3></section>
+<section class="pair"><p class="en">Problem: Serein Relay and the add-on Round both fire, and you get two briefs.</p><p class="zh">问题：Serein Relay 和附加的一轮检查同时触发，于是你收到两份简报。</p></section>
+<section class="pair"><p class="en">Solution: Pick one scheduler for unattended work, or run the add-on only for CLI agents that are not inside Serein.</p><p class="zh">解决：为无人值守的工作只选一个调度器，或者只给不在 Serein 内部的命令行智能体运行附加部分。</p></section>
+<section class="pair"><h3 class="en">A typo in the clone URL</h3><h3 class="zh">克隆地址里的一个笔误</h3></section>
+<section class="pair"><p class="en">Problem: The Serein-Bot README and the build-from-source doc tell you to clone codejunkie99/SereinBot. That URL 404s.</p><p class="zh">问题：Serein-Bot 的 README 和从源码构建的文档让你去克隆 codejunkie99/SereinBot。那个地址会 404。</p></section>
+<section class="pair"><p class="en">Solution: Clone https://github.com/codejunkie99/Serein-Bot.git.</p><p class="zh">解决：克隆 https://github.com/codejunkie99/Serein-Bot.git。</p></section>
+<section class="pair"><h3 class="en">Compacting without a Handoff Note</h3><h3 class="zh">没有交接便条就压缩</h3></section>
+<section class="pair"><p class="en">Problem: The next harness loses exact IDs and open loops.</p><p class="zh">问题：下一个 harness 丢掉确切 ID 和未完成的循环。</p></section>
+<section class="pair"><p class="en">Solution: Run python3 scripts/recap.py (or fill the template) before any compact or handoff.</p><p class="zh">解决：在任何压缩或交接之前，运行 python3 scripts/recap.py（或填好模板）。</p></section>
+<section class="pair"><h3 class="en">Secrets in the prompt</h3><h3 class="zh">提示词里的密钥</h3></section>
+<section class="pair"><p class="en">Problem: A second harness, a log, or a recap copies a token.</p><p class="zh">问题：第二个 harness、一份日志或一份复盘复制了一个令牌。</p></section>
+<section class="pair"><p class="en">Solution: Keep the value in the vault. Hand over a Hall Pass. Redeem only through the proxy.</p><p class="zh">解决：把值留在保险库里。交出一张通行证。只通过代理兑取。</p></section>
+<section class="pair"><h3 class="en">A noisy Desk</h3><h3 class="zh">一张吵闹的桌子</h3></section>
+<section class="pair"><p class="en">Problem: A 30 minute check-in texts you every time it runs.</p><p class="zh">问题：一场 30 分钟的报到每次运行都会给你发消息。</p></section>
+<section class="pair"><p class="en">Solution: The silence rule is the product. If the script cannot reply NOTHING, do not install the cron. Anthropic&#x27;s advice is to start quiet and earn attention.</p><p class="zh">解决：沉默规则就是产品。如果脚本不能回复 NOTHING，就不要安装 cron。Anthropic 的建议是从安静开始，再去赚取注意力。</p></section>
+<section class="pair"><h3 class="en">Loading the whole memory repo</h3><h3 class="zh">加载整个记忆仓库</h3></section>
+<section class="pair"><p class="en">Problem: The whole Notebook (hourly notes, weekly files, and the raw log) all go into the prompt. The model gets worse, not better.</p><p class="zh">问题：整个笔记本（每小时笔记、每周文件和原始日志）都进了提示词。模型变得更差，而不是更好。</p></section>
+<section class="pair"><p class="en">Solution: Load SOUL, USER, AUTONOMY, STATE.md, and the recap. Pull a daily note or a progress file only when the task needs it.</p><p class="zh">解决：加载 SOUL、USER、AUTONOMY、STATE.md 和复盘。只有当任务需要时，才再取一份每日笔记或一份进展文件。</p></section>
+<section class="pair"><h3 class="en">Treating a teardown as source code</h3><h3 class="zh">把一篇拆解当成源代码</h3></section>
+<section class="pair"><p class="en">Problem: Some always-on assistant internals in this guide come from published teardowns, not from a public repo.</p><p class="zh">问题：本指南里一些常在线助手的内部机制来自已发表的拆解，而不是来自一个公开仓库。</p></section>
+<section class="pair"><p class="en">Solution: Use them as architecture. Do not claim you reproduced unpublished prompts, evals, or voice setup.</p><p class="zh">解决：把它们当作架构来用。不要声称你复现了未公开的提示词、评估或语音设置。</p></section>
+<section class="pair"><h2 class="en">Things I would do differently</h2><h2 class="zh">换作是我，会做得不一样的地方</h2></section>
+<section class="pair"><p class="en">Write the Handoff Note format on day one, before any chaining of Claude Code and Codex. The handoff is the product.</p><p class="zh">在第一天就写好交接便条的格式，早于任何把 Claude Code 和 Codex 串起来的做法。交接本身就是产品。</p></section>
+<section class="pair"><p class="en">Keep identity files separate from task state from the start. Mixing them is how house rules get archived.</p><p class="zh">从一开始就把身份文件和任务状态分开。把它们混在一起，就是家规被归档的方式。</p></section>
+<section class="pair"><p class="en">Use Serein as the Mac app instead of rebuilding approvals, a vault, and a browser from scratch.</p><p class="zh">把 Serein 当作 Mac 应用来用，而不是从零重建批准、保险库和浏览器。</p></section>
+<section class="pair"><p class="en">Start the Round quieter than you think you want. You can always shorten the interval. It is harder to win back attention.</p><p class="zh">让一轮检查比你以为自己想要的更安静。你随时可以缩短间隔。要把注意力赢回来更难。</p></section>
+<section class="pair"><p class="en">Be honest about the Hall Pass. Ship the pattern. Do not pretend it is a hosted cloud-browser system.</p><p class="zh">对通行证保持诚实。把这个模式交付出去。不要假装它是一套托管的云浏览器系统。</p></section>
+<section class="pair"><h2 class="en">Conclusion</h2><h2 class="zh">结语</h2></section>
+<section class="pair"><p class="en">A personal assistant is not a model with a nicer chat box.</p><p class="zh">一个私人助手不是一个聊天框更好看的模型。</p></section>
+<section class="pair"><p class="en">It is a stack: a Tray, Alarms, a Notebook, a Dial, and a Desk, wrapped around a model you can swap. The model should spend most of its time asleep. When it wakes, it should already know who it is, what is open, what it is allowed to do, and whether you need to hear about it.</p><p class="zh">它是一套技术栈：托盘、闹钟、笔记本、刻度盘和桌子，包在一个你可以替换的模型外面。模型应当把大部分时间花在睡觉上。当它醒来时，它应当已经知道自己是谁、什么是未完成的、它被允许做什么，以及你是否需要听到它。</p></section>
+<section class="pair"><p class="en">Serein is the Mac app. The files in pa-guide-build are the part you can take with you. Own those files. Keep them in git. Teach every agent in the chain to read them.</p><p class="zh">Serein 是那个 Mac 应用。pa-guide-build 里的文件是你可以带走的那一部分。拥有那些文件。把它们放进 git。教链条里的每一个智能体去读它们。</p></section>
+<section class="pair"><p class="en">The model you can change when something better ships. The Notebook, the Handoff Note, the Dial, and the silence rule you cannot rent back later.</p><p class="zh">模型可以在更好的东西发布时再换。笔记本、交接便条、刻度盘和沉默规则，你以后租不回来。</p></section>
+<section class="pair"><h2 class="en">Sources</h2><h2 class="zh">来源</h2></section>
+<section class="pair"><p class="en">William Hu, Anthropic, Building always-on agents. Acknowledgements on that page: Rodrigo Olivares and Michael Segner.</p><p class="zh">William Hu，Anthropic，《Building always-on agents》。该页致谢：Rodrigo Olivares 和 Michael Segner。</p></section>
+<section class="pair"><p class="en">Serein-Bot, plus docs/getting-started.md, docs/agents-and-models.md, docs/permissions-and-safety.md, docs/building-from-source.md, and docs/PLUGINS-GUIDE.md.</p><p class="zh">Serein-Bot，以及 docs/getting-started.md、docs/agents-and-models.md、docs/permissions-and-safety.md、docs/building-from-source.md 和 docs/PLUGINS-GUIDE.md。</p></section>
+<section class="pair"><p class="en">Rohan Adwankar, Muse teardown.</p><p class="zh">Rohan Adwankar，Muse 拆解。</p></section>
+<section class="pair"><p class="en">Alex Krentsel, Principles for Autonomous System Design: OpenClaw Deep Dive.</p><p class="zh">Alex Krentsel，《Principles for Autonomous System Design: OpenClaw Deep Dive》。</p></section>
+<section class="pair"><p class="en">OpenClaw, architecture docs.</p><p class="zh">OpenClaw，架构文档。</p></section>
+<p class="note">原文：<a href="https://x.com/Av1dlive/status/2125281837673226340">https://x.com/Av1dlive/status/2125281837673226340</a>（Avid（@Av1dlive），X Article <a href="https://x.com/i/article/2125221811772391424">https://x.com/i/article/2125221811772391424</a>）。中文为可读版译文，英中段落交错排列。部分提示词、命令和代码块在 X 公开接口的 article.plain_text 中未返回，可读版按已取得的正文排版，未补写。刻度盘与 Hall Pass 两处因纯文本被配图切断而出现拼接错位，已按相邻句子复原，未新增内容。</p>
+</div>
+</body>
+</html>

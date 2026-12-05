@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hanako 把「不用再盯着智能体每一步」拆成两层：循环（loop）让一个工作单元在你不在场时也能被检查到合格；图（graph）决定有哪些单元、谁并行、谁等待、结果回哪里。几乎所有人只做了前一层，所以会得到「每一步都正确、整体却又慢又变形」的系统。她给出节点词汇（拆分、工人、代码节点、门）、两条回边（修正 vs 学习）、按爆炸半径而不是置信度开门的规则，并主张人只出现在后果最大、最难撤销的那一步。">
+<meta name="author" content="Hanako（@hanakoxbt）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2091515787366306154.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="循环与图：停止盯着智能体的每一步，只批准最后一步">
+<meta property="og:description" content="Hanako 把「不用再盯着智能体每一步」拆成两层：循环（loop）让一个工作单元在你不在场时也能被检查到合格；图（graph）决定有哪些单元、谁并行、谁等待、结果回哪里。几乎所有人只做了前一层，所以会得到「每一步都正确、整体却又慢又变形」的系统。她给出节点词汇（拆分、工人、代码节点、门）、两条回边（修正 vs 学习）、按爆炸半径而不是置信度开门的规则，并主张人只出现在后果最大、最难撤销的那一步。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2091515787366306154.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2091515787366306154/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2091515787366306154/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Hanako（@hanakoxbt）">
+<meta property="article:published_time" content="2026-08-23T13:19:56.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="循环与图：停止盯着智能体的每一步，只批准最后一步">
+<meta name="twitter:description" content="Hanako 把「不用再盯着智能体每一步」拆成两层：循环（loop）让一个工作单元在你不在场时也能被检查到合格；图（graph）决定有哪些单元、谁并行、谁等待、结果回哪里。几乎所有人只做了前一层，所以会得到「每一步都正确、整体却又慢又变形」的系统。她给出节点词汇（拆分、工人、代码节点、门）、两条回边（修正 vs 学习）、按爆炸半径而不是置信度开门的规则，并主张人只出现在后果最大、最难撤销的那一步。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2091515787366306154/cover.jpg">
+<title>循环与图：停止盯着智能体的每一步，只批准最后一步</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.pair{display:block}
+ol.bl,ul.bl{padding-left:1.4em}
+ol.bl li p,ul.bl li p{margin:0 0 .3em}
+ol.bl li .zh,ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+blockquote p{margin:0 0 .4em;white-space:normal}
+hr{border:0;border-top:1px solid #ddd;margin:1.6em 0}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+pre.pair{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;white-space:pre-wrap;}
+pre.pair .en{margin:0 0 .4rem;color:#444}pre.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>循环与图：停止盯着智能体的每一步，只批准最后一步</h1>
+<p class="meta">Hanako（@hanakoxbt）　发布（北京时间）：2026-08-23 21:19<br>原帖：<a href="https://x.com/hanakoxbt/status/2091515787366306154">https://x.com/hanakoxbt/status/2091515787366306154</a><br>X Article：<a href="https://x.com/i/article/2091485629452304385">https://x.com/i/article/2091485629452304385</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>Hanako 把「不用再盯着智能体每一步」拆成两层：循环（loop）让一个工作单元在你不在场时也能被检查到合格；图（graph）决定有哪些单元、谁并行、谁等待、结果回哪里。几乎所有人只做了前一层，所以会得到「每一步都正确、整体却又慢又变形」的系统。她给出节点词汇（拆分、工人、代码节点、门）、两条回边（修正 vs 学习）、按爆炸半径而不是置信度开门的规则，并主张人只出现在后果最大、最难撤销的那一步。</p>
+<ol>
+<li>先写可被程序判定的检查，再做循环。用另一个模型「看看输出」只是两个乐观主义者互相同意；「没有报错」也不是正确的证据，否则系统会自信地把错事重复到预算耗尽。</li><li>「然后」不一定是边。下一步若没有真正读上一步的输出，等待就是浪费。多数流水线里有两三条这种假依赖，找出它们往往是最大的一次加速——这对编排 Grok Bot / Codex 工作流同样适用。</li><li>循环住在节点内部，图住在节点之间。没有循环的图会并行制造未验证产出；没有图的循环只是队列里一个很好的步骤。</li><li>回传只要失败的那一个切片，不要整批打回，否则三次正确的会被改坏、再验证四次还可能发散。学习边要回到拆分器，变成约束，而不是只改工人的提示词。</li><li>门按「错了有多难撤销」分车道：可逆且范围小的先开；难撤销的（迁移、删除、写生产数据、动钱）根本不开，不是把阈值调高。人只批准合并、选择哪些修复上线，不要审核中间输出。课程与模板在 agent-layers.vercel.app。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2091515787366306154/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">You check every step your agents take. Not because you want to, but because nothing else does.</p><p class="zh">你会检查智能体走的每一步。不是因为你想这么做，而是因为没有别的东西在做这件事。</p></section>
+<section class="pair"><p class="en">Getting out of that chair takes two things, and almost everyone builds only one of them.</p><p class="zh">要从那张椅子上起来，需要两样东西，而几乎所有人只做了其中一样。</p></section>
+<section class="pair"><p class="en">A loop makes a unit of work correct without you. A graph decides which units exist at all.</p><p class="zh">循环让一个工作单元在没有你的情况下也能正确。图决定到底存在哪些单元。</p></section>
+<section class="pair"><p class="en">Here is the split, the mechanics that are not obvious, and the point where you approve one thing instead of everything.</p><p class="zh">下面是这个划分、那些并不显而易见的机制，以及那个你只批准一件事、而不是批准所有事的位置。</p></section>
+<section class="pair"><h2 class="en">A loop is a check that can fail</h2><h2 class="zh">循环是一次可以失败的检查</h2></section>
+<section class="pair"><p class="en">Strip everything else away and a loop is four parts: produce, check, correct, repeat until green.</p><p class="zh">把其余一切剥掉，循环就是四个部分：产出、检查、纠正，重复直到变绿。</p></section>
+<section class="pair"><p class="en">The check is the whole thing.</p><p class="zh">检查就是全部。</p></section>
+<section class="pair"><p class="en">Without something that can fail the work while you are out of the room, you do not have a loop. You have a scheduler.</p><p class="zh">如果没有一样东西能在你不在房间里的时候让工作失败，你就没有循环。你只有一个调度器。</p></section>
+<section class="pair"><p class="en">This sounds obvious and almost nobody writes the check first.</p><p class="zh">这听起来很显然，而几乎没有人先写检查。</p></section>
+<section class="pair"><p class="en">They build the work, then bolt a review onto the end, and the review is another model asked to look at the output.</p><p class="zh">他们先把工作做出来，再在末尾接上一次审查，而所谓审查，是再叫一个模型去看输出。</p></section>
+<section class="pair"><p class="en">Two optimists agreeing.</p><p class="zh">两个乐观主义者互相同意。</p></section>
+<section class="pair"><p class="en">Write the condition first, and write it so a program could evaluate it:</p><p class="zh">先写条件，并且写成一个程序能够判定的样子：</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2091515787366306154/2091491843535962112.png" alt="配图"></figure>
+<section class="pair"><p class="en">That last one catches careful people. Absence of an error is not evidence of correctness.</p><p class="zh">最后那一条会抓住细心的人。没有错误，并不是正确的证据。</p></section>
+<section class="pair"><p class="en">Build a loop on it and you get a system that confidently repeats a mistake until the budget runs out, with a clean log the whole way.</p><p class="zh">在这上面建一个循环，你会得到一个系统：它自信地把一个错误重复到预算耗尽，全程日志还干干净净。</p></section>
+<section class="pair"><h2 class="en">The ceiling nobody warns you about</h2><h2 class="zh">没有人提醒你的那个天花板</h2></section>
+<section class="pair"><p class="en">A loop makes one unit of work better. That is its entire job, and it is very good at it.</p><p class="zh">循环让一个工作单元变得更好。那是它的全部工作，而且它非常擅长。</p></section>
+<section class="pair"><p class="en">It cannot decide which units exist, or their order, or notice that two of the five steps never needed to wait for each other.</p><p class="zh">它不能决定存在哪些单元，也不能决定它们的顺序，也不能注意到五步里有两步根本不必互相等待。</p></section>
+<section class="pair"><p class="en">So you get a very good agent running the wrong three steps, in the wrong order, one at a time.</p><p class="zh">于是你会得到一个非常好的智能体，按错误的顺序、一次一个地，跑着错误的三步。</p></section>
+<section class="pair"><p class="en">Every step is correct. The result is still slow and still wrong-shaped, and tuning the loop will not fix it, because the fault is not inside any unit.</p><p class="zh">每一步都正确。结果仍然又慢、形状仍然不对，而调循环也修不好，因为故障不在任何一个单元里面。</p></section>
+<section class="pair"><p class="en">That is the moment people blame the model. It is also the moment the next layer starts paying for itself.</p><p class="zh">那就是人们开始怪模型的时刻。也是下一层开始值回票价的时刻。</p></section>
+<section class="pair"><h2 class="en">The graph is the layer above</h2><h2 class="zh">图是上面那一层</h2></section>
+<section class="pair"><p class="en">A graph is the shape of the work: what runs, what runs at the same time, what waits, what never runs at all, and where results go back.</p><p class="zh">图是工作的形状：什么在跑，什么同时跑，什么在等，什么根本不跑，以及结果回到哪里。</p></section>
+<section class="pair"><p class="en">Two things and nothing else. A node is a unit of work: one bounded job, one input in, one output out.</p><p class="zh">只有两样东西，没有别的。节点是一个工作单元：一份有边界的任务，一份输入进，一份输出出。</p></section>
+<section class="pair"><p class="en">An edge is a dependency, this node&#x27;s output feeds that node&#x27;s input.</p><p class="zh">边是依赖，这个节点的输出喂给那个节点的输入。</p></section>
+<section class="pair"><p class="en">The mistake behind every unnecessary wait is treating &quot;and then&quot; as an edge.</p><p class="zh">每一次不必要的等待背后的错误，都是把「然后再」当成一条边。</p></section>
+<section class="pair"><p class="en">Summarize the file and then check the weather has no edge between them. The weather does not consume the summary.</p><p class="zh">总结这个文件，然后再查天气，这两者之间没有边。天气并不消费那份摘要。</p></section>
+<section class="pair"><p class="en">Those are two independent nodes that a linear script chained, and the chaining came from the order you typed them.</p><p class="zh">那是两个独立的节点，被一份线性脚本串在了一起，而这个串联来自你键入它们的顺序。</p></section>
+<section class="pair"><p class="en">So run this on every arrow in a pipeline you already have: does the next step actually read the previous step&#x27;s output?</p><p class="zh">所以，对你已有流水线里的每一支箭头跑一遍这个问题：下一步真的在读上一步的输出吗？</p></section>
+<section class="pair"><p class="en">If you cannot name the variable that crosses, there is no edge, and the wait is pure waste.</p><p class="zh">如果你说不出跨过去的那个变量的名字，就没有边，而等待是纯粹的浪费。</p></section>
+<section class="pair"><p class="en">Most chains have two or three arrows like that, and finding them is usually the largest single speedup available.</p><p class="zh">大多数链条里都有两三支这样的箭头，找到它们通常就是能拿到的单次最大加速。</p></section>
+<section class="pair"><p class="en">The full breakdown of all five layers, in the order they matter, is here: agent-layers.vercel.app</p><p class="zh">全部五层、按它们真正重要的顺序的完整拆解在这里：agent-layers.vercel.app</p></section>
+<section class="pair"><h2 class="en">Four kinds of node, and one of them is not a model</h2><h2 class="zh">四种节点，其中一种不是模型</h2></section>
+<section class="pair"><p class="en">Splitter, worker, code node, gate. That is the whole vocabulary.</p><p class="zh">拆分器、工人、代码节点、门。这就是全部词汇。</p></section>
+<section class="pair"><p class="en">The splitter cuts the work into units and sits at the front.</p><p class="zh">拆分器把工作切成单元，坐在最前面。</p></section>
+<section class="pair"><p class="en">It decides more than any other node, because splitting by the wrong dimension wastes everything downstream.</p><p class="zh">它比任何其他节点决定得都多，因为按错误的维度来切，会浪费下游的一切。</p></section>
+<section class="pair"><p class="en">Cut a repository by folder and four workers audit the same three files.</p><p class="zh">按文件夹切一个仓库，四个工人会审计同一份三个文件。</p></section>
+<section class="pair"><p class="en">Cut by blast radius and each one sees something the others cannot.</p><p class="zh">按爆炸半径来切，每个人看到的是别人看不到的东西。</p></section>
+<section class="pair"><p class="en">Workers do one unit each, with one lens, in their own context. That last part gets skipped constantly.</p><p class="zh">工人各做一个单元，用一种透镜，在自己的上下文里。最后这一部分经常被跳过。</p></section>
+<section class="pair"><p class="en">Give four auditors a shared window and they converge: the first writes a finding, the rest read it, and all four reports centre on the same thing.</p><p class="zh">给四个审计员一扇共享的窗，他们就会收敛：第一个写出一条发现，其余的人读到它，四份报告就都围着同一件事转。</p></section>
+<section class="pair"><p class="en">You paid four times for one opinion with three echoes.</p><p class="zh">你付了四次钱，买到的是一个意见和三个回声。</p></section>
+<section class="pair"><p class="en">The code node is the one people forget exists. Merging, ranking, deduplicating, comparing every export before and after.</p><p class="zh">代码节点是人们忘记它存在的那一种。合并、排序、去重、在前后对比每一份导出。</p></section>
+<section class="pair"><p class="en">None of that is reasoning. Each has exactly one correct answer, each is a few lines of code, and running it through a model adds cost, latency and variance to a step that had none.</p><p class="zh">这些都不是推理。每一步都恰好只有一个正确答案，每一件都是几行代码，把它丢给模型，只是给一个本来没有代价、延迟和方差的步骤加上这些东西。</p></section>
+<section class="pair"><p class="en">If you can describe the transformation without using the words judge, decide, assess or summarize, it is code.</p><p class="zh">如果你能在不用「判断、决定、评估、总结」这些词的情况下描述这个变换，它就是代码。</p></section>
+<section class="pair"><p class="en">A graph where every edge is an agent pays rent on its own wiring.</p><p class="zh">一张每条边都是智能体的图，是在为自己的接线付租金。</p></section>
+<section class="pair"><h2 class="en">Where the loop actually lives</h2><h2 class="zh">循环到底住在哪里</h2></section>
+<section class="pair"><p class="en">One sentence resolves the whole confusion. The loop lives inside a node. The graph lives between them.</p><p class="zh">一句话就能解开全部混淆。循环住在节点里面。图住在它们之间。</p></section>
+<section class="pair"><p class="en">Inside one unit: produce, check, correct, repeat until green.</p><p class="zh">在一个单元内部：产出、检查、纠正，重复直到变绿。</p></section>
+<section class="pair"><p class="en">Between units: split, fan out, merge, gate, send back. None of the second list is expressible from inside a single unit.</p><p class="zh">在单元之间：拆分、散开、合并、设门、送回。第二份清单里没有哪一项能从单个单元内部表达出来。</p></section>
+<section class="pair"><p class="en">So you do not choose. A graph without loops in its nodes produces unverified work in parallel, which is worse than serially because there is more of it.</p><p class="zh">所以你不是在二选一。一张节点里没有循环的图，会并行地产出未经验证的工作，这比串行更糟，因为数量更多。</p></section>
+<section class="pair"><p class="en">A loop without a graph around it is one very good step in a queue nobody designed.</p><p class="zh">一个周围没有图的循环，是队列里一个非常好的步骤，而这个队列没有人设计过。</p></section>
+<section class="pair"><h2 class="en">The two return paths, and the one everyone skips</h2><h2 class="zh">两条返回路径，以及人人都跳过的那一条</h2></section>
+<section class="pair"><p class="en">A graph without a way back is a pipeline. It produces output and forgets.</p><p class="zh">一张没有回去的路的图，只是一条流水线。它产出输出，然后忘掉。</p></section>
+<section class="pair"><p class="en">Next week it starts from the same place with the same blind spots.</p><p class="zh">下周它从同一个地方、带着同样的盲点重新开始。</p></section>
+<section class="pair"><p class="en">Working graphs have two return paths, doing different jobs.</p><p class="zh">能工作的图有两条返回路径，做的是不同的工作。</p></section>
+<section class="pair"><p class="en">The correction edge is short. A gate rejects one unit back to the step that produced it, and it fixes the run you are in.</p><p class="zh">修正边是短的。一道门把一个单元拒回到产出它的那一步，它修好的是你正在跑的这一次。</p></section>
+<section class="pair"><p class="en">The learning edge is long. An accepted result goes back to the splitter as a constraint, and it fixes every run after.</p><p class="zh">学习边是长的。一个被接受的结果作为约束回到拆分器，它修好的是这之后的每一次。</p></section>
+<section class="pair"><p class="en">Almost everyone builds the first and skips the second. The tell is a system that is fast and never gets smarter.</p><p class="zh">几乎所有人做了第一条，跳过了第二条。迹象就是：系统很快，却永远不会变得更聪明。</p></section>
+<section class="pair"><p class="en">The learning edge does not carry the output, it carries a constraint derived from it:</p><p class="zh">学习边携带的不是输出，而是从中导出的一条约束：</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2091515787366306154/2091492148306755584.png" alt="配图"></figure>
+<section class="pair"><p class="en">Notice where it lands. Not in the worker&#x27;s instructions, in the brief that shapes how the work gets cut.</p><p class="zh">注意它落在哪里。不是落在工人的指令里，而是落在决定工作如何被切开的那份简报里。</p></section>
+<section class="pair"><p class="en">A confirmed cause becomes a rule, so the next break starts where this one ended.</p><p class="zh">一个被确认的原因变成一条规则，于是下一次故障从这一次结束的地方开始。</p></section>
+<section class="pair"><h2 class="en">Return the unit, not the batch</h2><h2 class="zh">把单元送回去，而不是把整批送回去</h2></section>
+<section class="pair"><p class="en">This is the most expensive mistake on the return path, and it is worth stating plainly.</p><p class="zh">这是返回路径上最昂贵的错误，值得说得直白一些。</p></section>
+<section class="pair"><p class="en">Four slices were ported. One fails its tests. If the whole batch goes back, three correct slices get rewritten.</p><p class="zh">四个切片被移植了。其中一个测试失败。如果整批都送回去，三个正确的切片会被重写。</p></section>
+<section class="pair"><p class="en">Their next version is different, not better, because nothing was wrong with them.</p><p class="zh">它们的下一版是不同的，不是更好的，因为它们本来没有错。</p></section>
+<section class="pair"><p class="en">Now you re-verify all four, and any of the three may fail this time for unrelated reasons.</p><p class="zh">现在你要再验证全部四个，而那三个里的任何一个，这次都可能因为不相干的原因失败。</p></section>
+<section class="pair"><p class="en">You converted one failure into four uncertain outcomes and paid for the privilege. Do it twice in a run and it never converges.</p><p class="zh">你把一次失败变成了四个不确定的结果，还为此付了钱。一轮里做两次，它就永远不会收敛。</p></section>
+<section class="pair"><p class="en">From the outside this looks like the model failing repeatedly. It is a return path destroying correct work.</p><p class="zh">从外面看，这像是模型在反复失败。其实是一条返回路径在摧毁正确的工作。</p></section>
+<section class="pair"><p class="en">Four things travel with a return, and each is doing a job:</p><p class="zh">有四样东西随一次返回一起走，每一件都在做一份工作：</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2091515787366306154/2091493332794884096.png" alt="配图"></figure>
+<section class="pair"><p class="en">The scope line matters more than it looks.</p><p class="zh">范围这一行，比看起来更重要。</p></section>
+<section class="pair"><p class="en">Without it a returned unit grows: the agent opens the file, notices two adjacent issues, fixes those too, and your one-slice correction becomes a four-file diff nobody reviewed.</p><p class="zh">没有它，被送回的单元会膨胀：智能体打开文件，注意到旁边两个问题，也一并修了，于是你的单切片修正变成了一份没人审过的四文件 diff。</p></section>
+<section class="pair"><p class="en">Cap it at three attempts. If a unit fails three corrections the problem is in the plan that produced it, and the loop cannot see the plan.</p><p class="zh">把它限制在三次尝试。如果一个单元在三次修正后仍然失败，问题出在产出它的那份计划里，而循环看不见计划。</p></section>
+<section class="pair"><h2 class="en">Open the gate on blast radius, not on confidence</h2><h2 class="zh">按爆炸半径开门，而不是按置信度开门</h2></section>
+<section class="pair"><p class="en">Most write-ups build a confidence score, set a threshold, and let anything above it through. That is the wrong variable.</p><p class="zh">大多数写体会做一个置信度分数，设一个阈值，让高于它的东西通过。那是一个错误的变量。</p></section>
+<section class="pair"><p class="en">Confidence is the weakest input in that decision, for a reason that is easy to miss: it is the only one the model can influence.</p><p class="zh">置信度是那个决策里最弱的输入，原因很容易被忽略：它是模型唯一能施加影响的那一个。</p></section>
+<section class="pair"><p class="en">The strong variable is what happens if the change is wrong. Sort work by how expensive the mistake is to undo:</p><p class="zh">更强的变量是：如果这次更改是错的，会发生什么。按「这个错误有多难撤销」来给工作分类：</p></section>
+<section class="pair"><p class="en">Reversible and contained. A copy change, a test, an isolated function with coverage. One bad merge costs a revert, so this lane can open first.</p><p class="zh">可逆且范围可控。一处文案更改、一次测试、一个有覆盖的孤立函数。一次糟糕的合并代价是一次回滚，所以这条车道可以先开。</p></section>
+<section class="pair"><p class="en">Reversible but wide. A shared utility, a schema addition, anything a dozen callers touch. Gate on deterministic checks plus a clean trajectory.</p><p class="zh">可逆但范围很宽。一个共享工具函数、一次 schema 新增、任何会被十几个调用方碰到的东西。要过确定性检查，再加上一条干净的轨迹。</p></section>
+<section class="pair"><p class="en">Hard to reverse. Migrations, deletions, anything writing to production data or moving money. This lane does not open, regardless of score.</p><p class="zh">难以撤销。迁移、删除、任何写入生产数据或挪动资金的事情。这条车道不开，不管分数是多少。</p></section>
+<section class="pair"><p class="en">That third row is not a threshold set very high. It is a lane that does not open, and the distinction matters because thresholds get adjusted and closed lanes do not.</p><p class="zh">第三行不是一个被设得非常高的阈值。它是一条不开的车道，这个区别很重要，因为阈值会被调整，而关闭的车道不会。</p></section>
+<section class="pair"><p class="en">Inside an open lane the gate reads evidence in order: deterministic results, then the trajectory of this run, then how often work from this node has been rolled back before, and the model&#x27;s own assessment last.</p><p class="zh">在一条已打开的车道里，门按这个顺序读证据：先看确定性结果，再看这一轮的轨迹，再看来自这个节点的工作以前被回滚的频率，模型自己的评估放在最后。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2091515787366306154/2091492776009486336.jpg" alt="配图"></figure>
+<section class="pair"><h2 class="en">Where to start on your own work</h2><h2 class="zh">从你自己的工作开始，从哪里下手</h2></section>
+<section class="pair"><p class="en">Take one thing you do repeatedly. Draw the splitter, the lanes, the merge, one gate, one back edge.</p><p class="zh">拿一件你反复做的事。画出拆分器、车道、合并、一道门、一条回边。</p></section>
+<section class="pair"><p class="en">Build the gate first. Everything gets easier once something can fail loudly, and a graph without a gate is just a faster way to produce unverified output.</p><p class="zh">先做门。一旦有东西能大声失败，其他一切都会更容易；一张没有门的图，只是更快地产出未验证的输出。</p></section>
+<section class="pair"><p class="en">Then the lanes. Then the learning edge, last, because you cannot derive constraints from accepted results until something is accepting results.</p><p class="zh">然后是车道。学习边放在最后，因为在有东西开始接受结果之前，你无法从被接受的结果里导出约束。</p></section>
+<section class="pair"><p class="en">Put the human on one step, at the point of highest consequence and lowest reversibility.</p><p class="zh">把人放在一步上，放在后果最高、可逆性最低的那个点。</p></section>
+<section class="pair"><p class="en">Approve the merge. Choose which fixes ship. Not reviewing intermediate output, not confirming each step.</p><p class="zh">批准合并。选择哪些修复上线。不是审中间输出，也不是确认每一步。</p></section>
+<section class="pair"><p class="en">A human in the middle of a graph becomes the slowest node in it, and the graph runs exactly as fast as a person reading things.</p><p class="zh">图中间的一个人会变成最慢的那个节点，于是这张图恰好跑得和一个人读东西一样快。</p></section>
+<section class="pair"><p class="en">I put all five layers into a full course, twenty lessons with the templates, the configs and the order to build them in: agent-layers.vercel.app</p><p class="zh">我把全部五层做成了一门完整课程，二十课，带模板、配置，以及按什么顺序去建它们：agent-layers.vercel.app</p></section>
+<section class="pair"><p class="en">Three lines hold the whole discipline. Measure the path, not only the answer it landed on.</p><p class="zh">三句话撑起整个纪律。衡量的是路径，而不只是它落到的那个答案。</p></section>
+<section class="pair"><p class="en">A verdict that does not change what runs next is a report.</p><p class="zh">一份不改变下一步跑什么的裁决，只是一份报告。</p></section>
+<section class="pair"><p class="en">And any failure you do not turn into a permanent constraint, you will meet again.</p><p class="zh">而任何你没有变成永久约束的失败，你都会再遇见一次。</p></section>
+<section class="pair"><p class="en">Most people will keep tuning one loop and calling it a system.</p><p class="zh">大多数人会继续调一个循环，并把它叫做一个系统。</p></section>
+<section class="pair"><p class="en">The ones who draw the graph around it will run a fleet, and never quite understand why everyone else finds it so hard to keep up.</p><p class="zh">那些在循环周围画出图的人会跑起一支舰队，而且不太理解为什么别人觉得要跟上是这么难。</p></section>
+<section class="pair"><p class="en">If you want the one-page version of the graph layer before anything else, DM me the word Graph.</p><p class="zh">如果你想先只要图这一层的一页纸版本，把单词 Graph 私信给我。</p></section>
+<section class="pair"><p class="en">Also follow me for more on agent internals, and subscribe to my Telegram channel:</p><p class="zh">也可以关注我，获取更多关于智能体内部机制的内容，并订阅我的 Telegram 频道：</p></section>
+<section class="pair"><p class="en">https://t.me/+75nMf005jRpjMDU1</p><p class="zh">https://t.me/+75nMf005jRpjMDU1</p></section>
+<p class="note">原文：<a href="https://x.com/hanakoxbt/status/2091515787366306154">https://x.com/hanakoxbt/status/2091515787366306154</a>（Hanako（@hanakoxbt），X Article <a href="https://x.com/i/article/2091485629452304385">https://x.com/i/article/2091485629452304385</a>）。中文为可读版译文，英中段落交错排列。</p>
+</div>
+</body>
+</html>

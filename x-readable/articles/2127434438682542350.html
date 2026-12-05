@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tiny 创始人 Andrew Wilkinson 认为，SaaS 曾经是地球上最好的生意，但前沿模型正在把软件从「收费关卡」变成铝箔一样的大宗商品：软件不会消失，消失的是利润率、护城河，以及做软件的人的财富。他列举过去两年里被模型更新「一键勾选掉」的公司和产品，以及一个人用 Claude 十天复刻 Adobe 套件约六成功能的例子，并推演生成式界面将在提示框里即时生成工具，使「切换软件」本身过时。结论是：十年后软件会多出十亿倍，但除了拥有大规模廉价算力的巨头，以及不依赖 AI 守门人的真实世界资产和分发，其余都会陷入电商式的薄利厮杀。">
+<meta name="author" content="Andrew Wilkinson（@awilkinson）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2127434438682542350.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="软件吞噬了世界，如今它正在饿死">
+<meta property="og:description" content="Tiny 创始人 Andrew Wilkinson 认为，SaaS 曾经是地球上最好的生意，但前沿模型正在把软件从「收费关卡」变成铝箔一样的大宗商品：软件不会消失，消失的是利润率、护城河，以及做软件的人的财富。他列举过去两年里被模型更新「一键勾选掉」的公司和产品，以及一个人用 Claude 十天复刻 Adobe 套件约六成功能的例子，并推演生成式界面将在提示框里即时生成工具，使「切换软件」本身过时。结论是：十年后软件会多出十亿倍，但除了拥有大规模廉价算力的巨头，以及不依赖 AI 守门人的真实世界资产和分发，其余都会陷入电商式的薄利厮杀。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2127434438682542350.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2127434438682542350/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2127434438682542350/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Andrew Wilkinson（@awilkinson）">
+<meta property="article:published_time" content="2026-11-30T16:07:50.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="软件吞噬了世界，如今它正在饿死">
+<meta name="twitter:description" content="Tiny 创始人 Andrew Wilkinson 认为，SaaS 曾经是地球上最好的生意，但前沿模型正在把软件从「收费关卡」变成铝箔一样的大宗商品：软件不会消失，消失的是利润率、护城河，以及做软件的人的财富。他列举过去两年里被模型更新「一键勾选掉」的公司和产品，以及一个人用 Claude 十天复刻 Adobe 套件约六成功能的例子，并推演生成式界面将在提示框里即时生成工具，使「切换软件」本身过时。结论是：十年后软件会多出十亿倍，但除了拥有大规模廉价算力的巨头，以及不依赖 AI 守门人的真实世界资产和分发，其余都会陷入电商式的薄利厮杀。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2127434438682542350/cover.jpg">
+<title>软件吞噬了世界，如今它正在饿死</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.pair{display:block}
+ol.bl,ul.bl{padding-left:1.4em}
+ol.bl li p,ul.bl li p{margin:0 0 .3em}
+ol.bl li .zh,ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+blockquote p{margin:0 0 .4em;white-space:normal}
+hr{border:0;border-top:1px solid #ddd;margin:1.6em 0}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>软件吞噬了世界，如今它正在饿死</h1>
+<p class="meta">作者：Andrew Wilkinson（@awilkinson）<br>原文（X Article）：<a href="https://x.com/i/article/2127431683683368961">https://x.com/i/article/2127431683683368961</a><br>原帖：<a href="https://x.com/awilkinson/status/2127434438682542350">https://x.com/awilkinson/status/2127434438682542350</a><br>英文标题：Software Ate the World. Now It’s Starving to Death.<br>2026-12-01 00:07 Asia/Shanghai</p>
+<figure class="fig lead"><img src="https://blog.vanemu.com/x-readable/media/2127434438682542350/cover.jpg" alt="配图（动图首帧）"><p class="caption">配图（动图首帧）</p></figure>
+<section class="guide" id="guide"><h2>导读</h2><p>Tiny 创始人 Andrew Wilkinson 认为，SaaS 曾经是地球上最好的生意，但前沿模型正在把软件从「收费关卡」变成铝箔一样的大宗商品：软件不会消失，消失的是利润率、护城河，以及做软件的人的财富。他列举过去两年里被模型更新「一键勾选掉」的公司和产品，以及一个人用 Claude 十天复刻 Adobe 套件约六成功能的例子，并推演生成式界面将在提示框里即时生成工具，使「切换软件」本身过时。结论是：十年后软件会多出十亿倍，但除了拥有大规模廉价算力的巨头，以及不依赖 AI 守门人的真实世界资产和分发，其余都会陷入电商式的薄利厮杀。</p><p><strong>值得关注：</strong></p><ol><li>投资人 Brad Gerstner 的框架：「要持有那些模型越聪明、生意就越好的公司。」反过来问很有用：你的产品在模型变得更强时，是变得更必要，还是更容易被聊天窗口里直接生成的界面替代？</li><li>低端工具（卡路里记录、习惯应用、基础待办）已经在比谁更便宜；中间层也正被「提示框里即时生成界面」追上。独立工具 App 的护城河，更可能来自分发、数据和不愿离开的真实用户，而不是功能清单本身。</li><li>按席位收费会先塌：一位经理带着五个智能体，就能做掉三十人客服团队的活，席位数随之掉下去。消费级订阅虽然不是按席计费，但「功能可被对话内嵌」是同一方向的压力。</li><li>切换成本和数据迁移曾是 SaaS 滚雪球的脏秘密，对用户并不好。智能体不懒，能自动重建和迁移时，这层护城河会蒸发；而实验室还占着提示框，客户还没出门找你就被截走。</li><li>文章语气激烈，带有投资人立场，文中的关停、市值和「2,850 亿美元蒸发」等案例需自行核对；标题里的「喝光你的奶昔」，说的是平台会抽走你的需求入口。</li></ol></section>
+<section class="pair"><p class="en">Even typing this makes me squirm a little, because I’ve spent the last twenty years building, buying, and holding internet and software businesses.</p><p class="zh">连把这些字打出来都让我有点不自在，因为过去二十年，我一直在创办、收购和持有互联网与软件生意。</p></section>
+<section class="pair"><p class="en">I love software. I made my whole career buying what I like to call the dry cleaners and car washes of the internet—profitable, unglamorous software companies with sticky recurring revenue—and leaving them alone to compound.</p><p class="zh">我热爱软件。我把整个职业生涯都花在收购我喜欢称为「互联网里的干洗店和洗车场」的东西上——那些有黏性经常性收入、能赚钱却不风光的软件公司——然后不管它们，让它们自己复利。</p></section>
+<section class="pair"><p class="en">For two decades, SaaS was the greatest business model on earth. High margins, locked-in customers, predictable cash flow. Whole private equity empires—Vista, Thoma Bravo, Constellation Software—built tens of billions in wealth treating software subscriptions like invincible, inflation-protected tollbooths.</p><p class="zh">二十年里，SaaS 是地球上最伟大的商业模式。高利润率、被锁住的客户、可预测的现金流。整座私募帝国——Vista、Thoma Bravo、Constellation Software——把软件订阅当成不可战胜、能抵御通胀的收费站，垒起了数百亿美元的财富。</p></section>
+<section class="pair"><p class="en">Now? I think software is basically over as a category.</p><p class="zh">现在呢？我认为，软件作为一个品类，基本上已经结束了。</p></section>
+<section class="pair"><p class="en">We’re a bunch of portrait painters, and the camera just came out.</p><p class="zh">我们这帮人是肖像画家，而照相机刚刚问世。</p></section>
+<section class="pair"><p class="en">Fifteen years ago, Marc Andreessen famously wrote that software is eating the world.</p><p class="zh">十五年前，马克·安德森（Marc Andreessen）那句名言是：软件正在吞噬世界。</p></section>
+<section class="pair"><p class="en">Soon, OpenAI, Anthropic, and Google are going to eat software.</p><p class="zh">很快，OpenAI、Anthropic 和 Google 就要来吞噬软件。</p></section>
+<section class="pair"><p class="en">Investor Brad Gerstner recently shared a simple mental model for investing right now: “You want to own businesses that get better as the models get smarter.”</p><p class="zh">投资人 Brad Gerstner 最近分享了一个眼下很简单的投资心智模型：「你要持有那些模型越聪明、生意就越好的公司。」</p></section>
+<section class="pair"><p class="en">When I heard him say this, it stopped me in my tracks.</p><p class="zh">听到他说这话，我当场停住了。</p></section>
+<section class="pair"><p class="en">Sit with it for a second. Which software businesses actually get better when the AI models can do more?</p><p class="zh">先在心里坐一会儿。当 AI 模型能做的事变多时，到底哪些软件生意真的会变得更好？</p></section>
+<section class="pair"><p class="en">I look around at 95% of the software industry and I struggle to think of many.</p><p class="zh">环顾软件行业的 95%，我想得出的并不多。</p></section>
+<section class="pair"><p class="en">Whenever I bring this up at dinners, founder friends immediately point to all the stuff that won’t go away—zombie subscriptions from older customers who never cancel, Fortune 500 bloatware, extreme compliance niches, or 40-year-old mainframe code nobody dares touch.</p><p class="zh">每当我在晚餐桌上提起这事，创始人朋友立刻会指出那些不会消失的东西——老客户从不取消的僵尸订阅、财富 500 强的臃肿软件、极度合规的缝隙市场，或没人敢碰的 40 年主机代码。</p></section>
+<section class="pair"><p class="en">Then they always cap it off with the same line: “Relax. People said streaming would kill vinyl, too, and there are still record shops!”</p><p class="zh">然后他们总会用同一句话收尾：「放松。人们也说过流媒体会杀死黑胶，可唱片店到现在还有！」</p></section>
+<section class="pair"><p class="en">Sure. The difference is, the guy who owned a chain of record stores in 1995 flew around on a private jet. Today, he drives a beat-up Ford Taurus.</p><p class="zh">没错。区别是，1995 年那条唱片连锁店的老板坐私人飞机到处飞。今天，他开一辆破旧的福特 Taurus。</p></section>
+<section class="pair"><p class="en">Software isn’t disappearing—in fact, there’s going to be more of it than ever.</p><p class="zh">软件不会消失——事实上，软件会比以往任何时候都多。</p></section>
+<section class="pair"><p class="en">What’s dying are the margins, the moats, and the fortunes of the people who make it.</p><p class="zh">正在死去的，是利润率、护城河，以及做软件的人的财富。</p></section>
+<section class="pair"><h2 class="en">Feature Not a Product</h2><h2 class="zh">那是功能，不是产品</h2></section>
+<section class="pair"><p class="en">You don’t even have to squint into the future to see this happening. Just look at the trail of wreckage over the last two years as OpenAI and Anthropic casually shipped minor product updates that turned billion-dollar companies, hot VC categories, and public SaaS darlings into checkboxes:</p><p class="zh">你甚至不必眯眼看向未来，就能看见这正在发生。只要看看过去两年的残骸轨迹：OpenAI 和 Anthropic 随手推出的小型产品更新，就把数十亿美元的公司、火热的风投赛道，以及风光的上市 SaaS，变成了一个复选框：</p></section>
+<ul class="bl">
+<li><p class="en">Stack Overflow: Monthly questions collapsed by 99% from its peak—falling from over 200,000 a month to around 1,400—because developers stopped leaving their terminals.</p><p class="zh">Stack Overflow：月提问量从峰值崩掉了 99%——从每月超过 20 万降到大约 1,400——因为开发者不再离开自己的终端。</p></li>
+<li><p class="en">AI Coding Startups: First, AI coding wrappers ate traditional dev tools. Now the frontier labs are eating the wrappers. Anthropic launched Claude Code (capturing over half of enterprise AI coding spend practically overnight) and OpenAI shipped Codex, stepping right in front of dozens of VC-backed coding startups. Windsurf (Codeium) saw its CEO poached by Google before getting chopped up and absorbed into Devin; Accel-backed vibe-coding rival Rocket—which was just chasing a $500M valuation—announced it’s shutting down completely.</p><p class="zh">AI 编程创业公司：先是 AI 编程套壳吃掉了传统开发工具。现在前沿实验室又在吃掉这些套壳。Anthropic 推出 Claude Code（几乎一夜之间拿下企业 AI 编程支出的一半以上），OpenAI 推出 Codex，直接挡在数十家有风投支持的编程创业公司前面。Windsurf（Codeium）的 CEO 被 Google 挖走，随后公司被拆解并并入 Devin；Accel 投资、估值刚追到 5 亿美元的氛围编程对手 Rocket 宣布彻底关停。</p></li>
+<li><p class="en">Chegg: ChatGPT absorbed its entire reason to exist. Chegg laid off two-thirds of its staff and lost 99% of its $14 billion market cap, trading around a buck a share.</p><p class="zh">Chegg：ChatGPT 吞掉了它存在的全部理由。Chegg 裁掉三分之二员工，市值从 140 亿美元蒸发了 99%，股价在一美元上下交易。</p></li>
+<li><p class="en">Character.ai: Went from a multi-billion-dollar unicorn darling to filing for bankruptcy once ChatGPT Voice, Memory, and custom personas became native features.</p><p class="zh">Character.ai：从估值数十亿美元的独角兽宠儿，变成在 ChatGPT 的语音、记忆和自定义人设成为原生产品功能后申请破产。</p></li>
+<li><p class="en">Tome: Raised tens of millions from top-tier VCs to be the future of AI slide decks, only to shut down its presentation app completely once Claude Artifacts and ChatGPT started generating decks and docs inline.</p><p class="zh">Tome：从一线风投募了数千万美元，要做 AI 幻灯片的未来，结果在 Claude Artifacts 和 ChatGPT 开始在对话里直接生成幻灯片和文档后，彻底关掉了演示文稿应用。</p></li>
+<li><p class="en">Jasper &amp; Copywriting SaaS: Jasper raised at a $1.5 billion valuation, then got gutted the moment ChatGPT Canvas and Claude Projects turned marketing copy and tone-editing into a free default.</p><p class="zh">Jasper 与文案类 SaaS：Jasper 曾以 15 亿美元估值融资，然后在 ChatGPT Canvas 和 Claude Projects 把营销文案和语气润色变成免费默认功能的那一刻被掏空。</p></li>
+<li><p class="en">Notion Mail: Notion launched its own hyped AI email app, then quietly shut it down after realizing users were bypassing inbox apps altogether and letting standalone AI agents manage their email directly.</p><p class="zh">Notion Mail：Notion 高调推出自己的 AI 邮件应用，随后悄悄关停，因为发现用户正在绕过收件箱应用，直接让独立的 AI 智能体管理邮件。</p></li>
+<li><p class="en">The $285 Billion &quot;Claude Cowork&quot; Wipeout: Earlier this year, Anthropic dropped Claude Cowork alongside 11 open-source plugins for sales, finance, legal, and data. A journalist filmed himself building a working Monday.com Kanban clone in under ten minutes, and Wall Street panicked—erasing $285 billion in SaaS market cap in 48 hours.</p><p class="zh">2,850 亿美元的「Claude Cowork」蒸发：今年早些时候，Anthropic 推出 Claude Cowork，并配上 11 个面向销售、财务、法律和数据的开源插件。一名记者拍摄了自己在十分钟内做出一个能用的 Monday.com 看板克隆，华尔街随即恐慌——48 小时内抹掉了 2,850 亿美元的 SaaS 市值。</p></li>
+<li><p class="en">Research Wrappers: Hundreds of Y Combinator startups built around document Q&amp;A, audio summaries (like Huxe, built by ex-NotebookLM devs, which just shut down), and market research got vaporized overnight by giant context windows and OpenAI’s Deep Research.</p><p class="zh">研究类套壳：数百家围绕文档问答、音频摘要（比如由前 NotebookLM 开发者做的 Huxe，刚刚关停）和市场研究而建的 Y Combinator 创业公司，被巨大的上下文窗口和 OpenAI 的 Deep Research 一夜蒸发。</p></li>
+<li><p class="en">Website Builders: Inside our own portfolio, we used to spend thousands of dollars a month on Webflow. Now we spend a fraction of that using ChatGPT sites or Vercel because AI handles the build end-to-end, making hosts like Wix and Webflow feel completely unnecessary.</p><p class="zh">建站工具：在我们自己的投资组合里，以前每个月要在 Webflow 上花几千美元。现在我们只花零头，改用 ChatGPT 站点或 Vercel，因为 AI 把构建从头到尾都包了，让 Wix 和 Webflow 这类主机显得完全没有必要。</p></li>
+</ul>
+<section class="pair"><h2 class="en">One Guy With Claude Just Cloned Adobe’s Entire Deca-Billion-Dollar Software Suite in Ten Days</h2><h2 class="zh">一个人加 Claude，十天克隆了 Adobe 整套百亿美元软件</h2></section>
+<section class="pair"><p class="en">Everyone already accepts the bloodbath at the low end—calorie trackers, habit apps, basic to-do lists. Instant race to the bottom.</p><p class="zh">低端的血洗，大家已经接受了——卡路里记录、习惯应用、基础待办清单。瞬间就变成比谁更便宜。</p></section>
+<section class="pair"><p class="en">Right now, smart technical founders comfort themselves by looking further up the stack.</p><p class="zh">眼下，聪明的技术创始人靠往栈的更上面看，来安慰自己。</p></section>
+<section class="pair"><p class="en">They say, “Sure, vibe coding kills wrapper apps. Try using Claude to rebuild Adobe Creative Cloud, or Microsoft Office, or Supabase. You’d be insane—it took thousands of genius engineers decades to build that stuff.”</p><p class="zh">他们会说：「没错，氛围编程会杀死套壳应用。但你试试用 Claude 重建 Adobe Creative Cloud，或 Microsoft Office，或 Supabase 看看。那是疯了——那可是成千上万天才工程师花了几十年才建成的。」</p></section>
+<section class="pair"><p class="en">Except one guy just did exactly this.</p><p class="zh">只是，已经有人正好做了这件事。</p></section>
+<section class="pair"><p class="en">Recently, an engineer named Brandon Thomas used Claude to build clean-room, open-source, native Rust clones of seven flagship Adobe apps in about ten days under a project called ArtCraft—Photoshop (PhotoCraft), Premiere, After Effects, Illustrator, Lightroom, InDesign, and Acrobat. PhotoCraft racked up tens of thousands of GitHub stars almost overnight, opens layered .psd files, puts the shortcuts right where your hands expect them, and comes pre-wired so AI agents can drive the whole app.</p><p class="zh">最近，一位叫 Brandon Thomas 的工程师用 Claude，在大约十天里，以项目名 ArtCraft 做出了七款 Adobe 旗舰应用的洁净室、开源、原生 Rust 克隆——Photoshop（PhotoCraft）、Premiere、After Effects、Illustrator、Lightroom、InDesign 和 Acrobat。PhotoCraft 几乎一夜之间拿到了数万个 GitHub star，能打开带图层的 .psd 文件，快捷键就放在你的手期待的位置，并且预先接好，好让 AI 智能体能驱动整个应用。</p></section>
+<section class="pair"><p class="en">Then, just for fun, he dropped open-source clones of Word, Excel, and PowerPoint a few days later, with AutoCAD and SolidWorks next on his hit list.</p><p class="zh">然后，纯粹为了好玩，几天后他又放出了 Word、Excel 和 PowerPoint 的开源克隆，下一个目标清单上是 AutoCAD 和 SolidWorks。</p></section>
+<section class="pair"><p class="en">Predictably, software engineers jumped into the replies to scoff: “I downloaded it and the brush tool is laggy! It’s only 60% of Photoshop! Not ready for client work!”</p><p class="zh">可想而知，软件工程师跳进回复里嘲笑：「我下载了，画笔工具是卡的！它只有 Photoshop 的 60%！还不能接客户活！」</p></section>
+<section class="pair"><p class="en">Talk about missing the point. One guy with an AI subscription recreated sixty percent of Adobe’s $200-billion empire in ten days and handed it to an army of developers whose own coding agents are now submitting pull requests around the clock.</p><p class="zh">真是没抓住重点。一个人靠一份 AI 订阅，用十天复刻了 Adobe 2,000 亿美元帝国的百分之六十，并把它交给一支开发者大军，而他们自己的编程智能体现在正在全天候提交拉取请求。</p></section>
+<section class="pair"><p class="en">But even the people freaking out about open-source clones are still thinking too small.</p><p class="zh">但即便是那些为开源克隆而惊慌的人，想得也还是太小了。</p></section>
+<section class="pair"><p class="en">Open-source knockoffs are just a three-year bridge. A free Photoshop clone on GitHub, or an open-source CRM, still has one massive point of friction: it requires you to switch. You still have to go find it, download it, host it, migrate your files, and learn a new tool. Inertia is a powerful drug, and plenty of businesses would still pay Adobe or Salesforce just to avoid the headache.</p><p class="zh">开源仿品只是一座为期三年的桥。GitHub 上的免费 Photoshop 克隆，或一个开源 CRM，仍有一个巨大的摩擦点：它要求你切换。你还是得去找到它、下载、托管、迁移文件，并学会一种新工具。惯性是很强的药，许多企业仍会付钱给 Adobe 或 Salesforce，只为了避免这个麻烦。</p></section>
+<section class="pair"><p class="en">The real extinction event is what happens next—when you don&#x27;t &quot;switch&quot; software at all, because ChatGPT and Claude intercept your intent upstream and simply generate the tool inline.</p><p class="zh">真正的灭绝事件是接下来发生的事——当你根本不必「切换」软件，因为 ChatGPT 和 Claude 在上游截获了你的意图，直接在对话里生成工具。</p></section>
+<section class="pair"><p class="en">Think about what happens today when you Google &quot;flights to New York.&quot; You don’t click through to Expedia, create an account, and learn their interface anymore. Google upstreamed the query and put a live flight-booking engine right inside the search box.</p><p class="zh">想想今天你在 Google 上搜「飞往纽约的航班」会发生什么。你不再点进 Expedia、注册账号、再学习他们的界面。Google 把查询上收，把一个实时订票引擎直接放进了搜索框。</p></section>
+<section class="pair"><p class="en">Now apply that to every piece of software on earth.</p><p class="zh">现在把这件事套到地球上每一款软件上。</p></section>
+<section class="pair"><h2 class="en">Soon it will take 8 seconds to generate Microsoft Excel.</h2><h2 class="zh">很快，生成 Microsoft Excel 将只需 8 秒。</h2></section>
+<section class="pair"><p class="en">Fable 5.2 just rebuilt a working version of Microsoft Excel—complete with formulas and pivot tables—from scratch in roughly 50 hours (via @MatthewBerman).</p><p class="zh">Fable 5.2 刚刚从零重做了一个能用的 Microsoft Excel——含公式和数据透视表——大约花了 50 小时（经由 @MatthewBerman）。</p></section>
+<section class="pair"><p class="en">Look at what happens if that rate of improvement simply holds:</p><p class="zh">看看如果这种改进速度只是保持下去，会发生什么：</p></section>
+<section class="pair"><p class="en">2027: 7 hours</p><p class="zh">2027 年：7 小时</p></section>
+<section class="pair"><p class="en">2028: 57 minutes</p><p class="zh">2028 年：57 分钟</p></section>
+<section class="pair"><p class="en">2029: 8 minutes</p><p class="zh">2029 年：8 分钟</p></section>
+<section class="pair"><p class="en">2030: 1 minute</p><p class="zh">2030 年：1 分钟</p></section>
+<section class="pair"><p class="en">2031: 8 seconds</p><p class="zh">2031 年：8 秒</p></section>
+<section class="pair"><p class="en">ChatGPT already tipped its hand by launching generative interfaces right inside chat results—ask a question today, and instead of a wall of text, it dynamically builds the cleanest way to interact with the answer, whether that’s an interactive map or a custom data view.</p><p class="zh">ChatGPT 已经亮出底牌，在聊天结果里推出生成式界面——你今天问一个问题，它不再给你一堵文字墙，而是动态做出与答案交互的最干净方式，无论那是一张可交互地图，还是一个定制数据视图。</p></section>
+<section class="pair"><p class="en">Within three to five years, when you drop a messy CSV into Claude or tell ChatGPT you need to edit a video or track sales leads, it won’t send you a link to Excel, Premiere, or HubSpot. It won’t even tell you to go download an open-source clone. It will spin up the exact interface and underlying software you need right inside the window—in less time than it takes to microwave a burrito.</p><p class="zh">在三到五年内，当你把一份乱糟糟的 CSV 丢进 Claude，或告诉 ChatGPT 你需要剪视频、跟踪销售线索时，它不会给你一个 Excel、Premiere 或 HubSpot 的链接。它甚至不会叫你去下载一个开源克隆。它会在窗口里直接拉起你需要的精确界面和底层软件——比微波一个墨西哥卷饼还快。</p></section>
+<section class="pair"><p class="en">You don&#x27;t switch to a competitor. You never even leave the prompt box.</p><p class="zh">你不是在切换到竞争对手。你甚至不曾离开提示框。</p></section>
+<section class="pair"><p class="en">How long until that climbs the rest of the stack and comes for Vercel itself? Or Supabase? PostHog? Even Stripe?</p><p class="zh">还要多久，这会爬上栈的其余部分，来找 Vercel 本身？或 Supabase？PostHog？甚至 Stripe？</p></section>
+<section class="pair"><h2 class="en">The End of Focus as a Moat</h2><h2 class="zh">聚焦作为护城河的终结</h2></section>
+<section class="pair"><p class="en">For my entire career, the single best defense a small software company had against Big Tech was focus.</p><p class="zh">在我整个职业生涯里，小软件公司对抗大科技公司的最佳防御，就是聚焦。</p></section>
+<section class="pair"><p class="en">Whenever people worried that Google, Microsoft, or Apple would crush their startup, the classic startup advice was always the same: “Don’t worry. Big companies can’t focus on your tiny $50-million niche. They only have so many A-player PMs, designers, and engineers, and putting them on a small market is a distraction from their core business.”</p><p class="zh">每当有人担心 Google、微软或苹果会碾压他们的创业公司，经典的创业建议总是同一句：「别担心。大公司没法聚焦你那五千万美元的小缝隙。他们只有那么多一流产品经理、设计师和工程师，把他们投到小市场，是对核心业务的分心。」</p></section>
+<section class="pair"><p class="en">Look at how old-school Google gutted TripAdvisor over a decade:</p><p class="zh">看看老派的 Google 如何在十年里掏空 TripAdvisor：</p></section>
+<section class="pair"><p class="en">2010: You Google &quot;hotels in New York&quot; → Google sends you to TripAdvisor.</p><p class="zh">2010 年：你搜「纽约的酒店」→ Google 把你送到 TripAdvisor。</p></section>
+<section class="pair"><p class="en">2020: You Google &quot;hotels in New York&quot; → Google displays its own hotel booking widget right at the top of the page and keeps the toll for itself. RIP TripAdvisor (go check their stock chart from 2015 to today).</p><p class="zh">2020 年：你搜「纽约的酒店」→ Google 在页面最顶端展示自己的酒店预订组件，把过路费留给自己。RIP TripAdvisor（去看看他们 2015 年至今的股价图）。</p></section>
+<section class="pair"><p class="en">Google made hundreds of billions watching what people searched for and building vertical products on top of the highest-traffic keywords.</p><p class="zh">Google 赚了数千亿美元，方法是观察人们搜什么，并在流量最高的关键词上做垂直产品。</p></section>
+<section class="pair"><p class="en">The only reason B2B software companies survived that era was scarcity of talent and attention. Even Google couldn&#x27;t justify pulling fifty $500k-a-year engineers, PMs, and UX designers off Search Ads to go build niche software for dry cleaners, veterinary clinics, or mid-market CRMs. Focus was a zero-sum game. Saying yes to flights and hotels meant saying no to ten thousand smaller verticals.</p><p class="zh">B2B 软件公司能挺过那个时代，唯一的原因是人才和注意力的稀缺。即便是 Google，也无法证明该把五十位年薪 50 万美元的工程师、产品经理和 UX 设计师从搜索广告上抽走，去给干洗店、兽医诊所或中端 CRM 做缝隙软件。聚焦是零和游戏。对航班和酒店说是，就意味着对一万个更小的垂直领域说不。</p></section>
+<section class="pair"><p class="en">Now, focus is irrelevant.</p><p class="zh">现在，聚焦已无关紧要。</p></section>
+<section class="pair"><p class="en">When programmers, product managers, and designers stop being scarce human headcount and become unlimited background compute, opportunity cost disappears.</p><p class="zh">当程序员、产品经理和设计师不再是稀缺的人类编制，而变成无限的后台算力，机会成本就消失了。</p></section>
+<section class="pair"><p class="en">OpenAI, Anthropic, and Gemini-era Google don’t have to choose between building a spreadsheet, a CRM, a whiteboard tool, or niche dental software. They can spin up ten thousand autonomous product teams overnight for the cost of electricity.</p><p class="zh">OpenAI、Anthropic，以及进入 Gemini 时代的 Google，不必在电子表格、CRM、白板工具或缝隙牙科软件之间做选择。他们能以电费为代价，一夜之间拉起一万支自主产品团队。</p></section>
+<section class="pair"><p class="en">When the marginal cost to design, code, ship, and maintain software drops near zero, you don’t stop at flights and hotels. You swallow everything, on demand:</p><p class="zh">当设计、编码、上线和维护软件的边际成本接近于零，你不会停在航班和酒店。你会按需吞下一切：</p></section>
+<section class="pair"><p class="en">Yesterday: Ask ChatGPT for the best CRM → It recommends Attio, Pipedrive, and Zoho.</p><p class="zh">昨天：问 ChatGPT 最好的 CRM 是什么 → 它推荐 Attio、Pipedrive 和 Zoho。</p></section>
+<section class="pair"><p class="en">Tomorrow: Ask ChatGPT for the best CRM → It builds one tailored to your exact business, migrates your data in thirty seconds, and runs it for pennies on the dollar.</p><p class="zh">明天：问 ChatGPT 最好的 CRM 是什么 → 它按你的生意量身做一个，三十秒内迁好你的数据，并按几分钱一美元的成本跑起来。</p></section>
+<section class="pair"><h2 class="en">The Per-Seat Implosion &amp; The &quot;Agent API&quot; Delusion</h2><h2 class="zh">按席位计价的崩塌，以及「智能体 API」的幻觉</h2></section>
+<section class="pair"><p class="en">Even if your customers don&#x27;t rip out your software for an AI-generated replacement tomorrow, SaaS is walking into a brutal math problem: the death of per-seat pricing.</p><p class="zh">即便你的客户明天还不把你的软件撕掉、换成 AI 生成的替代品，SaaS 也正走进一道残酷的数学题：按席位计价的死亡。</p></section>
+<section class="pair"><p class="en">For twenty years, B2B software printed money by charging $100 a month per human eyeball. What happens when one smart manager supervising five AI agents does the work of a thirty-person customer support or sales team? Even if that company keeps its Zendesk or Salesforce contract, they just canceled twenty-nine seats.</p><p class="zh">二十年里，B2B 软件靠向每双人类眼睛收每月 100 美元来印钞。当一位聪明的经理监督五个 AI 智能体，就能做完三十人客服或销售团队的工作时，会发生什么？即便那家公司还保留着 Zendesk 或 Salesforce 合同，他们也刚取消了二十九个席位。</p></section>
+<section class="pair"><p class="en">And remember why we needed forty different SaaS subscriptions in the first place: humans can’t read raw databases.</p><p class="zh">再想想我们当初为什么需要四十个不同的 SaaS 订阅：人类读不了原始数据库。</p></section>
+<section class="pair"><p class="en">Most enterprise software is just a maze of menus and pretty buttons sitting on top of SQL so human brains can click things. AI agents don’t need pretty Kanban boards or onboarding tooltips. When humans step out of the loop, 90% of &quot;UI&quot; stops needing to exist.</p><p class="zh">大多数企业软件，不过是一堆菜单迷宫和漂亮按钮，盖在 SQL 上面，好让人类的脑子能点击东西。AI 智能体不需要漂亮的看板或新手提示。当人类走出循环，90% 的「界面」就不再需要存在。</p></section>
+<section class="pair"><p class="en">Which brings me to Silicon Valley’s favorite new cope.</p><p class="zh">这就说到了硅谷眼下最爱的自我安慰。</p></section>
+<section class="pair"><p class="en">Ten years ago, the advice was “Learn to code.”</p><p class="zh">十年前，建议是「去学编程」。</p></section>
+<section class="pair"><p class="en">Two years ago, it was “Learn to prompt.”</p><p class="zh">两年前，是「去学提示词」。</p></section>
+<section class="pair"><p class="en">Today, the pivot is: “Build agent-friendly APIs! Optimize your SEO so AI agents buy your tool!”</p><p class="zh">今天，转向成了：「做对智能体友好的 API！优化你的 SEO，好让 AI 智能体来买你的工具！」</p></section>
+<section class="pair"><p class="en">Play that forward five minutes. Where do ruthlessly rational, unemotional AI agents send their dollars over the long run?</p><p class="zh">把这往前推五分钟。从长期看，那些冷酷理性、没有情绪的 AI 智能体会把钱送到哪里？</p></section>
+<section class="pair"><p class="en">To the absolute lowest-cost commodity provider.</p><p class="zh">送到绝对成本最低的大宗商品供应商那里。</p></section>
+<section class="pair"><p class="en">Or worse—if the model is smart enough, the agent bypasses you completely and writes the code itself. Frontier models are already capable of rebuilding most of the APIs we pay for every month; we just haven&#x27;t handed them enough permissions yet.</p><p class="zh">或者更糟——如果模型足够聪明，智能体会彻底绕过你，自己把代码写出来。前沿模型已经有能力重建我们每月付费的大多数 API；我们只是还没给它们足够的权限。</p></section>
+<section class="pair"><h2 class="en">Software Is Aluminum Foil</h2><h2 class="zh">软件就是铝箔</h2></section>
+<section class="pair"><p class="en">The best historical parallel I’ve heard for what’s happening to software isn’t the printing press or the internet. It’s aluminum.</p><p class="zh">关于软件正在发生的事，我听过的最好历史类比，不是印刷术，也不是互联网。是铝。</p></section>
+<section class="pair"><p class="en">Two hundred years ago, aluminum was one of the rarest, most precious metals on earth.</p><p class="zh">两百年前，铝是地球上最稀有、最珍贵的金属之一。</p></section>
+<section class="pair"><p class="en">Kings literally served state dinners on aluminum plates while lesser guests ate off gold, and master artisans made a fortune crafting it.</p><p class="zh">国王在国宴上真的用铝盘上菜，次一等的客人用金盘，能把它做成工艺品的匠人因此发了财。</p></section>
+<section class="pair"><p class="en">Then chemists figured out how to extract aluminum cheaply from bauxite.</p><p class="zh">然后化学家找到了从铝土矿里廉价提取铝的办法。</p></section>
+<section class="pair"><p class="en">Today, we tear off a sheet of aluminum foil, wrap a leftover sandwich in it, and throw it in the garbage.</p><p class="zh">今天，我们撕下一张铝箔，把剩下的三明治包起来，再扔进垃圾桶。</p></section>
+<section class="pair"><p class="en">Here’s the funny thing: the global aluminum industry is infinitely bigger today than it was in the 1800s.</p><p class="zh">有趣的是：今天的全球铝工业，比 19 世纪要大出无限倍。</p></section>
+<section class="pair"><p class="en">Aluminum is in everything.</p><p class="zh">铝无处不在。</p></section>
+<section class="pair"><p class="en">Yet every single artisan who made luxury aluminum plates for kings went away.</p><p class="zh">然而，每一个为国王做奢华铝盘的匠人都消失了。</p></section>
+<section class="pair"><p class="en">Today, nobody has a moat just because they know how to make aluminum. The only way to make money in aluminum is owning cheap electricity and massive industrial scale.</p><p class="zh">今天，没有人只因为会做铝就拥有护城河。在铝这一行赚钱的唯一办法，是拥有廉价电力和巨大的工业规模。</p></section>
+<section class="pair"><p class="en">AI is doing the exact same thing to code. Soon, spinning up custom software will feel like tearing off a sheet of aluminum foil. Even taste—the last refuge product designers love to cling to—is getting absorbed straight into the models.</p><p class="zh">AI 正在对代码做完全相同的事。很快，拉起定制软件会感觉像撕下一张铝箔。甚至品味——产品设计师爱死守的最后避难所——也正在被直接吸进模型里。</p></section>
+<section class="pair"><p class="en">After all, what do great designers do with their clients?</p><p class="zh">毕竟，优秀的设计师是怎么跟客户合作的？</p></section>
+<section class="pair"><p class="en">There’s a line I love: “Consulting is the art of picking your client’s pocket watch to tell them the time.”</p><p class="zh">有一句话我很喜欢：「咨询是一门艺术：从客户口袋里掏出怀表，再告诉他们现在几点。」</p></section>
+<section class="pair"><p class="en">A great designer simply asks a ton of questions to learn about the client’s desires, then translates it into their work.</p><p class="zh">优秀的设计师只是问大量问题，了解客户的愿望，再把它翻译进作品里。</p></section>
+<section class="pair"><p class="en">AI is far better than any human at doing this.</p><p class="zh">在这件事上，AI 远比任何人都做得好。</p></section>
+<section class="pair"><h2 class="en">They’re Going to Drink Your Milkshake</h2><h2 class="zh">他们要喝光你的奶昔</h2></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2127434438682542350/2127432991916150784.jpg" alt="配图（动图首帧）"><p class="caption">原文为动图，此处为首帧；<a href="https://blog.vanemu.com/x-readable/media/2127434438682542350/2127432991916150784.mp4">查看动图</a></p></figure>
+<section class="pair"><p class="en">So what does the software business actually look like on the other side of this?</p><p class="zh">那么，在这一切的另一边，软件生意实际会长什么样？</p></section>
+<section class="pair"><p class="en">It’s going to look a lot like e-commerce: razor-thin margins, unlimited competition, and a brutal way to make a living.</p><p class="zh">它会非常像电商：利润薄如刀片、竞争无限，是一种残酷的谋生方式。</p></section>
+<section class="pair"><p class="en">Right now, most founders think &quot;vibe coding&quot; just means indie hackers launching cheap SaaS clones on third-party hosting. Everyone gets that vibe coding equals infinite competition.</p><p class="zh">眼下，大多数创始人以为「氛围编程」只意味着独立开发者在第三方主机上线廉价的 SaaS 克隆。人人都明白，氛围编程等于无限竞争。</p></section>
+<section class="pair"><p class="en">What people aren&#x27;t pricing in is what happens when OpenAI, Anthropic, and Google finish building out their own vertical infrastructure to run the software they generate seamlessly under the hood.</p><p class="zh">人们还没有计入价格的，是当 OpenAI、Anthropic 和 Google 建完自己的垂直基础设施，能在底层无缝运行它们生成的软件时，会发生什么。</p></section>
+<section class="pair"><p class="en">Think Claude’s Artifacts, grown up into secure, self-hosted, self-healing enterprise software.</p><p class="zh">想象 Claude 的 Artifacts 长大，变成安全、可自托管、能自我修复的企业软件。</p></section>
+<section class="pair"><p class="en">For twenty years, the dirty secret of SaaS—and the entire thesis behind every software roll-up—was that the moat was never the code.</p><p class="zh">二十年里，SaaS 不可告人的秘密——也是每一个软件滚雪球收购背后的全部论点——是：护城河从来不是代码。</p></section>
+<section class="pair"><p class="en">The moat was switching costs, messy data migrations, and lock-in.</p><p class="zh">护城河是切换成本、一团糟的数据迁移，以及锁定。</p></section>
+<section class="pair"><p class="en">None of those things are actually good for the consumer, it’s just that consumers—unlike AI agents—are lazy.</p><p class="zh">这些东西对消费者其实都不好，只不过消费者——不像 AI 智能体——是懒的。</p></section>
+<section class="pair"><p class="en">When an AI can rebuild your product inline and migrate a customer’s database automatically, that moat evaporates. Worse, the AI labs own the prompt box—they&#x27;re taking your customer before that customer ever even goes looking for you.</p><p class="zh">当一个 AI 能在对话里重建你的产品，并自动迁移客户的数据库时，那层护城河就蒸发了。更糟的是，AI 实验室拥有提示框——它们在你的客户出门寻找你之前，就把客户截走了。</p></section>
+<section class="pair"><p class="en">Software isn&#x27;t going away. There’s going to be a billion times more of it in ten years than there is today.</p><p class="zh">软件不会消失。十年后，软件会比今天多出十亿倍。</p></section>
+<section class="pair"><p class="en">But it’s turning into e-commerce and tin foil—a brutal, near-zero-margin knife fight for everyone except the giants with cheap compute at massive scale, or the rare businesses with real-world assets, proprietary networks, and distribution that don’t rely on an AI gatekeeper to stay alive.</p><p class="zh">但它正在变成电商和锡箔——一场残酷的、近乎零利润的刀战，只有拥有大规模廉价算力的巨头，或那些拥有真实世界资产、专有网络、以及不依赖 AI 守门人才能活下去的分发的罕见生意，能够幸免。</p></section>
+<section class="pair"><p class="en">They drink your milkshake. They&#x27;re about to drink it all up.</p><p class="zh">他们喝你的奶昔。他们即将把它喝得一滴不剩。</p></section>
+<p class="note">原文：<a href="https://x.com/awilkinson/status/2127434438682542350">https://x.com/awilkinson/status/2127434438682542350</a>（Andrew Wilkinson，X Article）。中文为可读版译文，英中段落交错排列。</p>
+</div>
+</body>
+</html>
