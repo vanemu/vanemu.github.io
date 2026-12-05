@@ -1,5 +1,5 @@
 {
-  "count": 101,
+  "count": 102,
   "items": [
     {
       "id": "2103142706134294775",
@@ -808,6 +808,14 @@
       "url": "https://x.com/hanakoxbt/status/2091515787366306154",
       "tweet_url": "https://x.com/hanakoxbt/status/2091515787366306154",
       "author": "hanakoxbt"
+    },
+    {
+      "id": "2128595523787431957",
+      "title_zh": "用代码、类型与测试替换 Agent 文档：一份消融评估提示词",
+      "public_path": "articles/2128595523787431957.html",
+      "url": "https://x.com/poteto/status/2128595523787431957",
+      "tweet_url": "https://x.com/poteto/status/2128595523787431957",
+      "author": "poteto"
     }
   ]
 }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="lauren（@poteto）给出一份可直接粘贴进仓库的提示词：先盘点所有面向智能体的非结构化文本（AGENTS.md、skills、Cursor rules、架构/规格文档），能写成可执行代码、类型、检查和测试的就换掉，再用一次预先登记规则的盲法消融评估，证明剩下的文字是否真的配得上上下文窗口。核心是：先把能强制执行的规则送进 CI，再决定留下哪些判断性说明；反复出现的失败模式应该变成测试或 lint，而不是再写一段说明书。">
+<meta name="author" content="lauren（@poteto）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2128595523787431957.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="用代码、类型与测试替换 Agent 文档：一份消融评估提示词">
+<meta property="og:description" content="lauren（@poteto）给出一份可直接粘贴进仓库的提示词：先盘点所有面向智能体的非结构化文本（AGENTS.md、skills、Cursor rules、架构/规格文档），能写成可执行代码、类型、检查和测试的就换掉，再用一次预先登记规则的盲法消融评估，证明剩下的文字是否真的配得上上下文窗口。核心是：先把能强制执行的规则送进 CI，再决定留下哪些判断性说明；反复出现的失败模式应该变成测试或 lint，而不是再写一段说明书。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2128595523787431957.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2128595523787431957/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2128595523787431957/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="lauren（@poteto）">
+<meta property="article:published_time" content="2026-12-03T21:01:34.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用代码、类型与测试替换 Agent 文档：一份消融评估提示词">
+<meta name="twitter:description" content="lauren（@poteto）给出一份可直接粘贴进仓库的提示词：先盘点所有面向智能体的非结构化文本（AGENTS.md、skills、Cursor rules、架构/规格文档），能写成可执行代码、类型、检查和测试的就换掉，再用一次预先登记规则的盲法消融评估，证明剩下的文字是否真的配得上上下文窗口。核心是：先把能强制执行的规则送进 CI，再决定留下哪些判断性说明；反复出现的失败模式应该变成测试或 lint，而不是再写一段说明书。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2128595523787431957/cover.jpg">
+<title>用代码、类型与测试替换 Agent 文档：一份消融评估提示词</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.pair{display:block;margin:0 0 1.5rem}
+.pair .en{margin:0 0 .6rem;color:#444}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em;line-height:1.4}
+.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+ul.bl{padding-left:1.4em}
+ul.bl li p{margin:0 0 .3em}
+ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+ul.bl ul{margin:.35em 0 .5em}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+.caption{margin:.5em 0 1.2em;font-size:.88rem;color:#555;line-height:1.5;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>用代码、类型与测试替换 Agent 文档：一份消融评估提示词</h1>
+<p class="meta">lauren（@poteto）　发布（北京时间）：2026-12-04 05:01<br>原帖：<a href="https://x.com/poteto/status/2128595523787431957">https://x.com/poteto/status/2128595523787431957</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>lauren（@poteto）给出一份可直接粘贴进仓库的提示词：先盘点所有面向智能体的非结构化文本（AGENTS.md、skills、Cursor rules、架构/规格文档），能写成可执行代码、类型、检查和测试的就换掉，再用一次预先登记规则的盲法消融评估，证明剩下的文字是否真的配得上上下文窗口。核心是：先把能强制执行的规则送进 CI，再决定留下哪些判断性说明；反复出现的失败模式应该变成测试或 lint，而不是再写一段说明书。</p>
+<ol>
+<li>先盘点再删：列出每一份文档、规则和技能文件的体积，把每条主张分成三类——只是在复述代码或类型（删）、可以机械执行（改成 lint、编译检查、类型化 API 或测试后再删掉散文）、不可再压缩的判断（只有写得足够短才考虑保留）。</li><li>能强制的先进入 CI / lint / 测试，删掉失效散文，根指令只留下自动化检查抓不到的东西。这对 Grok Bot 的技能和例程说明同样适用：先把「必须如此」写成检查，而不是堆进提示词。</li><li>留下任何说明或技能之前，先跑盲法消融：选 1 到 2 个仓库里的真实任务，配上客观评分标准和压力测试；开跑前预先登记剪枝规则（例如：除非更大文本集的中位数至少高出 2 分，否则丢掉它）。</li><li>每个条件在干净提交上跑 3 次隔离重复，提交之间只改被测文本。三种条件是：A 全量现行说明/技能，B 仅领域说明，C 只有最小根指令（0 技能/额外文档）。还要核对照抄本里的泄漏：哪些文件真正被打开过，而不是只躺在系统提示里。</li><li>评分只用盲法 diff 和构建产物（去掉分支名、SHA 和备注），评委模型和自动探测测试分开。报告记分卡、从未被打开的文档/技能、多余文本是帮了还是害了，并删掉未通过预登记规则的一切。反复失败的模式改成测试或 lint，不要再写新散文。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2128595523787431957/cover.jpg" alt="封面"></figure>
+<p class="caption">题图（原文无配图，为可读版标题卡）</p>
+<section class="pair"><p class="en">here&#x27;s a prompt you can try</p><p class="zh">你可以试一下这份提示词</p></section>
+<section class="pair"><p class="en">Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.</p><p class="zh">审计这个仓库里所有面向智能体的非结构化文本（AGENTS.md、skills、Cursor rules、架构/规格类 Markdown 文档），并尽可能多地用可执行代码、类型、检查（lint）和测试来替换它们。然后用实证证明，哪些文字真正配得上这段上下文窗口。</p></section>
+<section class="pair"><h2 class="en">1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:</h2><h2 class="zh">1. 盘点：列出每一份文档、规则和技能文件及其字节大小，并把其中的每条主张分成以下几类：</h2></section>
+<ul class="bl"><li><p class="en">Restates code or types (delete)</p><p class="zh">只是在复述代码或类型（删除）</p></li><li><p class="en">Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)</p><p class="zh">可以机械执行（改成 linter、编译检查、类型化 API 或测试，然后删掉这段散文）</p></li><li><p class="en">Irreducible judgment call (candidate to keep, only if concise)</p><p class="zh">不可再压缩的判断（只有写得足够短时，才考虑保留）</p></li></ul>
+<section class="pair"><h2 class="en">2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.</h2><h2 class="zh">2. 删减并强制执行：先把可强制执行的规则搬进 CI / lint / 测试，删掉失效的散文，并把根指令收缩到只留下自动化检查抓不到的部分。</h2></section>
+<section class="pair"><h2 class="en">3. Run a blinded ablation eval before keeping any remaining instructions/skills:</h2><h2 class="zh">3. 在保留任何剩余说明/技能之前，先跑一次盲法消融评估：</h2></section>
+<ul class="bl"><li><p class="en">Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.</p><p class="zh">从本仓库选 1 到 2 个有代表性的真实任务，配上客观评分标准和压力测试。</p></li><li><p class="en">Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).</p><p class="zh">开跑前预先登记一条剪枝规则（例如：除非更大文本集的中位数至少高出 2 分，否则丢掉它）。</p></li><li><p class="en">Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:</p><p class="zh">每个条件在干净的提交上跑 3 次全新的隔离重复，这些提交之间只在被测文本上有差异：</p><ul class="bl"><li><p class="en">A: full current instructions/skills</p><p class="zh">A：现行的全部说明/技能</p></li><li><p class="en">B: domain-only instructions</p><p class="zh">B：仅领域说明</p></li><li><p class="en">C: minimal root instructions only (0 skills/extra docs)</p><p class="zh">C：只有最小根指令（0 项技能/额外文档）</p></li></ul></li><li><p class="en">Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).</p><p class="zh">核对照抄本里的泄漏（核实哪些文件真正被打开过，而不是只躺在系统提示里）。</p></li><li><p class="en">Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.</p><p class="zh">只用盲法 diff 和构建产物来评分（去掉分支名、SHA 和备注），评委模型和自动探测测试分开。</p></li></ul>
+<section class="pair"><p class="en">4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.</p><p class="zh">4. 报告记分卡、哪些文档/技能从未被打开、多余文本是害了还是帮了，并删掉所有未通过预先登记剪枝规则的内容。把任何反复出现的失败模式变成测试或 lint，而不是新的散文。</p></section>
+<p class="note">原文：<a href="https://x.com/poteto/status/2128595523787431957">https://x.com/poteto/status/2128595523787431957</a>（lauren（@poteto），X 长帖）。中文为可读版译文，英中段落交错排列。全文取自 note_tweet.text。原文无配图，头图为可读版标题卡。</p>
+</div>
+</body>
+</html>
