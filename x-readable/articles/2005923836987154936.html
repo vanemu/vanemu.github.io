@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="写于 Meta 宣布收购 Manus 当天：作者回忆两个月前在新加坡与 Manus 合伙人张涛的见面，讲述团队整体迁往新加坡、「去打 NBA 不留 CBA」的选择，以及两次反共识决策——砍掉做了半年的 AI 浏览器转向「给 AI 一台电脑」，和零市场预算、把钱砸在算力上。文章还谈到其内部约 80% 代码由 AI 生成、「套壳」质疑与速度这条唯一护城河。">
+<meta name="author" content="Max For AI（@MaxForAI）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2005923836987154936.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="聊一聊我认识的 Manus">
+<meta property="og:description" content="写于 Meta 宣布收购 Manus 当天：作者回忆两个月前在新加坡与 Manus 合伙人张涛的见面，讲述团队整体迁往新加坡、「去打 NBA 不留 CBA」的选择，以及两次反共识决策——砍掉做了半年的 AI 浏览器转向「给 AI 一台电脑」，和零市场预算、把钱砸在算力上。文章还谈到其内部约 80% 代码由 AI 生成、「套壳」质疑与速度这条唯一护城河。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2005923836987154936.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Max For AI（@MaxForAI）">
+<meta property="article:published_time" content="2025-12-30T08:48:05.000Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="聊一聊我认识的 Manus">
+<meta name="twitter:description" content="写于 Meta 宣布收购 Manus 当天：作者回忆两个月前在新加坡与 Manus 合伙人张涛的见面，讲述团队整体迁往新加坡、「去打 NBA 不留 CBA」的选择，以及两次反共识决策——砍掉做了半年的 AI 浏览器转向「给 AI 一台电脑」，和零市场预算、把钱砸在算力上。文章还谈到其内部约 80% 代码由 AI 生成、「套壳」质疑与速度这条唯一护城河。">
+<title>聊一聊我认识的 Manus</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>聊一聊我认识的 Manus</h1>
+<p class="meta">Max For AI（@MaxForAI）　发布（北京时间）：2025-12-30 16:48<br>原帖：<a href="https://x.com/MaxForAI/status/2005923836987154936">https://x.com/MaxForAI/status/2005923836987154936</a><br>形式：X 长帖<br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>写于 Meta 宣布收购 Manus 当天：作者回忆两个月前在新加坡与 Manus 合伙人张涛的见面，讲述团队整体迁往新加坡、「去打 NBA 不留 CBA」的选择，以及两次反共识决策——砍掉做了半年的 AI 浏览器转向「给 AI 一台电脑」，和零市场预算、把钱砸在算力上。文章还谈到其内部约 80% 代码由 AI 生成、「套壳」质疑与速度这条唯一护城河。</p>
+<ol>
+<li>反共识一：AI 的终极外壳是一台「电脑」（独立虚拟机），而不是浏览器或插件。</li><li>反共识二：零投放，「反安迪-比尔定律」——算力会变便宜、流量只会更贵，所以用算力换体验。</li><li>组织：核心合伙人回到小房间办公，设无会议时段；约 80% 代码由 AI 生成，工程师成为架构师与验收者。</li><li>关于「套壳」：壁垒不在技术多高，而在比对手永远快半步的迭代速度。</li><li>对独立开发者：产品体验足够惊艳才能靠口碑增长；这是一篇观点与回忆文章，数字以原文为准。</li>
+</ol>
+</div>
+<p>聊一聊我认识的 Manus。</p>
+<p>2025 年 12 月 30 日，注定会被写进中国科技创业史的一天。</p>
+<p>一早醒来，Meta 宣布以数十亿美元收购 AI Agent 公司 Manus（蝴蝶效应）。</p>
+<p>这是 Meta 成立以来金额排名第三的收购，仅次于 WhatsApp 和 Instagram。</p>
+<p>交易完成后，创始人肖弘将出任 Meta 副总裁。</p>
+<p>朋友圈瞬间炸了锅。</p>
+<p>有人惊叹于这笔交易的「天价」——数十亿美元；有人不解于谈判的速度——仅仅十余天；更有人在讨论这对中国 AI 行业的冲击。</p>
+<p>在一片喧嚣和躁动中，我反倒觉得异常平静。</p>
+<p>这种平静，源于两个月前，国庆期间我在新加坡见到他们团队的那个下午。</p>
+<p>那时候，虽然没有聚光灯，没有数十亿美元的支票，但我隐隐觉得，有些质变已经发生了，有些事情注定会来。</p>
+<h2>一、 新加坡的汉堡</h2>
+<p>十月的新加坡，湿热难耐。</p>
+<p>我原本只是路过出差，在一个相对私密的 AI 交流群里看到 Manus 的合伙人张涛说话，便去私信问了一句“在不在”，没想到他就在办公室。</p>
+<p>于是，我们约在楼下见了一面。</p>
+<p>还是熟悉的人，但给我的感觉却完全陌生。</p>
+<p>上一次见张涛还是在 2024 年，那时我还在 VC 圈子里打转，他来给我们做分享。</p>
+<p>记忆中的他，虽然总是精力充沛，语速极快，但眉宇间总藏着一丝不易察觉的紧绷，甚至是一种迷茫的闷气。</p>
+<p>那是典型的“中国式创业者”的状态——在极度的内卷中寻找出口，在流量的焦虑中疲惫不堪，像是在泥潭里搏斗的战士。</p>
+<p>但这次站在我面前的张涛，完全不一样了。</p>
+<p>刚见面，他就一脸歉意地跟我说：“实在抱歉，一直在工作，午饭都没顾上吃，能不能咱们先去买个汉堡？”</p>
+<p>我就看着这位后来身价数亿的创业者，站在新加坡的街头，大口啃着一个普通的快餐汉堡。</p>
+<p>没有了往日的焦虑，反而透着一种从容笃定的松弛。</p>
+<p>他的眼神里没有疲惫，只有一种纯粹的、近乎透明的专注。</p>
+<p>我问他：“感觉怎么样？”</p>
+<p>他咽下一口食物，跟我说了一句让我记到现在的话：</p>
+<p>“这七个月，感觉像过了七年。”</p>
+<h2>二、 去打 NBA，不要留下来打 CBA</h2>
+<p>这「七年」里发生的事，远比外界看到的要惊心动魄。</p>
+<p>今年 7 月，应该是 Manus 最凶险的时刻。</p>
+<p>他们做了一个在大众看来近乎疯狂的决定：把整个团队 80 多号人，成建制地从国内迁到了新加坡。</p>
+<p>那时候，国内的舆论场里充满了杂音和恶意。</p>
+<p>有人说他们“跑路了”，有人说他们“拿了外国人的钱就走了”，甚至还有更难听的揣测。</p>
+<p>对于这些声音，坐在我对面的他显得很淡然，甚至带着一丝“燕雀安知鸿鹄之志”的戏谑。</p>
+<p>“有些媒体黑我们，我们都知道。但没关系，许你黑，也许我强。”</p>
+<p>他们想得很清楚。</p>
+<p>之所以费尽周折出来，还要引入美国的资本，甚至借此清理掉早期国内 VC 那些复杂的、回购权交织的「奇奇怪怪」的条款，目的只有一个——让公司的架构变得绝对干净，干净到可以随时迎接世界级的挑战。</p>
+<p>用他们的话说：“既然决定要去打 NBA，就不能一直留在 CBA 里训练。”</p>
+<p>这句话听起来很轻，但分量极重。</p>
+<p>在「CBA」里，你在乎的是人情世故，是流量红利，是内卷的存量；打「NBA」，你要面对的是全球最顶级的对手，是真刀真枪的技术博弈，是没有任何保护伞的旷野。</p>
+<p>那个下午，我看到的不再是一群背负着沉重包袱、担心明天生死的创业者，而是一群刚刚拿到了入场券、准备在全球赛场上大干一场的职业选手。</p>
+<p>他们清理了羁绊，扛过了谣言和诋毁，把公司搬到了离世界最近的地方。</p>
+<p>这本身，就是一种巨大的宣言。</p>
+<h2>三、 两次「反共识」的判断</h2>
+<p>数十亿美元的收购，绝不仅仅是因为他们搬到了新加坡。</p>
+<p>我想真正打动扎克伯格的，是 Manus 团队在产品哲学上展现出的、惊人的战略定力。</p>
+<p>在聊天的过程中，我得知了他们过去两年里做的两次「反共识」决策。每一个，都关乎生死。</p>
+<p>第一次，是关于「做什么」。</p>
+<p>2024 年初，在香港见过字节某高层之后，他们其实已经立项做了一款 AI 浏览器。</p>
+<p>团队花了六个多月，连 Chrome 的内核都自己编译了一遍，产品都已经成型了。</p>
+<p>但在最后关头，Red按下了停止键。</p>
+<p>因为他想通了一个终极问题：AI 的终极外壳，不应该是一个浏览器插件，也不应该是一个浏览器，而应该是一台“电脑”。</p>
+<p>如果只做浏览器，AI 永远在抢人类的鼠标。</p>
+<p>而 Manus 的愿景，是给 AI 配一台独立的虚拟机。</p>
+<p>让 AI 在自己的世界里，调度工具，下载软件，编写代码，完成那些人类无法完成的海量长尾任务。</p>
+<p>为了这个洞察，他们亲手杀死了自己怀胎七月的孩子。</p>
+<p>这种壮士断腕的痛楚和勇气，是后来 Manus 横空出世、被 Alex Wang 评价为“探索能力过剩世界领先”的根本原因。</p>
+<p>第二次，是关于「怎么卖」。</p>
+<p>在互联网创业的教科书里，增长往往意味着买量。</p>
+<p>但在 Manus，他们做了一个违背祖宗的决定：零市场预算。</p>
+<p>张涛跟我复盘时提到，他们笃信「反安迪-比尔定律」。</p>
+<p>在摩尔定律下，今天的算力再贵，未来也会变便宜；而流量（用户注意力）今天很贵，未来只会更贵。</p>
+<p>所以，当别人都在把钱砸给广告平台买用户时，Manus 把钱砸给了算力。</p>
+<p>他们不计成本地使用最昂贵的模型，用算力换体验。</p>
+<p>这种策略甚至一度让他们「弹尽粮绝」。</p>
+<p>上线没几个小时，账户里的余额就被巨大的 Token 消耗击穿了，最后还是靠刷团队成员的信用卡，才勉强维持住了服务。</p>
+<p>钱都烧在了算力这个「里子」上，营销这种「面子」自然就穷得叮当响。</p>
+<p>“那时候真的很惨，”张涛笑着回忆道，“我们不仅不投流，甚至连演示视频都是用借来的镜头、不到一周时间赶制出来的。”</p>
+<p>但他紧接着补了一句：“我们要做到的是，产品本身的体验足够惊艳，让用户忍不住去告诉他的朋友。”</p>
+<p>事实证明，他们赌对了。</p>
+<p>ARR（年度经常性收入）突破 1 亿美元，全球疯传的 Demo，全部源于这种对技术本质的重注。</p>
+<h2>四、 &quot;There is no software&quot;</h2>
+<p>那天在新加坡，最让我震撼的其实是一个细节。</p>
+<p>张涛告诉我，随着公司规模扩大，他们几位核心合伙人反而重新搬回了一个小房间里办公。</p>
+<p>他们甚至设立了每天固定的「无会议时段」，整个房间里只有讨论产品的声音。</p>
+<p>这种组织形态上的返璞归真，其实是因为他们内部已经完成了一场生产方式的革命。</p>
+<p>在 Manus 内部，接近 80% 的代码已经是由 AI 生成的。</p>
+<p>当繁重的、重复性的代码堆砌工作被 AI 接管后，工程师不再是码农，而是 AI 的架构师和验收者；核心团队也不再需要陷入无穷无尽的管理流程，而是回归到最高带宽的「意图对齐」。</p>
+<p>这完美印证了Red在接受采访时提出的那个观点：&quot;There is no software&quot;（软件将不复存在）。</p>
+<p>未来的软件开发，不再是人去写一行行代码，而是人通过自然语言描述意图，让 Agent 瞬间生成产品。</p>
+<p>Manus 不仅在做这样的产品，他们自己就是这样一家「AI 原生」的公司——人负责定义灵魂，AI 负责构建血肉。</p>
+<p>这种组织形态的进化，或许才是 Meta 最渴望得到的基因。</p>
+<p>扎克伯格之前在一封公开信中写道，超级智能将赋予人们更强大的行动力（Agency）。</p>
+<p>而 Manus，正是这种行动力的最佳载体。</p>
+<h2>五、「套壳」又如何？</h2>
+<p>在和张涛的聊天中，我们绕不开一个词——「套壳」。</p>
+<p>从早期的 Monica 插件，到现在的 Manus Agent，这家公司伴随的质疑声一直是：“这不就是接了大模型的 API 吗？这不就是套壳吗？”</p>
+<p>那又怎么了？</p>
+<p>回顾 Manus 发布至今这大半年（2025 年 3 月上线，现在是 12 月底），市场上涌现了多少所谓的「通用 AI Agent」产品？</p>
+<p>如过江之鲫。</p>
+<p>但是，请你打开它们试一试，有任何一款产品，能够做到跟 Manus 一样的效果和体验吗？</p>
+<p>没有。一个都没有。</p>
+<p>这让我意识到一个真相：Manus 的壁垒，从来不是因为他们的技术有多么高不可攀。</p>
+<p>说实话，代码并非写不出来，原理也并非深奥难懂。</p>
+<p>但问题的关键在于，当别人还在研究他们上一个版本的时候，他们已经跑到下一个身位去了。</p>
+<p>这就是他们最核心的竞争力——速度。</p>
+<p>这种速度，外在体现为产品的极致响应。</p>
+<p>当大多数人还在卷模型跑分时，Manus 敢于用最昂贵的算力、最激进的架构去卷毫秒级的延迟，只为换取用户那个“哇”的瞬间。</p>
+<p>而内在的根源，则是认知的迭代速度。</p>
+<p>从 Monica 到 Manus，他们比谁都更早看透了一个真相——技术本身不是产品，让技术「无感」地消失在解决问题的过程中，才是产品。</p>
+<p>在 AI 应用的赛场上，根本没有静态的护城河，唯一的护城河，就是你永远比对手快半步的执行力。</p>
+<h2>六、 尾声</h2>
+<p>参观结束，我离开他们办公室时，依然能感受到那种热烈而有序的氛围。</p>
+<p>今天回头看，Meta 的这笔收购，对所有国内 AI 创业者来说，实在太提气了。</p>
+<p>过去我们总担心，应用层是不是只是给大模型打工？是不是只是做一点微薄的外包能力？</p>
+<p>而 Manus 用事实给了我们答案：只要你做得足够极致，你就是巨头眼中的战略资产，而不是廉价的外包劳力。</p>
+<p>Meta 买的不是一个简单的工具，而是一把通往超级智能与个人赋能时代的钥匙。</p>
+<p>Manus 证明了，中国团队拥有世界级的产品洞察力和执行力，可以在全球舞台的中心，被当成最核心的拼图买走。</p>
+<p>此时此刻，新闻里铺天盖地都是“数十亿美元”、“Meta 高管”、“泼天的富贵”。</p>
+<p>很多人说这是运气，是这一代中国创业者的高光时刻。</p>
+<p>但在我脑海里浮现的，依然是十月份那个下午，张涛站在路边匆忙吃着汉堡的画面。</p>
+<p>那时候，他们刚从国内舆论的泥潭中拔出腿来，还没洗净裤脚的泥点。</p>
+<p>但他看着远方，眼里闪烁着一种近乎狂热的光芒。</p>
+<p>那个光芒，和今天新闻标题里的数字没有任何关系。</p>
+<p>那个光芒是关于 Agency（行动力），关于 Super Intelligence（超级智能），关于一群中国年轻人，终于不再满足于只做一款赚钱的工具，而是想去定义未来的样子。</p>
+<p>他们用行动证明了：只要你敢于去打 NBA，只要你敢于在本质上重注，世界真的会为你让路。</p>
+<p>祝福 Manus，祝福这群从「CBA」突围，最终有机会在 NBA 赛场上拿下总冠军戒指的探险家们。</p>
+<p>属于中国新一代年轻创业者的时代，真的到了。</p>
+
+</div>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "count": 109,
+  "count": 144,
   "items": [
     {
       "id": "2103142706134294775",
@@ -872,6 +872,286 @@
       "url": "https://x.com/calicastle/status/2014722059205792011",
       "tweet_url": "https://x.com/calicastle/status/2014722059205792011",
       "author": "calicastle"
+    },
+    {
+      "id": "2118624034334326902",
+      "title_zh": "用 AI 做出不丑且易用的产品",
+      "public_path": "articles/2118624034334326902.html",
+      "url": "https://x.com/HiTw93/status/2118624034334326902",
+      "tweet_url": "https://x.com/HiTw93/status/2118624034334326902",
+      "author": "HiTw93"
+    },
+    {
+      "id": "2105819303471976479",
+      "title_zh": "用受控英语让 LLM 输出更好读（Karpathy）",
+      "public_path": "articles/2105819303471976479.html",
+      "url": "https://x.com/karpathy/status/2105819303471976479",
+      "tweet_url": "https://x.com/karpathy/status/2105819303471976479",
+      "author": "karpathy"
+    },
+    {
+      "id": "2102476527200043250",
+      "title_zh": "创始人和营销人都需要一个优化过的「关于我们」页面",
+      "public_path": "articles/2102476527200043250.html",
+      "url": "https://x.com/RobHoffman_/status/2102476527200043250",
+      "tweet_url": "https://x.com/RobHoffman_/status/2102476527200043250",
+      "author": "RobHoffman_"
+    },
+    {
+      "id": "2102308276654231988",
+      "title_zh": "不管从零做还是旧 App 改，都能丢给 AI 的 iPhone Duo 开发指南",
+      "public_path": "articles/2102308276654231988.html",
+      "url": "https://x.com/KyrieCheungYep/status/2102308276654231988",
+      "tweet_url": "https://x.com/KyrieCheungYep/status/2102308276654231988",
+      "author": "KyrieCheungYep"
+    },
+    {
+      "id": "2097305709683884441",
+      "title_zh": "万字长文开源X自媒体增长指南（2026.09版）",
+      "public_path": "articles/2097305709683884441.html",
+      "url": "https://x.com/rwayne/status/2097305709683884441",
+      "tweet_url": "https://x.com/rwayne/status/2097305709683884441",
+      "author": "rwayne"
+    },
+    {
+      "id": "2096746519345107028",
+      "title_zh": "想让 App 被 App Store 推荐，要同时做好的一组细节",
+      "public_path": "articles/2096746519345107028.html",
+      "url": "https://x.com/chuhaiqu/status/2096746519345107028",
+      "tweet_url": "https://x.com/chuhaiqu/status/2096746519345107028",
+      "author": "chuhaiqu"
+    },
+    {
+      "id": "2095815245130576323",
+      "title_zh": "为什么要坚持做自媒体：真正值钱的，可能不是流量",
+      "public_path": "articles/2095815245130576323.html",
+      "url": "https://x.com/yunbiyun/status/2095815245130576323",
+      "tweet_url": "https://x.com/yunbiyun/status/2095815245130576323",
+      "author": "yunbiyun"
+    },
+    {
+      "id": "2095791816750596304",
+      "title_zh": "40 种适合杂志、海报与 AI 生图的英文字体图鉴（附提示词）——下册",
+      "public_path": "articles/2095791816750596304.html",
+      "url": "https://x.com/AdrianPunk115/status/2095791816750596304",
+      "tweet_url": "https://x.com/AdrianPunk115/status/2095791816750596304",
+      "author": "AdrianPunk115"
+    },
+    {
+      "id": "2095455845823971411",
+      "title_zh": "40 种适合杂志、海报与 AI 生图的英文字体图鉴（附提示词）——上册",
+      "public_path": "articles/2095455845823971411.html",
+      "url": "https://x.com/AdrianPunk115/status/2095455845823971411",
+      "tweet_url": "https://x.com/AdrianPunk115/status/2095455845823971411",
+      "author": "AdrianPunk115"
+    },
+    {
+      "id": "2092507861167567243",
+      "title_zh": "Codex 进阶应用教程：普通人最常用的 10 个工作场景",
+      "public_path": "articles/2092507861167567243.html",
+      "url": "https://x.com/miles_mazy/status/2092507861167567243",
+      "tweet_url": "https://x.com/miles_mazy/status/2092507861167567243",
+      "author": "miles_mazy"
+    },
+    {
+      "id": "2092492495548477875",
+      "title_zh": "用 500 美元跑通 Apple Search Ads 增长",
+      "public_path": "articles/2092492495548477875.html",
+      "url": "https://x.com/Hartdrawss/status/2092492495548477875",
+      "tweet_url": "https://x.com/Hartdrawss/status/2092492495548477875",
+      "author": "Hartdrawss"
+    },
+    {
+      "id": "2089227009029509258",
+      "title_zh": "出海增长：从冷启动到规模化的渠道打法",
+      "public_path": "articles/2089227009029509258.html",
+      "url": "https://x.com/tinyray1314/status/2089227009029509258",
+      "tweet_url": "https://x.com/tinyray1314/status/2089227009029509258",
+      "author": "tinyray1314"
+    },
+    {
+      "id": "2073962247240773984",
+      "title_zh": "分享 8 个 Fable5 下线前必跑的超实用 Prompt",
+      "public_path": "articles/2073962247240773984.html",
+      "url": "https://x.com/aiwarts/status/2073962247240773984",
+      "tweet_url": "https://x.com/aiwarts/status/2073962247240773984",
+      "author": "aiwarts"
+    },
+    {
+      "id": "2057250417638035555",
+      "title_zh": "来自 Codex 官方团队的分享：如何把 Codex 用到极致",
+      "public_path": "articles/2057250417638035555.html",
+      "url": "https://x.com/dotey/status/2057250417638035555",
+      "tweet_url": "https://x.com/dotey/status/2057250417638035555",
+      "author": "dotey"
+    },
+    {
+      "id": "2039231425728418224",
+      "title_zh": "小红书变现，千万级实操内容，一篇干翻市面上95%注水内容。看完没收获直接喷我。",
+      "public_path": "articles/2039231425728418224.html",
+      "url": "https://x.com/xiaoniaoziming/status/2039231425728418224",
+      "tweet_url": "https://x.com/xiaoniaoziming/status/2039231425728418224",
+      "author": "xiaoniaoziming"
+    },
+    {
+      "id": "2033027083476054377",
+      "title_zh": "2016 年，我做过一次 AI 写代码创业",
+      "public_path": "articles/2033027083476054377.html",
+      "url": "https://x.com/xleaps/status/2033027083476054377",
+      "tweet_url": "https://x.com/xleaps/status/2033027083476054377",
+      "author": "xleaps"
+    },
+    {
+      "id": "2029433337895653466",
+      "title_zh": "Perplexity Computer 深度解析：Sandbox Matrix 维护机制与快速任务执行的技术内幕",
+      "public_path": "articles/2029433337895653466.html",
+      "url": "https://x.com/xds2000/status/2029433337895653466",
+      "tweet_url": "https://x.com/xds2000/status/2029433337895653466",
+      "author": "xds2000"
+    },
+    {
+      "id": "2027265200781402351",
+      "title_zh": "Anthropic CEO Dario Amodei：海啸已在地平线上，但没人在看",
+      "public_path": "articles/2027265200781402351.html",
+      "url": "https://x.com/dotey/status/2027265200781402351",
+      "tweet_url": "https://x.com/dotey/status/2027265200781402351",
+      "author": "dotey"
+    },
+    {
+      "id": "2026731645169185220",
+      "title_zh": "编程因 AI 发生了多大变化（Karpathy）",
+      "public_path": "articles/2026731645169185220.html",
+      "url": "https://x.com/karpathy/status/2026731645169185220",
+      "tweet_url": "https://x.com/karpathy/status/2026731645169185220",
+      "author": "karpathy"
+    },
+    {
+      "id": "2025219080421277813",
+      "title_zh": "年薪150万的工作，我用500美金的AI完成：个人业务Agent升级指南",
+      "public_path": "articles/2025219080421277813.html",
+      "url": "https://x.com/xingpt/status/2025219080421277813",
+      "tweet_url": "https://x.com/xingpt/status/2025219080421277813",
+      "author": "xingpt"
+    },
+    {
+      "id": "2017749797579673772",
+      "title_zh": "Boris Cherny 的 Claude Code 十个使用技巧",
+      "public_path": "articles/2017749797579673772.html",
+      "url": "https://x.com/shao__meng/status/2017749797579673772",
+      "tweet_url": "https://x.com/shao__meng/status/2017749797579673772",
+      "author": "shao__meng"
+    },
+    {
+      "id": "2017505242510926275",
+      "title_zh": "OpenClaw（Clawdbot） + Kimi 2.5 最新手把手教程，附飞书接入指南和 700+ Skill资源",
+      "public_path": "articles/2017505242510926275.html",
+      "url": "https://x.com/vista8/status/2017505242510926275",
+      "tweet_url": "https://x.com/vista8/status/2017505242510926275",
+      "author": "vista8"
+    },
+    {
+      "id": "2016384987596206383",
+      "title_zh": "Moltbot 新手安装教程，VPS 购买-安装-安全配置-实战体验一条龙",
+      "public_path": "articles/2016384987596206383.html",
+      "url": "https://x.com/app_sail/status/2016384987596206383",
+      "tweet_url": "https://x.com/app_sail/status/2016384987596206383",
+      "author": "app_sail"
+    },
+    {
+      "id": "2013812311388229792",
+      "title_zh": "Skills的最正确用法，是将整个Github压缩成你自己的超级技能库。",
+      "public_path": "articles/2013812311388229792.html",
+      "url": "https://x.com/Khazix0918/status/2013812311388229792",
+      "tweet_url": "https://x.com/Khazix0918/status/2013812311388229792",
+      "author": "Khazix0918"
+    },
+    {
+      "id": "2013195489731309798",
+      "title_zh": "我做内容的10条私藏方法论，今天都拿出来分享给你们了。",
+      "public_path": "articles/2013195489731309798.html",
+      "url": "https://x.com/Khazix0918/status/2013195489731309798",
+      "tweet_url": "https://x.com/Khazix0918/status/2013195489731309798",
+      "author": "Khazix0918"
+    },
+    {
+      "id": "2013091375370363053",
+      "title_zh": "2025在日本，我的年度好物分享",
+      "public_path": "articles/2013091375370363053.html",
+      "url": "https://x.com/SimonJP404/status/2013091375370363053",
+      "tweet_url": "https://x.com/SimonJP404/status/2013091375370363053",
+      "author": "SimonJP404"
+    },
+    {
+      "id": "2012770711551570074",
+      "title_zh": "从 Claude Code 到 Web API：解构 AI Agent 的 Skills 体系",
+      "public_path": "articles/2012770711551570074.html",
+      "url": "https://x.com/servasyy_ai/status/2012770711551570074",
+      "tweet_url": "https://x.com/servasyy_ai/status/2012770711551570074",
+      "author": "servasyy_ai"
+    },
+    {
+      "id": "2009214285592055899",
+      "title_zh": "Manus 平替：Claude Code Sub-Agent 小白入门指南（附完整示例）",
+      "public_path": "articles/2009214285592055899.html",
+      "url": "https://x.com/YukerX/status/2009214285592055899",
+      "tweet_url": "https://x.com/YukerX/status/2009214285592055899",
+      "author": "YukerX"
+    },
+    {
+      "id": "2007272589534921051",
+      "title_zh": "Boris 的 Claude Code 私人配置技巧",
+      "public_path": "articles/2007272589534921051.html",
+      "url": "https://x.com/fkysly/status/2007272589534921051",
+      "tweet_url": "https://x.com/fkysly/status/2007272589534921051",
+      "author": "fkysly"
+    },
+    {
+      "id": "2005923836987154936",
+      "title_zh": "聊一聊我认识的 Manus",
+      "public_path": "articles/2005923836987154936.html",
+      "url": "https://x.com/MaxForAI/status/2005923836987154936",
+      "tweet_url": "https://x.com/MaxForAI/status/2005923836987154936",
+      "author": "MaxForAI"
+    },
+    {
+      "id": "2005419365450252425",
+      "title_zh": "开源模型质变：Claude Code 超级小白入门指南",
+      "public_path": "articles/2005419365450252425.html",
+      "url": "https://x.com/oran_ge/status/2005419365450252425",
+      "tweet_url": "https://x.com/oran_ge/status/2005419365450252425",
+      "author": "oran_ge"
+    },
+    {
+      "id": "1977779726308807066",
+      "title_zh": "在 Cursor 里做设计 vs 在 Figma 里做设计：设计师视角",
+      "public_path": "articles/1977779726308807066.html",
+      "url": "https://x.com/hvpandya/status/1977779726308807066",
+      "tweet_url": "https://x.com/hvpandya/status/1977779726308807066",
+      "author": "hvpandya"
+    },
+    {
+      "id": "1975698655228404202",
+      "title_zh": "Lenny 访谈：产品细节与核心功能为何难以兼顾",
+      "public_path": "articles/1975698655228404202.html",
+      "url": "https://x.com/yangyi/status/1975698655228404202",
+      "tweet_url": "https://x.com/yangyi/status/1975698655228404202",
+      "author": "yangyi"
+    },
+    {
+      "id": "1961980381009531089",
+      "title_zh": "我这半年看过最好的 Vibe Coding 技巧",
+      "public_path": "articles/1961980381009531089.html",
+      "url": "https://x.com/chijianqiang/status/1961980381009531089",
+      "tweet_url": "https://x.com/chijianqiang/status/1961980381009531089",
+      "author": "chijianqiang"
+    },
+    {
+      "id": "1843805879574880525",
+      "title_zh": "独立开发者、创业者的企业注册与备案指南",
+      "public_path": "articles/1843805879574880525.html",
+      "url": "https://x.com/quincy_wu_12/status/1843805879574880525",
+      "tweet_url": "https://x.com/quincy_wu_12/status/1843805879574880525",
+      "author": "quincy_wu_12"
     }
   ]
 }

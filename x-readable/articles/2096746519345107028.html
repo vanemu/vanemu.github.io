@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="出海去（chuhaiqu）整理 GO Club 团队的经验（非 Apple 内部信息）：被 App Store 推荐靠一组细节同时成立——打开即用、界面像原生 iOS、跟进新系统能力但要有真实用处、在拥挤品类里做出可记住的瞬间、补齐无障碍、本地化覆盖商店页、把产品页当作产品的一部分，最后在 App Store Connect 自荐。">
+<meta name="author" content="出海去孵化器（@chuhaiqu）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2096746519345107028.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="想让 App 被 App Store 推荐，要同时做好的一组细节">
+<meta property="og:description" content="出海去（chuhaiqu）整理 GO Club 团队的经验（非 Apple 内部信息）：被 App Store 推荐靠一组细节同时成立——打开即用、界面像原生 iOS、跟进新系统能力但要有真实用处、在拥挤品类里做出可记住的瞬间、补齐无障碍、本地化覆盖商店页、把产品页当作产品的一部分，最后在 App Store Connect 自荐。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2096746519345107028.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="出海去孵化器（@chuhaiqu）">
+<meta property="article:published_time" content="2026-09-06T23:45:00.000Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="想让 App 被 App Store 推荐，要同时做好的一组细节">
+<meta name="twitter:description" content="出海去（chuhaiqu）整理 GO Club 团队的经验（非 Apple 内部信息）：被 App Store 推荐靠一组细节同时成立——打开即用、界面像原生 iOS、跟进新系统能力但要有真实用处、在拥挤品类里做出可记住的瞬间、补齐无障碍、本地化覆盖商店页、把产品页当作产品的一部分，最后在 App Store Connect 自荐。">
+<title>想让 App 被 App Store 推荐，要同时做好的一组细节</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>想让 App 被 App Store 推荐，要同时做好的一组细节</h1>
+<p class="meta">出海去孵化器（@chuhaiqu）　发布（北京时间）：2026-09-07 07:45<br>原帖：<a href="https://x.com/chuhaiqu/status/2096746519345107028">https://x.com/chuhaiqu/status/2096746519345107028</a><br>形式：X 长帖<br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>出海去（chuhaiqu）整理 GO Club 团队的经验（非 Apple 内部信息）：被 App Store 推荐靠一组细节同时成立——打开即用、界面像原生 iOS、跟进新系统能力但要有真实用处、在拥挤品类里做出可记住的瞬间、补齐无障碍、本地化覆盖商店页、把产品页当作产品的一部分，最后在 App Store Connect 自荐。</p>
+<ol>
+<li>5 秒内看懂 App 用途，首页去掉抢注意力的多余按钮和入口。</li><li>新 iOS 能力只在能让体验更快更顺时才加，硬塞会让产品像 demo。</li><li>无障碍最低自查：深色模式、字体放大、关闭动画、不依赖颜色、VoiceOver 读出关键按钮与数值。</li><li>本地化要覆盖 App Store 截图与产品页；第一张截图先讲结果，描述与 promotional text 统一一个卖点。</li><li>对「过期啦」：提交 featured nomination 前可按这 7 项逐条自查。</li>
+</ol>
+</div>
+<p>想让 App 被 App Store 推荐，通常靠一组细节同时成立。打开能马上用，界面像原生 iOS，商店页能讲清楚价值，不同语言和无障碍用户也被照顾到</p>
+<p>这只是 GO Club 团队自己的经验，没有 Apple 内部信息。但如果你的 App 想提高被精选的概率，可以参考一下</p>
+<h2>1. 把用户当「傻逼」，把产品做简单</h2>
+<p>用户能不能在 5 秒内看懂 App 用来干什么</p>
+<p>首页有没有多余按钮、解释、入口抢注意力</p>
+<h2>2. UI 要像 iOS 原生，不要像网页套壳</h2>
+<p>熟悉、清爽、少干扰。按钮、页面、动效、颜色、字体、图标都要让人感觉这是一个认真打磨过的 iOS App</p>
+<p>可以检查一下：</p>
+<p>间距是不是稳定</p>
+<p>按钮是不是符合 iOS 用户习惯</p>
+<p>颜色有没有影响阅读</p>
+<p>动画有没有帮助理解状态</p>
+<p>图标风格是不是统一</p>
+<h2>3. 每次 iOS 更新都找一个真实用处</h2>
+<p>会尽早支持新的 iOS 能力，但前提是这个能力能让体验更快、更顺、更方便。新 API 加进去以后，用户有没有少一步操作，状态有没有更清楚，提醒有没有更及时，入口有没有更顺手</p>
+<p>为了显得先进硬塞一个新功能，反而会让产品像 demo。更好的做法是让 App 看起来已经适配最新系统，用户不用意识到技术变化，也能感觉产品更顺了</p>
+<h2>4. 在熟悉品类里做一个可记住的瞬间</h2>
+<p>计步和喝水提醒是很拥挤的品类。GO Club 没有继续堆功能，它把第一次打开的颜色、动效、卡片和小转场做得更有记忆点</p>
+<p>用户看完第一张截图，能不能记住你和同类 App 的区别。这个区别不一定是新功能，也可以是</p>
+<p>一个更清楚的结果画面</p>
+<p>一个更适合分享的进度页</p>
+<p>一个更有辨识度的挑战机制</p>
+<p>一个更容易被截图传播的 App Store 首图</p>
+<h2>5. 无障碍上线前要补齐</h2>
+<p>GO Club 支持 VoiceOver、Voice Control、Larger Text、Dark Mode、Reduce Motion、Differentiate Without Color 和足够的颜色对比</p>
+<p>这部分容易被小团队忽略，但会直接影响产品成熟度。Apple 推荐一个 App，本质上是在把它放到更多用户面前。需要确认不同年龄、不同视觉状态、不同操作习惯的人都能正常用</p>
+<p>最低限度可以先检查</p>
+<p>深色模式下文字和按钮是否清楚</p>
+<p>字体放大后页面是否断掉</p>
+<p>关掉动画后流程是否还能理解</p>
+<p>不依赖颜色也能不能看懂状态</p>
+<p>VoiceOver 能不能读出关键按钮和数值</p>
+<h2>6. 本地化要覆盖商店页</h2>
+<p>GO Club 支持 12 种语言，英语、荷兰语、法语、德语、印地语、意大利语、日语、韩语、葡萄牙语、俄语、简体中文、西班牙语</p>
+<p>更关键的是，不能只翻译 App 内文案。App Store 截图、产品页和展示信息也跟着本地化。用户从搜索结果点进来时，看到的就是自己语言里的完整说明</p>
+<p>如果只翻 App 内部，商店页还停留在英文，第一印象已经断了。想做 featured，自查顺序应该是先改商店页截图和描述，再看 App 内部语言是否也适配</p>
+<h2>7. 把 App Store 产品页当成产品的一部分</h2>
+<p>作者说他们一直测试截图、布局、文案、视觉、描述、promotional text 和 metadata</p>
+<p>App Store 首页推荐会先把用户送到你的产品页。截图讲不清楚，描述太泛，评分和评论太弱，前面的产品打磨都会被浪费</p>
+<p>可以按这个顺序改</p>
+<p>第一张截图先讲结果，让用户知道这个 App 能帮他改变什么</p>
+<p>后面几张截图展示关键动作，不要只放漂亮界面</p>
+<p>描述和 promotional text 统一一个卖点</p>
+<p>metadata 不要堆关键词，要和截图里的价值一致</p>
+<p>评分和评论先靠真实体验积累，不要靠话术包装</p>
+<p>最后别忘了自荐一下！</p>
+<p>这个能让 Apple 编辑团队看到你的 App 和这次更新计划</p>
+<p>提交前先确认前面 7 项已经像一个完整产品。打开能用，界面可信，系统能力跟得上，无障碍和本地化没有断层，商店页能在几秒内讲清楚价值</p>
+<p>然后再去 App Store Connect 提交 featured nomination（对应链接我放评论区）</p>
+
+</div>
+</body>
+</html>

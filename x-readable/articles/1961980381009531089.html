@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="池建强解读 Karpathy 的一条长推：不要幻想有万能 AI 编程工具，而是建立三层结构——日常约四分之三时间用 Cursor 自动补全（用代码注释和片段「演示」意图），大块功能或陌生领域交给 Claude Code / Codex，疑难问题丢给 GPT-5 Pro「沉思十分钟」。文章也谈到「后代码稀缺时代」的焦虑和对普通开发者的启示。">
+<meta name="author" content="池建强（@chijianqiang）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/1961980381009531089.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="我这半年看过最好的 Vibe Coding 技巧">
+<meta property="og:description" content="池建强解读 Karpathy 的一条长推：不要幻想有万能 AI 编程工具，而是建立三层结构——日常约四分之三时间用 Cursor 自动补全（用代码注释和片段「演示」意图），大块功能或陌生领域交给 Claude Code / Codex，疑难问题丢给 GPT-5 Pro「沉思十分钟」。文章也谈到「后代码稀缺时代」的焦虑和对普通开发者的启示。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/1961980381009531089.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/1961980381009531089/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/1961980381009531089/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="池建强（@chijianqiang）">
+<meta property="article:published_time" content="2025-08-31T02:32:29.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我这半年看过最好的 Vibe Coding 技巧">
+<meta name="twitter:description" content="池建强解读 Karpathy 的一条长推：不要幻想有万能 AI 编程工具，而是建立三层结构——日常约四分之三时间用 Cursor 自动补全（用代码注释和片段「演示」意图），大块功能或陌生领域交给 Claude Code / Codex，疑难问题丢给 GPT-5 Pro「沉思十分钟」。文章也谈到「后代码稀缺时代」的焦虑和对普通开发者的启示。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/1961980381009531089/cover.jpg">
+<title>我这半年看过最好的 Vibe Coding 技巧</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>我这半年看过最好的 Vibe Coding 技巧</h1>
+<p class="meta">池建强（@chijianqiang）　发布（北京时间）：2025-08-31 10:32<br>原帖：<a href="https://x.com/chijianqiang/status/1961980381009531089">https://x.com/chijianqiang/status/1961980381009531089</a><br>形式：X 长帖<br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>池建强解读 Karpathy 的一条长推：不要幻想有万能 AI 编程工具，而是建立三层结构——日常约四分之三时间用 Cursor 自动补全（用代码注释和片段「演示」意图），大块功能或陌生领域交给 Claude Code / Codex，疑难问题丢给 GPT-5 Pro「沉思十分钟」。文章也谈到「后代码稀缺时代」的焦虑和对普通开发者的启示。</p>
+<ol>
+<li>三层分工：自动补全 → Claude Code / Codex → GPT-5 Pro，像接力赛各司其职。</li><li>用「代码里的意图」（注释、片段）而不是空泛的自然语言驱动模型，带宽更高。</li><li>代码不再稀缺：想试新思路就让 AI 写一版，跑不通就删掉重来。</li><li>AI 代码常过度抽象、滥用 try/catch、冗长，需要像 code review 一样手动清理。</li><li>与你同时用 Codex、Cursor 与 Grok Bot 的做法一致：按任务难度选工具。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/1961980381009531089/cover.jpg" alt="封面"></figure>
+<p>我这半年看过最好的 Vibe Coding 技巧</p>
+<p>上周 OpenAI 的创始成员 Andrej Karpathy 在 X 上发了一条长长的推文，继续阐述自己在 Vibe Coding 方面的实践。</p>
+<p>这次他开门见山的表示，不要幻想有一个万能的 AI 工具能解决所有编程问题，更可行的做法是建立一个三层结构，让不同的工具在不同场景各司其职，像接力赛一样完成开发任务。</p>
+<h2>1</h2>
+<p>在 Karpathy 的日常开发中，大约四分之三的时间最依赖的依然是 Cursor 的自动补全。这里面有一个细节很有意思：Karpathy 并不是依赖自然语言提示去驱动 AI 写代码，而是更习惯在代码里写注释、写片段，用“演示”的方式告诉模型你想要什么。这种方式带宽更高、意图更明确，也避免了上下文缺失造成的偏差。不过他也坦言，有时候 Cursor 太“热情”，会补全一大段并不需要的内容，打断思路。所以他会频繁地开关这个功能，就像和一个“话痨搭档”保持距离。</p>
+<h2>2</h2>
+<p>当遇到更大块的功能需求，或者不太熟悉的领域，Karpathy 就会把舞台交给 Claude Code 或 Codex。这类工具更适合快速生成一大段可用的代码实现，尤其是在写 Rust、SQL 这样的语言时，可以立刻把复杂的逻辑搭出来，调试和可视化也能很快跑通。这次他提到一个新词——“后代码稀缺时代”。在这个时代，生成和删除代码都变得轻而易举，代码从来不再是稀缺资源，实验和探索的成本被大幅降低。你想尝试一个新思路？直接让 AI 写一版，跑不通就删掉，重新来过。</p>
+<p>不过，AI 写出来的代码质量往往“不够优雅”。Karpathy 给的例子很具体：喜欢堆砌复杂的抽象、滥用 try/catch、写得又长又冗余、缺乏工程品味。这种时候，他需要手动清理，像给新人代码做 code review 一样，把那些不符合自己风格的部分剔除掉。更有意思的是，他还尝试让 Claude 在写代码的同时顺便“上课”——解释为什么这么写，或者帮忙做超参数调优，但这根本不起作用——它真的想写代码，而不是解释任何东西。这从侧面也说明，AI 现在很擅长写东西，但讲解和教学还远没到位。</p>
+<h2>3</h2>
+<p>当自动补全和 Claude 都不管用的时候，Karpathy 的“终极武器”是 GPT-5 Pro。他的做法很简单：把一整个疑难问题丢进去，让模型“沉思十分钟”，然后再看答案。很多时候，GPT-5 Pro 能给出人工难以发现的 bug 线索，或者在抽象优化和文献综述中提供独到见解。换句话说，这是他的“救火队长”。</p>
+<p>这种三层结构的组合，让 Karpathy 的工作流更像一套生态。轻量需求靠自动补全解决，大规模生成交给 Claude 或 Codex，难题交给 GPT-5 Pro。相比依赖单一工具的思路，这更接近真实的开发场景，也更符合 AI 发展的现状。</p>
+<p>在这条推文里，他还谈到“后代码稀缺时代”的焦虑。代码不再稀缺，但人的精力依旧有限。工具更新太快，总让人担心自己是不是落伍了，会不会错过了最前沿的可能性。他把这种状态称为“周日胡思乱想”。</p>
+<p>这正是当下许多开发者共同的心态。我们既兴奋于生产力的突飞猛进，又害怕自己无法驾驭这匹充满野性的骏马。</p>
+<p>对普通开发者和使用 Vibe Coding 的普通用户来说，这里面有几个启示：</p>
+<p>首先，要放弃寻找完美工具的幻想，建立自己的工具组合。不同的任务难度需要不同的 AI，像调动一个虚拟团队一样，谁擅长什么就用谁。</p>
+<p>其次，要学会用“代码里的意图”而不是“自然语言的空话”去驱动模型，把注释和片段当作沟通语言，这样效率更高。</p>
+<p>最后也不要忽视清理的过程。AI 生成的东西往往像半成品，需要你用工程师的直觉和审美去打磨。</p>
+<p>写到这儿我想起一句老话：工欲善其事，必先利其器。只是到了今天，器不再是一把锤子、一个 IDE，而是多个快速迭代的 AI 工具。它们不再是静止的工具，而更像一群性格迥异的搭档。我们需要学会和它们合作，学会在噪音里保持判断，学会在洪流中找到自己的节奏。</p>
+
+</div>
+</body>
+</html>

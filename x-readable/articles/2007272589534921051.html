@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="fkysly 翻译 Claude Code 作者 Boris 分享的 13 条个人配置：终端并行跑 5 个 Claude 进程并用系统通知提醒，网页端再跑 5–10 个实例；用 Opus 4.5 加全程思考；团队共享并持续更新 CLAUDE.md；多数会话从计划模式开始；内部循环用斜杠命令；常用子代理（code-simplifier、verify-app）；PostToolUse Hook 格式化代码；用 /permissions 预先放行安全命令而不跳过权限；长任务的验证方式；以及最重要的一条——给 Claude 验证自己结果的方法。文末附评论区 QA。">
+<meta name="author" content="马天翼（@fkysly）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2007272589534921051.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Boris 的 Claude Code 私人配置技巧">
+<meta property="og:description" content="fkysly 翻译 Claude Code 作者 Boris 分享的 13 条个人配置：终端并行跑 5 个 Claude 进程并用系统通知提醒，网页端再跑 5–10 个实例；用 Opus 4.5 加全程思考；团队共享并持续更新 CLAUDE.md；多数会话从计划模式开始；内部循环用斜杠命令；常用子代理（code-simplifier、verify-app）；PostToolUse Hook 格式化代码；用 /permissions 预先放行安全命令而不跳过权限；长任务的验证方式；以及最重要的一条——给 Claude 验证自己结果的方法。文末附评论区 QA。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2007272589534921051.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2007272589534921051/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2007272589534921051/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="马天翼（@fkysly）">
+<meta property="article:published_time" content="2026-01-03T02:07:33.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boris 的 Claude Code 私人配置技巧">
+<meta name="twitter:description" content="fkysly 翻译 Claude Code 作者 Boris 分享的 13 条个人配置：终端并行跑 5 个 Claude 进程并用系统通知提醒，网页端再跑 5–10 个实例；用 Opus 4.5 加全程思考；团队共享并持续更新 CLAUDE.md；多数会话从计划模式开始；内部循环用斜杠命令；常用子代理（code-simplifier、verify-app）；PostToolUse Hook 格式化代码；用 /permissions 预先放行安全命令而不跳过权限；长任务的验证方式；以及最重要的一条——给 Claude 验证自己结果的方法。文末附评论区 QA。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2007272589534921051/cover.jpg">
+<title>Boris 的 Claude Code 私人配置技巧</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Boris 的 Claude Code 私人配置技巧</h1>
+<p class="meta">马天翼（@fkysly）　发布（北京时间）：2026-01-03 10:07<br>原帖：<a href="https://x.com/fkysly/status/2007272589534921051">https://x.com/fkysly/status/2007272589534921051</a><br>X Article：<a href="https://x.com/i/article/2007268059225174020">https://x.com/i/article/2007268059225174020</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>fkysly 翻译 Claude Code 作者 Boris 分享的 13 条个人配置：终端并行跑 5 个 Claude 进程并用系统通知提醒，网页端再跑 5–10 个实例；用 Opus 4.5 加全程思考；团队共享并持续更新 CLAUDE.md；多数会话从计划模式开始；内部循环用斜杠命令；常用子代理（code-simplifier、verify-app）；PostToolUse Hook 格式化代码；用 /permissions 预先放行安全命令而不跳过权限；长任务的验证方式；以及最重要的一条——给 Claude 验证自己结果的方法。文末附评论区 QA。</p>
+<ol>
+<li>并行：本地 5 个进程编号标签页 + 网页端 5–10 个实例，靠通知切换。</li><li>团队共享 CLAUDE.md，代码审查时在 PR 里 @.claude 把经验沉淀进去。</li><li>多数会话先进计划模式；每天多次的流程做成斜杠命令；用子代理简化代码、端到端验证。</li><li>不用 --dangerously-skip-permissions，而是用 /permissions 预先允许安全命令。</li><li>最关键：给 Claude 验证自己工作的方法——对你的 Codex / Grok Bot 任务同样适用。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/cover.jpg" alt="封面"></figure>
+<p>我是Boris，Claude Code 是我开发的。很多人问我如何使用 Claude Code，所以我想简单展示一下我的配置。  我的配置可能出乎意料地简单！Claude Code 开箱即用，效果非常好，所以我个人很少对其进行自定义。使用 Claude Code 没有唯一正确的方法：我们特意将其设计成可以随意使用、自定义和修改的。Claude Code 团队的每位成员使用它的方式都各不相同。好了，开始吧。</p>
+<p>1/ 我在终端中并行运行 5 个 Claude 进程。我将标签页编号为 1-5，并使用系统通知来了解何时某个 Claude 进程需要输入 https://code.claude.com/docs/en/terminal-config#iterm-2-system-notifications</p>
+<p>2/ 我还在 claude.ai/code 上运行 5-10 个 Claude 实例，与本地的 Claude 实例并行运行。我在终端编写代码时，经常会将本地会话切换到 Web（使用 &amp; 参数），或者在 Chrome 浏览器中手动启动会话，有时还会使用 --teleport 参数在本地和 Web 之间来回切换。此外，我每天早上和白天都会从手机（通过 Claude iOS 应用）启动几个会话，之后再查看它们的运行情况。</p>
+<p>3/ 我使用 Opus 4.5 并结合 Thinking for Everything。这是我用过的最好的编码模型，虽然它比 Sonnet 更大更慢，但由于它需要的干预更少，而且工具使用更高效，所以最终它几乎总是比使用较小的模型更快。</p>
+<p>4/ 我们团队共享一个用于 Claude Code 代码库的 CLAUDE.md 仓库。我们会将代码提交到 Git，整个团队每周都会多次贡献代码。每当我们发现 Claude 做错了什么，我们都会将其添加到 CLAUDE.md 仓库中，以便 Claude 下次避免犯同样的错误。  其他队伍也维护着自己的 CLAUDE.md 网站。每个队伍都有责任及时更新自己的网站。</p>
+<p>5/ 在代码审查期间，我经常会在同事的 PR 中标记 @.claude，以便将一些内容添加到 CLAUDE.md 中。我们使用 Claude Code 的 GitHub 操作(/ install-github-action) 来实现这一点。这是我们版本的 @danshipper 的 复合工程（Compounding Engineering）。</p>
+<p>6/ 大多数会话都从计划模式（Shift+Tab 两次）开始。如果我的目标是提交一个 Pull Request，我会使用计划模式，然后和 Claude 反复沟通，直到我对计划满意为止。之后，我会切换到自动接受修改模式，Claude 通常可以一次性完成。一个好的计划真的非常重要！</p>
+<p>7/ 我在所有需要每天多次执行的“内部循环”（inner loop）工作流程中都使用斜杠命令。这避免了我重复输入命令，也使得 Claude 也能使用这些工作流程。这些命令已提交到 git 仓库，并位于 .claude/commands/ 目录下。  例如，我和 Claude 每天都会使用数十次 `/commit-push-pr` 命令。该命令使用内联 bash 预先计算 git 状态和其他一些信息，以加快命令运行速度，并避免与模型（ https://code.claude.com/docs/en/slash-commands#bash-command-execution ）来回交互。</p>
+<p>8/ 我经常使用一些子代理：code-simplifier 会在 Claude 完成工作后简化代码，verify-app 会提供详细的端到端 Claude 代码测试指南，等等。类似于斜杠命令，我认为子代理的作用是自动化我处理大多数 PR 时最常用的工作流程。https://code.claude.com/docs/en/sub-agents</p>
+<p>9/ 我们使用 PostToolUse Hook 来格式化 Claude 生成的代码。Claude 通常能自动生成格式良好的代码，而该钩子会处理最后 10% 的代码，以避免后续在持续集成 (CI) 过程中出现格式错误。</p>
+<p>10/ 我不使用 `--dangerously-skip-permissions` 参数。相反，我使用 `/permissions` 参数预先允许一些我知道在我的环境中安全的常用 bash 命令，以避免不必要的权限提示。这些配置大部分都已提交到 `.claude/settings.json` 文件中，并与团队共享。</p>
+<p>11/ Claude Code 为我使用所有工具。它经常搜索信息并发布到 Slack（通过 MCP 服务器），运行 BigQuery 查询来回答分析问题（使用 bq CLI），从 Sentry 获取错误日志等等。Slack MCP 配置已添加到我们的 .mcp.json 文件中，并与团队共享。</p>
+<p>12/ 对于耗时很长的任务，我会采取以下措施：(a) 任务完成后，提示 Claude 通过后台代理验证其工作状态；(b) 使用代理的停止钩子以更确定的方式进行验证； (c)使用 ralph-wiggum 插件（最初由 @GeoffreyHuntley 提出）。此外，我会在沙盒环境中使用 `--permission-mode=dontAsk` 或 `--dangerously-skip-permissions` 参数，以避免会话期间出现权限提示，这样 Claude 就可以不受我的限制地运行。</p>
+<p>https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-wiggum</p>
+<p>https://code.claude.com/docs/en/hooks-guide</p>
+<p>13/ 最后一点建议：要想让 Claude Code --发挥最佳效果，最重要的一点可能是给 Claude 提供验证其运行结果的方法。如果 Claude 有这种反馈机制，最终结果的质量将提升 2-3 倍。  Claude 使用 Claude Chrome 扩展程序测试我对http://claude.ai/code所做的每一个更改。它会打开浏览器，测试用户界面，并不断迭代，直到代码运行正常且用户体验良好为止。  每个领域的验证方式都不尽相同。它可能很简单，只需运行一个 bash 命令，或者运行一套测试套件，或者在浏览器或手机模拟器中测试应用程序。务必确保验证过程万无一失。</p>
+<p>https://code.claude.com/docs/en/chrome</p>
+<p>希望这篇文章对您有所帮助！您在使用 Claude Code 时有什么技巧？您接下来想了解什么内容？</p>
+<h2>评论区 QA</h2>
+<p>Q：这简直太划算了，谢谢。  我认为，如果能够将消息放入 CC 队列而不是中断代理，将会非常有用。</p>
+<p>A：这项功能已得到充分支持，几个月前就已添加。只需在 Claude 运行时发送消息，它就会尽快处理。</p>
+<p>Q：这很棒，不过有个问题——如果同时运行多个会话，如何确保和管理会话之间的内存共享？或者说，如何进行会话间握手（假设它们在处理同一个任务，如果任务不同也没关系）？另外，如何管理上下文窗口？</p>
+<p>A：每个标签页都有自己的 Git 检出。 Claude 负责处理上下文，我在这方面没做什么特别的事。</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007269772459954176.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007269625420230663.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007269692457791492.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007268413773885446.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007270244935708672.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007268703092781061.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007269956073992195.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007269447086813186.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007269357207093248.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007268545596706816.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2007272589534921051/2007269238298554374.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

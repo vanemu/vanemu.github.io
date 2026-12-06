@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作者基于做 toC 工具、toB SaaS 和服务独立开发者的经验，系统梳理出海增长渠道：先建立认知框架（渠道有生命周期、渠道与产品阶段强匹配、增长是系统不是动作），再按冷启动（0→100 真实用户）、PMF 后（100→1 万）、规模化三个阶段讲每个渠道适合什么产品、为什么有效、怎么做并附案例；另有 AI 产品的特殊打法和一个「定阶段—定瓶颈—选渠道—先打透一个」的决策框架。">
+<meta name="author" content="Tiny（@tinyray1314）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2089227009029509258.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="出海增长：从冷启动到规模化的渠道打法">
+<meta property="og:description" content="作者基于做 toC 工具、toB SaaS 和服务独立开发者的经验，系统梳理出海增长渠道：先建立认知框架（渠道有生命周期、渠道与产品阶段强匹配、增长是系统不是动作），再按冷启动（0→100 真实用户）、PMF 后（100→1 万）、规模化三个阶段讲每个渠道适合什么产品、为什么有效、怎么做并附案例；另有 AI 产品的特殊打法和一个「定阶段—定瓶颈—选渠道—先打透一个」的决策框架。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2089227009029509258.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2089227009029509258/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2089227009029509258/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Tiny（@tinyray1314）">
+<meta property="article:published_time" content="2026-08-17T05:45:09.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="出海增长：从冷启动到规模化的渠道打法">
+<meta name="twitter:description" content="作者基于做 toC 工具、toB SaaS 和服务独立开发者的经验，系统梳理出海增长渠道：先建立认知框架（渠道有生命周期、渠道与产品阶段强匹配、增长是系统不是动作），再按冷启动（0→100 真实用户）、PMF 后（100→1 万）、规模化三个阶段讲每个渠道适合什么产品、为什么有效、怎么做并附案例；另有 AI 产品的特殊打法和一个「定阶段—定瓶颈—选渠道—先打透一个」的决策框架。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2089227009029509258/cover.jpg">
+<title>出海增长：从冷启动到规模化的渠道打法</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>出海增长：从冷启动到规模化的渠道打法</h1>
+<p class="meta">Tiny（@tinyray1314）　发布（北京时间）：2026-08-17 13:45<br>原帖：<a href="https://x.com/tinyray1314/status/2089227009029509258">https://x.com/tinyray1314/status/2089227009029509258</a><br>X Article：<a href="https://x.com/i/article/2089192622942519296">https://x.com/i/article/2089192622942519296</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>作者基于做 toC 工具、toB SaaS 和服务独立开发者的经验，系统梳理出海增长渠道：先建立认知框架（渠道有生命周期、渠道与产品阶段强匹配、增长是系统不是动作），再按冷启动（0→100 真实用户）、PMF 后（100→1 万）、规模化三个阶段讲每个渠道适合什么产品、为什么有效、怎么做并附案例；另有 AI 产品的特殊打法和一个「定阶段—定瓶颈—选渠道—先打透一个」的决策框架。</p>
+<ol>
+<li>冷启动要的不是流量：Product Hunt 与 AI 导航目录等渠道 + 三条红线（别一上来就投广告）。</li><li>PMF 之后：SEO 与内容是最核心的复利资产，YouTube/短视频把「演示」变「证据」，KOL/联盟营销按效果付费，产品内增长（freemium、模板、开源、裂变）。</li><li>规模化：付费投放、销售驱动与 PLG 转企业、渠道合作与生态、品牌与创作者生态。</li><li>AI 产品：导航目录与榜单是「应用商店」，热点资源站在模型发布窗口期抢流量。</li><li>对「过期啦」出海：先判断阶段和瓶颈，再选一个渠道打透，可直接套用文中的决策框架。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2089227009029509258/cover.jpg" alt="封面"></figure>
+<p>我多年做出海增长的一次系统性梳理。我做过 toC 工具、toB SaaS，也服务过独立开发者；踩过&quot;一上来就投广告&quot;的坑，也吃到过 SEO 复利和 Build in Public 的红利。</p>
+<p>这篇文章旨在把几个问题说清楚：每个渠道适合什么产品、什么阶段？它为什么有效？具体怎么做？</p>
+<h2>先搭一个认知框架</h2>
+<p>在谈渠道之前，先接受三个现实，否则后面所有清单都是空中楼阁。</p>
+<h2>第一，渠道是有生命周期的</h2>
+<p>2020 年 App Store 推荐位的价值，和今天完全不同；2023 年 AI 导航目录还能带来显著流量，今天导航目录的榜单已经挤满了人。</p>
+<p>渠道的红利会衰减，判断一个渠道的价值，不能只看&quot;过去谁靠它成功了&quot;，而要看它今天还剩多少空间、还能不能在短期内起量。</p>
+<h2>第二，渠道和产品阶段强匹配</h2>
+<p>冷启动阶段，你需要的是反馈和种子用户，这时候投 Google Ads 是浪费钱；</p>
+<p>PMF 之后，你缺的是可复制的获客路径，这时候只发几篇博客也不够；</p>
+<p>规模化阶段，你需要的是预算化的放大能力，这时候如果还在靠创始人手动私信做增长，就抓不住窗口了。</p>
+<p>阶段错配，是出海团队最常见的死因：不是方法不对，是方法用得不对。</p>
+<h2>第三，增长是一个系统，不是一个动作</h2>
+<p>拉新、激活、留存、转化、传播，是一条链路。渠道只负责把对的人带到门口，产品内的承接、转化钩子、用户激活才决定渠道有没有价值。</p>
+<p>YouMind 的前增长工程师 宗源@jaredliu_bravo写过一句很准的话：泛流量不是增长资产，只有能转化为目标用户行为的流量才有价值。</p>
+<h2>阶段怎么划分</h2>
+<p>我把出海产品的生命周期粗分成三个阶段，后面的章节全部按这个来组织：</p>
+<h2>渠道 - 阶段总览</h2>
+<p>这是全文的地图。先看一遍，记住&quot;每个渠道有它最有效的阶段&quot;，再往下读：</p>
+<p>★★★ 强烈推荐，★★ 可选，★ 锦上添花，☆ 不建议现阶段做</p>
+<h2>冷启动：0 → 100 个真实用户</h2>
+<p>冷启动阶段，你要的不是流量，是三个东西：</p>
+<p>验证：有人真的愿意用、愿意付钱吗？</p>
+<p>信号：外部世界需要看到&quot;这个产品有人用&quot;，这是后续所有渠道的信任基础。</p>
+<p>反馈：第一批用户告诉你产品哪里不对，这比任何数据都值钱。</p>
+<p>所以冷启动的渠道选择标准只有一个：目标用户密度高、反馈快、成本低。</p>
+<p>按这个标准，下面五个动作是这个阶段最值得做的。</p>
+<h2>1️⃣ Product Hunt 与 AI 导航目录</h2>
+<p>适合：toC、toSMB、AI 工具、开发者工具。toB 高客单产品价值有限，但作为品牌信号仍然值得做一次。</p>
+<p>为什么有效：Product Hunt 对海外产品发布来说，今天的角色不是&quot;流量主来源&quot;，而是&quot;发布即信号&quot;。一次漂亮的 PH 发布，能同时给你三样东西：当天集中涌入的首批尝鲜用户、一批外链和媒体报道素材、以及&quot;我们 2026 年 8 月发布了产品&quot;的时间锚点。后者在你日后谈合作、做 SEO、见投资人时都会反复被引用。</p>
+<p>AI 导航目录（Futurepedia、There&#x27;s An AI For That、Toolify、TopAI 等）则承接的是用户的搜索意图。用户在 ChatGPT 里问&quot;最好用的 AI 工具&quot;，回答里会带出这些目录。对 AI 产品来说，目录收录是冷启动期的标准动作，成本极低，值得把主流目录全部投一遍。</p>
+<p>怎么做：</p>
+<p>PH 打榜是工程活，不是运气活。提前养号（发过动态、关注过产品、有 voting 记录），提前组建打榜群，准备一份清晰的素材包（demo 视频、高赞截图、Logo、描述），最好联系 2-3 个有影响力的 Hunter 帮你 featured。打榜失败不要硬撑：如果没进 featured，尽快下架改时间，避免白白消耗支持者。（注意：换票、集中拉票等操作有平台规则风险，尺度需要自行把握；长期看，素材质量和首发阵容比票数更重要。）</p>
+<p>导航目录：列一份清单（几十个主流目录），每天抽 30 分钟批量提交，附带一句清楚的 product description。注意：目录收录是一次性动作，不是增长引擎，别指望它带来长期流量。</p>
+<p>落地页要接得住：PH 当天到访的用户，至少要看到&quot;这是什么、解决什么问题、现在就能用/加入等待名单&quot;三个信息，别让他们点进来后不知道下一步做什么。</p>
+<p>案例：宗源的 Tidyread 曾拿下 PH 日榜第一；而 YouMind 产品打榜时准备更充分，却只拿到榜二，结果 2025 年底 PH 清理票数水分后，它反而成了日榜、周榜、月榜第一，“打榜质量比打榜票数更重要”。这套发布动作给 YouMind 贡献的，更多是发布信号、外链和线上团建式的心气，而不是长期流量。</p>
+<h2>2️⃣ 垂直社区：Reddit、Indie Hackers、Hacker News、Discord</h2>
+<p>适合：toB、开发者工具、toSMB 产品，以及一切&quot;目标用户明确住在某个社区&quot;的产品。</p>
+<p>为什么有效：冷启动期你的目标用户密度最高的地方，不是投流平台，而是垂直社区。Reddit 的 r/Productivity、r/SaaS、r/ArtificialIntelligence，Indie Hackers 的创始人互助圈，HN 的 Show HN 板块——这里的用户&quot;正在寻找工具解决具体问题&quot;，反馈直接、质量高，而且几乎零成本。Discord 则是承接动作：把社区里的感兴趣用户拉进你的 Discord，用运营留住他们，等产品上线时他们是第一批种子。</p>
+<p>怎么做：</p>
+<p>遵守&quot;先贡献、后推广&quot;的原则。Reddit 的社区自治非常强，只发广告链接会被拉黑。正确姿势是：先认真回答几个月相关帖子，攒下 karma，再以&quot;我做了个东西，想听听大家意见&quot;的口吻发布，标题写清楚解决什么问题，而不是&quot;快来用我的产品&quot;。</p>
+<p>Indie Hackers：以&quot;我们产品做到第 X 个月，收入 XX&quot;的 build log 形式持续发帖。这个社区的读者天然喜欢看真实进展和失败教训，你在展示过程的同时就完成了曝光。</p>
+<p>HN 的 Show HN 对&quot;技术有亮点&quot;的产品友好，但对纯营销文案零容忍。发之前想清楚：你的产品有没有一个&quot;能让人 wow 一下&quot;的技术点？</p>
+<p>Discord：不要在冷启动期费劲从零拉社群。更务实的做法是先加入 3-5 个目标用户的成熟 Discord/Slack 社群，以成员身份活跃、回答相关问题，再在自己的产品页面挂一个&quot;加入社区&quot;的入口。</p>
+<p>案例：Damon Chen 做的 PDF.ai 是教科书式的社区 + 内容增长：他在 Indie Hackers 和 X 上持续公开产品数据和失败经验，两年攒下 1000+ 付费用户、累计收入约 59 万美元（约合 2 年），靠的就是这种&quot;持续透明分享&quot;建立起来的信任。另一个全球参照是 ChatPDF（德国团队做的，但增长机制值得学）：产品上线 5 天产生 6.5 万次对话，爆发起点就是创始人自己在 Twitter 上的首条发布。</p>
+<h2>3️⃣ Build in Public：把开发过程变成增长动作</h2>
+<p>适合：小团队、独立开发者、创始人 IP 强的产品；几乎通吃 toB/toC。</p>
+<p>为什么有效：Build in Public（公开构建）的本质，是把&quot;信任的建立过程&quot;前置到产品完成之前，而增长和营销的本质就是信任的建立。用户在你还只有一个 demo 的时候就关注你，等你上线时他们已经带着期待和滤镜来试用——这比任何投放都便宜。对海外市场尤其重要：欧美用户的购买决策里，&quot;人&quot;的分量很重，一个愿意透明分享的创始人，比一个匿名公司更容易被信任和传播。</p>
+<p>怎么做：</p>
+<p>频率高于质量：每周 2-3 条，别憋大招。内容形式包括：真实使用数据、里程碑（上线第 X 天 / 第 X 个付费用户）、踩坑复盘、功能进展、产品操作视频。</p>
+<p>用&quot;真实操作效果视频&quot;替代&quot;概念海报&quot;：视频展示产品完成一个具体任务，比任何文案都有说服力。文案结构推荐：结果 + 产品名 + 品类 + 当前阶段 + CTA（加入等待名单 / 注册试用）。</p>
+<p>数字是传播货币：HeyGen 的创始人在 X 上最出圈的内容，永远是里程碑——拿到 $100M ARR 的那条动态获得了 25 万+ 浏览。数字让抽象进展变成可传播证据。</p>
+<p>案例：HeyGen 是整个 AI 时代 Build in Public 的标杆：创始人 Joshua Xu 长期公开增长数据、融资节奏、里程碑和产品哲学，公司从 $1M ARR（发布后仅 178 天达成）到 $10M（2023 年 10 月）、$35M（2024 年 6 月）、$100M（2025 年 10 月）、再到 2026 年 6 月宣布突破 $200M ARR，只用了三年多，公司从 2023 年 Q2 起就保持盈利。这个轨迹背后是产品力，但公共叙事帮它把增长信号放大给了用户、媒体和资本。独立开发者 Gramotion 则给出了这个打法的轻量版：产品 beta 前 2 个月，用一条&quot;1 分钟做出一个消息动画&quot;的真实操作视频，配合 Join the waitlist 的 CTA 收集等待名单，不需要等发布当天才启动增长。</p>
+<h2>4️⃣ 冷邮件 / 冷私信：toB 与 toSMB 的验证利器</h2>
+<p>适合：toB 和客单价较高的 toSMB 产品。纯 toC 产品（几美元订阅）性价比不高。</p>
+<p>为什么有效：冷邮件在营销圈名声不好，但在冷启动期它是被低估的验证工具。因为它真正的目的不是&quot;做销售&quot;，而是&quot;拿反馈&quot;：一封写得好的冷邮件，能让你直接和潜在用户对话，问出&quot;你会为什么付钱&quot;这种产品问题。而且它速度极快：今天发的邮件，本周就能收到回复。</p>
+<p>怎么做：</p>
+<p>垂直清单比量重要：从某个具体场景找 50-100 个目标用户（LinkedIn、App 评论、GitHub、社区活跃用户），不要买几万条泛邮箱。</p>
+<p>邮件只讲一件事：我观察到你在 X 场景有 Y 问题，我做了个工具可能有用，愿不愿意花 10 分钟聊聊？——卖问题，不卖产品。</p>
+<p>跟踪回复率：冷启动期的目标是对话，不是成交。凡是愿意回你信的人，都是产品定义的最好来源。</p>
+<p>案例：HeyGen 早期就是在产品还不完善时，创始团队直接联系早期用户拿反馈，配合 freemium + 水印策略完成了第一波增长（后面会展开～）。没有销售团队、没有投放预算，靠的就是&quot;直接找到对的人问对的问题&quot;。</p>
+<h2>5️⃣ 冷启动阶段的三条红线</h2>
+<p>不要一上来就投广告。付费投放需要&quot;已验证的转化单元&quot;才有意义，冷启动期你连产品激活都没有，投广告等于把钱扔进漏斗里还看不到底。（但如果你是消费品验证用户的逻辑，投广告反而可能是最快速有效的渠道）</p>
+<p>不要同时开五个渠道。冷启动的资源只够做好一件事：要么死磕社区，要么死磕 Build in Public，要么死磕冷邮件。先跑通一个闭环，再复制。</p>
+<p>不要为虚荣指标优化。点赞、浏览量、访问量，都不等于产品验证。冷启动期的北极星是：有没有人愿意主动来用、主动付费、主动推荐。</p>
+<h2>PMF 之后：100 → 10,000 个用户</h2>
+<p>你已经验证了&quot;有人愿意用&quot;，现在的问题是：增长不稳定，全靠创始人手拉。</p>
+<p>这一阶段的目标是找到 1-2 个可以持续产出、规模可预期的渠道，最好是有复利效应的，也就是&quot;内容发得越多、资产越厚、成本越低&quot;。</p>
+<h2>1️⃣ SEO 与内容营销：最核心的复利资产</h2>
+<p>适合：一切做独立站的产品——toSMB、toC 工具、AI 工具、开发者工具。纯 App（不做网页）价值有限，但其实很多 App 也在做配套网页 SEO。</p>
+<p>为什么有效：SEO 是软件出海唯一一种&quot;成本曲线向下&quot;的渠道。投放是&quot;花钱买流量，停投即停流&quot;；SEO 是&quot;一次生产，长期收获&quot;，而且流量属性极佳——用户带着明确的搜索意图来（&quot;best video editor for mac&quot;、&quot;X vs Y 对比&quot;、&quot;AI 提示词合集&quot;），转化意愿天然高于社媒泛流量。对独立站来说，SEO 不是众多渠道之一，而是核心资产。</p>
+<p>怎么做：按投入产出比排序，独立站的 SEO 内容可以做这几层：</p>
+<p>技术 SEO 与站内结构（地基）：站点速度、索引、内链、核心关键词布局、落地页结构。这块不做，后面全白搭。</p>
+<p>高意图内容页（短期见效）：对比页（YourProduct vs Competitor）、&quot;best X for Y&quot; 清单页、竞品关键词页、功能介绍页。这些页面直接承接购买意图，是做 SEO 的第一批内容。</p>
+<p>内容博客（中期复利）：围绕目标用户的真实问题写教程、案例、行业数据。别写&quot;我们的产品多好&quot;，写&quot;你怎么解决这个问题&quot;，让产品自然出现。</p>
+<p>程序化 SEO / 资源页（规模化手段）：当内容模式跑通后，用模板批量生成结构化的落地页（多城市、多品类、多场景）。YouMind 的提示词集合站就是典型（详见第五章）。</p>
+<p>案例：</p>
+<p>YouMind：宗源把工程能力用在 SEO 上，用&quot;热点提示词集合站 + 技术 SEO + CMS 自动化&quot;，让集合站贡献了整站 50%+ 的流量、带来数十个 dofollow 外链和 10+ DR 提升，最近一个月注册转化率接近 20%。</p>
+<p>万兴科技（Wondershare）：作为&quot;中国版 Adobe&quot;，它 90%+ 的收入来自海外，官网 wondershare.com 拥有千万级月活，旗下 Filmora 月活 2000 万+。它的增长高度依赖搜索引擎流量矩阵和产品官网之间的互相导流——这是独立站 SEO 做到极致的形态。</p>
+<p>PDF.ai：靠一个 pdf.ai 域名 + 精准内容覆盖&quot;pdf ai&quot;这个搜索意图，搭配 Indie Hackers 的内容传播，做到了约 33 万美元 ARR，付费用户 1000+。域名和内容的叠加效应一目了然。</p>
+<h2>2️⃣ YouTube 与短视频：把&quot;演示&quot;变成&quot;证据&quot;</h2>
+<p>适合：一切&quot;效果可见&quot;的产品：视频剪辑、AI 生成、设计工具、图像工具；toC 为主，toB 工具也有用。</p>
+<p>为什么有效：软件产品最难说服用户的，不是&quot;功能列表&quot;，而是&quot;用了它我能得到什么&quot;。视频是唯一能直接展示结果、制造&quot;我也想要&quot;冲动的内容形式。而且 YouTube 的用户本身就带着高购买意图（搜教程 = 想解决某类问题），算法还会把你的产品视频推给同类型的潜在用户。欧美用户对&quot;看视频学工具&quot;的习惯根深蒂固——搜索&quot;how to [category]&quot;的视频教程，是在做内容营销，也是在占领搜索位。</p>
+<p>怎么做：</p>
+<p>做&quot;教程 + 对比 + 效果展示&quot;三类视频，标题直接带目标关键词和场景（&quot;How to make a promo video with [YourProduct]&quot;）。</p>
+<p>别自己憋视频，直接给中腰部创作者免费用量：很多工具类创作者愿意做测评，你提供免费账号，他们产出内容，比自己做快 10 倍。</p>
+<p>短视频（TikTok/Reels/Shorts）的核心是&quot;3 秒内让用户看到结果&quot;：AI 产品的&quot;输入文字 → 输出视频/图片/文案&quot;的过程本身，就是最天然的短视频素材。</p>
+<p>案例：</p>
+<p>CapCut（剪映国际版）：2020 年出海后，靠&quot;TikTok + 模板生态&quot;实现了爆发——移动端月活 2024 年就超过 3 亿、占移动视频编辑活跃用户的 81%（Sensor Tower），2024 年收入接近百亿元人民币，单月下载量稳定在 3300 万左右。它的增长密码不是广告，而是：模板库让每个用户都能快速做出效果，效果又被用户发回 TikTok 形成新的传播循环。</p>
+<p>Remini：AI 老照片修复应用，2024 年在 TikTok 上靠&quot;童年照片变高清&quot;的效果视频病毒式传播，几乎零投放成本吃到了全球流量。效果可视化类产品 + 短视频 = 最便宜的传播组合。</p>
+<h2>3️⃣ KOL/KOC 与联盟营销：借信任，且按效果付费</h2>
+<p>适合：toC、toSMB、内容创作类产品；toB 高客单产品建议用&quot;行业影响者背书&quot;而非大规模投放。</p>
+<p>为什么有效：欧美用户对&quot;陌生人推荐&quot;的信任度很高，尤其当推荐者是自己关注的创作者。KOL 帮你的产品完成&quot;信任的转移&quot;，这是广告永远做不到的。联盟营销（Affiliate）则把营销费用变成了&quot;效果费用&quot;：创作者只有在用户真的注册/付费时才拿分成，你的获客成本被锁死在上限以内，风险极低。</p>
+<p>怎么做：</p>
+<p>找到&quot;中间量级&quot;创作者：1 万-50 万粉的中腰部，价格合理、粉丝信任度高、愿意认真测产品。头部大 V 对工具类产品通常性价比不高。</p>
+<p>素材包要专业：给他们准备 demo 账号、产品亮点文档、效果视频素材、可用的优惠码，降低他们的制作成本。</p>
+<p>联盟计划从 20%-40% 佣金起步，提供&quot;创作激励&quot;，让头部创作者愿意持续产出。海外 SaaS 生态里，Affiliate 是一个成熟且巨大的渠道，值得作为中长期资产持续投入。</p>
+<p>案例：万兴科技的 Filmora 常年和 YouTube 创作者生态深度绑定——你看到的几乎所有&quot;视频剪辑软件推荐&quot;类内容里都有它，配合其 affiliate 网络，这是它能在海外 20 年维持品牌生命力的核心原因之一。HeyGen 早期则是用免费额度换创作者产出：创作者用 HeyGen 做视频、发到社媒，水印免费帮你打广告。</p>
+<h2>4️⃣ 商店 ASO：App Store / Chrome 商店里的搜索流量</h2>
+<p>适合：iOS/Android App、Chrome 插件、任何&quot;用户在商店里搜索&quot;的产品。</p>
+<p>为什么有效：商店本身就是一个巨大的搜索分发平台。用户在 App Store 搜&quot;pdf scanner&quot;，在 Chrome 商店搜&quot;web clipper&quot;，这就是带明确意图的流量，且完全免费。对插件类产品尤其重要：Chrome 商店的搜索排名，直接决定插件能不能被发现。</p>
+<p>怎么做：</p>
+<p>标题、副标题、描述、关键词栏都要覆盖&quot;品牌词 + 信息词&quot;：品牌词来自竞品（被投诉风险需自担，先稳后激进），信息词来自用户的真实搜索意图（&quot;web clipper&quot;、&quot;notes&quot;、&quot;剪藏&quot;）。</p>
+<p>排名权重里，&quot;从搜索到安装的转化率&quot;&quot;评分和评价数量&quot;影响巨大。新上架产品想方设法拿到前 100 个真实评分，比任何优化都重要。</p>
+<p>做多语言版本描述，覆盖更多地区搜索。</p>
+<p>案例：YouMind 的 Chrome 插件约 4 万周活，主要增长来源就是商店搜索词优化。把竞品品牌词和信息词埋进标题和描述，配合多语言版本，这是它不依赖主站引流的核心获客路径。CamScanner 更是把商店运营做到了极致：自 2013 年起多次在 App Store 84+ 个国家和地区的效率类免费下载榜排名第一，累计服务超 10 亿设备。</p>
+<h2>5️⃣ 产品内增长：freemium、模板、开源、裂变</h2>
+<p>适合：工具类、AI 类、开发者工具；凡是&quot;用户用你的产品完成某个任务&quot;的产品都适用。</p>
+<p>为什么有效：获客成本最低的渠道，是已经在你产品里的用户。freemium 让用户零门槛体验核心价值（先爱上，再付费）；模板库让用户&quot;拿来即用&quot;（降低使用门槛 = 提高完成率 = 提高付费）；GitHub 开源把开发者变成你的传播节点；分享钩子让用户的每次使用都可能是你的广告。产品内增长的本质是：让产品的使用过程本身成为增长引擎。</p>
+<p>怎么做：</p>
+<p>freemium：免费层要给足&quot;能体验到核心价值&quot;的功能，付费墙放在&quot;扩展价值&quot;上。注意：免费层如果连核心价值都不给，用户根本不会产生付费意愿。</p>
+<p>模板/预设库：这是效果型产品的核武器。CapCut 的模板让&quot;0 基础用户也能做出爆款效果&quot;，直接拉高了完成率和使用频率。</p>
+<p>水印策略（慎用但要会用）：HeyGen 早期在免费版视频上打明显水印，用户为了去掉水印而付费，同时每个带水印的视频都在给产品免费打广告——一石二鸟的裂变机制。</p>
+<p>GitHub 开源：对开发者工具是核武器。YouMind 的 GitHub 仓库靠集合站导流做到垂类第一（约 10k stars），反向又给集合站带来约 12%+ 的流量；HeyGen 开源了 HyperFrames（Apache 2.0），上线第一个月就拿下 21600 stars。</p>
+<p>案例：</p>
+<p>HeyGen：freemium + 水印 + 每周发布，是它从 0 到 $1M ARR 只用了 178 天的核心引擎；用户上传自己照片做数字人，产品&quot;留住的不只是用户，还有用户的脸&quot;，天然高留存。</p>
+<p>PixVerse（爱诗科技）：AI 视频生成，2024 年 10 月上线，靠&quot;专业级可控性 + 抖音式易用性（Remix/模板）+ 免费策略&quot;，2025 年累计下载突破 2000 万、单月下载量一度登顶（2025 年 4 月约 754 万次），全年月活增长 245%（Xsignal 数据）——模板和免费是它出圈的两大杠杆。</p>
+<h2>规模化：10,000 → 百万用户 / 稳定营收</h2>
+<p>到了这个阶段，你已经有了：一个验证过的产品、一套跑通的获客路径、一批稳定用户。</p>
+<p>规模化的本质是两件事：把已验证的单元用预算放大，和建立更长期的壁垒（品牌、渠道、组织）。这时候增长不再是创始人个人英雄主义，而是体系作战。</p>
+<h2>1️⃣ 付费投放：Google / Meta / App Ads</h2>
+<p>适合：toC 订阅类（App Ads）、toB/toSMB 搜索词（Google Ads）、以及任何已验证转化模型的产品。冷启动期不要碰，PMF 后可以小规模测试，规模化阶段才值得重仓。</p>
+<p>为什么有效：投放是&quot;花钱买时间&quot;。你用一个已验证的转化单元（落地页 + 免费试用到付费的路径 + 已知的 LTV/CAC），把资本换成增长速度。它的价值不在于&quot;发现新渠道&quot;，而在于&quot;放大已经有效的动作&quot;。中国出海厂商早已把投放做成重武器：据 AppsFlyer 报告，2024 年全球 App 安装量达 750 亿次，美国市场是中国 App 最大的海外增长市场，占中国出海 App 投放支出的 56.2%。</p>
+<p>怎么做：</p>
+<p>toB/toSMB：主打 Google 搜索广告，买高意图关键词（&quot;X 软件替代品&quot;、&quot;best Y tool&quot;、竞品品牌词），用落地页承接。另外品牌词防守是必做的，不然用户搜你的品牌名，结果却是竞品广告，这是最冤的。</p>
+<p>toC：主打 Meta/App Ads 的效果投放 + 素材测试。AI 时代素材本身就在自我进化——AI 生成的 UGC 风格广告已成为海外付费社交的标准做法。</p>
+<p>归因与测试纪律：规模化投放的前提是能准确归因（AppsFlyer/Adjust 等工具），否则你不知道钱花在哪里。每周做素材测试、广告组生命周期管理，别让跑废的广告组持续烧钱。</p>
+<p>更多平台投放：Tiktok ads、Snapchat ads... 适合不同产品去尝试。</p>
+<p>案例：</p>
+<p>HeyGen：月访问量约 1050 万，其中付费搜索只占约 8.4%，而且绝大多数是品牌词防守（&quot;Free AI Video Generator - HeyGen&quot;这类），真正负责拉新的是口碑和自然流量。靠投放守住已有需求，进攻靠产品力和口碑。</p>
+<p>PictureThis（AI 植物识别）：2025 年 4 月以约 834 万美元的月收入成为出海应用收入榜第一（100AIapps），它的增长核心之一是付费投放 + 高复购订阅的组合，是 toC AI 工具用投放把规模化打穿的样本。</p>
+<h2>2️⃣ 销售驱动与 PLG 转企业</h2>
+<p>适合：客单价高（&gt;$99/月）的 toB、toSMB 产品，以及要从 SMB 切入企业的 PLG 产品。</p>
+<p>为什么有效：软件增长有两条路：产品驱动（PLG，低客单、大流量）和销售驱动（SLG，高客单、精准触达）。当你的客单价足够高，一个销售团队带来的收入增量，会远超你花在投放上的钱。对出海团队来说，销售驱动也是绕开&quot;广告成本竞争&quot;的差异化路径，与其和 100 个 toC 工具抢 Google 词，不如用销售团队吃下 10 个年费 5 万美元的企业客户。</p>
+<p>怎么做：</p>
+<p>从 PLG 到企业销售是有明确路径的：免费试用 → 付费订阅 → 有人主动来问团队版 → 引入 sales-assisted → 建 AE/SDR 团队 → 攻 enterprise。千万别在用户量不够时过早养销售团队。</p>
+<p>海外销售团队可以本地招人（成本高但效率高），也可以先用&quot;创始人 + 外包 SDR&quot;验证，跑通再招人。</p>
+<p>ABM（目标客户营销）：锁定 50 家目标企业，用内容 + 投放 + 销售触达组合围攻一个账户，比泛投放精准得多。</p>
+<p>案例：</p>
+<p>HeyGen 从 SMB 起步（PLG 为主），2024 年拿到 Benchmark 领投的 6000 万美元 A 轮（投后 5 亿美元估值）后，开始建 sales engineering 和客户成功团队，向企业市场进军，如今 85% 的财富 100 强企业使用 HeyGen，产品驱动的公司补上销售能力后，天花板被彻底打开。</p>
+<p>万兴科技则展示了另一种形态：它在日本深耕 14 年，拥有超过 5600 家合作伙伴和 30 多家代理商，还把 Filmora 铺进了 Bic Camera 等 200 多家线下门店，形成本土化的销售渠道网络，成为了它在日本这种&quot;慢热但高客单&quot;市场站稳的核心。</p>
+<h2>3️⃣ 渠道合作与生态（Partnership）</h2>
+<p>适合：toB 产品（集成生态）、有 API 能力的产品、规模化 toC（支付/渠道商）。</p>
+<p>为什么有效：渠道合作是&quot;借别人的分发网络&quot;：你的产品嵌入别人的工作流、市场或平台，等于让别人的用户无摩擦地接触到你的产品。海外 SaaS 生态里，HubSpot App Marketplace、Salesforce AppExchange、云厂商市场、各类集成目录，都是成熟的分发位。合作关系的获客成本远低于自建流量，且用户质量极高（带着明确场景来的）。</p>
+<p>怎么做：</p>
+<p>列出你的产品能&quot;嵌入&quot;的 10-20 个平台：你的用户在用什么工具？你的功能能作为某个大平台的补充吗？从集成目录（Zapier、Make）开始，成本最低。</p>
+<p>找互补产品做联合营销（co-marketing）：共同做内容、共同触达共同客户。</p>
+<p>如果是 App 类产品，与手机厂商、运营商、支付渠道合作能打开新兴市场，这也是中国厂商出海的重要打法。</p>
+<p>案例：</p>
+<p>HeyGen 在 2025 年 4 月和 HubSpot 达成合作，把 AI 视频生成嵌入营销自动化工作流。HubSpot 的企业客户不用切换工具就能用 HeyGen，这是典型的&quot;搭别人的分发网络&quot;。</p>
+<p>万兴在日本也走了这条路：它不只是卖软件，而是深度绑定本土零售渠道、行业展会（Inter BEE、Japan IT Week）和渠道商，用生态铺开了别人看不见的护城河。</p>
+<h2>4️⃣ 品牌与创作者生态</h2>
+<p>适合：规模化阶段的 toC 产品，以及一切想要降低单位获客成本的产品。</p>
+<p>为什么有效：当投放价格水涨船高、SEO 红利被吃尽后，唯一能持续降低获客成本的是品牌。用户会主动搜索你（direct/品牌流量），创作者会主动创作你的内容，平台会主动推荐你。品牌的建立需要时间，但它是所有渠道里&quot;投入产出比随时间上升&quot;的唯一一种。</p>
+<p>怎么做：</p>
+<p>建立官方内容团队：持续产出产品教程、案例、数据报告，做行业的&quot;知识型品牌&quot;。</p>
+<p>创作者生态制度化：从&quot;给 KOL 免费用量&quot;升级为&quot;创作者激励计划、分成机制、官方认证&quot;。</p>
+<p>用旗帜性的事件/里程碑做品牌叙事：融资、里程碑 ARR、产品大版本发布，都是天然的传播素材（还记得 HeyGen 的 $100M ARR 那条动态吗）。</p>
+<p>案例：</p>
+<p>TikTok 与 CapCut 的生态协同是品牌 × 生态的极致：TikTok 移动端海外月活 2025 年突破 10 亿，CapCut 月活超 3 亿，两者形成&quot;创作 → 发布 → 再创作&quot;的闭环，CapCut 几乎成为视频创作者的默认工具。</p>
+<p>CamScanner 则证明了老产品的品牌韧性：上线 15 年、服务超 10 亿设备，经历过 2021 年的禁令风波后，靠 AI 功能（智能高清滤镜、翻页自动拍等）让收入重新回到增长通道，2025 年 8 月海外预估收入环比增长超 26.6%。</p>
+<p>品牌和用户资产是穿越周期的本钱。</p>
+<h2>AI 产品的特殊打法</h2>
+<p>AI 软件值得单独讲一章，因为它有三个和其他软件不一样的地方：</p>
+<p>变化快：模型每几个月迭代一次，热点频繁，需求窗口转瞬即逝。</p>
+<p>目录型流量显著：用户找 AI 工具的第一入口常常是&quot;目录/榜单/对比&quot;，而不是&quot;搜索引擎里比功能&quot;。</p>
+<p>验证成本低但竞争惨烈：套壳成本低，产品同质化严重，增长的差距往往在营销和分发，而不是技术。</p>
+<h2>1️⃣ 出海 AI 应用的竞争已经进入&quot;拼分发和拼运营&quot;的阶段</h2>
+<p>2025 年上半年，含 AI 功能的应用全球下载量达 75 亿次，占全球安装量的 10%，同比增长 52%（Sensor Tower）。</p>
+<p>中国 AI 应用在全球 Top 50 中占比接近三分之一。</p>
+<p>Xsignal《TOP 100 中国 AI 应用出海报告（2025）》：11 款应用月活超 1000 万，23 款超 500 万，59 款超 100 万；视频生成类爆发（PixVerse +245%、HeyGen +178%、可灵 +77%），AI 虚拟角色（Talkie、PolyBuzz 等 12 款）和开发者工具（Trae +25%、SiliconFlow +150%、flowith +638%）是两条结构性赛道。</p>
+<h2>2️⃣ AI 导航目录与榜单：AI 产品的&quot;应用商店&quot;</h2>
+<p>AI 工具目录（Futurepedia、There&#x27;s An AI For That、Toolify、TopAI 等）和 AI 榜单（AI 产品榜、a16z 消费 AI 榜等）是 AI 产品特有的流量入口。</p>
+<p>目录的价值有两层：直接流量（榜单前列能带来可观的日访问）和信号价值（上榜 = 可信度背书，可被 KOL 和媒体引用）。</p>
+<p>执行策略：</p>
+<p>主流目录值得全部提交一遍（几十个，成本及工作量可控）；</p>
+<p>关注榜单机制，有些榜单按增长速率排名，短期冲量有助于上榜；</p>
+<p>配合 Build in Public 的数据披露，让&quot;上榜&quot;本身成为传播素材。</p>
+<h2>3️⃣ 热点驱动的资源站：在模型发布的窗口期抢流量</h2>
+<p>AI 领域最大的流量红利，是每次新模型/新功能发布时的需求窗口。</p>
+<p>模型发布 → 用户疯狂找提示词、对比、教程、效果图 → 搜索和社媒需求暴涨。</p>
+<p>在这个窗口期上线&quot;提示词集合站&quot;&quot;对比页&quot;&quot;效果展示页&quot;，用免费高价值资源承接需求，再把流量导向产品，YouMind 在内的许多产品已经验证过这个模式：</p>
+<p>围绕 Nano Banana、Seedance 等模型热点，用 CMS + Agent 自动化搭提示词集合站：X 上抓数据 → 筛选几百条高质量提示词 → 快速生成可搜索、可复制、可使用的集合页 → 在&quot;复制/下载/使用&quot;节点设置注册钩子 → 次日开始推广。</p>
+<p>结果集合站贡献 50%+ 整站流量、注册转化率接近 20%，还带动 GitHub 仓库成为垂类第一（10k stars）。</p>
+<p>关键不是&quot;做个导航站&quot;，而是把热点需求、资源供给、产品转化、自动更新接成了一个系统。</p>
+<h2>4️⃣ 生态接入：插件 / 模型生态 / API 分发 / 开源</h2>
+<p>ChatGPT、Claude、Gemini 都在建自己的生态（GPTs、MCP、App Store 化），因此除了自己做 App/网页，还可以考虑作为生态里的一个&quot;能力&quot;被调用。</p>
+<p>这对轻量 AI 工具是全新的、几乎免费的获客渠道，用户在 ChatGPT 里直接搜到你的 GPT，在 Youmind 里搜到你的 skill，用一次就完成一次分发。</p>
+<p>如果产品是&quot;某类任务的小工具&quot;，考虑做一个 GPTs/MCP 版本；</p>
+<p>如果是重产品，把核心能力做成 API，让别的产品嵌入你（HeyGen 提供 API，让 avatar 生成能力进入其他工具，API 也成了它 2025 年的增长引擎之一）。</p>
+<p>开发者生态的另一种方式是开源：HyperFrames 开源第一个月 21600 stars 的反哺，就是&quot;开发者信任 → 社区扩散 → 品牌&quot;的飞轮。</p>
+<h2>5️⃣ AI 产品增长的三个特殊建议</h2>
+<p>把&quot;免费 + 效果可视化&quot;做成默认：AI 产品的 demo 就是最好的广告。能免费生成一次效果，就让用户生成；效果图/视频自带传播属性（PixVerse、Remini、CapCut 都是这么起来的）。</p>
+<p>警惕&quot;套壳流量&quot;陷阱：很多 AI 工具靠热点吸了一波流量但留存为 0。判断一个 AI 产品能不能持续增长，核心看：用户用完之后会不会回来、会不会付费、会不会分享。</p>
+<p>成本和定价是增长的一部分：这个非常重要！AI 产品的边际成本（推理、API）会吃掉利润，订阅定价和用量限制要和成本结构一起设计，否则流量越大亏得越多。</p>
+<h2>一个可执行的决策框架</h2>
+<p>看到这里，你已经有了一张相对全貌的渠道地图。现在你的问题可能是：那我的产品该做哪几个渠道？</p>
+<p>可以按这个顺序想：</p>
+<h2>1️⃣ 定阶段</h2>
+<p>你的产品处于哪个阶段？冷启动 / PMF 后 / 规模化？不确定的话，看两个信号：有没有稳定的自然流入的新用户？有没有用户主动付费且留存？都没有，就是冷启动；有但增长不稳，就是 PMF 后；增长稳定且有付费基础，就是规模化早期。</p>
+<h2>2️⃣ 定瓶颈</h2>
+<p>你卡在哪一环？</p>
+<p>没人知道（获客）？</p>
+<p>有人来但不用（激活）？</p>
+<p>用了不留（留存）？</p>
+<p>用了不付（转化）？</p>
+<p>和一部分激活问题，留存转化的问题要在产品里解决。</p>
+<h2>3️⃣ 选渠道</h2>
+<p>按总览表，结合你的产品类型选出 2-3 个候选渠道，再考虑下渠道是否合适：</p>
+<p>目标用户真的会出现在这个渠道吗？（不是&quot;理论上会&quot;，而是你能看到他们活跃的社区/内容）</p>
+<p>你能否在 2 周内做出第一批内容/动作？</p>
+<p>这个渠道能不能把用户导向一个明确的产品内行为（试用、注册、付费）？</p>
+<p>有没有可观测的指标来判断做对了没（曝光、点击、转化、留存）？</p>
+<p>这个渠道的投入是否可复制（越做越好，而不是一次性）？</p>
+<h2>4️⃣ 先打透一个</h2>
+<p>同时只重仓 1 个渠道，跑通后再加第二个。多数出海团队的死因不是没渠道，而是把资源平均撒在五个渠道上，哪个都没跑通。</p>
+<p>三个典型产品的渠道组合示例：</p>
+<p>出海增长走到今天，已经没有&quot;发现了某个没人知道的渠道&quot;这种红利了（AI 已经能足够抹平信息差）。剩下的差距，全在执行的质量和系统的深度上：</p>
+<p>冷启动，比谁能把产品能力变成可传播的证据；</p>
+<p>PMF 后，比谁能建起一块有复利效应的资产（SEO、内容、社区、联盟）；</p>
+<p>规模化，比谁能把已验证的单元复制得又稳又快，同时建立品牌和渠道的壁垒。</p>
+<p>不管做什么渠道，先想清楚你要让用户做的那个动作是什么，再决定把力气花在哪。</p>
+<p>希望这篇内容能帮正在出海路上的开发者、创业者们少踩几个坑。</p>
+<p>文中提到了 @YouMind_AI  很多次，我是很早就成为了 Youmind 的付费用户，觉得它非常好用。后续看到他们基本上全员都在 X 上 build in public 做增长营销，氛围真的好。</p>
+<p>玉伯 创始人 @lifesinger</p>
+<p>宗源 前增长工程师 @jaredliu_bravo</p>
+<p>nene 品牌增长 @liu10102525</p>
+<p>Nico 社区增长 @stark_nico99</p>
+<p>还有众多 Creator</p>
+<p>创业团队如果都有这样的生命力，很难做不出成绩。</p>
+<p>📢 产品预告</p>
+<p>Tomako 面向独立开发者、中小团队，致力于做懂你的、真正能帮助到你的主动式营销 Agent，成为你的 AI CMO。</p>
+<p>即将开放内测，感兴趣的朋友可以前往官网：https://tomako.ai 加入等待名单</p>
+<p>或私信我深入聊聊 ☕️</p>
+
+</div>
+</body>
+</html>

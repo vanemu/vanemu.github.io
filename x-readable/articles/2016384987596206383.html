@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作者整理 WaytoAGI 直播内容：Moltbot（原 Clawdbot）是可在本地或 VPS 上运行、通过 WhatsApp / Telegram / Discord / 飞书等对话的个人 AI 助手。教程分五步：购买 VPS、安装 Moltbot（环境检测、依赖、onboarding、选模型）、配置消息平台（Discord 详细步骤）、安全配置（沙箱模式、专用用户、systemd 隔离与资源限制）和实战体验。">
+<meta name="author" content="Asa（@app_sail）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2016384987596206383.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Moltbot 新手安装教程，VPS 购买-安装-安全配置-实战体验一条龙">
+<meta property="og:description" content="作者整理 WaytoAGI 直播内容：Moltbot（原 Clawdbot）是可在本地或 VPS 上运行、通过 WhatsApp / Telegram / Discord / 飞书等对话的个人 AI 助手。教程分五步：购买 VPS、安装 Moltbot（环境检测、依赖、onboarding、选模型）、配置消息平台（Discord 详细步骤）、安全配置（沙箱模式、专用用户、systemd 隔离与资源限制）和实战体验。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2016384987596206383.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Asa（@app_sail）">
+<meta property="article:published_time" content="2026-01-28T05:36:58.000Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Moltbot 新手安装教程，VPS 购买-安装-安全配置-实战体验一条龙">
+<meta name="twitter:description" content="作者整理 WaytoAGI 直播内容：Moltbot（原 Clawdbot）是可在本地或 VPS 上运行、通过 WhatsApp / Telegram / Discord / 飞书等对话的个人 AI 助手。教程分五步：购买 VPS、安装 Moltbot（环境检测、依赖、onboarding、选模型）、配置消息平台（Discord 详细步骤）、安全配置（沙箱模式、专用用户、systemd 隔离与资源限制）和实战体验。">
+<title>Moltbot 新手安装教程，VPS 购买-安装-安全配置-实战体验一条龙</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Moltbot 新手安装教程，VPS 购买-安装-安全配置-实战体验一条龙</h1>
+<p class="meta">Asa（@app_sail）　发布（北京时间）：2026-01-28 13:36<br>原帖：<a href="https://x.com/app_sail/status/2016384987596206383">https://x.com/app_sail/status/2016384987596206383</a><br>X Article：<a href="https://x.com/i/article/2016380147763707904">https://x.com/i/article/2016380147763707904</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>作者整理 WaytoAGI 直播内容：Moltbot（原 Clawdbot）是可在本地或 VPS 上运行、通过 WhatsApp / Telegram / Discord / 飞书等对话的个人 AI 助手。教程分五步：购买 VPS、安装 Moltbot（环境检测、依赖、onboarding、选模型）、配置消息平台（Discord 详细步骤）、安全配置（沙箱模式、专用用户、systemd 隔离与资源限制）和实战体验。</p>
+<ol>
+<li>部署选择：Mac mini 或 VPS 云服务器，各有取舍。</li><li>Discord 配置要点：创建 Bot、开启必要 Intents、生成邀请链接、DM 配对、频道 ID。</li><li>安全是重点：启用沙箱、用专用低权限用户运行，systemd 里禁止提权、系统目录只读、限制可写目录与资源。</li><li>最后在聊天软件里设置人格、直接对话让它调用工具。</li><li>对你把 Agent 放到服务器常驻运行时，systemd 加固配置可直接参考。</li>
+</ol>
+</div>
+<p>昨晚在 WaytoAGI 直播分享了 Moltbot 的玩法、安装流程以及很多安全方面的内容。很多朋友私信问具体怎么安装，这篇文章就把整个流程从头到尾写清楚。</p>
+<h2>Moltbot 是什么？</h2>
+<p>Moltbot（原名 Clawdbot）是一个可以在本地或 VPS 上运行的 个人 AI 助手。它的核心能力是通过 WebSocket Gateway 架构 连接到浏览器和多个消息平台：</p>
+<p>WhatsApp</p>
+<p>Telegram</p>
+<p>Discord</p>
+<p>飞书（向阳老师提供了解决方案）</p>
+<p>以及更多...</p>
+<p>简单说，就是让你在上述任何聊天软件里都能用上 Claude、GPT 这些 AI 模型。相当于一个 非常简单易操作的 Claude Code，但功能还要远远强于 Claude Code。</p>
+<p>有老生常谈的两个概念： AI 助手 和 数字员工，我感觉用来形容 Moltbot 很贴切。</p>
+<p>注意：Moltbot 虽然很强大，但是才刚刚推出，还没有满月，所以还存很多问题。</p>
+<p>部署选项：Mac mini vs VPS</p>
+<p>Mac mini</p>
+<p>Mac mini 都被炒得涨价了，现在涨到 3000 多了，上周末直播的时候，宇成在分享 Moltbot 的时候我还是特意看了一眼 Mac mini，还不到3000 块钱。</p>
+<p>然后配置 键盘、鼠标、显示器 可能需要花一笔开销。</p>
+<p>适合想长期使用的朋友，需要家里有固定 IP，或者愿意折腾内网穿透，不然你在外面就连不上 Mac mini 了。</p>
+<p>VPS 云服务器</p>
+<p>优势是随开随停，长期在线，随便折腾，试错成本低，随时可以销毁重建，我的机器已经重装两次了。。。</p>
+<p>缺点是 没有图形界面，一些东西调试起来很麻烦。</p>
+<p>我选择了 VPS。</p>
+<h2>第一步：购买 VPS</h2>
+<p>我这里选择了 VPS，快速上手。</p>
+<p>根据 Moltbot 官方建议：</p>
+<p>CPU: 2 vCPU</p>
+<p>内存: 2 GB</p>
+<p>存储: 20 GB SSD（够用）</p>
+<p>系统: Ubuntu 22.04 LTS / Debian 12</p>
+<p>我想着还要装点skills 执行任务，以及以后还能搭个代理玩玩，所以买了 4C4G，系统为 Ubuntu 24，168 块钱。具体可以参考</p>
+<p>购买后要做的事</p>
+<p>记下服务器 IP</p>
+<p>用 SSH 连接：ssh root@你的IP</p>
+<p>更新系统：apt update &amp;&amp; apt upgrade -y</p>
+<h2>第二步：安装 Moltbot</h2>
+<p>我强烈建议看完全文再来安装，至少看完 安全那块再来安装，因为安全策略会影响你的安装方式。</p>
+<p>一键安装（推荐，支持 macOS 和 Linux ）</p>
+<p>curl -fsSL https://clawd.bot/install.sh | bash</p>
+<p>这个脚本会自动完成：</p>
+<p>检测系统环境</p>
+<p>安装必要依赖</p>
+<p>下载 Moltbot</p>
+<p>启动 onboarding 流程</p>
+<p>安装过程中的关键配置</p>
+<p>onboarding 会问你几个问题：</p>
+<p>Gateway Port: 默认 18789，一般不用改</p>
+<p>Model/Auth Provider: 选择 AI 供应商</p>
+<p>Anthropic - 直接用 Claude API</p>
+<p>OpenAI - 用 GPT 系列</p>
+<p>Google - 用 Gemini</p>
+<p>......</p>
+<p>基本国内外主流的都支持，我使用的是 Google Antigravity。</p>
+<p>Google Antigravity OAuth 认证</p>
+<p>如果选择 Google 作为供应商，会进入 OAuth 流程：</p>
+<p>按提示：</p>
+<p>打开浏览器访问给出的 URL，Mac mini 应该是可以直接打开，Linux 因为没有图形界面，所以需要复制了链接，然后在自己的电脑上 chrome 打开，这里要注意下，他会把一些多余的字符也复制进来，需要手动处理一下</p>
+<p>完成 Google 登录授权</p>
+<p>把 redirect URL 粘贴回终端，从 chrome 地址里面复制，是以 http://localhost 开头的地址。</p>
+<p>其他的配置流程差不多一样。</p>
+<h2>第三步：配置消息平台</h2>
+<p>安装完成后，配置你想接入的聊天平台，选择自己熟悉的或者想接入的就好了。</p>
+<p>由于我深度使用 Discord，所以这里以 Discord 为例。大家也可以加入我的 Discord：https://discord.gg/kEB3vj8T7D</p>
+<h2>Discord 配置（详细版）</h2>
+<h2>Discord 配置稍微复杂一点，需要在 Discord Developer Portal 创建 Bot 并开启权限。</h2>
+<h2>1. 创建 Discord Bot</h2>
+<p>打开 Discord Developer Portal</p>
+<p>点击 New Application → 输入名称 → Create</p>
+<p>左侧菜单点 Bot → Add Bot → Yes, do it!</p>
+<p>点击 Reset Token 复制 Bot Token（只显示一次，记得保存）</p>
+<h2>2. 开启必要的 Intents（重要！）</h2>
+<p>在 Bot → Privileged Gateway Intents 下，开启：</p>
+<p>✅ Message Content Intent — 必须开，否则 bot 读不到消息内容</p>
+<p>✅ Server Members Intent — 建议开，用于用户名查找和白名单匹配</p>
+<p>⚠️ 不开 Message Content Intent，bot 会连接成功但不响应任何消息，这是新手最常见的坑。</p>
+<h2>3. 生成邀请链接</h2>
+<p>OAuth2 → URL Generator：</p>
+<p>Scopes 勾选：</p>
+<p>✅ bot</p>
+<p>✅ applications.commands（支持斜杠命令）</p>
+<p>Bot Permissions 勾选（最小权限原则）：</p>
+<p>✅ View Channels</p>
+<p>✅ Send Messages</p>
+<p>✅ Read Message History</p>
+<p>✅ Embed Links</p>
+<p>✅ Attach Files</p>
+<p>✅ Add Reactions</p>
+<p>其他根据自己的情况来</p>
+<p>不要勾 Administrator，除非你完全信任这个 bot。</p>
+<p>复制生成的 URL，在浏览器打开 → 选择你要安装到的服务器 → Authorize。</p>
+<h2>4. 配置 Moltbot</h2>
+<p>运行配置向导：</p>
+<p>clawdbot channels add discord</p>
+<p># 粘贴 Bot Token</p>
+<h2>5. 配对使用（DM 模式）</h2>
+<p>DM 模式默认需要配对验证：</p>
+<p>在 Discord 私信你的 bot，发任意消息</p>
+<p>bot 会回复一个配对码（如 JN4MSY23，1 小时有效）</p>
+<p>在服务器上批准：clawdbot pairing approve discord &lt;配对码&gt;</p>
+<p>看到 Approved discord sender &lt;user-id&gt; 就配对成功了</p>
+<p>从安全角度出发，建议不要配置 DM 模式，因为你看不到别人是怎么来请求你的服务器的，会存在安全隐患。</p>
+<h2>6. 服务器频道配置</h2>
+<p>如果想在服务器频道里用 bot，需要额外配置。</p>
+<p>获取 ID（先开启开发者模式）：</p>
+<p>Discord 设置 → 高级 → 开启 开发者模式</p>
+<p>右键服务器名 → Copy Server ID</p>
+<p>右键频道 → Copy Channel ID</p>
+<p>配置示例（只允许特定频道，需要 @提及）：</p>
+<p>**让 bot 自动回复（不用 @）**：</p>
+<p>建议 requireMention 设置成 true，只有 @ 了 Moltbot，bot 才会响应你。</p>
+<p>运行诊断命令：</p>
+<p>clawdbot channels status --probe</p>
+<p>在安装过程中，我强烈推荐使用 ChatGPT 的这两个功能，解决问题的效率极高。</p>
+<h2>第四步：安全配置（重点！）</h2>
+<p>这是昨晚直播讲得最多的部分。Moltbot 有很强的能力，意味着安全配置非常重要。</p>
+<p>默认情况下，Moltbot 直接在宿主机运行，可以修改系统文件，这个时候基本上你在 IM 里面、命令行 和 浏览器里面 能做的事情，Moltbot 也都能干，输入密码和验证码 我还要确实一下（有测试过的朋友可以在评论区反馈一下哈）。</p>
+<p>我安装完了就接入到 Discord 给社群使用，有些群友上来就是一顿骚操作，rm -rf  都出来了，把我吓尿了。</p>
+<p>这群人迟早把机器给弄没了，于是想着赶紧弄到沙箱里面去。</p>
+<p>很简单，几句话，自动升级，自动安装，自动重启，Moltbot 就全部弄好了，你感受下。我只能说真牛逼，前端、后段被干死后，运维也被干死了。</p>
+<p># 使用命令行启用沙箱模式</p>
+<p>clawdbot config set agents.defaults.sandbox true</p>
+<p># 重启服务</p>
+<p>systemctl start clawdbot</p>
+<p>启用后，Agent 的所有操作都在 Docker 容器内执行，无法影响宿主机系统。</p>
+<p>但是，在沙箱里面基本就废了，shell 没法执行，联网功能也折腾了很久还没有搞定，skills 也无法执行。。。</p>
+<p>基本就废了。</p>
+<p>后面单独创建了一个 clawd 用户，使用他来重新安装。</p>
+<p>在此之前，全部卸载 主机上的 clawdbot，可以按照前面介绍的方式和 ChatGPT 多沟通交流，他会指导你每一步如何做！</p>
+<p>然后在 root 约束好 clawd 用户 拥有哪些权限，能做哪些事情。</p>
+<p>具体的配置如下：</p>
+<p># sudo vi /etc/systemd/system/clawdbot.service</p>
+<p>[Unit]</p>
+<p>Description=Clawdbot Gateway Service</p>
+<p>After=network.target</p>
+<p>Wants=network.target</p>
+<p>[Service]</p>
+<p>Type=simple</p>
+<p># ========= 运行身份（根本安全边界） =========</p>
+<p>User=clawd</p>
+<p>Group=clawd</p>
+<p># ========= 工作目录 =========</p>
+<p>WorkingDirectory=/var/lib/clawdbot/workspace</p>
+<p># ========= 启动命令（绝对路径，避免 PATH 注入） =========</p>
+<p>ExecStart=/home/clawd/.npm-global/bin/clawdbot gateway</p>
+<p># ========= 生命周期 =========</p>
+<p>Restart=always</p>
+<p>RestartSec=3</p>
+<p>TimeoutStopSec=30</p>
+<p># ========= 明确用户环境 =========</p>
+<p>Environment=HOME=/home/clawd</p>
+<p>Environment=USER=clawd</p>
+<p>Environment=XDG_CONFIG_HOME=/home/clawd/.config</p>
+<p>Environment=XDG_DATA_HOME=/home/clawd/.local/share</p>
+<p>Environment=XDG_CACHE_HOME=/home/clawd/.cache</p>
+<p># ========= 资源限制（4C4G VPS，对外稳定） =========</p>
+<p>CPUQuota=200%</p>
+<p>MemoryMax=2G</p>
+<p>MemorySwapMax=256M</p>
+<p>TasksMax=128</p>
+<p>LimitNOFILE=8192</p>
+<p># ========= 禁止一切提权 =========</p>
+<p>NoNewPrivileges=true</p>
+<p>CapabilityBoundingSet=</p>
+<p>RestrictSUIDSGID=true</p>
+<p>LockPersonality=true</p>
+<p># ========= 文件系统隔离（核心） =========</p>
+<p># 系统目录只读</p>
+<p>ProtectSystem=strict</p>
+<p># home 默认只读</p>
+<p>ProtectHome=read-only</p>
+<p>ReadOnlyPaths=/home/clawd/workspace</p>
+<p># 只允许写入的目录（最小写权限）</p>
+<p>ReadWritePaths=/home/clawd/workspace /home/clawd/.clawdbot /tmp</p>
+<p># 私有 /tmp，防横向泄露</p>
+<p>PrivateTmp=true</p>
+<p># ========= 内核 / 进程隔离 =========</p>
+<p>ProtectKernelTunables=true</p>
+<p>ProtectKernelModules=true</p>
+<p>ProtectControlGroups=true</p>
+<p>ProtectProc=invisible</p>
+<p># ========= 网络（仅限制协议族，不封外网） =========</p>
+<p>RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_PACKET</p>
+<p># ========= 日志 =========</p>
+<p>StandardOutput=journal</p>
+<p>StandardError=journal</p>
+<p>[Install]</p>
+<p>WantedBy=multi-user.target</p>
+<p>以及还有很多权限的事情，零零碎碎的，可以问一下 ChatGPT 如何保护好主机 root 安全，他会给出很多建议。</p>
+<h2>第五步：实战体验</h2>
+<p>设置人格</p>
+<p>有很多文件，可以设置个方面的人格</p>
+<p>AGENTS.md  BOOTSTRAP.md  HEARTBEAT.md  IDENTITY.md  SOUL.md  TOOLS.md  USER.md</p>
+<p>在 Telegram/Discord 中对话</p>
+<p>配置完成后，直接在聊天软件里和机器人对话就行。它会：</p>
+<p>理解你的需求</p>
+<p>调用工具执行任务</p>
+<p>返回结果</p>
+<p>前面已经贴出了不少截图了，想要深入体验的推友，欢迎到 Discord 社群来调戏ta https://discord.gg/kEB3vj8T7D</p>
+<h2>总结</h2>
+<p>整个流程：</p>
+<p>买 VPS or Mac mini</p>
+<p>一键安装 → curl -fsSL https://clawd.bot/install.sh | bash</p>
+<p>配置平台 → Telegram/Discord/WhatsApp</p>
+<p>安全策略 → 根据自己的使用场景选择不同的安全策略</p>
+<p>开始用 → 在聊天软件里直接对话</p>
+<p>有任何问题可以在评论区留言哈 😊</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2016384987596206383/2016380619123785731.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2016384987596206383/2016380767060836353.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2016384987596206383/2016380883675295744.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2016384987596206383/2016381419140820992.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

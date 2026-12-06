@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="设计师 Hardik Pandya（@hvpandya）用了 6 个月 Cursor 后很难再回到画布：他列出约 20 条用代码做设计更好的理由——实时看到系统行为、塑造延迟与加载感受、边做边看响应式、接入真实数据与 API、运行中打磨微交互、瞬间分叉状态并覆盖空/错/边界态、直接用开源组件、早早暴露真实约束、产出可进生产的代码、分享实时原型、可靠管理设计令牌等。">
+<meta name="author" content="Hardik Pandya（@hvpandya）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/1977779726308807066.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="在 Cursor 里做设计 vs 在 Figma 里做设计：设计师视角">
+<meta property="og:description" content="设计师 Hardik Pandya（@hvpandya）用了 6 个月 Cursor 后很难再回到画布：他列出约 20 条用代码做设计更好的理由——实时看到系统行为、塑造延迟与加载感受、边做边看响应式、接入真实数据与 API、运行中打磨微交互、瞬间分叉状态并覆盖空/错/边界态、直接用开源组件、早早暴露真实约束、产出可进生产的代码、分享实时原型、可靠管理设计令牌等。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/1977779726308807066.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/1977779726308807066/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/1977779726308807066/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Hardik Pandya（@hvpandya）">
+<meta property="article:published_time" content="2025-10-13T16:53:26.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在 Cursor 里做设计 vs 在 Figma 里做设计：设计师视角">
+<meta name="twitter:description" content="设计师 Hardik Pandya（@hvpandya）用了 6 个月 Cursor 后很难再回到画布：他列出约 20 条用代码做设计更好的理由——实时看到系统行为、塑造延迟与加载感受、边做边看响应式、接入真实数据与 API、运行中打磨微交互、瞬间分叉状态并覆盖空/错/边界态、直接用开源组件、早早暴露真实约束、产出可进生产的代码、分享实时原型、可靠管理设计令牌等。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/1977779726308807066/cover.jpg">
+<title>在 Cursor 里做设计 vs 在 Figma 里做设计：设计师视角</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>在 Cursor 里做设计 vs 在 Figma 里做设计：设计师视角</h1>
+<p class="meta">Hardik Pandya（@hvpandya）　发布（北京时间）：2025-10-14 00:53<br>原帖：<a href="https://x.com/hvpandya/status/1977779726308807066">https://x.com/hvpandya/status/1977779726308807066</a><br>形式：X 长帖<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>设计师 Hardik Pandya（@hvpandya）用了 6 个月 Cursor 后很难再回到画布：他列出约 20 条用代码做设计更好的理由——实时看到系统行为、塑造延迟与加载感受、边做边看响应式、接入真实数据与 API、运行中打磨微交互、瞬间分叉状态并覆盖空/错/边界态、直接用开源组件、早早暴露真实约束、产出可进生产的代码、分享实时原型、可靠管理设计令牌等。</p>
+<ol>
+<li>核心差别：Figma 是视觉上的「猜测」，代码原型展示的是系统真实行为（延迟、响应式、物理感）。</li><li>空状态、成功、错误、边界态可以从同一套逻辑生成，设计一次就覆盖全部。</li><li>可以接入真实 API 和 AI 模型，设计不确定、生成式结果如何呈现——静态原型做不到。</li><li>原型可直接交给工程继续开发，评审聚焦可用性与时序。</li><li>对你做「过期啦」的交互和动效原型：可以直接在 Cursor 里做可运行原型，配合设计画廊里的参考。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/1977779726308807066/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">✨Designing in @cursor_ai vs @figma: A Designer&#x27;s point of view✨</p><p class="zh">✨在 @cursor_ai 里做设计 vs 在 @figma 里做设计：设计师视角✨</p></section>
+<section class="pair"><p class="en">I absolutely love Figma and have used it for years. But ever since I picked up Cursor over the last 6 months, I find it hard to go back to designing on canvas.</p><p class="zh">我非常喜欢 Figma，用了很多年。但自从过去 6 个月开始用 Cursor，我发现很难再回到画布上做设计了。</p></section>
+<section class="pair"><p class="en">----------------------------------------------------</p><p class="zh">----------------------------------------------------</p></section>
+<section class="pair"><p class="en">A few ways I think the new way works better -</p><p class="zh">我认为新方式更好的几个地方——</p></section>
+<section class="pair"><h2 class="en">⚡ You can design while seeing the system behave in real time.</h2><h2 class="zh">⚡ 你可以一边设计，一边实时看到系统的行为。</h2></section>
+<section class="pair"><p class="en">In Cursor, every layout adjustment or interaction runs as code, not as a visual guess. You immediately see how the system handles changes instead of maintaining frame after frame to fake that behavior.</p><p class="zh">在 Cursor 里，每一次布局调整或交互都以代码运行，而不是视觉上的猜测。你能立刻看到系统如何处理变化，而不用维护一帧又一帧来假装这种行为。</p></section>
+<section class="pair"><h2 class="en">⚡ You can shape how latency and loading feel.</h2><h2 class="zh">⚡ 你可以塑造延迟和加载的感受。</h2></section>
+<section class="pair"><p class="en">Simulating real delays and skeleton states takes minutes in Cursor because it is part of the runtime. In visual tools, these states require manual duplication and timelines that still don’t reveal how real waiting feels.</p><p class="zh">在 Cursor 里模拟真实延迟和骨架屏状态只需几分钟，因为它就是运行时的一部分。在视觉工具里，这些状态需要手动复制画板、做时间线，而且仍然无法呈现真实等待的感觉。</p></section>
+<section class="pair"><h2 class="en">⚡ You can check responsiveness as you build.</h2><h2 class="zh">⚡ 你可以边做边检查响应式。</h2></section>
+<section class="pair"><p class="en">A single layout in Cursor adapts across screen sizes automatically. You can resize and see results instantly. In Figma, achieving the same accuracy means building multiple frames and managing nested constraints manually.</p><p class="zh">Cursor 里一个布局会自动适配各种屏幕尺寸，拖动窗口就能立刻看到结果。在 Figma 里要达到同样的准确度，得做多个画板并手动管理嵌套约束。</p></section>
+<section class="pair"><h2 class="en">⚡ You can bring in contextually relevant content instantly.</h2><h2 class="zh">⚡ 你可以立刻引入与场景相关的内容。</h2></section>
+<section class="pair"><p class="en">You can pull in real user names, copy, or product data directly from APIs. It replaces placeholder content with information that actually belongs to your scenario. In Figma, this realism needs extra plugins and still stays static.</p><p class="zh">你可以直接从 API 拉取真实的用户名、文案或产品数据，用真正属于这个场景的信息替换占位内容。在 Figma 里，这种真实感需要额外插件，而且仍然是静态的。</p></section>
+<section class="pair"><h2 class="en">⚡ You can handle data-heavy screens with ease.</h2><h2 class="zh">⚡ 你可以轻松处理数据密集的界面。</h2></section>
+<section class="pair"><p class="en">Dashboards and tables can be generated with realistic, variable data using a few lines of code. What takes hours of manual duplication in a visual file is handled instantly and kept consistent through logic.</p><p class="zh">几行代码就能生成带有真实、可变数据的仪表盘和表格。在视觉文件里需要几小时手动复制的工作，这里瞬间完成，并靠逻辑保持一致。</p></section>
+<section class="pair"><h2 class="en">⚡ You can refine micro-interactions while they run.</h2><h2 class="zh">⚡ 你可以在运行中打磨微交互。</h2></section>
+<section class="pair"><p class="en">Animations, delays, and transitions can be tuned in real time, exactly as they will perform in production. Figma can simulate timing, but not the physics, performance, or true pacing of a live system.</p><p class="zh">动画、延迟和转场可以实时调整，效果与上线后完全一致。Figma 能模拟时序，但模拟不了真实系统的物理感、性能和节奏。</p></section>
+<section class="pair"><h2 class="en">⚡ You can branch new states instantly.</h2><h2 class="zh">⚡ 你可以瞬间分叉出新状态。</h2></section>
+<section class="pair"><p class="en">In Cursor, a working flow can be cloned and adjusted in seconds. You can test new logic, alternate messages, or UI directions interactively. In Figma, these variants require recreating frames and manually syncing updates.</p><p class="zh">在 Cursor 里，一个能跑的流程几秒钟就能复制并调整。你可以交互式地测试新逻辑、不同文案或不同的 UI 方向。在 Figma 里，这些变体需要重做画板并手动同步更新。</p></section>
+<section class="pair"><h2 class="en">⚡ You can design adjacent states in minutes.</h2><h2 class="zh">⚡ 你可以在几分钟内设计相邻状态。</h2></section>
+<section class="pair"><p class="en">Empty, success, error, and edge-case screens can be generated from one shared logic base. Because code governs state, you design for coverage once. In Figma, ensuring parity across all those variants is time-consuming and fragile.</p><p class="zh">空状态、成功、错误和边界情况的界面可以从同一套共享逻辑生成。因为状态由代码掌管，你只需设计一次就能覆盖全部。在 Figma 里，要保证所有变体一致既费时又脆弱。</p></section>
+<section class="pair"><h2 class="en">⚡ You can tap into thousands of open-source libraries.</h2><h2 class="zh">⚡ 你可以借助成千上万的开源库。</h2></section>
+<section class="pair"><p class="en">You can install real components like charts, date pickers, or maps instantly and style them to fit. In design tools, every element must be redrawn or mocked up. Cursor turns composition into assembly, not recreation.</p><p class="zh">图表、日期选择器、地图这些真实组件可以立即安装并调整样式。在设计工具里，每个元素都得重画或做模拟。Cursor 把组合变成了组装，而不是重造。</p></section>
+<section class="pair"><h2 class="en">⚡ You can design with real constraints visible.</h2><h2 class="zh">⚡ 你可以在真实约束可见的情况下设计。</h2></section>
+<section class="pair"><p class="en">Performance, browser behavior, and rendering limits appear immediately because the design runs in code. You discover these truths early instead of post-handoff when fixing is expensive.</p><p class="zh">因为设计以代码运行，性能、浏览器行为和渲染限制会立刻显现。你能早早发现这些事实，而不是交付之后、修复代价很高时才发现。</p></section>
+<section class="pair"><h2 class="en">⚡ You can iterate faster because everything is live.</h2><h2 class="zh">⚡ 一切都是实时的，所以迭代更快。</h2></section>
+<section class="pair"><p class="en">You change, save, and see. No exporting, syncing, or waiting for a prototype to rebuild. In Cursor, iteration speed matches your thinking speed.</p><p class="zh">改、保存、看。不用导出、同步，也不用等原型重新构建。在 Cursor 里，迭代速度跟得上你的思考速度。</p></section>
+<section class="pair"><h2 class="en">⚡ You can co-create with engineering precision.</h2><h2 class="zh">⚡ 你可以以工程级的精度共同创作。</h2></section>
+<section class="pair"><p class="en">Designers and engineers work in the same environment and speak the same language. The alignment that usually takes multiple review cycles happens organically in Cursor because the medium is shared.</p><p class="zh">设计师和工程师在同一个环境里工作，说同一种语言。通常需要多轮评审才能达成的对齐，在 Cursor 里自然发生，因为媒介是共享的。</p></section>
+<section class="pair"><h2 class="en">⚡ You can validate and document design decisions inline.</h2><h2 class="zh">⚡ 你可以就地验证并记录设计决策。</h2></section>
+<section class="pair"><p class="en">Notes, logic, and accessibility details can live inside the file as comments or code annotations. In Figma, documentation lives separately and risks drifting from the artifact.</p><p class="zh">备注、逻辑和无障碍细节可以作为注释或代码标注放在文件里。在 Figma 里，文档是分开的，容易和实际产物脱节。</p></section>
+<section class="pair"><h2 class="en">⚡ You can design for connected and multi-source interactivity.</h2><h2 class="zh">⚡ 你可以为互联、多数据源的交互做设计。</h2></section>
+<section class="pair"><p class="en">By linking APIs or sample data, you can simulate how real systems respond to changing inputs. In traditional tools, this behavior must be imagined or explained, not experienced.</p><p class="zh">接入 API 或示例数据后，你可以模拟真实系统如何响应不断变化的输入。在传统工具里，这种行为只能靠想象或解释，而不能亲身体验。</p></section>
+<section class="pair"><h2 class="en">⚡ You can plug in real APIs to explore AI and probabilistic UX.</h2><h2 class="zh">⚡ 你可以接入真实 API 来探索 AI 和概率性的用户体验。</h2></section>
+<section class="pair"><p class="en">Cursor lets you integrate models like OpenAI directly and design how uncertain, generative, or variable outcomes play out. This is impossible to test in static prototypes where every response is fixed.</p><p class="zh">Cursor 让你直接集成 OpenAI 这类模型，设计不确定、生成式或可变的结果如何呈现。在每个响应都固定的静态原型里，这是不可能测试的。</p></section>
+<section class="pair"><h2 class="en">⚡ You can produce code that transitions cleanly into production.</h2><h2 class="zh">⚡ 你可以产出能顺畅过渡到生产环境的代码。</h2></section>
+<section class="pair"><p class="en">Prototypes are not throwaway; they are functional. Engineers can build directly on them instead of recreating logic from screenshots. It reduces translation time and errors.</p><p class="zh">原型不是一次性的，而是能用的。工程师可以直接在其基础上开发，而不用对着截图重建逻辑，减少了转译时间和错误。</p></section>
+<section class="pair"><h2 class="en">⚡ You can share live prototypes for accurate feedback.</h2><h2 class="zh">⚡ 你可以分享实时原型，获得准确反馈。</h2></section>
+<section class="pair"><p class="en">A simple link lets teammates and stakeholders interact with the real behavior. Reviews become about usability and timing, not visual speculation.</p><p class="zh">一个简单的链接，就能让队友和相关方体验真实的行为。评审讨论的是可用性和时序，而不是对视觉的猜测。</p></section>
+<section class="pair"><h2 class="en">⚡ You naturally build empathy for front-end engineering.</h2><h2 class="zh">⚡ 你会自然而然地对前端工程产生同理心。</h2></section>
+<section class="pair"><p class="en">Designing in code reveals why certain ideas are costly or brittle. You understand structure, state, and scalability firsthand, which leads to stronger collaboration and better judgment.</p><p class="zh">用代码做设计会让你明白为什么某些想法代价高或很脆弱。你亲身理解结构、状态和可扩展性，这会带来更好的协作和更好的判断。</p></section>
+<section class="pair"><h2 class="en">⚡ Your work becomes forkable and remixable.</h2><h2 class="zh">⚡ 你的作品变得可以分叉、可以混编。</h2></section>
+<section class="pair"><p class="en">Anyone can duplicate your design and extend it, from small refinements to full new explorations. Collaboration becomes additive, not parallel.</p><p class="zh">任何人都可以复制你的设计并扩展它，从小的打磨到全新的探索。协作变成了叠加，而不是平行。</p></section>
+<section class="pair"><h2 class="en">⚡ You can manage design tokens with true reliability.</h2><h2 class="zh">⚡ 你可以真正可靠地管理设计令牌（design tokens）。</h2></section>
+<section class="pair"><p class="en">Updating color, spacing, or typography tokens applies across every instance automatically. In visual tools, the same consistency demands heavy component management and ongoing manual upkeep.</p><p class="zh">更新颜色、间距或字体令牌会自动应用到每一个实例。在视觉工具里，同样的一致性需要繁重的组件管理和持续的手工维护。</p></section>
+
+</div>
+</body>
+</html>
