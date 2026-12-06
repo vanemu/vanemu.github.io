@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Karpathy 认为今后我们会花更多时间去理解 LLM 的输出，并给出一个逐级递进的输出形式清单：让 LLM 用航空维修文档的受控语言 ASD-STE100 写作、改为画图、要求输出 HTML 交互网页，以及他最看好的——为任意主题生成定制讲解视频。总结是：工作会上升到监督与理解，而 LLM 也能帮我们生成过去不值得做的、用完即弃的定制产物。">
+<meta name="author" content="Andrej Karpathy（@karpathy）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2105819303471976479.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="用受控英语让 LLM 输出更好读（Karpathy）">
+<meta property="og:description" content="Karpathy 认为今后我们会花更多时间去理解 LLM 的输出，并给出一个逐级递进的输出形式清单：让 LLM 用航空维修文档的受控语言 ASD-STE100 写作、改为画图、要求输出 HTML 交互网页，以及他最看好的——为任意主题生成定制讲解视频。总结是：工作会上升到监督与理解，而 LLM 也能帮我们生成过去不值得做的、用完即弃的定制产物。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2105819303471976479.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2105819303471976479/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2105819303471976479/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Andrej Karpathy（@karpathy）">
+<meta property="article:published_time" content="2026-10-02T00:37:00.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用受控英语让 LLM 输出更好读（Karpathy）">
+<meta name="twitter:description" content="Karpathy 认为今后我们会花更多时间去理解 LLM 的输出，并给出一个逐级递进的输出形式清单：让 LLM 用航空维修文档的受控语言 ASD-STE100 写作、改为画图、要求输出 HTML 交互网页，以及他最看好的——为任意主题生成定制讲解视频。总结是：工作会上升到监督与理解，而 LLM 也能帮我们生成过去不值得做的、用完即弃的定制产物。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2105819303471976479/cover.jpg">
+<title>用受控英语让 LLM 输出更好读（Karpathy）</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>用受控英语让 LLM 输出更好读（Karpathy）</h1>
+<p class="meta">Andrej Karpathy（@karpathy）　发布（北京时间）：2026-10-02 08:37<br>原帖：<a href="https://x.com/karpathy/status/2105819303471976479">https://x.com/karpathy/status/2105819303471976479</a><br>形式：X 长帖<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Karpathy 认为今后我们会花更多时间去理解 LLM 的输出，并给出一个逐级递进的输出形式清单：让 LLM 用航空维修文档的受控语言 ASD-STE100 写作、改为画图、要求输出 HTML 交互网页，以及他最看好的——为任意主题生成定制讲解视频。总结是：工作会上升到监督与理解，而 LLM 也能帮我们生成过去不值得做的、用完即弃的定制产物。</p>
+<ol>
+<li>写作：要求「用 ASD-STE100」或「80% 程度的 ASD-STE100」，得到约束更强、更好读的解释。</li><li>比文字更好的是图；比图更好的是 HTML 交互网页；最看好的是定制讲解视频（如 3b1b 风格 + 配音）。</li><li>随着 LLM 自主完成更多跑腿工作，人的工作会上升到监督和理解。</li><li>智能和代码变得充裕，可以要一次性的大型定制产物，比如网页应用、讲解视频。</li><li>对你：让 Grok Bot 把复杂内容做成可读页/图解，正是这条思路；也可试试在提示里加 ASD-STE100。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2105819303471976479/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">We&#x27;ll be spending a lot more time trying to understand the outputs of language models. A few thoughts, tips &amp; tricks:</p><p class="zh">接下来我们会花多得多的时间去理解语言模型的输出。分享几点想法和小技巧：</p></section>
+<section class="pair"><p class="en">Writing. Something I&#x27;ve had success with: Ask your LLM to explain something in ASD-STE100, it&#x27;s a controlled language specification originally developed for aerospace maintenance documentation. LLMs well-versed in this language and it comes with heavy constraints on clean writing style that I often find a lot more readable. Sometimes I&#x27;ve tried to soften it a bit e.g. ask for &quot;80% of the way to ASD-STE100&quot; because the spec is quite stringent. But even better:</p><p class="zh">写作。我用下来效果不错的一招：让 LLM 用 ASD-STE100 来解释某件事。这是一种受控语言规范，最初为航空维修文档制定。LLM 很熟悉这种语言，而它对行文清晰有很重的约束，我常常觉得这样写出来的东西好读得多。有时我会让它放松一点，比如要求「80% 程度的 ASD-STE100」，因为这个规范相当严格。但还有更好的：</p></section>
+<section class="pair"><p class="en">Diagrams / images. Instead of writing, ask your LLM to create a diagram. These can be a lot easier to process, parse, and understand. But even better:</p><p class="zh">图表 / 图片。不要让它写文字，而是让 LLM 画一张图。图往往更容易处理、拆解和理解。但还有更好的：</p></section>
+<section class="pair"><p class="en">Web pages. Ask for output &quot;in HTML&quot; to get a beautiful, interactive webpage. LLMs are getting really good at frontend and can create beautiful experiences, animations, etc. But even better:</p><p class="zh">网页。要求输出「用 HTML」，就能得到一个漂亮的交互式网页。LLM 做前端越来越强，能做出漂亮的体验、动画等等。但还有更好的：</p></section>
+<section class="pair"><p class="en">Explainer videos. The output format I am most bullish on is fully custom / bespoke explainer videos generated on any arbitrary topic. Experiment with things like &quot;Create a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration&quot;. (you&#x27;d need an API key for the latter or you can ask your LLM to find you decent free alternatives that use your local compute). This is actually starting to work!</p><p class="zh">讲解视频。我最看好的输出形式，是针对任意主题完全定制的讲解视频。可以试试这样的提示：「为 X 做一个 3b1b 风格的讲解视频，用我的 ElevenLabs API key 配旁白」。（后者需要一个 API key，或者你也可以让 LLM 帮你找能用本地算力的不错的免费替代方案。）这个真的开始能用了！</p></section>
+<section class="pair"><p class="en">In summary:</p><p class="zh">总结一下：</p></section>
+<ul class="bl"><li><p class="en">As LLMs get better, they will do more and more of the legwork autonomously, and a lot more of our work will rise up the abstractions into oversight and understanding.</p><p class="zh">随着 LLM 变强，它们会自主完成越来越多的跑腿工作，我们的大量工作会上升到更高的抽象层，变成监督和理解。</p></li><li><p class="en">Luckily, LLMs can help here too because as intelligence and code are increasingly abundant, you can ask for large, custom, discardable software artifacts (e.g. web apps, video explainers) that would have never made sense to create before. Push the boundaries here and you&#x27;ll be surprised.</p><p class="zh">幸运的是，LLM 在这方面也能帮忙：智能和代码越来越充裕，你可以要求生成大型、定制、用完即弃的软件产物（比如网页应用、讲解视频），这些在过去根本不值得去做。在这里大胆突破边界，你会感到惊讶。</p></li></ul>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="shao__meng 把 Claude Code 负责人 Boris Cherny 分享的十条团队技巧归纳成中文笔记，包括并行 worktree、Plan Mode 优先、持续维护 CLAUDE.md、可复用的 Skills 与命令、让 Claude 自己修 bug、提示词技巧、终端配置与语音输入、子智能体、数据分析和学习辅助。">
+<meta name="author" content="meng shao（@shao__meng）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2017749797579673772.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Boris Cherny 的 Claude Code 十个使用技巧">
+<meta property="og:description" content="shao__meng 把 Claude Code 负责人 Boris Cherny 分享的十条团队技巧归纳成中文笔记，包括并行 worktree、Plan Mode 优先、持续维护 CLAUDE.md、可复用的 Skills 与命令、让 Claude 自己修 bug、提示词技巧、终端配置与语音输入、子智能体、数据分析和学习辅助。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2017749797579673772.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2017749797579673772/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2017749797579673772/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="meng shao（@shao__meng）">
+<meta property="article:published_time" content="2026-02-01T00:00:14.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boris Cherny 的 Claude Code 十个使用技巧">
+<meta name="twitter:description" content="shao__meng 把 Claude Code 负责人 Boris Cherny 分享的十条团队技巧归纳成中文笔记，包括并行 worktree、Plan Mode 优先、持续维护 CLAUDE.md、可复用的 Skills 与命令、让 Claude 自己修 bug、提示词技巧、终端配置与语音输入、子智能体、数据分析和学习辅助。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2017749797579673772/cover.jpg">
+<title>Boris Cherny 的 Claude Code 十个使用技巧</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Boris Cherny 的 Claude Code 十个使用技巧</h1>
+<p class="meta">meng shao（@shao__meng）　发布（北京时间）：2026-02-01 08:00<br>原帖：<a href="https://x.com/shao__meng/status/2017749797579673772">https://x.com/shao__meng/status/2017749797579673772</a><br>形式：X 长帖<br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>shao__meng 把 Claude Code 负责人 Boris Cherny 分享的十条团队技巧归纳成中文笔记，包括并行 worktree、Plan Mode 优先、持续维护 CLAUDE.md、可复用的 Skills 与命令、让 Claude 自己修 bug、提示词技巧、终端配置与语音输入、子智能体、数据分析和学习辅助。</p>
+<ol>
+<li>同时开 3–5 个 git worktree 各跑一个会话，被团队称为「最大的生产力解锁」。</li><li>复杂任务先进 plan mode；出问题立即回到规划，不要硬推。</li><li>每次纠正后让 Claude 更新 CLAUDE.md；一天做两次以上的事就做成 skill 或 command。</li><li>提示词：让 Claude 当审核者（Grill me / Prove to me this works），拿到一般修复后要求「推倒重来写优雅解」。</li><li>与你的 Codex / Grok Bot 工作流相通：子智能体保持主上下文干净、规则文件自我迭代。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017749797579673772/cover.jpg" alt="封面"></figure>
+<p>Boris Cherny 的 Claude Code 十个使用技巧</p>
+<h2>1. 并行工作流</h2>
+<p>核心建议：同时运行 3-5 个 git worktree，每个运行独立的 Claude 会话。</p>
+<p>为什么重要：这被团队称为&quot;最大的生产力解锁&quot;。通过并行处理多个任务，开发者可以在等待一个 Claude 会话完成时，切换到另一个任务继续工作。</p>
+<p>实践细节：</p>
+<ul class="bl"><li><p>有人设置 shell 别名（za, zb, zc）实现一键切换</p></li><li><p>有人专门设立&quot;分析专用&quot;worktree，只用于读日志和运行 BigQuery</p></li><li><p>这个需求重要到团队成员 @amorriscode 专门在 Claude Desktop 中内置了原生支持</p></li></ul>
+<h2>2. Plan Mode 优先</h2>
+<p>核心建议：复杂任务先进入 plan mode，把精力投入到计划阶段，让 Claude 能够一次性完成实现。</p>
+<p>高级用法：</p>
+<ul class="bl"><li><p>让一个 Claude 写计划，再启动第二个 Claude 以 Staff Engineer 身份审核</p></li><li><p>任务出问题时立即切回 plan mode 重新规划，不要硬推</p></li><li><p>验证步骤也要显式告诉 Claude 进入 plan mode</p></li></ul>
+<p>深层含义：这揭示了一个反直觉的事实——与 AI 协作时，前期规划的投入产出比远高于后期修补。</p>
+<h2>3. 持续维护 CLAUDE. md</h2>
+<p>核心建议：每次纠正 Claude 后，都要求它更新 CLAUDE. md 规则文件，形成自我学习闭环。</p>
+<p>关键洞察：&quot;Claude is eerily good at writing rules for itself&quot;。</p>
+<p>进阶实践：</p>
+<ul class="bl"><li><p>持续精简和迭代规则，直到错误率可测量地下降</p></li><li><p>有人让 Claude 为每个任务/项目维护 notes 目录，每次 PR 后更新，然后将 https://t.co/hTD861LFJV 指向它</p></li></ul>
+<h2>4. 构建可复用的 Skills 和 Commands</h2>
+<p>核心建议：创建自定义技能并提交到 git，跨项目复用。</p>
+<p>团队实践案例：</p>
+<ul class="bl"><li><p>自动化法则：一天做两次以上的事，就做成 skill 或 command</p></li><li><p>/techdebt 命令：每次会话结束时运行，查找并消除重复代码</p></li><li><p>上下文聚合命令：同步 7 天的 Slack、GDrive、Asana、GitHub 到一个上下文</p></li><li><p>Analytics Engineer 风格的 Agent：编写 dbt 模型、代码审查、在 dev 环境测试</p></li></ul>
+<h2>5. 自动化 Bug 修复流程</h2>
+<p>核心建议：让 Claude 自己修复大多数 bug，减少人工介入。</p>
+<p>具体方法：</p>
+<ul class="bl"><li><p>启用 Slack MCP，直接粘贴 bug 讨论帖，说&quot;fix&quot;即可</p></li><li><p>对 CI 失败直接说&quot;Go fix the failing CI tests&quot;，不要微观管理具体步骤</p></li><li><p>让 Claude 分析 Docker logs 来排查分布式系统问题——&quot;surprisingly capable&quot;</p></li></ul>
+<h2>6. 提升 Prompting 技巧</h2>
+<p>这是信息量最大的一条，包含三个层次：</p>
+<h2>a. 让 Claude 成为你的审核者</h2>
+<ul class="bl"><li><p>&quot;Grill me on these changes and don&#x27;t make a PR until I pass your test&quot;</p></li><li><p>&quot;Prove to me this works&quot;——让 Claude diff 主分支和特性分支的行为差异</p></li></ul>
+<h2>b. 推动更优解在得到一般性修复后说：</h2>
+<ul class="bl"><li><p>&quot;Knowing everything you know now, scrap this and implement the elegant solution&quot;</p></li><li><p>这利用了 Claude 在对话过程中积累的上下文理解</p></li></ul>
+<h2>c. 减少歧义</h2>
+<ul class="bl"><li><p>交接工作前写详细 spec，越具体输出越好</p></li></ul>
+<h2>7. 终端与环境配置</h2>
+<p>工具推荐：</p>
+<ul class="bl"><li><p>Ghostty 终端：团队成员喜爱其同步渲染、24-bit 色彩和完整 Unicode 支持</p></li><li><p>/statusline 定制状态栏，始终显示 context usage 和当前 git branch</p></li><li><p>终端标签页颜色编码和命名（配合 tmux），一个标签页对应一个任务/worktree</p></li></ul>
+<p>被低估的技巧：语音输入</p>
+<ul class="bl"><li><p>说话速度是打字的 3 倍</p></li><li><p>结果是 prompts 变得更详细</p></li><li><p>macOS 上双击 fn 键即可激活</p></li></ul>
+<h2>8. 子智能体的使用</h2>
+<p>三种用法：</p>
+<ul class="bl"><li><p>在请求后附加&quot;use subagents&quot;，让 Claude 投入更多算力</p></li><li><p>将独立任务分配给 subagents，保持主 agent 的上下文窗口干净聚焦</p></li><li><p>通过 hook 将权限请求路由到 Opus 4.5，让它扫描攻击并自动批准安全操作</p></li></ul>
+<p>深层意义：这是一种&quot;agent 编排&quot;思维——主 agent 负责协调，子 agent 负责具体执行。</p>
+<h2>9. 数据分析场景</h2>
+<p>核心实践：让 Claude Code 使用 bq CLI 直接拉取和分析指标。</p>
+<p>实际效果：Boris 本人已超过 6 个月没写过一行 SQL。</p>
+<p>通用性：适用于任何有 CLI、MCP 或 API 的数据库。</p>
+<h2>10. 学习辅助 - 四种学习方法：</h2>
+<ul class="bl"><li><p>在 /config 中启用&quot;Explanatory&quot;或&quot;Learning&quot;输出风格，让 Claude 解释改动背后的原因</p></li><li><p>让 Claude 生成可视化 HTML 演示来解释不熟悉的代码</p></li><li><p>让 Claude 画 ASCII 图来解释新协议和代码库</p></li><li><p>构建间隔重复学习 skill：你解释理解，Claude 追问填补空白，存储结果</p></li></ul>
+
+</div>
+</body>
+</html>

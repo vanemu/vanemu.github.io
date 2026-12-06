@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="向阳乔木（@vista8）的手把手教程：用性价比高、前端审美不错的 Kimi 2.5 接入 OpenClaw（原 Clawdbot），包括一句话测试效果、订阅并创建 API key、安装 OpenClaw、通过插件接入飞书（开放平台配置、事件订阅、重启网关）、常见的坑（TUI、重启网关、新对话、备用与默认模型），以及作者的一点想法和 700+ Skill 资源。">
+<meta name="author" content="向阳乔木（@vista8）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2017505242510926275.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="OpenClaw（Clawdbot） + Kimi 2.5 最新手把手教程，附飞书接入指南和 700+ Skill资源">
+<meta property="og:description" content="向阳乔木（@vista8）的手把手教程：用性价比高、前端审美不错的 Kimi 2.5 接入 OpenClaw（原 Clawdbot），包括一句话测试效果、订阅并创建 API key、安装 OpenClaw、通过插件接入飞书（开放平台配置、事件订阅、重启网关）、常见的坑（TUI、重启网关、新对话、备用与默认模型），以及作者的一点想法和 700+ Skill 资源。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2017505242510926275.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2017505242510926275/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2017505242510926275/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="向阳乔木（@vista8）">
+<meta property="article:published_time" content="2026-01-31T07:48:27.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenClaw（Clawdbot） + Kimi 2.5 最新手把手教程，附飞书接入指南和 700+ Skill资源">
+<meta name="twitter:description" content="向阳乔木（@vista8）的手把手教程：用性价比高、前端审美不错的 Kimi 2.5 接入 OpenClaw（原 Clawdbot），包括一句话测试效果、订阅并创建 API key、安装 OpenClaw、通过插件接入飞书（开放平台配置、事件订阅、重启网关）、常见的坑（TUI、重启网关、新对话、备用与默认模型），以及作者的一点想法和 700+ Skill 资源。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2017505242510926275/cover.jpg">
+<title>OpenClaw（Clawdbot） + Kimi 2.5 最新手把手教程，附飞书接入指南和 700+ Skill资源</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>OpenClaw（Clawdbot） + Kimi 2.5 最新手把手教程，附飞书接入指南和 700+ Skill资源</h1>
+<p class="meta">向阳乔木（@vista8）　发布（北京时间）：2026-01-31 15:48<br>原帖：<a href="https://x.com/vista8/status/2017505242510926275">https://x.com/vista8/status/2017505242510926275</a><br>X Article：<a href="https://x.com/i/article/2017502788037881856">https://x.com/i/article/2017502788037881856</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>向阳乔木（@vista8）的手把手教程：用性价比高、前端审美不错的 Kimi 2.5 接入 OpenClaw（原 Clawdbot），包括一句话测试效果、订阅并创建 API key、安装 OpenClaw、通过插件接入飞书（开放平台配置、事件订阅、重启网关）、常见的坑（TUI、重启网关、新对话、备用与默认模型），以及作者的一点想法和 700+ Skill 资源。</p>
+<ol>
+<li>Kimi 2.5 被海外博主推荐接入 Clawdbot，主打便宜和前端审美。</li><li>飞书接入要在开放平台配置权限与事件（如 im.message.receive_v1），改完记得 openclaw gateway restart。</li><li>常见问题多用 openclaw tui、重启网关、/new 开新对话、设置备用和默认模型解决。</li><li>适合想在国内 IM 里用个人 Agent 的场景；部分命令和配置以原文代码块为准。</li><li>对你：可作为让 Bot 接入飞书/国内渠道的参考。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/cover.jpg" alt="封面"></figure>
+<p>最近刷 X 帖子，看到很多海外博主推荐 Kimi 2.5 接入Clawdbot。</p>
+<p>追求物美价廉，果然全世界人民都一样。</p>
+<p>前段时间，身边不少朋友测 Kimi 2.5 ，都夸前端审美优秀。</p>
+<p>直到刷到下面帖子，震惊了！</p>
+<p>Kimi 2.5 在 Design Arena 设计榜，竟然打败了 Gemini 3 Pro和Claude，这可是开源模型啊。</p>
+<p>看来前段时间研究 Clawbot，错过的东西有点多。</p>
+<p>研究后，迅速把 Kimi 2.5 接入了 Clawdbot。</p>
+<p>下面是一句话测试</p>
+<p>写一个精美的Todolist网页</p>
+<p>出来效果如下：</p>
+<p>一句话直出，确实有点顶啊。</p>
+<p>前端任务简单，又测了一个自己写的视频生成复杂 Skill。</p>
+<p>流程很长，必须先调用Listenhub生成音频和字幕时间轴。</p>
+<p>基于字幕生成图片提示词，调用即梦生图，再调用Manim生成透明文本动效，根据我的 IP 头像，生成片头和片尾。</p>
+<p>最后用 ffmpeg 拼接，生成完整视频。</p>
+<p>之前我只用 Claude Opus 4.5 ，别的模型经常出问题。</p>
+<p>没想到Kimi 2.5 也能搞定，出乎意料。</p>
+<p>下面写个详细教程，教大家如何把Kimi 2.5 接入 Clawdbot（OpenClaw）。</p>
+<p>另外，真的要吐槽下，Clawdbot一周竟然改了三次名字：</p>
+<p>Clawdbot -&gt; Moltbot -&gt; OpenClaw</p>
+<p>猜是最后一次改名，本篇教程应该是全网最准确的教程之一了，哈哈哈！</p>
+<p>为了接入Kimi K2.5 ，先开个 Kimi 会员套餐。</p>
+<p>https://www.kimi.com/membership/pricing</p>
+<p>订阅后点控制台创建API key</p>
+<p>https://www.kimi.com/code/console</p>
+<p>注意：API key只显示一次，复制保存到安全的地方，后面要用。</p>
+<h2>安装OpenClaw</h2>
+<p>以Mac电脑为例，打开终端（推荐Warp，好像也有Windows版）</p>
+<p>复制粘贴如下指令，回车。</p>
+<p>curl -fsSL https://openclaw.ai/install.sh | bash</p>
+<p>安装后进入设置流程。</p>
+<p>左右方向键选Yes，回车。</p>
+<p>Onboarding mode 选 QuickStart。</p>
+<p>往下继续走，后面会看到 Model/auth Provider</p>
+<p>选Kimi Code API Key，套餐买的是这个。</p>
+<p>粘贴上面复制的API key，回车。</p>
+<p>选第一个，设为默认模型。</p>
+<p>跳过了Telegram、Discord的机器人配置，后面教大家配置飞书。</p>
+<p>然后就到配置Skill，根据自己需要勾选。</p>
+<p>上下箭头移动，空格选中，都选好以后，回车确认，进入下一步。</p>
+<p>然后是一系列配置，没有API或暂时用不上，但Hook三个都有用，建议选上：</p>
+<p>第一个是启动时注入Markdown文件，在会话开始时注入类似README的内容。</p>
+<p>第二个是操作日志记录，记录本次会话中执行的命令与操作上下文。</p>
+<p>第三个是开始新会话时保存当前会话上下文摘要，便于后续无缝衔接。</p>
+<p>如果你的电脑正在运行网关或以前安装过，建议选重启。</p>
+<p>问你想在哪用（孵化）你的机器人，两个选项：</p>
+<p>TUI，意思是终端UI，基本上就是命令行对话</p>
+<p>Web UI，有一个对话的网页</p>
+<p>默认推荐TUI，其实我觉得对新手来说，可能Web UI更友好。</p>
+<p>两者不是互斥关系，其实都会安装。</p>
+<p>如果想进入TUI，输入：openclaw tui</p>
+<p>到这里，其实已经装好了。</p>
+<p>以后用 Web UI 或 TUI 对话就行。</p>
+<p>但是，OpenClaw 最有意思的地方是支持大量 IM 工具接入。</p>
+<p>用熟悉的聊天工具跟 Openclaw 说话，下指令，很像当领导的感觉。</p>
+<p>下面介绍飞书等接入方法。</p>
+<h2>飞书接入Openclaw</h2>
+<p>有人开发了飞书的OpenClaw插件</p>
+<p>https://github.com/m1heng/clawdbot-feishu</p>
+<p>复制下面指令，粘贴到终端回车。</p>
+<p>openclaw plugins install @m1heng-clawd/feishu</p>
+<p>安装后会显示如下界面。</p>
+<p>打开飞书开放平台</p>
+<p>https://open.feishu.cn/app?lang=zh-CN</p>
+<p>点击「创建企业自建应用」，填写应用名称和描述</p>
+<p>然后在“添加应用能力”-&gt;找到机器人，点击“添加”。（有些权限开通需要先有机器人能力）</p>
+<p>在应用的「凭证与基础信息」页面复制 App ID 和 App Secret。</p>
+<p>在终端中输入</p>
+<p>openclaw config set channels.feishu.appId &quot;换成你的App ID&quot;openclaw config set channels.feishu.appSecret &quot;换成你的App Secret&quot;</p>
+<p>openclaw config set channels.feishu.enabled true</p>
+<p>然后需要重启网关，终端输入下面指令回车</p>
+<p>openclaw gateway restart</p>
+<p>上面操作很重要，否则下面飞书配置事件和回调时会出错。（未建立连接）</p>
+<p>回到飞书应用「权限管理」页面，点击开通权限，输入im:message。</p>
+<p>继续搜索关键词，把下面这些应用身份权限开通：</p>
+<p>contact:user.base:readonly</p>
+<p>im:message</p>
+<p>im:message.p2p_msg:readonly （需要bot能力）</p>
+<p>im:message.group_at_msg:readonly （需要bot能力）</p>
+<p>im:message:send_as_bot</p>
+<p>im:resource (上传图片或文件资源)</p>
+<p>重点来了，很多人这里配置会出错。</p>
+<p>事件配置和回调配置中，订阅方式都选“长链接”。</p>
+<p>然后，在事件配置中点“添加事件”，把下面这几个加上</p>
+<p>im.message.receive_v1（必需）</p>
+<p>im.message.message_read_v1</p>
+<p>im.chat.member.bot.added_v1</p>
+<p>im.chat.member.bot.deleted_v1</p>
+<p>配置完成后，在「版本管理与发布」页面创建版本并发布。</p>
+<p>这时打开飞书，搜索“OpenClaw”，就能找到应用机器人。</p>
+<p>别看截图多复杂，其实只需要花费几分钟就能搞定。</p>
+<p>还有一种偷懒配置方法，就是让 AI 帮你配置（from stin的方法）</p>
+<p>“帮我把飞书接入 openclaw，插件安装指令：openclaw plugins install @m1heng-clawd/feishu”</p>
+<p>不过插件安装后，需要在终端输入下面命令重启网关。</p>
+<p>openclaw gateway restart</p>
+<p>然后，再发飞书App ID和Secret 给它配置完成。</p>
+<p>（注意：飞书开放平台还是需要自己手动配）</p>
+<p>OpenClaw 一大亮点是支持各种各样的IM软件。</p>
+<p>常见的有 TG、 Discord、WhatsApp、IMessage 等等。</p>
+<p>个人感觉飞书对国人最友好， TG 最简单的，Discord 配置起来稍微复杂，但展示格式最好。</p>
+<p>朋友写的Discord机器人配置教程。</p>
+<p>https://x.com/AppSaildotDEV/status/2016384987596206383</p>
+<h2>安装使用常见的坑</h2>
+<p>朋友YC写的教程，我读完，发现也遇到过不少。</p>
+<p>https://x.com/lyc_zh/status/2016984907226939820</p>
+<p>推荐大家记住几个常用的命令：</p>
+<p>启动Openclaw的TUI</p>
+<p>openclaw tui</p>
+<p>重启网关</p>
+<p>openclaw gateway restart</p>
+<p>开启新对话</p>
+<p>/new</p>
+<p>添加备用模型</p>
+<p>openclaw models fallbacks add [模型公司代号/模型名称]</p>
+<p>例如：openai-codex/gpt-5.2-codex</p>
+<p>设置默认模型</p>
+<p>openclaw models set [模型公司代号/模型名称]</p>
+<p>例如：kimi-code/kimi-for-coding</p>
+<p>另外，既然已经连上Openclaw了，不会的都可以问它。</p>
+<p>比如我问如何给不同会话线程指定不同的模型，其实场景还挺多的。</p>
+<h2>一点想法</h2>
+<p>发现很多人安装OpenClaw，不知道用来做什么。</p>
+<p>我觉得是缺乏场景和专属自己的Skill。</p>
+<p>OpenClaw 会自动加载 Claude 全局安装的Skill，这点还挺方便的。</p>
+<p>如果不会写Skill，可以从模仿或使用别人的Skill开始。</p>
+<p>分享一个 OpenClaw 精选 Skill 库，已收录 700 多个Skill。</p>
+<p>https://github.com/VoltAgent/awesome-openclaw-skills</p>
+<h2>写在后面</h2>
+<p>这可能是我写的最细的教程之一了。</p>
+<p>但这只是入门。</p>
+<p>OpenClaw的玩法远不止这些，长期记忆，心跳问询，异步工作，定时脚本...</p>
+<p>另外，我还没来得及研究Kimi K2.5的多Agent集群。</p>
+<p>感觉跟OpenClaw的理念很搭。</p>
+<p>不过，折腾归折腾。</p>
+<p>但一定要记得：工具的价值在于真正被使用。</p>
+<p>希望这篇教程能帮到想深入使用 OpenClaw 的朋友。</p>
+<p>如果觉得这篇不错，请一键三连支持乔帮主。</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503515208523776.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017502996872237056.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503421293838336.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503549400420352.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017502962885791749.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503651422736387.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503132822212610.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503451262132224.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503289718517760.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503196567244801.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017502928731549696.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503162635325444.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503323830816768.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503064887037952.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503617029431296.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503098877710337.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503485173108741.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017502862516146176.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503031328444417.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503392005021696.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503583034589184.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503255924989952.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017502897878274049.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503357905321984.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2017505242510926275/2017503226237714432.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

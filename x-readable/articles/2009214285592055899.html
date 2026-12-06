@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="系列第三篇：在用 CLAUDE.md 和 Skills 解决「记忆」与「能力」之后，作者解释 Sub-Agent 是什么、和 Skill 有何区别——像 CEO 一样把任务分派给拥有独立上下文的「AI 员工」。内容包括核心概念、为什么需要 Sub-Agent、设计原则、5 分钟创建第一个 Sub-Agent（/agents → Create New Agent → 选范围与模型）、配置文件解析和系统提示词工程。">
+<meta name="author" content="Yuker（@YukerX）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2009214285592055899.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Manus 平替：Claude Code Sub-Agent 小白入门指南（附完整示例）">
+<meta property="og:description" content="系列第三篇：在用 CLAUDE.md 和 Skills 解决「记忆」与「能力」之后，作者解释 Sub-Agent 是什么、和 Skill 有何区别——像 CEO 一样把任务分派给拥有独立上下文的「AI 员工」。内容包括核心概念、为什么需要 Sub-Agent、设计原则、5 分钟创建第一个 Sub-Agent（/agents → Create New Agent → 选范围与模型）、配置文件解析和系统提示词工程。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2009214285592055899.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2009214285592055899/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2009214285592055899/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Yuker（@YukerX）">
+<meta property="article:published_time" content="2026-01-08T10:43:09.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manus 平替：Claude Code Sub-Agent 小白入门指南（附完整示例）">
+<meta name="twitter:description" content="系列第三篇：在用 CLAUDE.md 和 Skills 解决「记忆」与「能力」之后，作者解释 Sub-Agent 是什么、和 Skill 有何区别——像 CEO 一样把任务分派给拥有独立上下文的「AI 员工」。内容包括核心概念、为什么需要 Sub-Agent、设计原则、5 分钟创建第一个 Sub-Agent（/agents → Create New Agent → 选范围与模型）、配置文件解析和系统提示词工程。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2009214285592055899/cover.jpg">
+<title>Manus 平替：Claude Code Sub-Agent 小白入门指南（附完整示例）</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Manus 平替：Claude Code Sub-Agent 小白入门指南（附完整示例）</h1>
+<p class="meta">Yuker（@YukerX）　发布（北京时间）：2026-01-08 18:43<br>原帖：<a href="https://x.com/YukerX/status/2009214285592055899">https://x.com/YukerX/status/2009214285592055899</a><br>X Article：<a href="https://x.com/i/article/2009183605554065409">https://x.com/i/article/2009183605554065409</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>系列第三篇：在用 CLAUDE.md 和 Skills 解决「记忆」与「能力」之后，作者解释 Sub-Agent 是什么、和 Skill 有何区别——像 CEO 一样把任务分派给拥有独立上下文的「AI 员工」。内容包括核心概念、为什么需要 Sub-Agent、设计原则、5 分钟创建第一个 Sub-Agent（/agents → Create New Agent → 选范围与模型）、配置文件解析和系统提示词工程。</p>
+<ol>
+<li>Sub-Agent 拥有独立上下文和工具权限，适合把复杂任务拆给专职「员工」。</li><li>Skill 是能力说明，Sub-Agent 是执行者：前者告诉怎么做，后者独立去做。</li><li>创建时可选 Project 或 User 范围，推荐用 Generate with Claude 生成初稿。</li><li>系统提示词是 Sub-Agent 的「灵魂」，决定它的职责边界与输出格式。</li><li>与你的 Grok Bot 子代理分工（executor 等）是同一思路；模板代码块以原文为准。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/cover.jpg" alt="封面"></figure>
+<p>前两篇大家应该已经尝试过使用 CLAUDE.md 和 Skills 来解决“记忆”和“能力”的问题。</p>
+<p>我曾经很迷惑，Claude Code本身不就一个Agent吗？里面为何还有一个Agent参数？</p>
+<p>也很困扰，Skills和Agent都是一个md文档，那两者的区别是啥？我有啥直接用Skill来完成不就好了？</p>
+<p>有时甚至会崩溃，为什么我写的越详细，输出的结果反而越糟糕？</p>
+<p>上述的困扰，我跟大家同样有过；而相信看完这篇文章，你们将会得到一个完整的答案。</p>
+<h2>1. 概念入门 - 像CEO一样管理Agents</h2>
+<p>千万不能混淆了两个最核心的概念：Skills 和 子代理 (Subagents)。</p>
+<p>一句话总结：Skills 是“教”，Sub-agent 是“派”。</p>
+<p>Skills 增强了主AI的能力，而 Subagent 给了你一支可供调遣的AI专家团队。</p>
+<p>Skills：是 知识注入。你教会Main Agent（Claude Code）一个新的技能。它在 当前对话上下文 中运行，本质上是给主AI“加技能点”。</p>
+<p>Main - agent：主要的上下文对话，有权限调用不同的Tools，MCP和Skills，目的在于完成任务。</p>
+<p>Sub - agents：是 任务委派。你召唤一个独立的、专业的AI分身去处理一个特定任务。它在 独立的上下文 中运行，拥有 专属的工具权限；最终把结果返回给Main - agent进行处理。</p>
+<h2>1.1 核心概念：认识你的AI员工（Sub-Agent）</h2>
+<p>子代理就像你公司里的专业部门。你是CEO（Main - Agent），遇到法律问题找法务部（法律子代理），遇到财务问题找财务部（财务子代理）。 每个部门有自己的专业知识和权限范围。</p>
+<p>这套机制的核心优势在于 隔离。复杂的任务在子代理的“独立办公室”里完成，他只需要向你汇报最终的、精炼的结果，而不是冗长的思考过程。</p>
+<h2>1.2 为什么需要Sub-Agent？</h2>
+<p>总结成一句话：让繁琐的任务不污染Main-agent的上下文。</p>
+<p>最简单的理解就是：一家公司的CEO会尽量让底下的员工汇报重点，避免冗余的细节。因为CEO只需要知道结果来进行判断即可，过多的信息会让公司的老板脑子变迟缓，影响老板的判断。</p>
+<p>同理，AI也一样。</p>
+<p>过长的上下文，会导致AI的能力急剧下降；这也是为什么我们输入越多的文字，AI反而输出的越不尽人意的原因。这都是因为Attension机制本身的特性所导致的。</p>
+<p>而Sub-Agent的出现，正是为了让复杂的任务不影响Main-Agent的“智力”，让它能够完成更加优质的产出。</p>
+<h2>2. 设计原则</h2>
+<p>创建子代理很容易，但要让你的“AI团队”高效、可靠，你必须像一个真正的管理者一样，为他们设定规则。这个原则，是创建高质量子代理的SOP。</p>
+<p>原则一：独立职责</p>
+<p>每个子代理只做一件事，并把它做到极致</p>
+<p>原则二：权限最小化</p>
+<p>只给子代理完成任务所需的最少工具权限。 这不仅安全，而且更能帮助AI专注。</p>
+<p>原则三：显式委派</p>
+<p>子代理的 description 要写得像一份清晰的“岗位描述”，包含触发词，这样Claude才知道何时委派任务。</p>
+<p>黄金公式：description = 做什么 + 什么时候用 + 触发词</p>
+<h2>3. 实战篇 - 创建你的第一个Sub-Agent</h2>
+<p>理论说完了，我们来点实际的。这部分将包含所有你需要知道的实战细节，大量的代码和配置可以直接复制使用。</p>
+<h2>3.1 快速上手：5分钟创建你的第一个Sub-Agent</h2>
+<p>这是最简单，且最不容易出错的方式。</p>
+<p>非常适合想要快速体验的Vibe Coder。</p>
+<p>在Claude Code的对话框输入 /agents 并回车</p>
+<p>2. 选择“Create New Agent”</p>
+<p>3. 选择范围：Project（只对当前项目生效）或 User（对你所有的项目都生效）</p>
+<p>4. 选择创建方式：Generate with Claude（推荐）</p>
+<p>5. 选择Sub-Agent使用的模型</p>
+<p>6. 保存。搞定！下方提供一个创建Sub-Agent的模版供大家使用</p>
+<h2>3.2 配置文件深度解析</h2>
+<p>Sub-Agent的配置文件和Skill的很类似，也是一个 Markdown 文件，由两部分组成：YAML frontmatter 和系统提示。</p>
+<p>各模型之间的区别如下：</p>
+<p>常用工具组合如下：</p>
+<h2>3.3 系统提示词工程：Sub-Agent的“灵魂”</h2>
+<p>系统提示是子代理的“大脑”。</p>
+<p>写得好，子代理表现优异；写得差，一塌糊涂。</p>
+<p>一个高质量的系统提示，应该包含这5个部分：</p>
+<p>你甚至可以在系统提示词中使用特定词汇，让Claude进行更深入的思考：</p>
+<p>think: 标准思考</p>
+<p>think hard: 深入思考（用于复杂分析）</p>
+<p>ultrathink: 最深入思考（用于架构决策、关键判断）</p>
+<h2>4. 结语</h2>
+<p>子代理机制，远不止是提升效率那么简单。它迫使我们思考：如何将复杂任务拆解？如何定义清晰的职责边界？如何设计高效的协作流程？</p>
+<p>这套方法论，不仅适用于管理AI，同样适用于管理人类团队。鉴于文章长度，关于编排模式的内容就留在下篇文章讲解了。</p>
+<p>感兴趣的用户，请帮忙分享和关注，十分感谢🙏</p>
+<p>完整</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009190358782296064.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009184850754846720.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009186572948717568.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009187002210549760.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009184534282293248.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009186405558153216.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009191308087431168.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009184197777473536.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009190458036219904.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009184623788429312.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009188256026652672.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009185819823579136.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009214285592055899/2009190053126549504.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>
