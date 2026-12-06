@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作者分享为 App 做 TikTok 幻灯片营销的完整流程：按近一个月点赞排序找到反复爆火、跨领域有效、在第二张图自然引入 App 的形式（如通知截图式幻灯片）；拆解钩子、首图、节奏、评论和音乐；用自定义 GPT 逆推每张图的提示词，再加原图参考在 GPT Image 2.5 中重制；用 GPT-6 Astra 提炼底层心理结构，生成同结构不同场景的新概念；批量做 10–15 个幻灯片，交给 ChatGPT 智能体安排并通过 Postiz 排期；对超过 1–1.5 万播放的形式持续做变体，低于 3 千就砍。文末为作者社区与咨询推广，数据为作者自述。">
+<meta name="author" content="Pedro Pérez（@PerezHatesAI）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2098064168058241089.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="从一个爆款 TikTok 形式到每周可复用的内容机器">
+<meta property="og:description" content="作者分享为 App 做 TikTok 幻灯片营销的完整流程：按近一个月点赞排序找到反复爆火、跨领域有效、在第二张图自然引入 App 的形式（如通知截图式幻灯片）；拆解钩子、首图、节奏、评论和音乐；用自定义 GPT 逆推每张图的提示词，再加原图参考在 GPT Image 2.5 中重制；用 GPT-6 Astra 提炼底层心理结构，生成同结构不同场景的新概念；批量做 10–15 个幻灯片，交给 ChatGPT 智能体安排并通过 Postiz 排期；对超过 1–1.5 万播放的形式持续做变体，低于 3 千就砍。文末为作者社区与咨询推广，数据为作者自述。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2098064168058241089.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2098064168058241089/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2098064168058241089/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Pedro Pérez（@PerezHatesAI）">
+<meta property="article:published_time" content="2026-09-10T15:00:52.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="从一个爆款 TikTok 形式到每周可复用的内容机器">
+<meta name="twitter:description" content="作者分享为 App 做 TikTok 幻灯片营销的完整流程：按近一个月点赞排序找到反复爆火、跨领域有效、在第二张图自然引入 App 的形式（如通知截图式幻灯片）；拆解钩子、首图、节奏、评论和音乐；用自定义 GPT 逆推每张图的提示词，再加原图参考在 GPT Image 2.5 中重制；用 GPT-6 Astra 提炼底层心理结构，生成同结构不同场景的新概念；批量做 10–15 个幻灯片，交给 ChatGPT 智能体安排并通过 Postiz 排期；对超过 1–1.5 万播放的形式持续做变体，低于 3 千就砍。文末为作者社区与咨询推广，数据为作者自述。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2098064168058241089/cover.jpg">
+<title>从一个爆款 TikTok 形式到每周可复用的内容机器</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>从一个爆款 TikTok 形式到每周可复用的内容机器</h1>
+<p class="meta">Pedro Pérez（@PerezHatesAI）　发布（北京时间）：2026-09-10 23:00<br>原帖：<a href="https://x.com/PerezHatesAI/status/2098064168058241089">https://x.com/PerezHatesAI/status/2098064168058241089</a><br>X Article：<a href="https://x.com/i/article/2097722965047869440">https://x.com/i/article/2097722965047869440</a><br>英文原题：From one viral TikTok format to a weekly content machine<br>原文为英文，下为英中段落对照（中文为可读版译文）。 原文中的示例图片与录屏在文末「文中配图」中（如有）；X 纯文本未返回它们在正文中的位置。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>作者分享为 App 做 TikTok 幻灯片营销的完整流程：按近一个月点赞排序找到反复爆火、跨领域有效、在第二张图自然引入 App 的形式（如通知截图式幻灯片）；拆解钩子、首图、节奏、评论和音乐；用自定义 GPT 逆推每张图的提示词，再加原图参考在 GPT Image 2.5 中重制；用 GPT-6 Astra 提炼底层心理结构，生成同结构不同场景的新概念；批量做 10–15 个幻灯片，交给 ChatGPT 智能体安排并通过 Postiz 排期；对超过 1–1.5 万播放的形式持续做变体，低于 3 千就砍。文末为作者社区与咨询推广，数据为作者自述。</p>
+<ol>
+<li>找「反复奏效」的形式而不是单条爆款，且要按最近一个月筛选，避免复刻已饱和的格式。</li><li>复用的是机制而不是内容：同样的好奇心结构，换成完全不同的故事。</li><li>作者约 80% 的配图来自 Pinterest、尽量无清晰人脸，显得更原生。</li><li>批量生产 + 智能体排期，把重复的上传排期工作交给系统。</li><li>对「过期啦」：可以按这套流程测试「通知截图」类幻灯片，把 App 提醒自然放进故事第二张。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/cover.jpg" alt="封面"></figure>
+<section class="pair"><h2 class="en">THE RESULT</h2><h2 class="zh">成果</h2></section>
+<section class="pair"><p class="en">Instead of starting with a long introduction, I want to show you the result first. Then I’ll break down exactly how I went from finding a format that was already working to creating my own version, generating the assets, building the slideshow, organizing the content, and scheduling it.</p><p class="zh">我不打算用长篇引言开头，而是先给你看成果。然后我会详细拆解：我是如何从找到一个已经奏效的形式，到做出我自己的版本、生成素材、制作幻灯片、整理内容并排期发布的。</p></section>
+<section class="pair"><h2 class="en">1. FIND A FORMAT THAT IS ALREADY WORKING</h2><h2 class="zh">1. 找到一个已经奏效的形式</h2></section>
+<section class="pair"><p class="en">The first thing I do is look for content that is already working. I don’t start by trying to come up with a completely original idea from scratch.</p><p class="zh">我做的第一件事，是寻找已经奏效的内容。我不会从零开始试图想出一个完全原创的点子。</p></section>
+<section class="pair"><p class="en">Once I know which niche I want to target, I go directly to TikTok’s search bar. Let’s use fitness as an example. I would search for terms like “fitness apps,” “gym apps,” or “workout apps.”</p><p class="zh">一旦知道要瞄准哪个细分领域，我就直接去 TikTok 的搜索栏。以健身为例，我会搜索「健身 App」「健身房 App」或「训练 App」这类词。</p></section>
+<section class="pair"><p class="en">Then I use TikTok’s filters to sort the results by the most liked posts from the past month. This gives me a much better idea of what is actually working right now.</p><p class="zh">然后我用 TikTok 的筛选功能，按过去一个月点赞最多的帖子排序。这能让我更清楚地知道现在什么真正有效。</p></section>
+<section class="pair"><p class="en">One of the biggest mistakes I see is people replicating content that went viral a year ago. It may have worked at the time, but there’s a good chance that format is already saturated.</p><p class="zh">我看到的最大错误之一，是人们去复刻一年前爆火的内容。它当时可能奏效，但那个形式很可能已经饱和了。</p></section>
+<section class="pair"><p class="en">I’m looking for formats that work repeatedly, not just one viral video. A video can go viral because of timing, luck, or a very specific situation. But when I see the same format working multiple times, that’s when I know there is a repeatable pattern worth testing.</p><p class="zh">我寻找的是反复奏效的形式，而不只是一条爆款视频。一条视频可能因为时机、运气或非常特殊的情况而爆火。但当我看到同一个形式多次奏效时，我就知道这里有一个值得测试的可重复模式。</p></section>
+<section class="pair"><p class="en">Once I find something interesting, I save it and move on to the next step.</p><p class="zh">一旦找到有意思的东西，我就收藏它，进入下一步。</p></section>
+<section class="pair"><p class="en">In this case, I found a slideshow using the notification format, which is everywhere on TikTok right now and has been extremely viral. The one that caught my attention the most was this one:</p><p class="zh">这次，我找到了一个采用通知形式的幻灯片，这种形式现在在 TikTok 上随处可见，而且非常火爆。最吸引我注意的是这一条：</p></section>
+<section class="pair"><p class="en">This format is definitely worth testing because, as I mentioned earlier, it meets three key requirements.</p><p class="zh">这个形式绝对值得测试，因为正如我前面提到的，它满足三个关键条件。</p></section>
+<section class="pair"><p class="en">First, it has gone viral repeatedly. I’m not looking at a format that worked once by chance. I’ve seen this type of slideshow go viral multiple times, which is a strong signal that the format itself is working.</p><p class="zh">第一，它反复爆火。我看的不是一个偶然奏效一次的形式。我见过这类幻灯片多次爆火，这是形式本身有效的强烈信号。</p></section>
+<section class="pair"><p class="en">Second, it works across different niches. This is another important factor for me because it shows that the format isn’t dependent on one specific topic or audience. If the same structure can generate strong results across completely different niches, it becomes much more interesting to replicate.</p><p class="zh">第二，它在不同的细分领域都有效。这对我来说是另一个重要因素，因为这说明这个形式不依赖于某个特定话题或受众。如果同样的结构能在完全不同的细分领域都取得好效果，复刻它就变得有意思得多。</p></section>
+<section class="pair"><p class="en">Third, the CTA is introduced on the second slide through the app notification. I particularly like this because the app is introduced naturally within the story rather than making the first slide feel like an advertisement.</p><p class="zh">第三，行动号召是在第二张幻灯片通过 App 通知引入的。我特别喜欢这一点，因为 App 是在故事中自然出现的，而不是让第一张幻灯片看起来像广告。</p></section>
+<section class="pair"><p class="en">For those reasons, this is exactly the type of format I would save and test with my own app.</p><p class="zh">出于这些原因，这正是我会收藏并用自己的 App 去测试的那类形式。</p></section>
+<section class="pair"><h2 class="en">2. ANALYZING THE VIRAL POST</h2><h2 class="zh">2. 分析爆款帖子</h2></section>
+<section class="pair"><p class="en">Finding a viral post is only the beginning. The important part is understanding why it worked.</p><p class="zh">找到爆款帖子只是开始，重要的是理解它为什么奏效。</p></section>
+<section class="pair"><p class="en">When I find a slideshow or video I want to replicate, I break it down piece by piece.</p><p class="zh">当我找到想要复刻的幻灯片或视频时，我会一块一块地拆解它。</p></section>
+<section class="pair"><p class="en">I look at the hook, the first image, the avatar or character, the storyline, the number of slides, the pacing, the captions, the CTA, and especially the comments.</p><p class="zh">我会看钩子、第一张图、头像或角色、故事线、幻灯片数量、节奏、配文、行动号召，尤其是评论。</p></section>
+<section class="pair"><p class="en">The comments are one of the most useful parts of the research. I look at the comments with the most likes because they can tell me what people actually connected with.</p><p class="zh">评论是研究中最有用的部分之一。我会看点赞最多的评论，因为它们能告诉我人们真正产生共鸣的是什么。</p></section>
+<section class="pair"><p class="en">I also pay particular attention to the first image and the hook text. The goal isn’t to blindly copy the post. I want to understand the mechanism behind it so I can rebuild the same type of content around my own concept and app y añadirle mi propio estilo.</p><p class="zh">我也会特别关注第一张图和钩子文案。目标不是盲目照抄帖子，而是理解它背后的机制，这样我就能围绕自己的概念和 App 重建同类内容，并加入我自己的风格。</p></section>
+<section class="pair"><p class="en">The music matters too. If the story is emotional or sad, for example, I’ll use music that reinforces that feeling. I like using sounds that are already performing well, but I would never choose a trending sound if it completely contradicts the story.</p><p class="zh">音乐也很重要。比如故事是感人或悲伤的，我就会用强化这种情绪的音乐。我喜欢用已经表现不错的音频，但如果一个热门音频与故事完全相悖，我绝不会选它。</p></section>
+<section class="pair"><h2 class="en">3. DECONSTRUCTING AND REPLICATING THE POST</h2><h2 class="zh">3. 拆解并复刻帖子</h2></section>
+<section class="pair"><p class="en">Once I understand the format, I adapt it to my own app.</p><p class="zh">理解了形式之后，我就把它改编到自己的 App 上。</p></section>
+<section class="pair"><p class="en">A lot of people think going viral requires coming up with an idea nobody has ever seen before. In my experience, it’s almost the opposite.</p><p class="zh">很多人以为要爆火就得想出一个前所未见的点子。按我的经验，几乎恰恰相反。</p></section>
+<section class="pair"><p class="en">You need to learn how to identify what is already working, understand why it works, and create new variations around the same underlying mechanism.</p><p class="zh">你需要学会识别什么已经在奏效，理解它为什么奏效，然后围绕同样的底层机制创造新的变体。</p></section>
+<section class="pair"><p class="en">Once I have the content I want to replicate, I take it to a custom GPT specifically designed for prompt engineering with GPT Image 2.5, which is the image generation model I use throughout this process.</p><p class="zh">一旦有了想要复刻的内容，我就把它交给一个专门为 GPT Image 2.5 做提示词工程的自定义 GPT。GPT Image 2.5 是我在整个流程中使用的图像生成模型。</p></section>
+<section class="pair"><p class="en">I ask it to reverse-engineer the prompt behind each individual image.</p><p class="zh">我让它逆向推导出每张图片背后的提示词。</p></section>
+<section class="pair"><p class="en">The goal is to get a detailed prompt that I can then take directly into GPT Image 2.5 and use to generate my own version of the image.</p><p class="zh">目标是得到一条详细的提示词，然后我可以直接拿到 GPT Image 2.5 里，用来生成我自己版本的图片。</p></section>
+<section class="pair"><p class="en">Once I have the prompts, I go to GPT Image 2.5 and paste the prompt for each image I want to recreate.</p><p class="zh">有了提示词后，我去 GPT Image 2.5，粘贴每张想要重制的图片对应的提示词。</p></section>
+<section class="pair"><p class="en">I highly recommend also adding the original image from the competitor as a reference. This gives GPT Image 2.5 a visual reference for the image I’m trying to replicate and helps me recreate the same type of visual while making the changes I need.</p><p class="zh">我强烈建议同时把竞品的原图作为参考加进去。这能给 GPT Image 2.5 一个关于我要复刻的图片的视觉参考，帮我在做必要改动的同时重现同类视觉效果。</p></section>
+<section class="pair"><p class="en">On top of that, if I want to have a completely personalized character, I can also add my own AI avatar as a reference.</p><p class="zh">此外，如果我想要一个完全个性化的角色，还可以把我自己的 AI 头像作为参考加进去。</p></section>
+<section class="pair"><p class="en">The custom GPT I use for this process is:</p><p class="zh">我在这个流程中使用的自定义 GPT 是：</p></section>
+<section class="pair"><p class="en">GPT Image 2.5 Prompt Builder</p><p class="zh">GPT Image 2.5 Prompt Builder</p></section>
+<section class="pair"><p class="en">The results I’ve been getting from this process are honestly amazing.</p><p class="zh">我用这个流程得到的结果说实话非常惊人。</p></section>
+<section class="pair"><p class="en">Here’s an example:</p><p class="zh">这是一个例子：</p></section>
+<section class="pair"><p class="en">Here you have a screen recording to prove none of my screenshots are fake:</p><p class="zh">这里有一段屏幕录像，证明我的截图没有一张是假的：</p></section>
+<section class="pair"><h2 class="en">4. I use GPT-6 Astra as the brain behind the content</h2><h2 class="zh">4. 我用 GPT-6 Astra 作为内容背后的大脑</h2></section>
+<section class="pair"><p class="en">Once I have a few examples of content that are already working, I don&#x27;t just start creating random new videos.</p><p class="zh">当我有了几个已经奏效的内容例子后，我不会就此开始随便做新视频。</p></section>
+<section class="pair"><p class="en">This is probably one of the most important parts of my workflow.</p><p class="zh">这可能是我工作流中最重要的部分之一。</p></section>
+<section class="pair"><p class="en">I take the patterns that are already working and use GPT-6 Astra to turn them into new concepts.</p><p class="zh">我把已经奏效的模式交给 GPT-6 Astra，让它把这些模式变成新的概念。</p></section>
+<section class="pair"><p class="en">The goal isn&#x27;t to ask ChatGPT:</p><p class="zh">目标不是去问 ChatGPT：</p></section>
+<section class="pair"><p class="en">“Give me 20 viral TikTok ideas.”</p><p class="zh">「给我 20 个 TikTok 爆款点子。」</p></section>
+<section class="pair"><p class="en">That usually gives you 20 generic ideas that sound like they were generated for everyone else.</p><p class="zh">那样通常只会得到 20 个泛泛的点子，听起来像是给所有人生成的。</p></section>
+<section class="pair"><p class="en">Instead, I want GPT-6 Astra to understand what is actually working in my niche, identify the underlying patterns, and then create new ideas that follow those patterns without simply copying the original content.</p><p class="zh">相反，我希望 GPT-6 Astra 理解在我的细分领域里什么真正有效，识别出底层模式，然后创造遵循这些模式、又不是简单照抄原内容的新点子。</p></section>
+<section class="pair"><h2 class="en">I start by feeding it real examples</h2><h2 class="zh">我从喂给它真实的例子开始</h2></section>
+<section class="pair"><p class="en">For example, let&#x27;s say I&#x27;ve found 5–10 TikToks that are performing extremely well in the niche I&#x27;m targeting.</p><p class="zh">比如说，我找到了 5–10 条在目标细分领域表现极好的 TikTok。</p></section>
+<section class="pair"><p class="en">I give GPT-6 Astra the examples and explain what I&#x27;m trying to achieve.</p><p class="zh">我把这些例子交给 GPT-6 Astra，并说明我想达成什么。</p></section>
+<section class="pair"><p class="en">I want it to look at things like:</p><p class="zh">我希望它关注这些方面：</p></section>
+<section class="pair"><p class="en">The first 1–2 seconds</p><p class="zh">开头 1–2 秒</p></section>
+<section class="pair"><p class="en">The hook</p><p class="zh">钩子</p></section>
+<section class="pair"><p class="en">The type of story being told</p><p class="zh">讲述的故事类型</p></section>
+<section class="pair"><p class="en">How curiosity is created</p><p class="zh">好奇心是如何制造的</p></section>
+<section class="pair"><p class="en">The progression from slide to slide</p><p class="zh">幻灯片之间的推进</p></section>
+<section class="pair"><p class="en">The emotional payoff</p><p class="zh">情感上的回报</p></section>
+<section class="pair"><p class="en">The CTA</p><p class="zh">行动号召</p></section>
+<section class="pair"><p class="en">The type of images being used</p><p class="zh">使用的图片类型</p></section>
+<section class="pair"><p class="en">The pacing</p><p class="zh">节奏</p></section>
+<section class="pair"><p class="en">The amount of text per slide</p><p class="zh">每张幻灯片的文字量</p></section>
+<section class="pair"><p class="en">What makes someone want to keep swiping</p><p class="zh">是什么让人想继续往下滑</p></section>
+<section class="pair"><p class="en">I don&#x27;t want it to simply tell me what the videos are about.</p><p class="zh">我不希望它只是告诉我这些视频讲的是什么。</p></section>
+<section class="pair"><p class="en">I want it to figure out why someone would stop scrolling and continue watching.</p><p class="zh">我希望它弄清楚为什么有人会停止滑动、继续观看。</p></section>
+<section class="pair"><h2 class="en">Then I make GPT-6 Astra reverse-engineer the pattern</h2><h2 class="zh">然后我让 GPT-6 Astra 逆向推导出模式</h2></section>
+<section class="pair"><p class="en">This is the prompt structure I use:</p><p class="zh">这是我使用的提示词结构：</p></section>
+<section class="pair"><p class="en">“I&#x27;m going to give you several examples of TikTok slideshows that performed extremely well. Analyze them as a content strategist. Don&#x27;t focus only on the topic. Identify the underlying patterns that make them work: hook structure, curiosity loops, pacing, storytelling, emotional triggers, visual progression, payoff and CTA.</p><p class="zh">「我会给你几个表现极好的 TikTok 幻灯片例子。请以内容策略师的身份分析它们。不要只关注话题，要识别出让它们奏效的底层模式：钩子结构、好奇心循环、节奏、叙事、情绪触发、视觉推进、回报和行动号召。</p></section>
+<section class="pair"><p class="en">After analyzing them, create a repeatable content framework that I can use to generate new concepts without copying the original videos.”</p><p class="zh">分析完之后，创建一个可重复的内容框架，让我可以用它生成新概念，而不照抄原视频。」</p></section>
+<section class="pair"><p class="en">Then I give it the actual examples.</p><p class="zh">然后我把真实的例子给它。</p></section>
+<section class="pair"><p class="en">This is where having real examples makes a huge difference.</p><p class="zh">有真实例子在这里会带来巨大的差别。</p></section>
+<section class="pair"><p class="en">The model isn&#x27;t inventing a strategy from scratch.</p><p class="zh">模型不是在凭空发明一套策略。</p></section>
+<section class="pair"><p class="en">It&#x27;s looking at content that has already demonstrated that people are willing to watch it.</p><p class="zh">它看的是已经证明人们愿意观看的内容。</p></section>
+<section class="pair"><h2 class="en">5. From one winning format to dozens of new ideas</h2><h2 class="zh">5. 从一个获胜形式到几十个新点子</h2></section>
+<section class="pair"><p class="en">Once GPT-6 Astra understands the pattern, I can take it one step further.</p><p class="zh">一旦 GPT-6 Astra 理解了模式，我就可以再进一步。</p></section>
+<section class="pair"><p class="en">Instead of asking:</p><p class="zh">我不会问：</p></section>
+<section class="pair"><p class="en">“Give me more ideas.”</p><p class="zh">「再给我一些点子。」</p></section>
+<section class="pair"><p class="en">I ask:</p><p class="zh">而是问：</p></section>
+<section class="pair"><p class="en">“Using the patterns you identified, generate 20 new slideshow concepts. Each concept should use the same underlying structure but explore a completely different scenario. Avoid repeating the original topics or wording. Prioritize ideas that create an immediate curiosity gap and can be explained through 6–10 visual slides.”</p><p class="zh">「利用你识别出的模式，生成 20 个新的幻灯片概念。每个概念都应使用相同的底层结构，但探索完全不同的场景。避免重复原来的话题或措辞。优先考虑能立即制造好奇心缺口、并能用 6–10 张视觉幻灯片讲清楚的点子。」</p></section>
+<section class="pair"><p class="en">Now I have a list of concepts that are derived from a proven format, rather than generic AI ideas.</p><p class="zh">现在我有了一份源自已验证形式的概念清单，而不是泛泛的 AI 点子。</p></section>
+<section class="pair"><p class="en">For example, imagine one of the winning videos is built around:</p><p class="zh">例如，假设其中一条获胜视频是围绕这句话构建的：</p></section>
+<section class="pair"><p class="en">“I thought my boyfriend was cheating on me. Then I found this on his phone.”</p><p class="zh">「我以为我男朋友出轨了。然后我在他手机上发现了这个。」</p></section>
+<section class="pair"><p class="en">I don&#x27;t want GPT-6 Astra to give me 20 variations of someone cheating.</p><p class="zh">我不希望 GPT-6 Astra 给我 20 个关于出轨的变体。</p></section>
+<section class="pair"><p class="en">Instead, I want it to understand the mechanism behind the idea.</p><p class="zh">我希望它理解这个点子背后的机制。</p></section>
+<section class="pair"><p class="en">Then it can apply that mechanism to completely different stories:</p><p class="zh">然后它就能把这个机制应用到完全不同的故事上：</p></section>
+<section class="pair"><p class="en">“I thought my best friend was hiding something from me. Then I saw this photo.”</p><p class="zh">「我以为我最好的朋友在瞒着我什么。然后我看到了这张照片。」</p></section>
+<section class="pair"><p class="en">or:</p><p class="zh">或者：</p></section>
+<section class="pair"><p class="en">“My boss called me into his office after work. I had no idea why until he showed me this.”</p><p class="zh">「下班后老板把我叫进他的办公室。直到他给我看了这个，我才知道为什么。」</p></section>
+<section class="pair"><p class="en">or:</p><p class="zh">或者：</p></section>
+<section class="pair"><p class="en">“My girlfriend told me she was going to sleep early. At 2:14 AM, I received this message.”</p><p class="zh">「我女朋友说她要早点睡。凌晨 2:14，我收到了这条消息。」</p></section>
+<section class="pair"><p class="en">Same psychological structure.</p><p class="zh">同样的心理结构。</p></section>
+<section class="pair"><p class="en">Completely different content.</p><p class="zh">完全不同的内容。</p></section>
+<section class="pair"><p class="en">That&#x27;s the difference between copying a viral video and reusing a viral format.</p><p class="zh">这就是照抄爆款视频和复用爆款形式之间的区别。</p></section>
+<section class="pair"><h2 class="en">6. I batch-create the slideshows with GPT Image 2.5</h2><h2 class="zh">6. 我用 GPT Image 2.5 批量制作幻灯片</h2></section>
+<section class="pair"><p class="en">Once I have a list of slideshow ideas that fit the viral format I&#x27;ve identified, I repeat the same process for each one.</p><p class="zh">一旦我有了一份符合已识别爆款形式的幻灯片点子清单，我就对每个点子重复同样的流程。</p></section>
+<section class="pair"><p class="en">At this point, I already know what I want each slideshow to be about, how the story is going to progress, and what each slide needs to communicate.</p><p class="zh">到这一步，我已经知道每个幻灯片要讲什么、故事如何推进、每张幻灯片需要传达什么。</p></section>
+<section class="pair"><p class="en">Now I just need to turn those ideas into the actual visual content.</p><p class="zh">现在我只需要把这些点子变成实际的视觉内容。</p></section>
+<section class="pair"><p class="en">For this, I use GPT Image 2.5 to generate the images for each slideshow.</p><p class="zh">为此，我用 GPT Image 2.5 为每个幻灯片生成图片。</p></section>
+<section class="pair"><p class="en">The key for me here is batching the production instead of creating one slideshow at a time.</p><p class="zh">对我来说，这里的关键是批量生产，而不是一次做一个幻灯片。</p></section>
+<section class="pair"><p class="en">If I have 10–15 strong ideas, I&#x27;ll usually generate all of them in one batch.</p><p class="zh">如果我有 10–15 个好点子，我通常会一次性全部生成。</p></section>
+<section class="pair"><p class="en">That gives me roughly 10–15 slideshows ready to go, which is enough content to cover an entire week.</p><p class="zh">这样我大约就有 10–15 个可以发布的幻灯片，足够覆盖一整周的内容。</p></section>
+<section class="pair"><p class="en">I repeat the same process for every concept:</p><p class="zh">我对每个概念重复同样的流程：</p></section>
+<section class="pair"><p class="en">For example, if GPT-6 gives me 15 concepts based on the patterns I found earlier, I&#x27;ll go through those concepts one by one and generate all the visual assets I need.</p><p class="zh">例如，如果 GPT-6 根据我之前找到的模式给了我 15 个概念，我就逐一过这些概念，生成需要的全部视觉素材。</p></section>
+<section class="pair"><p class="en">I also try to keep the visual style consistent across the slides within each slideshow, while adapting the scenes to the story.</p><p class="zh">我还会尽量让每个幻灯片内各张图的视觉风格保持一致，同时让场景贴合故事。</p></section>
+<section class="pair"><p class="en">One more thing that I highly recommend: use Pinterest images whenever possible, especially images without visible human faces. They tend to work extremely well for this type of content because they feel more organic and native to the format. In fact, around 80% of the images I use for app marketing come from Pinterest. I’ve found that these kinds of images often perform better than overly polished AI-generated visuals because they look more like something a real person would naturally come across and share.</p><p class="zh">还有一件我强烈推荐的事：尽可能使用 Pinterest 图片，尤其是没有清晰人脸的图片。它们在这类内容中往往效果极好，因为感觉更自然、更贴合这种形式。事实上，我用于 App 营销的图片大约 80% 来自 Pinterest。我发现这类图片往往比过度精致的 AI 生成图效果更好，因为它们看起来更像真人会自然刷到并分享的东西。</p></section>
+<section class="pair"><p class="en">The goal isn&#x27;t to spend my entire day making one perfect slideshow.</p><p class="zh">目标不是花一整天做一个完美的幻灯片。</p></section>
+<section class="pair"><p class="en">It&#x27;s to build a repeatable production system where I can go from a list of proven content ideas to a full week&#x27;s worth of content in one session.</p><p class="zh">而是建立一套可重复的生产系统，让我能在一次工作中从一份已验证的内容点子清单，做出一整周的内容。</p></section>
+<section class="pair"><p class="en">Once I have all 10–15 slideshows finished, I have my entire content library ready.</p><p class="zh">一旦 10–15 个幻灯片全部完成，我的整个内容库就准备好了。</p></section>
+<section class="pair"><p class="en">And that&#x27;s when I move on to the next step: organizing and scheduling everything with an agent.</p><p class="zh">这时我进入下一步：用智能体整理和排期一切。</p></section>
+<section class="pair"><h2 class="en">7. Let my agent organize everything</h2><h2 class="zh">7. 让我的智能体整理一切</h2></section>
+<section class="pair"><p class="en">Once I have all the content ready, I don&#x27;t want to manually manage every single post for the rest of the week.</p><p class="zh">所有内容准备好后，我不想在这周剩下的时间里手动管理每一条帖子。</p></section>
+<section class="pair"><p class="en">If I&#x27;ve generated 10–15 slideshows, I already have enough content to cover several days. At that point, I can give everything to my ChatGPT agent and let it take care of the organization.</p><p class="zh">如果我生成了 10–15 个幻灯片，就已经有了足够覆盖好几天的内容。这时我可以把一切交给我的 ChatGPT 智能体，让它负责整理。</p></section>
+<section class="pair"><p class="en">I can provide the agent with the slideshows I&#x27;ve created and the context it needs, and have it decide how to distribute the content throughout the week.</p><p class="zh">我可以把做好的幻灯片和它需要的上下文提供给智能体，让它决定如何在一周内分配这些内容。</p></section>
+<section class="pair"><p class="en">This is especially useful when you&#x27;re producing content in batches.</p><p class="zh">当你批量生产内容时，这尤其有用。</p></section>
+<section class="pair"><p class="en">Instead of creating something, posting it, and then having to come back the next day to repeat the entire process, I prefer to sit down once, create a large amount of content, and then let the system handle the repetitive part.</p><p class="zh">与其做一个、发一个，然后第二天再回来重复整个流程，我更喜欢坐下来一次做出大量内容，然后让系统处理重复的部分。</p></section>
+<section class="pair"><p class="en">And this is where I connect the agent to Postiz.</p><p class="zh">这就是我把智能体连接到 Postiz 的地方。</p></section>
+<section class="pair"><p class="en">Postiz allows me to manage and schedule the content across my social accounts, so the agent can essentially prepare everything and then push the content into my publishing workflow.</p><p class="zh">Postiz 让我能在各个社交账号上管理和排期内容，所以智能体基本上可以准备好一切，然后把内容推进我的发布流程。</p></section>
+<section class="pair"><p class="en">The important part here is that I&#x27;m not asking AI to magically create a successful content strategy for me.</p><p class="zh">这里重要的是，我不是让 AI 神奇地为我创造一套成功的内容策略。</p></section>
+<section class="pair"><p class="en">I&#x27;ve already done the difficult part.</p><p class="zh">困难的部分我已经做完了。</p></section>
+<section class="pair"><p class="en">I&#x27;ve researched the formats that are working, analyzed the patterns behind them, created my own variations, and produced the actual content.</p><p class="zh">我研究了哪些形式在奏效，分析了它们背后的模式，做出了自己的变体，并生产了实际的内容。</p></section>
+<section class="pair"><p class="en">The agent is there to take all of that work and make it easier to manage.</p><p class="zh">智能体的作用是接过所有这些工作，让它更容易管理。</p></section>
+<section class="pair"><p class="en">For example, once I&#x27;ve finished creating my 10–15 slideshows for the week, I can give them to the agent and have it organize when each one should go out. From there, I can use Postiz to schedule the posts rather than having to manually upload and schedule every piece of content myself.</p><p class="zh">例如，做完这周的 10–15 个幻灯片后，我可以把它们交给智能体，让它安排每个幻灯片什么时候发。之后我可以用 Postiz 排期帖子，而不必自己手动上传和排期每一条内容。</p></section>
+<section class="pair"><p class="en">That might sound like a small improvement, but when you&#x27;re publishing consistently, these little repetitive tasks add up very quickly.</p><p class="zh">这听起来可能是个小改进，但当你持续发布时，这些重复的小任务会很快累积起来。</p></section>
+<section class="pair"><p class="en">And that&#x27;s ultimately what I&#x27;m trying to eliminate.</p><p class="zh">这最终就是我想消除的东西。</p></section>
+<section class="pair"><p class="en">I don&#x27;t want AI to replace the creative part of the process. I want it to remove as much of the boring, repetitive work as possible.</p><p class="zh">我不希望 AI 取代流程中的创意部分。我希望它尽可能去掉无聊、重复的工作。</p></section>
+<section class="pair"><p class="en">Once the system is set up properly, I can spend a few hours creating the week&#x27;s content and then leave the distribution side organized in advance.</p><p class="zh">一旦系统设置妥当，我可以花几个小时做好这周的内容，然后提前安排好分发。</p></section>
+<section class="pair"><p class="en">That gives me something much more valuable than simply generating more AI images:</p><p class="zh">这给了我比单纯生成更多 AI 图片更有价值的东西：</p></section>
+<section class="pair"><p class="en">a repeatable content system that I can run every single week.</p><p class="zh">一套我每周都能运行的可重复内容系统。</p></section>
+<section class="pair"><p class="en">If you&#x27;re already creating AI UGC but you&#x27;re still uploading and scheduling every post manually, this is probably one of the first things I&#x27;d automate.</p><p class="zh">如果你已经在做 AI UGC，却还在手动上传和排期每条帖子，这大概是我会最先自动化的事情之一。</p></section>
+<section class="pair"><p class="en">The content creation is only half of the problem.</p><p class="zh">内容创作只是问题的一半。</p></section>
+<section class="pair"><p class="en">You also need a system that makes it easy to consistently get that content in front of people.</p><p class="zh">你还需要一个系统，让你能轻松地持续把内容送到人们面前。</p></section>
+<section class="pair"><p class="en">And that&#x27;s exactly where connecting your ChatGPT agent with Postiz becomes useful.</p><p class="zh">而这正是把你的 ChatGPT 智能体与 Postiz 连接起来的用处所在。</p></section>
+<section class="pair"><h2 class="en">8. DOUBLE DOWN ON WHAT WORKS</h2><h2 class="zh">8. 在有效的东西上加倍投入</h2></section>
+<section class="pair"><p class="en">When a format starts working, I don’t immediately move on to something completely different.</p><p class="zh">当一个形式开始奏效时，我不会马上转向完全不同的东西。</p></section>
+<section class="pair"><p class="en">I create variations around the winning structure.</p><p class="zh">我会围绕获胜结构创造变体。</p></section>
+<section class="pair"><p class="en">Same hook, same story. Same character, different details. Same structure, different angle. Same emotion, different context.</p><p class="zh">同样的钩子，同样的故事。同样的角色，不同的细节。同样的结构，不同的角度。同样的情绪，不同的情境。</p></section>
+<section class="pair"><p class="en">That’s the key to going viral again and again without relying on “luck.”</p><p class="zh">这就是不依赖「运气」、一次又一次爆火的关键。</p></section>
+<section class="pair"><p class="en">This is also one of the main reasons I’m able to generate millions of views over and over again. I’m not constantly trying to reinvent everything from scratch. When I find something that works, I keep pushing it and testing different variations of it.</p><p class="zh">这也是我能一次又一次获得数百万播放的主要原因之一。我不是一直在试图从零重新发明一切。当我找到有效的东西时，我会持续推进它，测试它的不同变体。</p></section>
+<section class="pair"><p class="en">The biggest fear people usually have is that their content might become repetitive or “not creative enough.”</p><p class="zh">人们通常最大的恐惧，是他们的内容可能变得重复，或者「不够有创意」。</p></section>
+<section class="pair"><p class="en">But if you’ve been doing this for a while and actually understand how this works, you know that it’s exactly what you should be doing.</p><p class="zh">但如果你已经做了一段时间、真正理解这是怎么运作的，你就会知道这恰恰是你应该做的。</p></section>
+<section class="pair"><p class="en">For me, any format that gets more than 10–15k views is worth replicating with small variations.</p><p class="zh">对我来说，任何播放量超过 1–1.5 万的形式，都值得通过小幅变化去复刻。</p></section>
+<section class="pair"><p class="en">If a format stays below 3k views, I kill it immediately and don’t try it again.</p><p class="zh">如果一个形式一直低于 3 千播放，我会立刻砍掉它，不再尝试。</p></section>
+<section class="pair"><p class="en">Here I’m leaving two examples of almost identical images that both went viral, from different slideshows, so you can see that this works over and over again.</p><p class="zh">这里我放了两个几乎一模一样、都爆火了的图片例子，来自不同的幻灯片，让你看到这一招可以一再奏效。</p></section>
+<section class="pair"><p class="en">The winners become templates. The losers become data.</p><p class="zh">赢家变成模板，输家变成数据。</p></section>
+<section class="pair"><h2 class="en">9. THE COMPLETE SYSTEM / FROM ONE VIRAL FORMAT TO A CONTENT MACHINE</h2><h2 class="zh">9. 完整系统：从一个爆款形式到一台内容机器</h2></section>
+<section class="pair"><p class="en">The biggest takeaway from this entire process is that I don&#x27;t rely on a single viral video.</p><p class="zh">整个流程最大的收获是：我不依赖单条爆款视频。</p></section>
+<section class="pair"><p class="en">I rely on a system.</p><p class="zh">我依赖一个系统。</p></section>
+<section class="pair"><p class="en">I find formats that are already working, break them down, adapt them to my own app, use AI to produce the content at scale, batch everything together, and then let my agent and Postiz handle the organization and distribution.</p><p class="zh">我寻找已经奏效的形式，拆解它们，改编到自己的 App 上，用 AI 规模化生产内容，批量完成一切，然后让我的智能体和 Postiz 处理整理与分发。</p></section>
+<section class="pair"><p class="en">Then I look at the results and use what I learn to create the next batch.</p><p class="zh">然后我看结果，用学到的东西做下一批。</p></section>
+<section class="pair"><p class="en">And the process starts again.</p><p class="zh">然后流程重新开始。</p></section>
+<section class="pair"><p class="en">That&#x27;s what allows me to generate millions of views repeatedly instead of treating every viral post as a one-off.</p><p class="zh">这就是让我能反复获得数百万播放、而不是把每条爆款帖子当作一次性事件的原因。</p></section>
+<section class="pair"><p class="en">You don&#x27;t need to reinvent content every day. You need to find what works, understand why it works, and build a system that allows you to reproduce it consistently.</p><p class="zh">你不需要每天重新发明内容。你需要找到有效的东西，理解它为什么有效，并建立一个能让你持续复现它的系统。</p></section>
+<section class="pair"><p class="en">Once you have that system, the amount of content you can test becomes the real advantage.</p><p class="zh">一旦你有了这个系统，你能测试的内容数量就成了真正的优势。</p></section>
+<section class="pair"><h2 class="en">Want to go beyond this article?</h2><h2 class="zh">想了解比这篇文章更多的内容？</h2></section>
+<section class="pair"><p class="en">I share the full process, experiments, prompts and strategies I’m using to grow apps organically inside my Skool community, which I run in Spanish together with @AlbertoAIcode</p><p class="zh">我在我和 @AlbertoAIcode 一起用西班牙语运营的 Skool 社区里，分享我用来自然增长 App 的完整流程、实验、提示词和策略</p></section>
+<section class="pair"><p class="en">→ Join the community: Spanish Skool Community</p><p class="zh">→ 加入社区：Spanish Skool Community</p></section>
+<section class="pair"><p class="en">If you’re not Spanish-speaking but want to work with me directly, I also offer 1:1 consulting for founders looking for personalized guidance.</p><p class="zh">如果你不说西班牙语，但想直接和我合作，我也为需要个性化指导的创始人提供一对一咨询。</p></section>
+<section class="pair"><p class="en">→ 1:1 consulting: Book a 1:1 Consulting Call</p><p class="zh">→ 一对一咨询：Book a 1:1 Consulting Call</p></section>
+<section class="pair"><p class="en">If you&#x27;re already creating a lot of content, the next bottleneck isn&#x27;t always content creation. It&#x27;s managing and distributing everything you produce.</p><p class="zh">如果你已经在做大量内容，下一个瓶颈不一定是内容创作，而是管理和分发你产出的一切。</p></section>
+<section class="pair"><p class="en">Once I have a full batch ready, I can connect it to my AI workflow and let the agent organize everything for me, from deciding how to distribute the content throughout the week to preparing the posts for publishing. This means I don&#x27;t have to manually manage every single post or spend time uploading and scheduling everything one by one. I can create the content in batches, have my AI handle the organization, and then use Postiz to schedule everything.</p><p class="zh">一旦我有了完整的一批内容，我就可以把它接入我的 AI 工作流，让智能体为我整理一切，从决定如何在一周内分配内容，到准备好待发布的帖子。这意味着我不必手动管理每一条帖子，也不用花时间一条条上传和排期。我可以批量创作内容，让 AI 处理整理工作，然后用 Postiz 排期所有内容。</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097733602112831490.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097732358141005824.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097742508683911168.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097733602176028673.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097742508650266624.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097734901894348800.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097734901755723776.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2098058903703666689.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097731105831243776.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097734901865066496.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097732358019403776.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097981327869915139.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097981327903490050.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097738422614212608.jpg" src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097738422614212608.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097731105789300736.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097742153518616576.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097733602100355072.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2098064168058241089/2097742153375989760.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

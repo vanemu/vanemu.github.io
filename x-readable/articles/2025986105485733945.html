@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Composio 的作者讲述 Agent Orchestrator 的诞生：并行跑多个编程智能体后，瓶颈变成了他自己的注意力，于是先写 bash 脚本协调，再让智能体用它造出编排器 v1，v1 又管理智能体造出 v2——8 天内产出 4 万行 TypeScript、17 个插件、3288 个测试，每个提交都标注了模型。编排器本身是一个智能体：拆解任务、分派、监控，把 CI 失败和审查评论自动转回给对应智能体；文章介绍 8 个可替换插件槽位、自愈 CI、活动检测、仪表盘和自我改进循环，项目已开源。">
+<meta name="author" content="prateek（@agent_wrapper）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2025986105485733945.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="自我改进的 AI 系统：它自己造出了自己">
+<meta property="og:description" content="Composio 的作者讲述 Agent Orchestrator 的诞生：并行跑多个编程智能体后，瓶颈变成了他自己的注意力，于是先写 bash 脚本协调，再让智能体用它造出编排器 v1，v1 又管理智能体造出 v2——8 天内产出 4 万行 TypeScript、17 个插件、3288 个测试，每个提交都标注了模型。编排器本身是一个智能体：拆解任务、分派、监控，把 CI 失败和审查评论自动转回给对应智能体；文章介绍 8 个可替换插件槽位、自愈 CI、活动检测、仪表盘和自我改进循环，项目已开源。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2025986105485733945.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2025986105485733945/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2025986105485733945/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="prateek（@agent_wrapper）">
+<meta property="article:published_time" content="2026-02-23T17:28:23.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="自我改进的 AI 系统：它自己造出了自己">
+<meta name="twitter:description" content="Composio 的作者讲述 Agent Orchestrator 的诞生：并行跑多个编程智能体后，瓶颈变成了他自己的注意力，于是先写 bash 脚本协调，再让智能体用它造出编排器 v1，v1 又管理智能体造出 v2——8 天内产出 4 万行 TypeScript、17 个插件、3288 个测试，每个提交都标注了模型。编排器本身是一个智能体：拆解任务、分派、监控，把 CI 失败和审查评论自动转回给对应智能体；文章介绍 8 个可替换插件槽位、自愈 CI、活动检测、仪表盘和自我改进循环，项目已开源。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2025986105485733945/cover.jpg">
+<title>自我改进的 AI 系统：它自己造出了自己</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>自我改进的 AI 系统：它自己造出了自己</h1>
+<p class="meta">prateek（@agent_wrapper）　发布（北京时间）：2026-02-24 01:28<br>原帖：<a href="https://x.com/agent_wrapper/status/2025986105485733945">https://x.com/agent_wrapper/status/2025986105485733945</a><br>X Article：<a href="https://x.com/i/article/2025981530498375680">https://x.com/i/article/2025981530498375680</a><br>英文原题：The Self-Improving AI System That Built Itself<br>原文为英文，下为英中段落对照（中文为可读版译文）。 原文中「各模型提交数」等表格为图片或代码块，X 纯文本未返回。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Composio 的作者讲述 Agent Orchestrator 的诞生：并行跑多个编程智能体后，瓶颈变成了他自己的注意力，于是先写 bash 脚本协调，再让智能体用它造出编排器 v1，v1 又管理智能体造出 v2——8 天内产出 4 万行 TypeScript、17 个插件、3288 个测试，每个提交都标注了模型。编排器本身是一个智能体：拆解任务、分派、监控，把 CI 失败和审查评论自动转回给对应智能体；文章介绍 8 个可替换插件槽位、自愈 CI、活动检测、仪表盘和自我改进循环，项目已开源。</p>
+<ol>
+<li>真正的瓶颈是人：你会从写代码变成刷 GitHub 标签页做「糟糕的项目管理」。</li><li>自愈 CI：41 次 CI 失败全部由智能体自行修复；Cursor Bugbot 的 700 条审查评论约 68% 被立即修复。</li><li>人只做架构决策、分配任务、审架构、解决冲突和判断；实现、测试、PR 和修复都交给智能体。</li><li>活动检测直接读 Claude Code 的 JSONL 事件文件，而不是相信智能体的自我汇报。</li><li>对你：多个 Grok Bot / Codex 并行任务的协调（汇报、升级、只在需要决策时打扰你）可参考这套编排思路。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/cover.jpg" alt="封面"></figure>
+<section class="pair"><h2 class="en">I was trying to ship faster</h2><h2 class="zh">我当时想更快地交付</h2></section>
+<section class="pair"><p class="en">I had a codebase, a backlog of things to build, and not enough hours in the day. So I started running AI coding agents in parallel — give each one a task, let them write code, review the PRs, merge, repeat. I started with two or three. Then five. Then ten.</p><p class="zh">我有一个代码库、一堆待做的东西，可一天的时间不够用。于是我开始并行运行 AI 编程智能体——给每个分配一个任务，让它们写代码，审查 PR，合并，循环往复。我从两三个开始，然后五个，然后十个。</p></section>
+<section class="pair"><p class="en">The agents were fast. The problem was me. I couldn&#x27;t keep up with them. I was the one checking if CI passed, reading review comments, copy-pasting errors back. I&#x27;d gone from writing code to babysitting the things that write code. That doesn&#x27;t scale.</p><p class="zh">智能体很快，问题出在我身上：我跟不上它们。检查 CI 是否通过、阅读审查评论、把错误复制粘贴回去的都是我。我从写代码变成了照看写代码的东西。这无法规模化。</p></section>
+<section class="pair"><p class="en">So I wrote some bash scripts to automate the coordination — about 2,500 lines that managed tmux sessions, git worktrees, and tab switching. Each agent got its own isolated tmux session and worktree. The orchestrator could spawn them, peek at what they were doing, forward CI failures back, and let me jump between sessions just by asking &quot;take me to the tab for PR #1121.&quot; It worked, barely.</p><p class="zh">所以我写了一些 bash 脚本来自动化协调——大约 2500 行，管理 tmux 会话、git worktree 和标签页切换。每个智能体都有自己隔离的 tmux 会话和 worktree。编排器能生成它们、偷看它们在做什么、把 CI 失败转发回去，还能让我只需一句「带我去 PR #1121 的标签页」就在会话之间跳转。它勉强能用。</p></section>
+<section class="pair"><p class="en">Then I pointed the agents at the bash scripts themselves. They built v1 of a proper orchestrator. v1 managed the agents that built v2. And v2 has been improving itself since.</p><p class="zh">然后我让智能体去改造这些 bash 脚本本身。它们做出了一个正式编排器的 v1。v1 管理着构建 v2 的智能体。而 v2 从那以后一直在改进自己。</p></section>
+<section class="pair"><p class="en">The result: 40,000 lines of TypeScript, 17 plugins, 3,288 tests — built in 8 days, mostly by the agents the system orchestrates. Every commit has a git trailer identifying which AI model wrote it. There&#x27;s no ambiguity about what humans did vs what agents did.</p><p class="zh">结果：40,000 行 TypeScript、17 个插件、3,288 个测试——8 天内完成，大部分由这个系统所编排的智能体完成。每个提交都有一个 git trailer 标明是哪个 AI 模型写的，人类做了什么、智能体做了什么，毫无歧义。</p></section>
+<section class="pair"><p class="en">We&#x27;ve open-sourced it: Agent Orchestrator (github.com/ComposioHQ/agent-orchestrator).</p><p class="zh">我们已经把它开源了：Agent Orchestrator（github.com/ComposioHQ/agent-orchestrator）。</p></section>
+<section class="pair"><p class="en">The key thing to understand: the orchestrator itself is an AI agent. Not a dashboard. Not a cron job. Not a script that polls GitHub. It&#x27;s an agent — it reads your codebase, understands your backlog, decides how to decompose a feature into parallelizable tasks, assigns each task to a coding agent, and monitors their progress. When CI fails, it injects the failure back into the agent session — the agent reads the logs and fixes it. When a review comment comes in, it routes it to the right agent session with context. No human plumbing.</p><p class="zh">需要理解的关键一点：编排器本身就是一个 AI 智能体。不是仪表盘，不是定时任务，也不是轮询 GitHub 的脚本。它是一个智能体——它读你的代码库，理解你的待办，决定如何把一个功能拆解成可并行的任务，把每个任务分配给一个编程智能体，并监控它们的进度。CI 失败时，它把失败信息注入回智能体会话，智能体读日志并修复。有审查评论进来时，它带着上下文把评论转给对应的智能体会话。不需要人类做管道工。</p></section>
+<section class="pair"><p class="en">That&#x27;s what makes this different from every &quot;run agents in parallel&quot; setup. The thing managing the agents is itself intelligent.</p><p class="zh">这正是它与所有「并行运行智能体」方案的不同之处：管理智能体的东西本身就是智能的。</p></section>
+<section class="pair"><h2 class="en">The real bottleneck in AI-assisted coding</h2><h2 class="zh">AI 辅助编程真正的瓶颈</h2></section>
+<section class="pair"><p class="en">Most people get the AI coding agent problem wrong. The agents can code. That&#x27;s not the bottleneck. You are.</p><p class="zh">大多数人把 AI 编程智能体的问题想错了。智能体会写代码，那不是瓶颈。瓶颈是你。</p></section>
+<section class="pair"><p class="en">You spawn five tasks, go grab coffee, come back 20 minutes later and now you&#x27;re just refreshing GitHub tabs — waiting for PRs, checking CI, reading review comments. Congratulations, you&#x27;ve automated engineering and replaced it with project management. Bad project management.</p><p class="zh">你派出五个任务，去倒杯咖啡，20 分钟后回来，然后你就只是在刷新 GitHub 标签页——等 PR、查 CI、读审查评论。恭喜，你把工程自动化了，然后用项目管理取而代之。糟糕的项目管理。</p></section>
+<section class="pair"><p class="en">The orchestrator agent replaces you in that loop. Not with a script — with an actual AI agent that has context on every active session, every open PR, every CI run. It tracks everything, watches for failures, forwards review comments back to coding agents, and only pings you when something actually needs a human decision. Once that bottleneck — your attention — goes away, things start compounding fast.</p><p class="zh">编排智能体在这个循环里取代了你。不是用脚本，而是用一个真正的 AI 智能体，它掌握每个活跃会话、每个开放 PR、每次 CI 运行的上下文。它跟踪一切、留意失败、把审查评论转回给编程智能体，只有在真正需要人类决策时才通知你。一旦这个瓶颈——你的注意力——消失，事情就开始快速复利。</p></section>
+<section class="pair"><p class="en">You open the dashboard to see status. But the orchestrator agent is already working — it&#x27;s looked at all your workstreams and it tells you: &quot;This PR is blocking three other tasks, this CI failure is a flaky test, and this review comment is the one that actually matters.&quot; It&#x27;s not showing you data. It&#x27;s giving you decisions.</p><p class="zh">你打开仪表盘看状态，但编排智能体已经在工作了——它看过你所有的工作流，然后告诉你：「这个 PR 阻塞了另外三个任务，这个 CI 失败是个不稳定的测试，而这条审查评论才是真正要紧的。」它不是在给你看数据，而是在给你决策。</p></section>
+<section class="pair"><p class="en">The other thing that matters: plug anything in. Different agent runtime? Different issue tracker? Different notification channel? Swap it. The orchestrator doesn&#x27;t care if you use Claude Code or Aider, tmux or Docker, GitHub or Linear. Eight plugin slots, all replaceable</p><p class="zh">另一件重要的事：什么都能插进来。换一个智能体运行时？换一个问题跟踪器？换一个通知渠道？直接替换。编排器不在乎你用 Claude Code 还是 Aider、tmux 还是 Docker、GitHub 还是 Linear。八个插件槽位，全都可替换</p></section>
+<section class="pair"><h2 class="en">The timeline</h2><h2 class="zh">时间线</h2></section>
+<section class="pair"><p class="en">People see &quot;40K lines in 8 days&quot; and assume I went into a cave. I have a day job. This was maybe ~3 days of actual focused work spread across 8 days, with agents filling the gaps.</p><p class="zh">人们看到「8 天 4 万行」，以为我闭关了。我有一份正职工作。这大概是分布在 8 天里的约 3 天专注工作，剩下的空档由智能体填满。</p></section>
+<section class="pair"><p class="en">The pattern was simple: set up sessions before bed, agents work overnight, review and merge in the morning before work, set up new sessions, repeat.</p><p class="zh">模式很简单：睡前设好会话，智能体通宵工作，早上上班前审查并合并，再设好新会话，循环往复。</p></section>
+<section class="pair"><p class="en">The standout day: Saturday Feb 14. 27 PRs merged in a single day. The entire platform shipped — core services, CLI, web dashboard, all 17 plugins, npm publishing. I was reviewing and merging PRs faster than I could read them, but every PR had passed CI and automated code review first.</p><p class="zh">最突出的一天：2 月 14 日星期六。一天合并了 27 个 PR，整个平台上线——核心服务、CLI、网页仪表盘、全部 17 个插件、npm 发布。我审查和合并 PR 的速度比我读它们的速度还快，但每个 PR 都先通过了 CI 和自动代码审查。</p></section>
+<section class="pair"><h2 class="en">Which models did what</h2><h2 class="zh">哪些模型做了什么</h2></section>
+<section class="pair"><p class="en">Every commit tracks the model via git trailers:</p><p class="zh">每个提交都通过 git trailer 记录模型：</p></section>
+<section class="pair"><p class="en">Totals exceed 722 commits because some commits were written by one model and reviewed/fixed by another. Opus 4.6 handled the hard stuff — complex architecture, cross-package integrations. Sonnet handled volume — plugin implementations, tests, docs.</p><p class="zh">总数超过 722 个提交，因为有些提交由一个模型编写、再由另一个模型审查/修复。Opus 4.6 负责难活——复杂架构、跨包集成。Sonnet 负责量——插件实现、测试、文档。</p></section>
+<section class="pair"><h2 class="en">Fully autonomous code review: 700 comments, 1% human</h2><h2 class="zh">完全自主的代码审查：700 条评论，人类仅占 1%</h2></section>
+<section class="pair"><p class="en">Agents don&#x27;t just write code and throw it over the wall. There&#x27;s a full automated review cycle:</p><p class="zh">智能体不是写完代码就甩手不管。有一个完整的自动审查循环：</p></section>
+<section class="pair"><p class="en">Agent creates a PR and pushes code</p><p class="zh">智能体创建 PR 并推送代码</p></section>
+<section class="pair"><p class="en">Cursor Bugbot automatically reviews and posts inline comments</p><p class="zh">Cursor Bugbot 自动审查并发布行内评论</p></section>
+<section class="pair"><p class="en">Agent reads comments, fixes the code, pushes again</p><p class="zh">智能体阅读评论，修改代码，再次推送</p></section>
+<section class="pair"><p class="en">Bugbot re-reviews</p><p class="zh">Bugbot 重新审查</p></section>
+<section class="pair"><p class="en">700 automated code review comments. Bugbot caught real stuff — shell injection via exec(), path traversal, unclosed intervals, missing null checks. The agents fixed ~68% immediately, explained away ~7% as intentional, and deferred ~4% to future PRs.</p><p class="zh">700 条自动代码审查评论。Bugbot 抓到了真问题——通过 exec() 的 shell 注入、路径穿越、未关闭的定时器、缺失的空值检查。智能体立即修复了约 68%，解释说明了约 7% 属于有意为之，约 4% 推迟到后续 PR。</p></section>
+<section class="pair"><h2 class="en">The ao-58 story</h2><h2 class="zh">ao-58 的故事</h2></section>
+<section class="pair"><p class="en">The most dramatic example: PR #125, a dashboard redesign. It went through 12 CI failure→fix cycles. Each time, the agent got the failure output, diagnosed the issue (type errors, lint failures, test regressions), and pushed a fix. No human touched it.</p><p class="zh">最戏剧性的例子：PR #125，一次仪表盘重设计。它经历了 12 轮「CI 失败→修复」循环。每一次，智能体拿到失败输出，诊断问题（类型错误、lint 失败、测试回归），然后推送修复。没有人类碰过它。</p></section>
+<section class="pair"><p class="en">12 rounds. Zero human intervention. Shipped clean.</p><p class="zh">12 轮。零人工干预。干净上线。</p></section>
+<section class="pair"><p class="en">All 41 CI failures across 9 branches were eventually self-corrected by agents. Overall CI success rate: 84.6%.</p><p class="zh">9 个分支上全部 41 次 CI 失败最终都由智能体自行纠正。总体 CI 成功率：84.6%。</p></section>
+<section class="pair"><h2 class="en">Architecture</h2><h2 class="zh">架构</h2></section>
+<section class="pair"><p class="en">The orchestrator uses a plugin system with 8 swappable slots:</p><p class="zh">编排器使用一个有 8 个可替换槽位的插件系统：</p></section>
+<section class="pair"><p class="en">Session lifecycle:</p><p class="zh">会话生命周期：</p></section>
+<section class="pair"><p class="en">Tracker pulls an issue (GitHub or Linear)</p><p class="zh">Tracker（跟踪器）拉取一个 issue（GitHub 或 Linear）</p></section>
+<section class="pair"><p class="en">Workspace creates an isolated worktree or clone</p><p class="zh">Workspace（工作区）创建一个隔离的 worktree 或克隆</p></section>
+<section class="pair"><p class="en">Runtime starts a tmux session or process</p><p class="zh">Runtime（运行时）启动一个 tmux 会话或进程</p></section>
+<section class="pair"><p class="en">Agent (Claude Code, Aider, etc.) works autonomously</p><p class="zh">Agent（智能体，Claude Code、Aider 等）自主工作</p></section>
+<section class="pair"><p class="en">Terminal lets you observe live via iTerm2 or web dashboard</p><p class="zh">Terminal（终端）让你通过 iTerm2 或网页仪表盘实时观察</p></section>
+<section class="pair"><p class="en">SCM creates PRs and enriches them with context</p><p class="zh">SCM（源码管理）创建 PR 并补充上下文</p></section>
+<section class="pair"><p class="en">Reactions auto re-spawn agents on CI failures or review comments</p><p class="zh">Reactions（响应）在 CI 失败或收到审查评论时自动重新派出智能体</p></section>
+<section class="pair"><p class="en">Notifier pings you only when human judgment is needed</p><p class="zh">Notifier（通知器）只在需要人类判断时通知你</p></section>
+<section class="pair"><p class="en">Don&#x27;t use tmux? Use the process runtime. Don&#x27;t use GitHub? Use Linear. Don&#x27;t use Claude Code? Plug in Aider or Codex. Swap any piece.</p><p class="zh">不用 tmux？用进程运行时。不用 GitHub？用 Linear。不用 Claude Code？插上 Aider 或 Codex。任何一块都能换。</p></section>
+<section class="pair"><h2 class="en">Self-healing CI: agents that fix their own failures</h2><h2 class="zh">自愈 CI：能修复自己失败的智能体</h2></section>
+<section class="pair"><p class="en">The most useful feature. Automated responses to GitHub events:</p><p class="zh">最有用的功能。对 GitHub 事件的自动响应：</p></section>
+<section class="pair"><p class="en">CI fails? Agent picks it up. Reviewer requests changes? Agent reads the comments and fixes the code. PR approved? You get a Slack notification. This is how those 41 CI failures got self-corrected — the reactions system just forwarded failures back to agents automatically.</p><p class="zh">CI 失败？智能体接手。审查者要求修改？智能体读评论并修代码。PR 被批准？你收到一条 Slack 通知。那 41 次 CI 失败就是这样被自行纠正的——响应系统只是自动把失败转发回智能体。</p></section>
+<section class="pair"><h2 class="en">The inception: AI agents building their own orchestrator</h2><h2 class="zh">盗梦空间：AI 智能体构建自己的编排器</h2></section>
+<section class="pair"><p class="en">I had 30 concurrent agents working on Agent Orchestrator. They were building the TypeScript replacement while I was using the bash-script version to manage them. The thing being built was the thing managing its own construction.</p><p class="zh">我有 30 个智能体同时在开发 Agent Orchestrator。它们在构建 TypeScript 版的替代品，而我在用 bash 脚本版来管理它们。被构建的东西，正是管理自身构建过程的东西。</p></section>
+<section class="pair"><p class="en">What I actually did:</p><p class="zh">我实际做了什么：</p></section>
+<section class="pair"><p class="en">Architecture decisions (plugin slots, config schema, session lifecycle)</p><p class="zh">架构决策（插件槽位、配置结构、会话生命周期）</p></section>
+<section class="pair"><p class="en">Spawning sessions and assigning issues</p><p class="zh">派出会话、分配 issue</p></section>
+<section class="pair"><p class="en">Reviewing PRs (mostly architecture, not line-by-line)</p><p class="zh">审查 PR（主要看架构，不逐行看）</p></section>
+<section class="pair"><p class="en">Resolving cross-agent conflicts (two agents editing the same file)</p><p class="zh">解决智能体之间的冲突（两个智能体编辑同一个文件）</p></section>
+<section class="pair"><p class="en">Judgment calls (reject this approach, try that one)</p><p class="zh">判断性决策（否决这个方案，试试那个）</p></section>
+<section class="pair"><p class="en">What agents did:</p><p class="zh">智能体做了什么：</p></section>
+<section class="pair"><p class="en">All implementation (40K lines of TypeScript)</p><p class="zh">全部实现（4 万行 TypeScript）</p></section>
+<section class="pair"><p class="en">All tests (3,288 test cases)</p><p class="zh">全部测试（3,288 个测试用例）</p></section>
+<section class="pair"><p class="en">All PR creation (86 of 102 PRs)</p><p class="zh">全部 PR 创建（102 个 PR 中的 86 个）</p></section>
+<section class="pair"><p class="en">All review comment fixes</p><p class="zh">全部审查评论修复</p></section>
+<section class="pair"><p class="en">All CI failure resolution</p><p class="zh">全部 CI 失败处理</p></section>
+<section class="pair"><p class="en">I never committed directly to a feature branch. Every line of code went through a PR.</p><p class="zh">我从没有直接提交到功能分支。每一行代码都经过了 PR。</p></section>
+<section class="pair"><h2 class="en">Activity detection</h2><h2 class="zh">活动检测</h2></section>
+<section class="pair"><p class="en">One of the trickier problems: figuring out what an agent is actually doing without asking it.</p><p class="zh">较棘手的问题之一：不用问就弄清楚智能体实际在做什么。</p></section>
+<section class="pair"><p class="en">Claude Code writes structured JSONL event files during every session. Instead of relying on agents to self-report (they lie, or at least get confused), the orchestrator reads these files directly:</p><p class="zh">Claude Code 在每次会话中都会写入结构化的 JSONL 事件文件。编排器不依赖智能体自我汇报（它们会撒谎，或者至少会糊涂），而是直接读取这些文件：</p></section>
+<section class="pair"><p class="en">Is the agent actively generating tokens?</p><p class="zh">智能体是否正在生成 token？</p></section>
+<section class="pair"><p class="en">Is it waiting for tool execution?</p><p class="zh">是否在等待工具执行？</p></section>
+<section class="pair"><p class="en">Is it idle?</p><p class="zh">是否空闲？</p></section>
+<section class="pair"><p class="en">Has it finished?</p><p class="zh">是否已经完成？</p></section>
+<section class="pair"><p class="en">The agent-claude-code plugin knows how to parse Claude&#x27;s session files. A future agent-aider plugin would read Aider&#x27;s equivalent.</p><p class="zh">agent-claude-code 插件知道如何解析 Claude 的会话文件。未来的 agent-aider 插件会读取 Aider 的对应文件。</p></section>
+<section class="pair"><h2 class="en">Web dashboard</h2><h2 class="zh">网页仪表盘</h2></section>
+<section class="pair"><p class="en">Next.js 15, Server-Sent Events for real-time updates. No polling.</p><p class="zh">Next.js 15，用 Server-Sent Events 实时更新，不轮询。</p></section>
+<section class="pair"><p class="en">Attention zones — sessions grouped by what needs your attention (failing CI, awaiting review, running fine)</p><p class="zh">关注区域——按需要你关注的事项给会话分组（CI 失败、等待审查、运行正常）</p></section>
+<section class="pair"><p class="en">Live terminal — xterm.js in the browser, showing the agent&#x27;s actual terminal output in real time</p><p class="zh">实时终端——浏览器里的 xterm.js，实时显示智能体真实的终端输出</p></section>
+<section class="pair"><p class="en">Session detail — current file being edited, recent commits, PR status, CI status</p><p class="zh">会话详情——当前正在编辑的文件、最近的提交、PR 状态、CI 状态</p></section>
+<section class="pair"><p class="en">Config discovery — automatically finds your ao.config.yaml and shows available sessions</p><p class="zh">配置发现——自动找到你的 ao.config.yaml 并显示可用会话</p></section>
+<section class="pair"><h2 class="en">The self-improving AI loop</h2><h2 class="zh">自我改进的 AI 循环</h2></section>
+<section class="pair"><p class="en">Every agent session generates signal. Which prompts led to clean PRs? Which ones spiraled into 12 CI failure cycles? Which patterns caused merge conflicts?</p><p class="zh">每次智能体会话都会产生信号。哪些提示词带来了干净的 PR？哪些陷入了 12 轮 CI 失败？哪些模式导致了合并冲突？</p></section>
+<section class="pair"><p class="en">Most agent setups throw this signal away. Session finishes, you move on, next session starts from zero.</p><p class="zh">大多数智能体方案把这些信号扔掉了。会话结束，你继续往前，下一次会话从零开始。</p></section>
+<section class="pair"><p class="en">Agent Orchestrator has a self-improvement system (ao-52 — itself built by an agent) that logs performance, tracks session outcomes, and runs retrospectives. It learns which tasks succeed on the first try and which need tighter guardrails.</p><p class="zh">Agent Orchestrator 有一个自我改进系统（ao-52，本身也是由智能体构建的），它记录表现、跟踪会话结果并做复盘。它会学习哪些任务一次就能成功、哪些需要更严格的护栏。</p></section>
+<section class="pair"><p class="en">Agents build features → orchestrator observes what worked → adjusts how it manages future sessions → agents build better features. The loop compounds.</p><p class="zh">智能体构建功能 → 编排器观察什么有效 → 调整管理后续会话的方式 → 智能体构建出更好的功能。这个循环会复利。</p></section>
+<section class="pair"><p class="en">And since the agents built the orchestrator, and the orchestrator makes the agents more effective, and those agents keep improving the orchestrator — it&#x27;s recursive. The tool is improving itself through the agents it manages.</p><p class="zh">而既然智能体构建了编排器，编排器又让智能体更高效，这些智能体再不断改进编排器——这就是递归。工具通过它所管理的智能体改进着自己。</p></section>
+<section class="pair"><p class="en">I think this is why orchestration matters more than any individual agent improvement. The ceiling isn&#x27;t &quot;how good is Claude Code at TypeScript.&quot; It&#x27;s &quot;how good can a system get at deploying, observing, and improving dozens of agents working in parallel.&quot; That ceiling is much higher. And it rises every time the loop runs.</p><p class="zh">我认为这就是编排比任何单个智能体的改进都更重要的原因。上限不是「Claude Code 写 TypeScript 有多好」，而是「一个系统在部署、观察和改进几十个并行工作的智能体上能做得多好」。这个上限高得多，而且每运行一次循环就会提高一点。</p></section>
+<section class="pair"><h2 class="en">What&#x27;s next: towards fully autonomous software engineering</h2><h2 class="zh">下一步：迈向完全自主的软件工程</h2></section>
+<section class="pair"><p class="en">Talk to your agents from anywhere. Right now you need to be at your desk. You should be able to message the orchestrator from Telegram or Slack — check status, approve a merge, redirect an agent — while you&#x27;re on a walk.</p><p class="zh">随时随地和你的智能体对话。现在你得坐在桌前。你应该能在散步时通过 Telegram 或 Slack 给编排器发消息——查看状态、批准合并、调整某个智能体的方向。</p></section>
+<section class="pair"><p class="en">Tighter mid-session feedback. Agents drift. They start solving the wrong problem, over-engineer a simple fix, go down rabbit holes. The orchestrator needs to check agent work against the original intent and inject course corrections before they&#x27;ve burned 20 minutes going the wrong direction.</p><p class="zh">更紧密的会话中反馈。智能体会跑偏：开始解决错误的问题，把简单的修复过度设计，钻进兔子洞。编排器需要对照最初意图检查智能体的工作，在它们朝错误方向烧掉 20 分钟之前注入纠偏。</p></section>
+<section class="pair"><p class="en">Automatic escalation. Agent can&#x27;t solve something? Escalate to orchestrator. Orchestrator needs judgment? Escalate to you. You only see things that genuinely need a human decision. Everything else resolves itself.</p><p class="zh">自动升级。智能体解决不了？升级给编排器。编排器需要判断？升级给你。你只会看到真正需要人类决策的事情，其他一切自行解决。</p></section>
+<section class="pair"><p class="en">Beyond that: a reconciler for automatic conflict resolution between parallel agents, auto-rebase for long-running branches, Docker/K8s runtimes for cloud deployments, and a plugin marketplace for community contributions.</p><p class="zh">再往后：一个在并行智能体之间自动解决冲突的协调器、长期分支的自动变基、用于云端部署的 Docker/K8s 运行时，以及一个供社区贡献的插件市场。</p></section>
+<section class="pair"><h2 class="en">Try it</h2><h2 class="zh">试试看</h2></section>
+<section class="pair"><p class="en">Start the orchestrator, open the dashboard, and talk to it. Tell it what to build. It handles the rest — spawning agents, creating PRs, watching CI, forwarding review comments. You just make decisions.</p><p class="zh">启动编排器，打开仪表盘，和它对话。告诉它要构建什么，剩下的它来处理——派出智能体、创建 PR、盯着 CI、转发审查评论。你只需要做决策。</p></section>
+<section class="pair"><p class="en">We&#x27;re looking for contributors: new plugins (agent runtimes, trackers, notifiers), Docker/K8s runtime, a reconciler for automatic conflict detection, and better escalation rules.</p><p class="zh">我们在寻找贡献者：新插件（智能体运行时、跟踪器、通知器）、Docker/K8s 运行时、自动冲突检测的协调器，以及更好的升级规则。</p></section>
+<section class="pair"><p class="en">The repo is live: github.com/ComposioHQ/agent-orchestrator</p><p class="zh">仓库已上线：github.com/ComposioHQ/agent-orchestrator</p></section>
+<section class="pair"><p class="en">Full metrics report: github.com/ComposioHQ/agent-orchestrator/releases/tag/metrics-v1</p><p class="zh">完整指标报告：github.com/ComposioHQ/agent-orchestrator/releases/tag/metrics-v1</p></section>
+<section class="pair"><p class="en">Interactive visualizations of the build data: pkarnal.com/ao-labs/</p><p class="zh">构建数据的交互式可视化：pkarnal.com/ao-labs/</p></section>
+<section class="pair"><p class="en">I&#x27;m building Agent Orchestrator and the developer tooling layer at Composio. If working on self-improving AI systems sounds like your kind of problem — we&#x27;re hiring across SF and Bangalore: jobs.ashbyhq.com/composio</p><p class="zh">我在 Composio 构建 Agent Orchestrator 和开发者工具层。如果开发自我改进的 AI 系统听起来正是你想做的事——我们在旧金山和班加罗尔都在招聘：jobs.ashbyhq.com/composio</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025983426160156672.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025981847025713152.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025984890546900992.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025984634157498368.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025985118519861249.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025985682469249024.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025984517765570562.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025983228377743360.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025984966509940736.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025985270169161729.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025985185297379328.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025985361395220480.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025982239675478016.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025986105485733945/2025983806960967680.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zephyr 认为 AI 时代第一批财富由单个人创造，靠的不是写提示词、写代码或积累受众，而是一项还没被市场定价的技能：把 AI 配置好去做真正的工作，并像公司管理员工一样运营它。具体形态是给 Claude 一个装满上下文的文件夹、一份说明文件、接入工具的连接器和定时任务。文末推广作者的 Claude Mastery 教程。">
+<meta name="author" content="Zephyr（@Zephyr_hg）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2095179451440955902.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="悄悄造出第一批 AI 时代独立百万富翁的技能">
+<meta property="og:description" content="Zephyr 认为 AI 时代第一批财富由单个人创造，靠的不是写提示词、写代码或积累受众，而是一项还没被市场定价的技能：把 AI 配置好去做真正的工作，并像公司管理员工一样运营它。具体形态是给 Claude 一个装满上下文的文件夹、一份说明文件、接入工具的连接器和定时任务。文末推广作者的 Claude Mastery 教程。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2095179451440955902.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2095179451440955902/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2095179451440955902/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Zephyr（@Zephyr_hg）">
+<meta property="article:published_time" content="2026-09-02T15:58:02.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="悄悄造出第一批 AI 时代独立百万富翁的技能">
+<meta name="twitter:description" content="Zephyr 认为 AI 时代第一批财富由单个人创造，靠的不是写提示词、写代码或积累受众，而是一项还没被市场定价的技能：把 AI 配置好去做真正的工作，并像公司管理员工一样运营它。具体形态是给 Claude 一个装满上下文的文件夹、一份说明文件、接入工具的连接器和定时任务。文末推广作者的 Claude Mastery 教程。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2095179451440955902/cover.jpg">
+<title>悄悄造出第一批 AI 时代独立百万富翁的技能</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>悄悄造出第一批 AI 时代独立百万富翁的技能</h1>
+<p class="meta">Zephyr（@Zephyr_hg）　发布（北京时间）：2026-09-02 23:58<br>原帖：<a href="https://x.com/Zephyr_hg/status/2095179451440955902">https://x.com/Zephyr_hg/status/2095179451440955902</a><br>X Article：<a href="https://x.com/i/article/2095178533786017793">https://x.com/i/article/2095178533786017793</a><br>英文原题：The Skill Quietly Minting The First Solo Millionaires Of The AI Era<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Zephyr 认为 AI 时代第一批财富由单个人创造，靠的不是写提示词、写代码或积累受众，而是一项还没被市场定价的技能：把 AI 配置好去做真正的工作，并像公司管理员工一样运营它。具体形态是给 Claude 一个装满上下文的文件夹、一份说明文件、接入工具的连接器和定时任务。文末推广作者的 Claude Mastery 教程。</p>
+<ol>
+<li>技能定义：让 AI「产出」而不只是「回答」——上下文 + 工具 + 定时运行。</li><li>为什么是现在：AI 能保持上下文、接入工具、按计划工作，过去要招人的产出现在只需一套配置。</li><li>形态：文件夹＝上下文，连接器＝触达范围，定时任务＝不需要你也能跑的部分。</li><li>这是一篇偏宣传的文章，收入说法没有给出具体案例或数据，结尾为课程推广。</li><li>对你：这正是你用 Grok Bot（记忆、连接器、例行任务）在做的事，可作为对外解释这套工作方式的话术参考。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2095179451440955902/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">The first fortunes of the AI era aren&#x27;t being built by companies. They&#x27;re being built by single people with one skill and a laptop. No team, no investors, no decade of grinding. That skill is still free to learn, and the market hasn&#x27;t started charging for it yet.</p><p class="zh">AI 时代的第一批财富，不是由公司创造的，而是由单个的人，凭一项技能加一台笔记本电脑创造的。没有团队，没有投资人，没有十年苦熬。这项技能现在还能免费学，市场也还没开始为它标价。</p></section>
+<section class="pair"><p class="en">A new kind of rich person is showing up, and it&#x27;s confusing everyone.</p><p class="zh">一种新型的富人正在出现，让所有人都摸不着头脑。</p></section>
+<section class="pair"><p class="en">No team. No investors. No decade of grinding. One person, building alone, worth more in a year than most build in twenty.</p><p class="zh">没有团队。没有投资人。没有十年苦熬。一个人独自打造，一年挣到的比大多数人二十年还多。</p></section>
+<section class="pair"><p class="en">They didn&#x27;t get lucky and they didn&#x27;t inherit it. They learned one skill before the market knew to charge for it.</p><p class="zh">他们不是运气好，也不是继承来的。他们只是在市场懂得为某项技能定价之前就学会了它。</p></section>
+<section class="pair"><p class="en">That skill turns a single person into the output of a company. The first fortunes built on it are landing now.</p><p class="zh">这项技能能让一个人产出一家公司的产出。建立在它之上的第一批财富正在落地。</p></section>
+<section class="pair"><p class="en">Here is the skill, why it pays what it pays, and why the door is still open.</p><p class="zh">下面讲这项技能是什么、为什么它这么值钱，以及为什么这扇门仍然敞开。</p></section>
+<section class="pair"><h2 class="en">The First Fortunes Built By One Person</h2><h2 class="zh">第一批由一个人创造的财富</h2></section>
+<section class="pair"><p class="en">Something new is happening at the top of the income curve.</p><p class="zh">收入曲线顶端正在发生一些新事情。</p></section>
+<section class="pair"><p class="en">Fortunes used to need capital, a team, or a decade. A few people are building them alone, in months.</p><p class="zh">过去，财富需要资本、团队或者十年时间。现在有少数人独自一人，在几个月里就做到了。</p></section>
+<section class="pair"><p class="en">They aren&#x27;t coders with a secret. They aren&#x27;t influencers with a following. They have one skill the market hasn&#x27;t priced yet.</p><p class="zh">他们不是掌握秘密的程序员，也不是有大批粉丝的网红。他们拥有的是一项市场还没定价的技能。</p></section>
+<section class="pair"><p class="en">One person, a laptop, and AI producing the output of a company.</p><p class="zh">一个人、一台笔记本，加上 AI，产出一家公司的产出。</p></section>
+<section class="pair"><p class="en">That combination didn&#x27;t exist three years ago. Now it&#x27;s minting the first solo fortunes of the era.</p><p class="zh">三年前这种组合还不存在。现在，它正在造就这个时代第一批独立致富者。</p></section>
+<section class="pair"><h2 class="en">The One Skill Behind It</h2><h2 class="zh">背后的那一项技能</h2></section>
+<section class="pair"><p class="en">Forget prompting. Forget coding. Forget building an audience.</p><p class="zh">忘掉提示词。忘掉写代码。忘掉积累受众。</p></section>
+<section class="pair"><p class="en">The skill is setting AI up to do real work, then running it the way a company runs staff.</p><p class="zh">这项技能是：把 AI 配置好去做真正的工作，然后像公司管理员工那样运营它。</p></section>
+<section class="pair"><p class="en">They give AI the full context of what they&#x27;re building. They point it at the work. They keep it running.</p><p class="zh">他们把自己在做的事情的完整上下文交给 AI，把它指向具体工作，并让它持续运转。</p></section>
+<section class="pair"><p class="en">One person directs a stack of AI that produces what used to take a floor of employees.</p><p class="zh">一个人指挥一整套 AI，产出过去需要一整层楼员工才能完成的东西。</p></section>
+<section class="pair"><p class="en">That&#x27;s the whole skill, and it&#x27;s quieter than it sounds.</p><p class="zh">这就是全部技能，而且它比听上去要低调得多。</p></section>
+<section class="pair"><h2 class="en">Why It&#x27;s Possible Now</h2><h2 class="zh">为什么现在才成为可能</h2></section>
+<section class="pair"><p class="en">Three years ago AI could write you a paragraph. It could not run your business.</p><p class="zh">三年前，AI 能给你写一段话，但没法替你经营生意。</p></section>
+<section class="pair"><p class="en">Now it holds context, plugs into your tools, and works on a schedule you set.</p><p class="zh">现在，它能记住上下文，接入你的工具，并按你设定的时间表工作。</p></section>
+<section class="pair"><p class="en">The output that used to require hiring now requires a setup.</p><p class="zh">过去需要招人才能完成的产出，现在只需要一套配置。</p></section>
+<section class="pair"><p class="en">A single person can carry a team&#x27;s output without the payroll that used to cap their income.</p><p class="zh">一个人可以承担一个团队的产出，而不用背负过去限制收入上限的工资成本。</p></section>
+<section class="pair"><p class="en">The ceiling moved, and almost nobody has noticed.</p><p class="zh">天花板已经移动了，却几乎没人注意到。</p></section>
+<section class="pair"><h2 class="en">Why It&#x27;s Still Wide Open</h2><h2 class="zh">为什么这扇门仍然大开</h2></section>
+<section class="pair"><p class="en">Here is the part that makes it fair. Anyone can learn this skill.</p><p class="zh">这一点让它显得公平：任何人都能学会这项技能。</p></section>
+<section class="pair"><p class="en">No degree teaches it. No fund backs it. The tools cost about what a subscription costs.</p><p class="zh">没有学位教它，没有基金投它。工具的花费大约就是一份订阅费。</p></section>
+<section class="pair"><p class="en">The first people in look like geniuses. They are simply early.</p><p class="zh">最早进场的人看起来像天才，其实他们只是早。</p></section>
+<section class="pair"><p class="en">The door is open because the skill is new and the crowd is still prompting.</p><p class="zh">门之所以开着，是因为这项技能很新，而大多数人还停留在写提示词。</p></section>
+<section class="pair"><p class="en">Early is a choice right now. In two years it won&#x27;t be.</p><p class="zh">现在，「早」还是一个可以选择的事。两年后就不是了。</p></section>
+<section class="pair"><h2 class="en">What The Skill Looks Like Today</h2><h2 class="zh">这项技能今天长什么样</h2></section>
+<section class="pair"><p class="en">Strip away the abstraction and the skill has a shape you can build this weekend. It&#x27;s setting up Claude to run real work.</p><p class="zh">剥掉抽象，这项技能有一个你这个周末就能搭出来的形态：让 Claude 去跑真正的工作。</p></section>
+<section class="pair"><p class="en">You give Claude a folder that holds everything about what you&#x27;re building. You write it a short file that briefs it. You plug in your tools and set a few jobs to run on their own.</p><p class="zh">你给 Claude 一个文件夹，里面装着你所做之事的一切；给它写一份简短的说明文件；接入你的工具，再设置几个能自己运行的任务。</p></section>
+<section class="pair"><p class="en">The folder is the context. The connectors are the reach. The scheduled tasks are the part that runs without you.</p><p class="zh">文件夹就是上下文。连接器就是触达范围。定时任务就是不需要你也能运转的那部分。</p></section>
+<section class="pair"><p class="en">The person who builds that is the one the market is about to pay like a company.</p><p class="zh">能搭出这套东西的人，就是市场即将像对待一家公司那样付钱的人。</p></section>
+<section class="pair"><p class="en">Not a coder. A system builder.</p><p class="zh">不是程序员，而是系统搭建者。</p></section>
+<section class="pair"><h2 class="en">Where To Start</h2><h2 class="zh">从哪里开始</h2></section>
+<section class="pair"><p class="en">The whole thing rests on one skill: setting AI up to produce, not just answer.</p><p class="zh">整件事都建立在一项技能上：让 AI 去产出，而不只是回答。</p></section>
+<section class="pair"><p class="en">Claude Mastery is the walkthrough for that build. The folder that holds your context, the file that briefs it, the connectors, and the routines that run the work.</p><p class="zh">Claude Mastery 就是这套搭建的完整教程：存放上下文的文件夹、给它做说明的文件、连接器，以及运行工作的例行任务。</p></section>
+<section class="pair"><p class="en">It teaches the setup step by step. The skill is the build, and the build is learnable.</p><p class="zh">它一步步教你搭建。技能就是搭建，而搭建是可以学会的。</p></section>
+<section class="pair"><p class="en">Start with the folder this weekend. Be early while early is still possible.</p><p class="zh">这个周末就从文件夹开始。趁「早」还来得及，做个早到的人。</p></section>
+<section class="pair"><p class="en">Get it here →</p><p class="zh">在这里获取 →</p></section>
+
+</div>
+</body>
+</html>

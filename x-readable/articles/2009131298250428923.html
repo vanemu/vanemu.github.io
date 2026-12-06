@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nader Dabit 的教程：Claude Agent SDK 就是 Claude Code 背后的引擎，以库的形式提供智能体循环、内置工具（Read、Write、Edit、Bash、Glob、Grep、WebSearch、WebFetch）和上下文管理。文章从零构建一个代码审查智能体，依次讲安装、第一个智能体、消息流、结构化输出（JSON Schema）、权限模式与 canUseTool、子智能体、会话管理、hooks、用 MCP 添加自定义工具、成本跟踪，最后给出生产级版本。">
+<meta name="author" content="nader dabit（@dabit3）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2009131298250428923.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="用 Claude Agent SDK 构建智能体的完整指南">
+<meta property="og:description" content="Nader Dabit 的教程：Claude Agent SDK 就是 Claude Code 背后的引擎，以库的形式提供智能体循环、内置工具（Read、Write、Edit、Bash、Glob、Grep、WebSearch、WebFetch）和上下文管理。文章从零构建一个代码审查智能体，依次讲安装、第一个智能体、消息流、结构化输出（JSON Schema）、权限模式与 canUseTool、子智能体、会话管理、hooks、用 MCP 添加自定义工具、成本跟踪，最后给出生产级版本。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2009131298250428923.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2009131298250428923/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2009131298250428923/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="nader dabit（@dabit3）">
+<meta property="article:published_time" content="2026-01-08T05:13:24.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 Claude Agent SDK 构建智能体的完整指南">
+<meta name="twitter:description" content="Nader Dabit 的教程：Claude Agent SDK 就是 Claude Code 背后的引擎，以库的形式提供智能体循环、内置工具（Read、Write、Edit、Bash、Glob、Grep、WebSearch、WebFetch）和上下文管理。文章从零构建一个代码审查智能体，依次讲安装、第一个智能体、消息流、结构化输出（JSON Schema）、权限模式与 canUseTool、子智能体、会话管理、hooks、用 MCP 添加自定义工具、成本跟踪，最后给出生产级版本。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2009131298250428923/cover.jpg">
+<title>用 Claude Agent SDK 构建智能体的完整指南</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>用 Claude Agent SDK 构建智能体的完整指南</h1>
+<p class="meta">nader dabit（@dabit3）　发布（北京时间）：2026-01-08 13:13<br>原帖：<a href="https://x.com/dabit3/status/2009131298250428923">https://x.com/dabit3/status/2009131298250428923</a><br>X Article：<a href="https://x.com/i/article/2009042873145282561">https://x.com/i/article/2009042873145282561</a><br>英文原题：The Complete Guide to Building Agents with the Claude Agent SDK<br>原文为英文，下为英中段落对照（中文为可读版译文）。 原文代码块在 X 接口纯文本中缺失，本页只保留说明文字。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Nader Dabit 的教程：Claude Agent SDK 就是 Claude Code 背后的引擎，以库的形式提供智能体循环、内置工具（Read、Write、Edit、Bash、Glob、Grep、WebSearch、WebFetch）和上下文管理。文章从零构建一个代码审查智能体，依次讲安装、第一个智能体、消息流、结构化输出（JSON Schema）、权限模式与 canUseTool、子智能体、会话管理、hooks、用 MCP 添加自定义工具、成本跟踪，最后给出生产级版本。</p>
+<ol>
+<li>SDK 帮你处理「调模型 → 判断工具 → 执行 → 回填 → 循环」，不用自己写工具循环。</li><li>代码审查智能体用 allowedTools 限定只读工具，并用 JSON Schema 拿到结构化结果。</li><li>权限：默认执行前请求批准，可用权限模式或 canUseTool 做细粒度控制。</li><li>自定义工具通过 MCP 接入；还支持子智能体、会话恢复、hooks 与成本跟踪。</li><li>注意：原文的代码块在 X 纯文本中缺失，本页只有讲解文字；需要代码请看原帖。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2009131298250428923/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">If you&#x27;ve used Claude Code, you&#x27;ve seen what an AI agent can actually do: read files, run commands, edit code, figure out the steps to accomplish a task.</p><p class="zh">如果你用过 Claude Code，你就见识过 AI 智能体真正能做什么：读文件、跑命令、改代码、自己想清楚完成任务的步骤。</p></section>
+<section class="pair"><p class="en">And you know it doesn&#x27;t just help you write code, it takes ownership of problems and works through them the way a thoughtful engineer would.</p><p class="zh">你也知道它不只是帮你写代码，而是会接手问题，像一位深思熟虑的工程师那样把问题一步步解决。</p></section>
+<section class="pair"><p class="en">The Claude Agent SDK is the same engine, yours to point at whatever problem you want, so you can easily build agents of your own.</p><p class="zh">Claude Agent SDK 就是同一台引擎，由你指向任何你想解决的问题，让你可以轻松构建自己的智能体。</p></section>
+<section class="pair"><p class="en">It&#x27;s the infrastructure behind Claude Code, exposed as a library. You get the agent loop, the built-in tools, the context management, basically everything you&#x27;d otherwise have to build yourself.</p><p class="zh">它是 Claude Code 背后的基础设施，以库的形式开放出来。你会得到智能体循环、内置工具、上下文管理——基本上所有原本需要你自己搭的东西。</p></section>
+<section class="pair"><p class="en">This guide walks through building a code review agent from scratch. By the end, you&#x27;ll have something that can analyze a codebase, find bugs and security issues, and return structured feedback.</p><p class="zh">这份指南带你从零构建一个代码审查智能体。读完后，你会得到一个能分析代码库、找出 bug 和安全问题、并返回结构化反馈的东西。</p></section>
+<section class="pair"><p class="en">More importantly, you&#x27;ll understand how the SDK works so you can build whatever you actually need.</p><p class="zh">更重要的是，你会理解 SDK 的工作原理，从而能构建你真正需要的任何东西。</p></section>
+<section class="pair"><h2 class="en">What we&#x27;re building</h2><h2 class="zh">我们要做什么</h2></section>
+<section class="pair"><p class="en">Our code review agent will:</p><p class="zh">我们的代码审查智能体将会：</p></section>
+<section class="pair"><p class="en">Analyze a codebase for bugs and security issues</p><p class="zh">分析代码库中的 bug 和安全问题</p></section>
+<section class="pair"><p class="en">Read files and search through code autonomously</p><p class="zh">自主读取文件、搜索代码</p></section>
+<section class="pair"><p class="en">Provide structured, actionable feedback</p><p class="zh">提供结构化、可执行的反馈</p></section>
+<section class="pair"><p class="en">Track its progress as it works</p><p class="zh">在工作过程中跟踪自己的进度</p></section>
+<section class="pair"><h2 class="en">The stack</h2><h2 class="zh">技术栈</h2></section>
+<ul class="bl"><li><p class="en">Runtime - Claude Code CLI</p><p class="zh">运行时 - Claude Code CLI</p></li><li><p class="en">SDK - @anthropic-ai/claude-agent-sdk</p><p class="zh">SDK - @anthropic-ai/claude-agent-sdk</p></li><li><p class="en">Language - TypeScript</p><p class="zh">语言 - TypeScript</p></li><li><p class="en">Model - Claude Opus 4.5</p><p class="zh">模型 - Claude Opus 4.5</p></li></ul>
+<section class="pair"><h2 class="en">What the SDK gives you</h2><h2 class="zh">SDK 给了你什么</h2></section>
+<section class="pair"><p class="en">If you&#x27;ve built agents with the raw API, you know the pattern: call the model, check if it wants to use a tool, execute the tool, feed the result back, repeat until done. This can get tedious when building anything non-trivial.</p><p class="zh">如果你用原始 API 做过智能体，就知道这个模式：调用模型，检查它是否想用工具，执行工具，把结果喂回去，循环直到完成。做任何稍复杂的东西时，这会变得很繁琐。</p></section>
+<section class="pair"><p class="en">The SDK handles that loop:</p><p class="zh">SDK 替你处理这个循环：</p></section>
+<section class="pair"><p class="en">You also get working tools out of the box:</p><p class="zh">你还能开箱即用一套可用的工具：</p></section>
+<ul class="bl"><li><p class="en">Read - read any file in the working directory</p><p class="zh">Read - 读取工作目录中的任何文件</p></li><li><p class="en">Write - create new files</p><p class="zh">Write - 创建新文件</p></li><li><p class="en">Edit - make precise edits to existing files</p><p class="zh">Edit - 对现有文件做精确修改</p></li><li><p class="en">Bash - run terminal commands</p><p class="zh">Bash - 运行终端命令</p></li><li><p class="en">Glob - find files by pattern</p><p class="zh">Glob - 按模式查找文件</p></li><li><p class="en">Grep - search file contents with regex</p><p class="zh">Grep - 用正则搜索文件内容</p></li><li><p class="en">WebSearch - search the web</p><p class="zh">WebSearch - 搜索网页</p></li><li><p class="en">WebFetch - fetch and parse web pages</p><p class="zh">WebFetch - 抓取并解析网页</p></li></ul>
+<section class="pair"><p class="en">You don&#x27;t have to implement any of this yourself.</p><p class="zh">这些都不需要你自己实现。</p></section>
+<section class="pair"><h2 class="en">Prerequisites</h2><h2 class="zh">前置条件</h2></section>
+<section class="pair"><p class="en">Node.js 18+ installed</p><p class="zh">已安装 Node.js 18+</p></section>
+<section class="pair"><p class="en">An Anthropic API key (get one here)</p><p class="zh">一个 Anthropic API key（在这里获取）</p></section>
+<section class="pair"><h2 class="en">Getting started</h2><h2 class="zh">开始</h2></section>
+<section class="pair"><h2 class="en">Step 1: Install Claude Code CLI</h2><h2 class="zh">第 1 步：安装 Claude Code CLI</h2></section>
+<section class="pair"><p class="en">The Agent SDK uses Claude Code as its runtime:</p><p class="zh">Agent SDK 以 Claude Code 作为运行时：</p></section>
+<section class="pair"><p class="en">After installing, run claude in your terminal and follow the prompts to authenticate.</p><p class="zh">安装后，在终端运行 claude 并按提示完成认证。</p></section>
+<section class="pair"><h2 class="en">Step 2: Create your project</h2><h2 class="zh">第 2 步：创建项目</h2></section>
+<section class="pair"><h2 class="en">Step 3: Set your API key</h2><h2 class="zh">第 3 步：设置 API key</h2></section>
+<section class="pair"><h2 class="en">Your first agent</h2><h2 class="zh">你的第一个智能体</h2></section>
+<section class="pair"><p class="en">Create agent.ts:</p><p class="zh">创建 agent.ts：</p></section>
+<section class="pair"><p class="en">Run it:</p><p class="zh">运行它：</p></section>
+<section class="pair"><p class="en">Claude will use the Glob tool to list files and tell you what it found.</p><p class="zh">Claude 会用 Glob 工具列出文件，并告诉你它找到了什么。</p></section>
+<section class="pair"><h2 class="en">Understanding the message stream</h2><h2 class="zh">理解消息流</h2></section>
+<section class="pair"><p class="en">The query() function returns an async generator that streams messages as Claude works. Here are the key message types:</p><p class="zh">query() 函数返回一个异步生成器，在 Claude 工作时流式输出消息。关键的消息类型如下：</p></section>
+<section class="pair"><h2 class="en">Building a code review agent</h2><h2 class="zh">构建代码审查智能体</h2></section>
+<section class="pair"><p class="en">Now let&#x27;s build something useful. Create review-agent.ts:</p><p class="zh">现在来做点有用的东西。创建 review-agent.ts：</p></section>
+<section class="pair"><h2 class="en">Testing It Out</h2><h2 class="zh">测试一下</h2></section>
+<section class="pair"><p class="en">Create a file with some intentional issues. Create example.ts:</p><p class="zh">创建一个故意带问题的文件 example.ts：</p></section>
+<section class="pair"><p class="en">Run the review:</p><p class="zh">运行审查：</p></section>
+<section class="pair"><p class="en">Claude will identify the bugs, security issues, and suggest fixes.</p><p class="zh">Claude 会找出 bug 和安全问题，并给出修复建议。</p></section>
+<section class="pair"><h2 class="en">Adding Structured Output</h2><h2 class="zh">加入结构化输出</h2></section>
+<section class="pair"><p class="en">For programmatic use, you&#x27;ll want structured data. The SDK supports JSON Schema output:</p><p class="zh">程序化使用时，你会需要结构化数据。SDK 支持 JSON Schema 输出：</p></section>
+<section class="pair"><h2 class="en">Handling permissions</h2><h2 class="zh">处理权限</h2></section>
+<section class="pair"><p class="en">By default, the SDK asks for approval before executing tools. You can customize this:</p><p class="zh">默认情况下，SDK 在执行工具前会请求批准。你可以自定义：</p></section>
+<section class="pair"><h2 class="en">Permission modes</h2><h2 class="zh">权限模式</h2></section>
+<section class="pair"><h2 class="en">Custom permission handler</h2><h2 class="zh">自定义权限处理器</h2></section>
+<section class="pair"><p class="en">For fine-grained control, use canUseTool:</p><p class="zh">需要细粒度控制时，使用 canUseTool：</p></section>
+<section class="pair"><h2 class="en">Creating subagents</h2><h2 class="zh">创建子智能体</h2></section>
+<section class="pair"><p class="en">For complex tasks, you can create specialized subagents:</p><p class="zh">对于复杂任务，可以创建专门的子智能体：</p></section>
+<section class="pair"><h2 class="en">Session management</h2><h2 class="zh">会话管理</h2></section>
+<section class="pair"><p class="en">For multi-turn conversations, capture and resume sessions:</p><p class="zh">对于多轮对话，可以捕获并恢复会话：</p></section>
+<section class="pair"><h2 class="en">Using hooks</h2><h2 class="zh">使用 hooks</h2></section>
+<section class="pair"><p class="en">Hooks let you intercept and customize agent behavior:</p><p class="zh">Hooks 让你拦截并自定义智能体的行为：</p></section>
+<section class="pair"><h2 class="en">Custom tool calling</h2><h2 class="zh">自定义工具调用</h2></section>
+<section class="pair"><p class="en">Tools are how agents interact with the world - reading files, calling APIs, querying databases, running code. The SDK includes built-in tools for common operations (filesystem, shell, web), but most agents will need custom tools to access your own systems.</p><p class="zh">工具是智能体与世界交互的方式——读文件、调用 API、查询数据库、运行代码。SDK 为常见操作（文件系统、shell、网页）内置了工具，但大多数智能体需要自定义工具来访问你自己的系统。</p></section>
+<section class="pair"><h2 class="en">The raw API pattern</h2><h2 class="zh">原始 API 的模式</h2></section>
+<section class="pair"><p class="en">Without the SDK, you manage the tool loop yourself:</p><p class="zh">不用 SDK 时，你要自己管理工具循环：</p></section>
+<section class="pair"><p class="en">Key points:</p><p class="zh">要点：</p></section>
+<section class="pair"><p class="en">Claude decides when to use tools based on the user&#x27;s request and tool descriptions</p><p class="zh">Claude 根据用户请求和工具描述决定何时使用工具</p></section>
+<section class="pair"><p class="en">You execute the tools and return results</p><p class="zh">你负责执行工具并返回结果</p></section>
+<section class="pair"><p class="en">The loop continues until Claude has enough information (`stop_reason: &quot;end_turn&quot;`)</p><p class="zh">循环一直持续到 Claude 获得足够信息（`stop_reason: &quot;end_turn&quot;`）</p></section>
+<section class="pair"><p class="en">Message history grows with each iteration - the API is stateless, so every request needs the full conversation</p><p class="zh">消息历史每轮都会增长——API 是无状态的，所以每次请求都要带上完整对话</p></section>
+<section class="pair"><h2 class="en">What the SDK handles</h2><h2 class="zh">SDK 替你处理了什么</h2></section>
+<section class="pair"><p class="en">When you use built-in tools like `allowedTools: [&quot;Read&quot;, &quot;Glob&quot;]`, the SDK manages all of this automatically - definitions, execution, and the loop.</p><p class="zh">当你使用 `allowedTools: [&quot;Read&quot;, &quot;Glob&quot;]` 这样的内置工具时，SDK 会自动管理这一切——定义、执行和循环。</p></section>
+<section class="pair"><p class="en">For custom tools, you need a way to define them so the SDK can do the same. That&#x27;s what MCP provides.</p><p class="zh">对于自定义工具，你需要一种定义方式让 SDK 也能这样处理。这正是 MCP 提供的。</p></section>
+<section class="pair"><h2 class="en">Adding custom tools with MCP</h2><h2 class="zh">用 MCP 添加自定义工具</h2></section>
+<section class="pair"><p class="en">Extend Claude with custom tools using Model Context Protocol:</p><p class="zh">用模型上下文协议（Model Context Protocol）为 Claude 扩展自定义工具：</p></section>
+<section class="pair"><h2 class="en">Cost tracking</h2><h2 class="zh">成本跟踪</h2></section>
+<section class="pair"><p class="en">Track API costs for billing:</p><p class="zh">为计费跟踪 API 成本：</p></section>
+<section class="pair"><h2 class="en">Production code review agent</h2><h2 class="zh">生产级代码审查智能体</h2></section>
+<section class="pair"><p class="en">Here&#x27;s a production-ready agent that ties everything together:</p><p class="zh">下面是一个把所有内容串起来、可用于生产的智能体：</p></section>
+<section class="pair"><p class="en">Run it:</p><p class="zh">运行它：</p></section>
+<section class="pair"><h2 class="en">What&#x27;s next</h2><h2 class="zh">接下来</h2></section>
+<section class="pair"><p class="en">The code review agent covers the essentials: query(), allowedTools, structured output, subagents, and permissions.</p><p class="zh">这个代码审查智能体涵盖了要点：query()、allowedTools、结构化输出、子智能体和权限。</p></section>
+<section class="pair"><p class="en">If you want to go deeper:</p><p class="zh">如果你想更深入：</p></section>
+<section class="pair"><h2 class="en">More capabilities</h2><h2 class="zh">更多能力</h2></section>
+<section class="pair"><p class="en">File checkpointing - track and revert file changes</p><p class="zh">文件检查点 - 跟踪并回滚文件改动</p></section>
+<section class="pair"><p class="en">Skills - package reusable capabilities</p><p class="zh">Skills - 打包可复用的能力</p></section>
+<section class="pair"><h2 class="en">Production deployment</h2><h2 class="zh">生产部署</h2></section>
+<section class="pair"><p class="en">Hosting - deploy in containers and CI/CD</p><p class="zh">托管 - 部署到容器和 CI/CD</p></section>
+<section class="pair"><p class="en">Secure deployment - sandboxing and credential management</p><p class="zh">安全部署 - 沙箱与凭证管理</p></section>
+<section class="pair"><h2 class="en">Full reference</h2><h2 class="zh">完整参考</h2></section>
+<section class="pair"><p class="en">TypeScript SDK reference</p><p class="zh">TypeScript SDK 参考</p></section>
+<section class="pair"><p class="en">Python SDK reference</p><p class="zh">Python SDK 参考</p></section>
+<section class="pair"><p class="en">This guide covers V1 of the SDK. V2 is currently in development. I will update this guide with V2 once it&#x27;s released and stable.</p><p class="zh">本指南覆盖 SDK 的 V1。V2 目前正在开发中，等它发布并稳定后我会更新这份指南。</p></section>
+<section class="pair"><p class="en">If you&#x27;re interested in building verifiable agents, check out the work we&#x27;re doing at @eigencloud here.</p><p class="zh">如果你对构建可验证的智能体感兴趣，可以看看我们在 @eigencloud 做的工作。</p></section>
+
+</div>
+</body>
+</html>

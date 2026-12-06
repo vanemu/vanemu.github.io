@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="pvncher 认为过去一年为引导编程智能体积累的指令大多已经臃肿，GPT-6 Astra 发布后更该清理。Skill 方面：别下载太多 skill，描述要短且说清何时使用，用渐进式披露（根文档做路由），别写成过度具体的菜谱；AGENTS.md 方面：去掉「每次先读文档」「务必跑测试」这类旧指令，可为安全工作流明确授权；还要重新措辞决策边界，并在开始前定义「完成」以避免模型过早停下。">
+<meta name="author" content="eric provencher（@pvncher）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2095991462416490862.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="为 GPT-6 Astra 重新思考技能与提示词">
+<meta property="og:description" content="pvncher 认为过去一年为引导编程智能体积累的指令大多已经臃肿，GPT-6 Astra 发布后更该清理。Skill 方面：别下载太多 skill，描述要短且说清何时使用，用渐进式披露（根文档做路由），别写成过度具体的菜谱；AGENTS.md 方面：去掉「每次先读文档」「务必跑测试」这类旧指令，可为安全工作流明确授权；还要重新措辞决策边界，并在开始前定义「完成」以避免模型过早停下。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2095991462416490862.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2095991462416490862/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2095991462416490862/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="eric provencher（@pvncher）">
+<meta property="article:published_time" content="2026-09-04T21:44:40.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="为 GPT-6 Astra 重新思考技能与提示词">
+<meta name="twitter:description" content="pvncher 认为过去一年为引导编程智能体积累的指令大多已经臃肿，GPT-6 Astra 发布后更该清理。Skill 方面：别下载太多 skill，描述要短且说清何时使用，用渐进式披露（根文档做路由），别写成过度具体的菜谱；AGENTS.md 方面：去掉「每次先读文档」「务必跑测试」这类旧指令，可为安全工作流明确授权；还要重新措辞决策边界，并在开始前定义「完成」以避免模型过早停下。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2095991462416490862/cover.jpg">
+<title>为 GPT-6 Astra 重新思考技能与提示词</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>为 GPT-6 Astra 重新思考技能与提示词</h1>
+<p class="meta">eric provencher（@pvncher）　发布（北京时间）：2026-09-05 05:44<br>原帖：<a href="https://x.com/pvncher/status/2095991462416490862">https://x.com/pvncher/status/2095991462416490862</a><br>X Article：<a href="https://x.com/i/article/2095989703967125509">https://x.com/i/article/2095989703967125509</a><br>英文原题：Rethinking skills and prompts for GPT-6 Astra<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>pvncher 认为过去一年为引导编程智能体积累的指令大多已经臃肿，GPT-6 Astra 发布后更该清理。Skill 方面：别下载太多 skill，描述要短且说清何时使用，用渐进式披露（根文档做路由），别写成过度具体的菜谱；AGENTS.md 方面：去掉「每次先读文档」「务必跑测试」这类旧指令，可为安全工作流明确授权；还要重新措辞决策边界，并在开始前定义「完成」以避免模型过早停下。</p>
+<ol>
+<li>skill 太多会让 Codex 截短描述，模型更难选对；描述之间别互相矛盾或「求选中」。</li><li>渐进式披露：多工作流 skill 的根文档只做路由，指向子文档和脚本。</li><li>AGENTS.md 逐条审视：新模型会自己跑测试、自己决定读什么，旧指令反而浪费上下文。</li><li>过强的「先问我」措辞会让新模型在你其实希望它继续的地方停下；开始前写清完成标准。</li><li>对你：可以借此审查 Grok Bot 的 skill 和记忆——描述是否过长、是否该改成路由式结构。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2095991462416490862/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">Coding agents have come a long way, and best practices are changing fast. What used to require a lot of handholding and scaffolding no longer does.</p><p class="zh">编程智能体已经进步了很多，最佳实践也在快速变化。过去需要大量手把手引导和脚手架的事情，现在已经不需要了。</p></section>
+<section class="pair"><p class="en">If you’ve been using agents in your projects over the last year, you’ve likely accumulated a lot of bloated instructions as you worked to steer the models toward good outcomes. With each release, it’s been worth revisiting those assumptions, but with GPT-6 Astra, that’s more important than ever.</p><p class="zh">如果你过去一年一直在项目里使用智能体，为了把模型引向好结果，你很可能已经积累了一大堆臃肿的指令。每次新版本发布，都值得重新审视这些假设，而到了 GPT-6 Astra，这一点比以往任何时候都更重要。</p></section>
+<section class="pair"><p class="en">These instructions can take many forms, with Skills, AGENTS.md, and your task prompts all shaping how the model gets work done.</p><p class="zh">这些指令有很多形式：Skills、AGENTS.md 和你的任务提示词，都在塑造模型完成工作的方式。</p></section>
+<section class="pair"><h2 class="en">Skill files</h2><h2 class="zh">Skill 文件</h2></section>
+<section class="pair"><p class="en">One form these instructions can take, is with skill files, which are essentially prompts stored as markdown files, sometimes with bundled scripts. Generally, they are most useful for guidance around a workflow the model only needs for certain tasks, or instructions for using a plugin.</p><p class="zh">指令的一种形式是 skill 文件，本质上就是以 markdown 文件存储的提示词，有时还附带脚本。一般来说，它们最适合用于模型只在特定任务中才需要的工作流指引，或者某个插件的使用说明。</p></section>
+<section class="pair"><p class="en">Many people default to downloading a lot of skills into their projects, but that’s a mistake. Each skill comes with a name and description that are loaded into the model’s context so it knows when to use them. Many descriptions are far too long, and when you add too many skills, Codex starts shortening their descriptions to fit. The model ends up seeing less of each description, making it harder to know which skill to pick.</p><p class="zh">很多人默认往项目里下载一大堆 skill，但这是个错误。每个 skill 的名字和描述都会被加载进模型的上下文，让它知道何时使用。很多描述写得太长，而当你加了太多 skill，Codex 会开始截短描述以便塞进去。模型最终对每个描述看到得更少，也就更难判断该选哪个 skill。</p></section>
+<section class="pair"><p class="en">Worse, descriptions can contradict each other or have too much “pick me” energy, leading the model to load instructions that don’t actually help the task.</p><p class="zh">更糟的是，描述之间可能互相矛盾，或者带着太强的「选我」气质，导致模型加载了对任务其实没帮助的指令。</p></section>
+<section class="pair"><p class="en">If you’ve ever asked Codex to create a skill, it probably used the $skill-creator skill. We recently updated its guidance in a few ways to help mitigate many of the failure modes we&#x27;ve seen in practice.</p><p class="zh">如果你让 Codex 创建过 skill，它多半用的是 $skill-creator 这个 skill。我们最近在几个方面更新了它的指引，以缓解我们在实践中见过的许多失败模式。</p></section>
+<section class="pair"><p class="en">First, skill descriptions should be as short as possible while making it clear when the model should use them.</p><p class="zh">第一，skill 描述应该尽可能短，同时清楚说明模型何时应该使用它。</p></section>
+<section class="pair"><p class="en">Here the bad skill description can push the model to use it anytime it touches anything related to a database, vs only when it has to handle a migration.</p><p class="zh">在这个例子里，糟糕的 skill 描述可能让模型只要碰到任何与数据库相关的东西就去用它，而不是只在需要处理迁移时才用。</p></section>
+<section class="pair"><p class="en">Second, one of the key markers of a useful skill is progressive disclosure. Reading a skill takes up context, bringing you closer to compaction and introducing guidance that may not apply to the task. For skills with multiple workflows, make the root document a minimal router that points to supporting docs and scripts. Give the model enough guidance to know where to look without forcing it to read things that don’t matter in the moment.</p><p class="zh">第二，有用 skill 的一个关键标志是「渐进式披露」。读一个 skill 会占用上下文，让你更接近压缩，还会引入可能与当前任务无关的指引。对于包含多个工作流的 skill，把根文档做成一个最小的路由，指向支持文档和脚本。给模型足够的指引让它知道去哪儿找，而不是强迫它阅读当下无关的内容。</p></section>
+<section class="pair"><p class="en">Third, many skills were written as elaborate itineraries or recipes. Models have gotten much better at understanding nuance and ambiguity, so overly specific guidance can now hinder results where it previously helped.</p><p class="zh">第三，很多 skill 被写成了详尽的行程单或菜谱。模型理解细微差别和模糊性的能力已经大大提高，所以过于具体的指引，现在可能会妨碍结果，而以前它是有帮助的。</p></section>
+<section class="pair"><p class="en">Repository skills also guide other contributors’ agents, which may use different models. Guidance that helps Sol or Luna may overconstrain GPT-6 Astra, so consider which models will use the instructions you leave behind.</p><p class="zh">仓库里的 skill 还会指导其他贡献者的智能体，而它们可能使用不同的模型。对 Sol 或 Luna 有帮助的指引，可能会过度约束 GPT-6 Astra，所以要考虑哪些模型会用到你留下的指令。</p></section>
+<section class="pair"><h2 class="en">AGENTS.md</h2><h2 class="zh">AGENTS.md</h2></section>
+<section class="pair"><p class="en">Because AGENTS.md applies whenever the model works in your repository, revisit each instruction and ask whether the task still needs it.</p><p class="zh">因为 AGENTS.md 在模型于你的仓库中工作时始终生效，要逐条重新审视其中的指令，问问任务是否仍然需要它。</p></section>
+<section class="pair"><p class="en">Requiring a stack of docs or a full repo map before every edit is excessive for a typo fix. GPT-6 Astra can work out what it needs to read without being pushed to review the whole project before every change.</p><p class="zh">修一个错别字之前就要求读一堆文档或完整的仓库地图，是过度的。GPT-6 Astra 能自己判断需要读什么，不需要被逼着在每次改动前审视整个项目。</p></section>
+<section class="pair"><p class="en">Prompting the model to read files before every edit, is a great way to burn context and slow work down. Pointing to some docs can still be helpful however, so long as it is contextual. Be sure to keep your docs updated too!</p><p class="zh">提示模型每次编辑前都先读文件，是烧光上下文、拖慢工作的好办法。不过指向一些文档仍然有帮助，只要是与情境相关的。也别忘了保持文档更新！</p></section>
+<section class="pair"><p class="en">Previous models needed encouragement to run tests and check their work. GPT-6 Astra does that on its own, so the same instructions can lead to unnecessary testing.</p><p class="zh">以前的模型需要鼓励才会去跑测试、检查自己的工作。GPT-6 Astra 会自己这么做，所以同样的指令可能导致不必要的测试。</p></section>
+<section class="pair"><p class="en">GPT-6 Astra is thorough, but it can be more tentative about how far to take a task. Sometimes it needs a little push to keep going. You can use AGENTS.md to give it permission for a specific workflow you know is safe, such as a local test suite:</p><p class="zh">GPT-6 Astra 很周到，但在一项任务推进到多远这件事上可能更犹豫，有时需要推一把才会继续。你可以用 AGENTS.md 为某个你确定安全的工作流给它授权，比如本地测试套件：</p></section>
+<section class="pair"><p class="en">The local tests use disposable fixtures and have no production access. Run them, fix failures caused by the requested change, and rerun affected tests without asking for approval at each step.</p><p class="zh">本地测试使用一次性的测试夹具，没有生产环境访问权限。运行它们，修复由所请求改动导致的失败，然后重新运行受影响的测试，每一步都无需请求批准。</p></section>
+<section class="pair"><h2 class="en">Decision boundaries</h2><h2 class="zh">决策边界</h2></section>
+<section class="pair"><p class="en">Pay careful attention to how you describe boundaries. If a previous model did things on your behalf without permission, you may have added strong language to make it ask first. That can be useful, but GPT-6 Astra has much better judgment, and you should treat it as such. It also takes your boundaries seriously and may stop work where you’d actually be happy for it to continue.</p><p class="zh">要特别注意你如何描述边界。如果以前的模型曾未经许可替你做事，你可能加了很强硬的措辞让它先问。这可能有用，但 GPT-6 Astra 的判断力好得多，你应该这样对待它。它也会认真对待你的边界，可能会在你其实乐意它继续的地方停下来。</p></section>
+<section class="pair"><h2 class="en">Persistence</h2><h2 class="zh">持续性</h2></section>
+<section class="pair"><p class="en">If you’re used to GPT-5.6 Sol taking a request and continuing for long stretches, GPT-6 Astra can feel more tentative about when to stop. It may reach a first implementation and come back for your review while there’s still work to do.</p><p class="zh">如果你习惯了 GPT-5.6 Sol 接到请求后长时间持续工作，GPT-6 Astra 在何时停下这件事上可能显得更犹豫。它可能做出第一版实现后就回来请你审查，而其实还有工作没做完。</p></section>
+<section class="pair"><p class="en">This is where it helps to define completion before starting. If the task includes getting the implementation running, inspecting the result, and fixing what fails, make that part of the request. A requirement to stop for review after the first implementation will pull the model toward an earlier stopping point, so check whether that’s a decision you actually need to make.</p><p class="zh">这时，在开始前定义好「完成」就很有帮助。如果任务包括让实现跑起来、检查结果、修复失败，就把这些写进请求里。要求在第一版实现后停下来审查，会把模型拉向更早的停止点，所以要确认那是不是你真正需要做的决策。</p></section>
+<section class="pair"><p class="en">If you want it to keep exploring beyond a first pass, say what you want explored and where it should stop.</p><p class="zh">如果你希望它在第一轮之后继续探索，就说清楚想探索什么、在哪里停下。</p></section>
+<section class="pair"><p class="en">A new model is a good opportunity to clean your house. Ask GPT-6 Astra to do an audit based on what was discussed in this article, then go build something you wouldn’t have attempted before!</p><p class="zh">新模型是打扫屋子的好机会。让 GPT-6 Astra 根据本文讨论的内容做一次审计，然后去做一些你以前不敢尝试的东西吧！</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2095991462416490862/2095990435323977728.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2095991462416490862/2095990592266551296.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

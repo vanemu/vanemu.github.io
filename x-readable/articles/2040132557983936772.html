@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paul Solt 发现 Codex 常漏看 Xcode 冗长构建输出里的错误，于是做了 AppCreator 这个 Agent Skill，并分享他每天用的 7 步工作流：用 Makefile + xcbeautify 让构建/测试输出变成清晰的通过/失败；make 作为唯一构建命令（含 Codex App 的运行动作设置）；用 Wispr Flow 语音持续引导；单元测试与 UI 测试分开并只在交接点跑 UI 测试；加日志让智能体看运行时；AGENTS.md 规则与防危险 git/删除脚本；用 DocSetQuery 提供本地 Apple 文档。">
+<meta name="author" content="Paul Solt（@PaulSolt）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2040132557983936772.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="不打开 Xcode，如何用 Codex 开发 App">
+<meta property="og:description" content="Paul Solt 发现 Codex 常漏看 Xcode 冗长构建输出里的错误，于是做了 AppCreator 这个 Agent Skill，并分享他每天用的 7 步工作流：用 Makefile + xcbeautify 让构建/测试输出变成清晰的通过/失败；make 作为唯一构建命令（含 Codex App 的运行动作设置）；用 Wispr Flow 语音持续引导；单元测试与 UI 测试分开并只在交接点跑 UI 测试；加日志让智能体看运行时；AGENTS.md 规则与防危险 git/删除脚本；用 DocSetQuery 提供本地 Apple 文档。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2040132557983936772.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2040132557983936772/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2040132557983936772/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Paul Solt（@PaulSolt）">
+<meta property="article:published_time" content="2026-04-03T18:21:20.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="不打开 Xcode，如何用 Codex 开发 App">
+<meta name="twitter:description" content="Paul Solt 发现 Codex 常漏看 Xcode 冗长构建输出里的错误，于是做了 AppCreator 这个 Agent Skill，并分享他每天用的 7 步工作流：用 Makefile + xcbeautify 让构建/测试输出变成清晰的通过/失败；make 作为唯一构建命令（含 Codex App 的运行动作设置）；用 Wispr Flow 语音持续引导；单元测试与 UI 测试分开并只在交接点跑 UI 测试；加日志让智能体看运行时；AGENTS.md 规则与防危险 git/删除脚本；用 DocSetQuery 提供本地 Apple 文档。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2040132557983936772/cover.jpg">
+<title>不打开 Xcode，如何用 Codex 开发 App</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>不打开 Xcode，如何用 Codex 开发 App</h1>
+<p class="meta">Paul Solt（@PaulSolt）　发布（北京时间）：2026-04-04 02:21<br>原帖：<a href="https://x.com/PaulSolt/status/2040132557983936772">https://x.com/PaulSolt/status/2040132557983936772</a><br>X Article：<a href="https://x.com/i/article/2040118807276969985">https://x.com/i/article/2040118807276969985</a><br>英文原题：How I Build Apps With Codex Without Opening Xcode<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Paul Solt 发现 Codex 常漏看 Xcode 冗长构建输出里的错误，于是做了 AppCreator 这个 Agent Skill，并分享他每天用的 7 步工作流：用 Makefile + xcbeautify 让构建/测试输出变成清晰的通过/失败；make 作为唯一构建命令（含 Codex App 的运行动作设置）；用 Wispr Flow 语音持续引导；单元测试与 UI 测试分开并只在交接点跑 UI 测试；加日志让智能体看运行时；AGENTS.md 规则与防危险 git/删除脚本；用 DocSetQuery 提供本地 Apple 文档。</p>
+<ol>
+<li>智能体需要明确的通过/失败信号，而不是在几千行 Xcode 输出里找错。</li><li>一条 make 构建并重启 App；在 Codex App 里把运行按钮设成 make。</li><li>测试分 make test 和 make ui-test；UI 测试慢且会占用电脑，只在交接节点跑最小子集。</li><li>智能体反复失败时，让它在相关代码周围加详细日志。</li><li>对「过期啦」iOS 开发：可直接试 AppCreator / Makefile 方案和本地 Apple 文档，减少智能体瞎猜 API。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">Do you want to build iOS or macOS apps with Codex?</p><p class="zh">你想用 Codex 开发 iOS 或 macOS App 吗？</p></section>
+<section class="pair"><p class="en">I have a new Agent Skill that will help you make apps. Without this skill you&#x27;re going to waste a lot of time. Let me explain.</p><p class="zh">我做了一个新的 Agent Skill 来帮你开发 App。没有这个 skill，你会浪费大量时间。我来解释一下。</p></section>
+<section class="pair"><p class="en">I was building a Dangerous Spider app with Codex when I noticed the agent kept missing its own build and test failures. It was looking at the wrong status codes. It genuinely couldn&#x27;t find the error and would say everything worked (when it didn&#x27;t).</p><p class="zh">我在用 Codex 做一个 Dangerous Spider App 时注意到，智能体总是漏掉自己的构建和测试失败。它看的是错误的状态码，真的找不到错误，还会说一切都正常（其实并没有）。</p></section>
+<section class="pair"><p class="en">Xcode compiler build output is extremely verbose. Actual errors get buried in thousands of lines of text. Trying to find an error in Xcode build output is like finding a needle in a haystack.</p><p class="zh">Xcode 编译器的构建输出极其冗长，真正的错误被埋在成千上万行文字里。在 Xcode 构建输出里找错误，就像大海捞针。</p></section>
+<section class="pair"><p class="en">When you layer in agents, you&#x27;re wasting time and context by asking them to find the errors.</p><p class="zh">再加上智能体，你让它们去找错误，就是在浪费时间和上下文。</p></section>
+<section class="pair"><p class="en">Agents need to know what worked and what didn&#x27;t work. It needs to be pass/fail, so I created an agent-designed workflow to do just that.</p><p class="zh">智能体需要知道什么成功了、什么失败了，必须是明确的通过/失败。所以我做了一个专为智能体设计的工作流来实现这一点。</p></section>
+<section class="pair"><p class="en">Here&#x27;s the 7-step workflow I use every day:</p><p class="zh">这是我每天在用的 7 步工作流：</p></section>
+<section class="pair"><h2 class="en">1. Make Xcode Projects Agent Friendly with AppCreator</h2><h2 class="zh">1. 用 AppCreator 让 Xcode 项目对智能体友好</h2></section>
+<section class="pair"><p class="en">I built an Agent Skill called AppCreator. Run it once, and it scaffolds a new Xcode project or retrofits an existing one. Now your project is agent-ready.</p><p class="zh">我做了一个叫 AppCreator 的 Agent Skill。运行一次，它就能为新 Xcode 项目搭好脚手架，或者改造现有项目。这样你的项目就为智能体准备好了。</p></section>
+<section class="pair"><p class="en">At the heart of it: a `Makefile` wraps the CLI `xcodebuild` commands using xcbeautify. Clean, readable output from Xcode app builds and tests. The agent sees what failed, fixes it, and moves on. No verbose output to search. It works for iPhone and Mac apps.</p><p class="zh">核心是：一个 `Makefile` 用 xcbeautify 包装命令行的 `xcodebuild` 命令，让 Xcode 构建和测试的输出干净易读。智能体能看到什么失败了，修好它，然后继续。不用在冗长输出里搜索。iPhone 和 Mac App 都适用。</p></section>
+<section class="pair"><p class="en">Download and install the AppCreator Skill to make your app project agent-friendly.</p><p class="zh">下载并安装 AppCreator Skill，让你的 App 项目对智能体友好。</p></section>
+<section class="pair"><h2 class="en">2. make Is the Only Build Command I Use</h2><h2 class="zh">2. make 是我唯一使用的构建命令</h2></section>
+<section class="pair"><p class="en">The skill is designed so that one command builds and runs your app:</p><p class="zh">这个 skill 的设计是一条命令就能构建并运行你的 App：</p></section>
+<section class="pair"><p class="en">make</p><p class="zh">make</p></section>
+<section class="pair"><p class="en">Your agent knows how to work with Makefiles, so this is just the starting point. You can extend it however you want.</p><p class="zh">你的智能体知道怎么处理 Makefile，所以这只是起点，你可以随意扩展。</p></section>
+<section class="pair"><p class="en">I ask agents to set the default action to &quot;build-and-run&quot;, and to use special build scripts so the freshly built app is always relaunched, just like Xcode.</p><p class="zh">我会让智能体把默认动作设为「build-and-run」，并用专门的构建脚本，保证新构建的 App 总会重新启动，就像 Xcode 那样。</p></section>
+<section class="pair"><p class="en">In Codex CLI, type &quot;make&quot; to check the agent&#x27;s work.</p><p class="zh">在 Codex CLI 里，输入「make」来检查智能体的工作。</p></section>
+<section class="pair"><p class="en">In the Codex app, set up a custom run action:  Click on the Play button and set it to: make.</p><p class="zh">在 Codex App 里，设置一个自定义运行动作：点击播放按钮，把它设为：make。</p></section>
+<section class="pair"><p class="en">Finding the setting later requires a few more steps: Go to Environments → Project → View → Edit Local Actions → Actions → Set Action Script to `make`.</p><p class="zh">之后要再找到这个设置需要多几步：Environments → Project → View → Edit Local Actions → Actions → 把 Action Script 设为 `make`。</p></section>
+<section class="pair"><p class="en">With a Makefile, you have a fast, repeatable way to build and run your apps (via the up-arrow on the CLI or the Run button in the Codex app).</p><p class="zh">有了 Makefile，你就有了一个快速、可重复的方式来构建和运行 App（在 CLI 里按上方向键，或者在 Codex App 里点运行按钮）。</p></section>
+<section class="pair"><h2 class="en">3. Just Talk to It</h2><h2 class="zh">3. 直接跟它说话</h2></section>
+<section class="pair"><p class="en">If you want to get good results, you need to actively steer your agent.</p><p class="zh">想要好结果，你需要主动引导你的智能体。</p></section>
+<section class="pair"><p class="en">Agents are good, but they&#x27;ll do things you don&#x27;t want, and the only way to prevent that is to steer the ship as they work.</p><p class="zh">智能体很强，但它们会做你不想要的事，唯一的预防办法就是在它们工作时掌好舵。</p></section>
+<section class="pair"><p class="en">I frequently double-check the work and redirect when I see agents doing the wrong thing.</p><p class="zh">我经常复查它们的工作，看到智能体走偏时就纠正方向。</p></section>
+<section class="pair"><p class="en">I use Wispr Flow to talk out loud — describe what I want, how it should behave, what needs to change. After an agent hands back work, I start Wispr Flow as I play-test the new changes. This gives me the chance to talk through what works and what doesn&#x27;t, and then, when I&#x27;m done, I can paste the transcript directly into the Codex app.</p><p class="zh">我用 Wispr Flow 说出来——描述我想要什么、应该怎么表现、需要改什么。智能体交回工作后，我一边试玩新改动，一边打开 Wispr Flow，这让我能把哪里好用、哪里不好用都说出来，说完后可以把转录文本直接粘贴到 Codex App 里。</p></section>
+<section class="pair"><p class="en">Plan mode is helpful for sparking thoughts about how features and edge cases. However, I have found that the plan mode isn&#x27;t good enough.</p><p class="zh">计划模式有助于激发关于功能和边界情况的思考。但我发现计划模式还不够好。</p></section>
+<section class="pair"><p class="en">Instead, I would use plan mode to help you think through the feature as a starting point. Use it to spark discussion so you can refine which features you actually build.</p><p class="zh">相反，我建议把计划模式当作思考某个功能的起点，用它来引发讨论，从而精炼你真正要做的功能。</p></section>
+<section class="pair"><p class="en">Software is nuanced, and if you take it feature by feature, you&#x27;re going to get better software in the end.</p><p class="zh">软件是充满细节的，一个功能一个功能地做，最终你会得到更好的软件。</p></section>
+<section class="pair"><h2 class="en">4. Tests Keeps Agents Accountable</h2><h2 class="zh">4. 测试让智能体负起责任</h2></section>
+<section class="pair"><p class="en">Without tests, agents can get sloppy. Tests allow agents to catch their own mistakes.</p><p class="zh">没有测试，智能体可能会变得马虎。测试能让智能体发现自己的错误。</p></section>
+<section class="pair"><p class="en">Ask Codex to write unit tests as it builds. Your goal is fast tests. UI tests are helpful for verification, but they can be annoying and slow to run. I like to have agents use UI tests to catch errors that are impossible to test with unit tests alone.</p><p class="zh">让 Codex 在开发时编写单元测试。你的目标是快速的测试。UI 测试有助于验证，但它们可能很烦人、跑得很慢。我喜欢让智能体用 UI 测试来捕捉单靠单元测试无法测到的错误。</p></section>
+<section class="pair"><p class="en">My recommendation is that you separate your tests into at least two targets:</p><p class="zh">我的建议是把测试至少分成两个目标：</p></section>
+<section class="pair"><p class="en">make test</p><p class="zh">make test</p></section>
+<section class="pair"><p class="en">make ui-test</p><p class="zh">make ui-test</p></section>
+<section class="pair"><p class="en">When an agent runs UI tests, it takes over your machine, which can be disruptive if you need to do anything else (This is where having a second Mac can be useful).</p><p class="zh">智能体运行 UI 测试时会接管你的电脑，如果你还需要做别的事会很受干扰（这时有第二台 Mac 就很有用）。</p></section>
+<section class="pair"><p class="en">UI tests will slow everything down, so it&#x27;s best to test them only at hand-off points. When your agent has wrapped up one task or several tasks. Don&#x27;t do full regression testing for incremental work; instead, ask the agent to test only the smallest subset to verify their work and remain fast.</p><p class="zh">UI 测试会拖慢一切，所以最好只在交接节点运行——当智能体完成一个或几个任务时。增量工作不要做完整回归测试，而是让智能体只测最小的子集来验证工作，保持速度。</p></section>
+<section class="pair"><p class="en">Have your agents read this article from Peter Steinberger, @steipete: Running UI Tests on iOS With Ludicrous Speed. Using that, you can help keep your test suite from becoming a bottleneck.</p><p class="zh">让你的智能体读一读 Peter Steinberger（@steipete）的文章《Running UI Tests on iOS With Ludicrous Speed》。借助它，你能避免测试套件成为瓶颈。</p></section>
+<section class="pair"><h2 class="en">5. Log Runtime Results</h2><h2 class="zh">5. 记录运行时结果</h2></section>
+<section class="pair"><p class="en">Another indispensable tool is the use of logs and app artifacts. Have your agent add logging to your app. This gives it another tool for seeing what went wrong in real time.</p><p class="zh">另一个不可或缺的工具是日志和 App 产物。让智能体在你的 App 里加日志，这给了它另一个实时查看哪里出错的工具。</p></section>
+<section class="pair"><p class="en">Agents can stream development logs to a file or read them in real time to fix problems that are not immediately obvious.</p><p class="zh">智能体可以把开发日志流式写入文件或实时读取，来修复那些不那么明显的问题。</p></section>
+<section class="pair"><p class="en">When my agent repeatedly fails to complete a task properly, I know it&#x27;s time to introduce more detailed logs.</p><p class="zh">当我的智能体反复无法正确完成某个任务时，我就知道是时候引入更详细的日志了。</p></section>
+<section class="pair"><p class="en">Just ask your agent:</p><p class="zh">只需对智能体说：</p></section>
+<section class="pair"><p class="en">Please add verbose logs around XYZ so that you can see what is happening and fix the problem.</p><p class="zh">请在 XYZ 周围加上详细日志，这样你能看清发生了什么并修复问题。</p></section>
+<section class="pair"><p class="en">Now your agent has tools to test logic and to verify results at runtime.</p><p class="zh">现在你的智能体就有了在运行时测试逻辑、验证结果的工具。</p></section>
+<section class="pair"><h2 class="en">6. AGENTS.md Rules You Should Add</h2><h2 class="zh">6. 你应该加进 AGENTS.md 的规则</h2></section>
+<section class="pair"><p class="en">These are some helpful rules that have worked for me. You may need to adapt them for your own workflow.</p><p class="zh">这些是对我有效的一些实用规则，你可能需要根据自己的工作流调整。</p></section>
+<section class="pair"><p class="en">I have two scripts included with the AppCreator skill that prevent dangerous git commands and file deletions.</p><p class="zh">AppCreator skill 里附带了两个脚本，用来阻止危险的 git 命令和文件删除。</p></section>
+<section class="pair"><h2 class="en">7. Your Agent Needs Documentation</h2><h2 class="zh">7. 你的智能体需要文档</h2></section>
+<section class="pair"><p class="en">Want next-level results? Give Codex real Apple documentation with DocSetQuery.</p><p class="zh">想要更高水平的结果？用 DocSetQuery 给 Codex 提供真正的 Apple 文档。</p></section>
+<section class="pair"><p class="en">I build sets of local Apple docs using DocSet bundles and have agents create guides.</p><p class="zh">我用 DocSet 包构建本地的 Apple 文档集，并让智能体生成指南。</p></section>
+<section class="pair"><p class="en">Agents have a fuzzy understanding of code. You need to give them concrete code so they use the actual APIs instead of guessing.</p><p class="zh">智能体对代码的理解是模糊的。你需要给它们具体的代码，让它们使用真实的 API，而不是猜。</p></section>
+<section class="pair"><p class="en">Another option is https://sosumi.ai</p><p class="zh">另一个选择是 https://sosumi.ai</p></section>
+<section class="pair"><p class="en">Here&#x27;s what I use — Steal it:</p><p class="zh">这是我在用的——拿去用吧：</p></section>
+<section class="pair"><p class="en">AppCreator skill: Scaffolds new projects and retrofits existing ones.</p><p class="zh">AppCreator skill：为新项目搭脚手架、改造现有项目。</p></section>
+<section class="pair"><p class="en">Just talk to it: Keep the focus small and easy to reason about.</p><p class="zh">直接跟它说话：让关注点小而容易推理。</p></section>
+<section class="pair"><p class="en">DocSetQuery: Have agents leverage fast local Apple documentation.</p><p class="zh">DocSetQuery：让智能体利用快速的本地 Apple 文档。</p></section>
+<section class="pair"><p class="en">What does your Codex workflow look like? Reply below.</p><p class="zh">你的 Codex 工作流是什么样的？在下面回复。</p></section>
+<section class="pair"><p class="en">Follow @PaulSolt for the Codex workflows I&#x27;m actually using to build and ship iOS and macOS apps.</p><p class="zh">关注 @PaulSolt，看我实际用来开发和上架 iOS、macOS App 的 Codex 工作流。</p></section>
+<section class="pair"><p class="en">P.S. Super Easy Slides is on the Mac App Store (built with this workflow). And you can preview my Dangerous Spider app here.</p><p class="zh">附：Super Easy Slides 已上架 Mac App Store（就是用这个工作流做的）。你也可以在这里预览我的 Dangerous Spider App。</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/2040126460544114688.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/2040129019354492928.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/2040127923521273856.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/2040119240028790785.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/2040127142827081730.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/2040127990617776128.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2040132557983936772/2040129417230598144.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OpenAI 的 Dominik Kundel 介绍 Codex 的目标模式（/goal）：设定目标后 Codex 会一直工作到达成，有人连续跑了 120 多小时。用好它的 7 条建议：写清晰可验证的退出标准（最好有数字）、给出起点和工具指引、提供衡量进展的工具并防止「作弊式完成」、在接近生产的真实环境里运行、谨慎对待像素级视觉目标、用草稿 PR / 进度产物 / Slack 更新 / /side 跟踪进展，以及达成后让 Codex 反思并清理残留尝试。">
+<meta name="author" content="dominik kundel（@dkundel）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2062650378089594955.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="/goal 使用指南">
+<meta property="og:description" content="OpenAI 的 Dominik Kundel 介绍 Codex 的目标模式（/goal）：设定目标后 Codex 会一直工作到达成，有人连续跑了 120 多小时。用好它的 7 条建议：写清晰可验证的退出标准（最好有数字）、给出起点和工具指引、提供衡量进展的工具并防止「作弊式完成」、在接近生产的真实环境里运行、谨慎对待像素级视觉目标、用草稿 PR / 进度产物 / Slack 更新 / /side 跟踪进展，以及达成后让 Codex 反思并清理残留尝试。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2062650378089594955.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2062650378089594955/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2062650378089594955/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="dominik kundel（@dkundel）">
+<meta property="article:published_time" content="2026-06-04T21:39:06.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="/goal 使用指南">
+<meta name="twitter:description" content="OpenAI 的 Dominik Kundel 介绍 Codex 的目标模式（/goal）：设定目标后 Codex 会一直工作到达成，有人连续跑了 120 多小时。用好它的 7 条建议：写清晰可验证的退出标准（最好有数字）、给出起点和工具指引、提供衡量进展的工具并防止「作弊式完成」、在接近生产的真实环境里运行、谨慎对待像素级视觉目标、用草稿 PR / 进度产物 / Slack 更新 / /side 跟踪进展，以及达成后让 Codex 反思并清理残留尝试。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2062650378089594955/cover.jpg">
+<title>/goal 使用指南</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>/goal 使用指南</h1>
+<p class="meta">dominik kundel（@dkundel）　发布（北京时间）：2026-06-05 05:39<br>原帖：<a href="https://x.com/dkundel/status/2062650378089594955">https://x.com/dkundel/status/2062650378089594955</a><br>X Article：<a href="https://x.com/i/article/2062645394719547392">https://x.com/i/article/2062645394719547392</a><br>英文原题：A guide to /goal 🥅<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>OpenAI 的 Dominik Kundel 介绍 Codex 的目标模式（/goal）：设定目标后 Codex 会一直工作到达成，有人连续跑了 120 多小时。用好它的 7 条建议：写清晰可验证的退出标准（最好有数字）、给出起点和工具指引、提供衡量进展的工具并防止「作弊式完成」、在接近生产的真实环境里运行、谨慎对待像素级视觉目标、用草稿 PR / 进度产物 / Slack 更新 / /side 跟踪进展，以及达成后让 Codex 反思并清理残留尝试。</p>
+<ol>
+<li>目标提示词就是退出标准：短、可验证，如「构建部署时间缩短 30%」「LCP &lt; 2.5 秒」。</li><li>可以先正常对话头脑风暴，准备好后再让 Codex 根据对话设定目标；目标随时可编辑。</li><li>给它衡量进展的工具（截图视觉对比、评测集），并防范裁图冒充像素级、删测试冲通过率。</li><li>视觉目标容易钻牛角尖，改用功能清单、规格和设计系统作为完成判断。</li><li>对你：长时间的后台任务（如这批书签翻译）也适合用草稿 PR、进度文件和定期汇报来跟踪。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2062650378089594955/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">We launched the goal mode (or /goal) as a way to help you have Codex drive towards a concrete outcome. When you set a goal Codex will continue to work until the goal is achieved, whether that takes hours or days. Some people have used Codex  to work on a single goal for more than 120 hours.</p><p class="zh">我们推出了目标模式（/goal），帮你让 Codex 朝一个具体结果推进。设定目标后，Codex 会一直工作直到目标达成，无论要花几小时还是几天。有人用 Codex 在单个目标上连续工作了 120 多个小时。</p></section>
+<section class="pair"><p class="en">Goal mode is incredibly powerful, and there are a few things you can do to get the most out of it. Here are 7 things to keep in mind when you use /goal.</p><p class="zh">目标模式非常强大，有几件事能帮你把它用到极致。下面是使用 /goal 时要记住的 7 件事。</p></section>
+<section class="pair"><h2 class="en">1. Clear *verifiable* criteria</h2><h2 class="zh">1. 清晰且*可验证*的标准</h2></section>
+<section class="pair"><p class="en">The prompt you define when you activate goal mode might act as your initial prompt but more importantly it will act as your exit criteria for the goal. Codex will check after a turn whether the goal has been achieved or not. As a result your goal prompt should not be overly long and focus on a clear criteria on when the goal has been achieved.</p><p class="zh">你在启用目标模式时定义的提示词，可能充当初始提示词，但更重要的是，它是这个目标的退出标准。Codex 每轮结束后会检查目标是否已达成。因此，目标提示词不应过长，而要聚焦于目标何时算达成的清晰标准。</p></section>
+<section class="pair"><p class="en">In most cases a good goal contains a clear number* for the model to reach before the goal is considered complete. Good examples:</p><p class="zh">大多数情况下，一个好目标包含一个明确的数字*，让模型达到后才算完成。好的例子：</p></section>
+<section class="pair"><p class="en">&quot;Reduce the build and deployment time by 30%.&quot;</p><p class="zh">「把构建和部署时间缩短 30%。」</p></section>
+<section class="pair"><p class="en">&quot;Migrate this feature from TypeScript to Rust and reach 100% test parity.&quot;</p><p class="zh">「把这个功能从 TypeScript 迁移到 Rust，并达到 100% 的测试一致性。」</p></section>
+<section class="pair"><p class="en">&quot;Improve application scaffolding to get the largest contentful paint in production to below 2.5s.&quot;</p><p class="zh">「改进应用脚手架，让生产环境的最大内容绘制（LCP）低于 2.5 秒。」</p></section>
+<section class="pair"><p class="en">*The prompt doesn’t always have to be a number but generally it helps with the next tips.</p><p class="zh">*提示词不一定总是数字，但通常对后面几条建议有帮助。</p></section>
+<section class="pair"><p class="en">If you are unsure how to best define your goal or you want to work with Codex first to brainstorm the project you don’t have to start a thread with goal mode.</p><p class="zh">如果你不确定怎么定义目标最好，或者想先和 Codex 一起头脑风暴这个项目，不必一开始就用目标模式开线程。</p></section>
+<section class="pair"><p class="en">Codex can set a goal on its own so you can start a conversation and when you are ready for Codex to start the work you can ask Codex to set the goal based on your conversation.</p><p class="zh">Codex 可以自己设定目标，所以你可以先开始对话，等准备好让 Codex 开工时，再让它根据对话设定目标。</p></section>
+<section class="pair"><p class="en">You can also always edit the goal at any point in time by pressing the edit button in the Codex app or using /goal again in the CLI.</p><p class="zh">你也随时可以编辑目标：在 Codex App 里点编辑按钮，或者在 CLI 里再次使用 /goal。</p></section>
+<section class="pair"><h2 class="en">2. Provide guidance if possible</h2><h2 class="zh">2. 尽可能提供指引</h2></section>
+<section class="pair"><p class="en">Sending a prompt like &quot;Reduce the build and deployment time by 30%&quot; can be cool and even find some creative solutions. It could also send Codex down a wild goose chase if you have an idea where the issue might lie.</p><p class="zh">发送「把构建和部署时间缩短 30%」这样的提示词可能很酷，甚至能找到一些有创意的方案。但如果你对问题所在已有想法，它也可能让 Codex 白忙一场。</p></section>
+<section class="pair"><p class="en">When possible give Codex a starting point where to start working, what tools it can use to achieve the goal, or any other pointers where Codex might go down the wrong path.</p><p class="zh">可能的话，给 Codex 一个起点：从哪里开始、能用哪些工具达成目标，或者任何能防止它走错路的提示。</p></section>
+<section class="pair"><p class="en">My colleague @reach_vb for example did this in one of his experiments by telling Codex it can use the Chrome browser to go into Google Colab and acceptable limitations like generating its own dataset when he had Codex train a model.</p><p class="zh">比如我的同事 @reach_vb 在一次让 Codex 训练模型的实验里就这么做了：告诉 Codex 它可以用 Chrome 浏览器进入 Google Colab，并说明了可接受的限制，比如可以自己生成数据集。</p></section>
+<section class="pair"><p class="en">Similarly if you are looking to reduce build times and you know where the majority of the time is spent try to point Codex to that area first as part of your prompt.</p><p class="zh">同样，如果你想缩短构建时间，而且知道大部分时间花在哪里，就在提示词里先把 Codex 指向那个区域。</p></section>
+<section class="pair"><p class="en">Alternatively, you can even have Codex do some initial research in plan mode and have Codex create a plan as a file that it can use to document potential options. Then have your goal reference that plan.</p><p class="zh">另外，你甚至可以让 Codex 先在计划模式下做一些初步研究，并把计划写成一个文件来记录可能的方案，然后让你的目标引用这个计划。</p></section>
+<section class="pair"><h2 class="en">3. Make progress measurable</h2><h2 class="zh">3. 让进展可衡量</h2></section>
+<section class="pair"><p class="en">If your goal is ambitious or if there are various ways that Codex could get closer to the goal it’s important that you give Codex tools to measure progress.</p><p class="zh">如果你的目标很有野心，或者 Codex 有多种方式接近目标，那么给 Codex 衡量进展的工具就很重要。</p></section>
+<section class="pair"><p class="en">In the case of some tasks this might just be a given like improving build times or increasing test coverage because Codex often already has the tools or naturally creates them.</p><p class="zh">对某些任务来说这是现成的，比如改进构建时间或提高测试覆盖率，因为 Codex 往往已经有这些工具，或者会自然地创建它们。</p></section>
+<section class="pair"><p class="en">For other goals it’s worth brainstorming with Codex on what tools would be helpful or hinting it towards ways to know how it is making progress. For example having tools to compute visual diffs between two screenshots or creating an eval suite for an agent that you are trying to tweak.</p><p class="zh">对其他目标，值得和 Codex 一起头脑风暴哪些工具会有帮助，或者提示它如何知道自己在进步。比如能计算两张截图视觉差异的工具，或者为你正在调整的智能体建立一套评测集。</p></section>
+<section class="pair"><p class="en">When I had Codex recreate some components from a video I had Codex create a tool for itself to be able to diff the screenshots and inspect the diffs. It chose to evolve the tool over time to have different diff modes.</p><p class="zh">有一次我让 Codex 根据一段视频重建一些组件，就让 Codex 给自己做了一个工具，用来对比截图并检查差异。它还选择随着时间改进这个工具，加入了不同的对比模式。</p></section>
+<section class="pair"><p class="en">Depending on your task you will also want to consider if there are additional criteria you want to measure/check that might make Codex think the task was completed but that you’d consider incomplete. For example, implementing a UI by cropping the design inspiration and inlining it to be “pixel perfect” or getting to a 100% passable test rate by reducing test coverage.</p><p class="zh">根据任务不同，你还要考虑是否有额外的标准需要衡量/检查——那些可能让 Codex 认为任务已完成、但你会认为没完成的情况。比如为了做到「像素级还原」而直接裁剪设计参考图内嵌进去，或者通过减少测试覆盖来达到 100% 测试通过率。</p></section>
+<section class="pair"><h2 class="en">4. Create a realistic environment</h2><h2 class="zh">4. 创建真实的环境</h2></section>
+<section class="pair"><p class="en">To have Codex truly make progress towards the goal it needs to operate in a realistic environment. In practice that means that if you are trying to improve deployment times or latency issues it should have access to deploy and test environments that mimic production. So same stack, same flags, a similar database.</p><p class="zh">要让 Codex 真正朝目标推进，它需要在真实的环境里工作。实践中，这意味着如果你想改进部署时间或延迟问题，它应该能访问模拟生产的部署和测试环境：同样的技术栈、同样的开关、相似的数据库。</p></section>
+<section class="pair"><p class="en">As an example, we were debugging some build and deployment time improvements for developers.openai.com. We were already using deploy previews so Codex was able to use those to deploy to and review the associated logs but our preview deployments had some build paths disabled compared to full production runs. So instead Codex had to do manual deployments to the same environments with similar production configurations to inspect the environment.</p><p class="zh">举个例子，我们在为 developers.openai.com 调试构建和部署时间的改进。我们已经在用部署预览，所以 Codex 能部署到预览环境并查看相关日志，但预览部署相比完整生产运行禁用了一些构建路径。于是 Codex 只好手动部署到配置与生产相似的同类环境去检查。</p></section>
+<section class="pair"><p class="en">Similarly you can have Codex use computer use to test the actual application. To work on some performance improvements on iOS @dimillian even used a physical device for the most accurate environment.</p><p class="zh">同样，你也可以让 Codex 用 computer use 来测试真实的应用。为了改进 iOS 上的一些性能，@dimillian 甚至用了一台实体设备，以获得最准确的环境。</p></section>
+<section class="pair"><h2 class="en">5. Be careful with visual goals</h2><h2 class="zh">5. 小心视觉类目标</h2></section>
+<section class="pair"><p class="en">Giving Codex a visual goal like &quot;Implement this UI 100% pixel perfect based on this image&quot; is tempting but depending on the setup can also cause some trouble.</p><p class="zh">给 Codex 一个视觉目标，比如「根据这张图 100% 像素级实现这个 UI」，很有诱惑力，但视配置不同，也可能带来麻烦。</p></section>
+<section class="pair"><p class="en">If you don’t give it the right guidance and constraints it might end up rabbit-holing on some issues ignoring the overall goal. For example, if the reference includes graphics that Codex is expected to generate whether it’s SVG icons or images it might get lost on getting those accurate rather than dissecting the problem appropriately.</p><p class="zh">如果你没给它正确的指引和约束，它可能在某些问题上钻牛角尖而忽略整体目标。比如参考图里包含需要 Codex 生成的图形，无论是 SVG 图标还是图片，它可能会迷失在把这些做准上，而不是恰当地拆解问题。</p></section>
+<section class="pair"><p class="en">Additionally, Codex will need tools to do the visual comparison correctly which means more image inputs and higher overall token usage without necessarily giving Codex an easy way to identify opportunities.</p><p class="zh">此外，Codex 需要工具才能正确做视觉对比，这意味着更多图片输入和更高的整体 token 消耗，却不一定能让 Codex 轻松找到改进点。</p></section>
+<section class="pair"><p class="en">Instead images can often serve as helpful context to drive towards the goal but you should find other ways for Codex to identify that the goal has been reached such as feature checklists, specs to implement, adherence to the design system, etc.</p><p class="zh">相反，图片通常可以作为推动目标的有用上下文，但你应该找其他方式让 Codex 判断目标已达成，比如功能清单、要实现的规格、是否遵循设计系统等。</p></section>
+<section class="pair"><h2 class="en">6. Keeping track of progress</h2><h2 class="zh">6. 跟踪进展</h2></section>
+<section class="pair"><p class="en">If Codex ends up working for hours or days in the background (or even on another machine) it’s easy to lose track of how far Codex is or what work has happened. There are a few things I found helpful depending on the goal to keep up with it:</p><p class="zh">如果 Codex 在后台（甚至在另一台机器上）工作了几小时或几天，你很容易搞不清它做到哪一步、做了哪些工作。根据目标不同，我发现以下几种办法有助于跟进：</p></section>
+<section class="pair"><p class="en">Ask Codex to commit at meaningful steps and push to a draft PR. This is helpful especially if you work on a website with preview deployments.</p><p class="zh">让 Codex 在有意义的节点提交，并推送到一个草稿 PR。如果你做的是带部署预览的网站，这尤其有用。</p></section>
+<section class="pair"><p class="en">Have Codex update an artifact for executives. This can be an HTML file that you can keep open in the in-app browser or even deploy to your team using Sites, an image of a rendered graph that tracks progress or even a plain markdown file.</p><p class="zh">让 Codex 更新一个给管理层看的产物。可以是一个 HTML 文件，你可以在 App 内浏览器里一直开着，甚至用 Sites 部署给团队；也可以是一张跟踪进展的渲染图表，或者就是一个普通的 markdown 文件。</p></section>
+<section class="pair"><p class="en">Instruct Codex to post updates. You can also ask Codex as part of the goal to communicate major progress back to a Slack channel or other places where you want progress to be documented.</p><p class="zh">指示 Codex 发布进展更新。你也可以把「向 Slack 频道或其他你希望记录进展的地方汇报重大进展」作为目标的一部分。</p></section>
+<section class="pair"><p class="en">Use other chats to ask for status updates. If you just want a quick check in at the current state you can run /side to spin up a new side chat and ask questions there. Because it forks the current thread it has all the context until this point but is also short lived. The alternative in the Codex app is to ask Codex in a regular new chat to read the other goal thread and answer your questions. This can be especially powerful if you ask Codex to schedule an automation to regularly check in.</p><p class="zh">用其他对话询问状态。如果你只是想快速看一下当前状态，可以运行 /side 开一个新的侧边对话在那里提问。因为它会分叉当前线程，所以拥有到此为止的全部上下文，但又是短暂的。在 Codex App 里的另一种做法，是在普通的新对话里让 Codex 读取那个目标线程并回答你的问题。如果你让 Codex 安排一个定期检查的自动化任务，这会特别有用。</p></section>
+<section class="pair"><h2 class="en">7. Clean up and finalizing results</h2><h2 class="zh">7. 清理并收尾</h2></section>
+<section class="pair"><p class="en">Great, the goal is finally achieved! Time to just $yeet it to the team and call it a day?</p><p class="zh">太好了，目标终于达成！是时候直接 $yeet 给团队，收工了吗？</p></section>
+<section class="pair"><p class="en">Generally I found it helpful especially for optimization tasks for Codex to reflect on the work done and review it. You can start with a /review to run a local code review but it can also be worth having Codex reflect more deeply on the different attempts it took to solve the goal and clean up accordingly.</p><p class="zh">总的来说，我发现让 Codex 反思并审查已完成的工作很有帮助，尤其是优化类任务。你可以先用 /review 跑一次本地代码审查，但也值得让 Codex 更深入地反思它为达成目标所做的各种尝试，并相应地清理。</p></section>
+<section class="pair"><p class="en">Since Codex will continue to go until it reaches the goal it might have tried several things that did not work well enough or at all that might have remained in the changes.</p><p class="zh">因为 Codex 会一直干到达成目标，它可能尝试过一些效果不够好甚至完全无效的做法，而这些可能还残留在改动里。</p></section>
+<section class="pair"><h2 class="en">Time to goal your next task</h2><h2 class="zh">用目标模式做你的下一个任务吧</h2></section>
+<section class="pair"><p class="en">The goal functionality in Codex is an incredibly powerful tool to solve some of the most meaningful challenges you encounter but providing the right environment and instructions will get you to your goal more efficiently.</p><p class="zh">Codex 的目标功能是解决你遇到的最有意义挑战的强大工具，但提供合适的环境和指令，能让你更高效地达成目标。</p></section>
+<section class="pair"><p class="en">What have you used /goal for?</p><p class="zh">你用 /goal 做过什么？</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2062650378089594955/2062648613415874560.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>
