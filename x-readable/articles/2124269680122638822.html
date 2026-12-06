@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tobi 认为 AI 生成的页面之所以千篇一律，不是因为丑，而是因为模型没有东西可参考，每个选择都停在默认值上。所以他做了 Construct Design：一个包含 223 个手工设计（36 个网站首屏、37 个 iPhone App 界面、150 个组件）的库，并配一个 MCP，让 Claude 先搜索设计、阅读设计指南，再拉取真实代码。他认为真正起作用的是那份指南，并提炼出三条即使不用这个库也能用的方法。">
+<meta name="author" content="Tobi（@tobiadonadon_）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2124269680122638822.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="如何让 Claude 像真正的工作室那样做设计">
+<meta property="og:description" content="Tobi 认为 AI 生成的页面之所以千篇一律，不是因为丑，而是因为模型没有东西可参考，每个选择都停在默认值上。所以他做了 Construct Design：一个包含 223 个手工设计（36 个网站首屏、37 个 iPhone App 界面、150 个组件）的库，并配一个 MCP，让 Claude 先搜索设计、阅读设计指南，再拉取真实代码。他认为真正起作用的是那份指南，并提炼出三条即使不用这个库也能用的方法。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2124269680122638822.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2124269680122638822/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2124269680122638822/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Tobi（@tobiadonadon_）">
+<meta property="article:published_time" content="2026-11-21T22:32:13.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何让 Claude 像真正的工作室那样做设计">
+<meta name="twitter:description" content="Tobi 认为 AI 生成的页面之所以千篇一律，不是因为丑，而是因为模型没有东西可参考，每个选择都停在默认值上。所以他做了 Construct Design：一个包含 223 个手工设计（36 个网站首屏、37 个 iPhone App 界面、150 个组件）的库，并配一个 MCP，让 Claude 先搜索设计、阅读设计指南，再拉取真实代码。他认为真正起作用的是那份指南，并提炼出三条即使不用这个库也能用的方法。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2124269680122638822/cover.jpg">
+<title>如何让 Claude 像真正的工作室那样做设计</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.pair{display:block}
+ul.bl{padding-left:1.4em}
+ul.bl li p{margin:0 0 .3em}
+ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+hr{border:0;border-top:1px solid #ddd;margin:1.6em 0}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+pre.pair{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;white-space:pre-wrap;}
+pre.pair .zh{margin:.4rem 0 0;padding-left:.85rem;border-left:3px solid #c45c26;font-family:inherit}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>如何让 Claude 像真正的工作室那样做设计</h1>
+<p class="meta">Tobi（@tobiadonadon_）　发布（北京时间）：2026-11-22 06:32<br>原帖：<a href="https://x.com/tobiadonadon_/status/2124269680122638822">https://x.com/tobiadonadon_/status/2124269680122638822</a><br>X Article：<a href="https://x.com/i/article/2123991777585647616">https://x.com/i/article/2123991777585647616</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>Tobi 认为 AI 生成的页面之所以千篇一律，不是因为丑，而是因为模型没有东西可参考，每个选择都停在默认值上。所以他做了 Construct Design：一个包含 223 个手工设计（36 个网站首屏、37 个 iPhone App 界面、150 个组件）的库，并配一个 MCP，让 Claude 先搜索设计、阅读设计指南，再拉取真实代码。他认为真正起作用的是那份指南，并提炼出三条即使不用这个库也能用的方法。</p>
+<ol>
+<li>先认清四种默认长相：纸质刊物风、发布页风、仪表盘风、暗色开发工具风。如果你让 Claude 生成的页面和其中任何一种有三个共同特征，就回到想法本身——这对你给 App 和网页做界面设计时审视 AI 稿很实用。</li><li>每个页面选定一个「标志性动作」：一个别人真的会向朋友描述的交互。滚动淡入和悬停抬起不算。</li><li>做「换标测试」：把竞争对手的 logo 放到你的页面上，如果没有任何违和感，说明你的想法没有真正落到页面上。</li><li>小心矫枉过正：对模型说「不要太通用」，往往会得到另一种模板（米白底、巨大标题、编号等宽字标签）。目标是具体，极简只是其中一种方式。</li><li>工作流上的启发：让模型在动手前先「有东西可看」——通过 MCP 把设计库、指南和真实代码接给 Claude / Codex / Cursor，比只写更长的提示词更有效，这对你用 Codex 做 App 界面设计同样适用。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124269680122638822/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">claude can build almost anything now. ask it for a landing page and you have one in a minute.</p><p class="zh">Claude 现在几乎什么都能做。让它做个落地页，一分钟就有一个。</p></section>
+<section class="pair"><p class="en">the catch is you get the same landing page every time.</p><p class="zh">问题是，每次你拿到的都是同一个落地页。</p></section>
+<section class="pair"><p class="en">same serif headline.</p><p class="zh">同样的衬线大标题。</p></section>
+<section class="pair"><p class="en">same one word in italic, in orange.</p><p class="zh">同样有一个斜体的词，还是橙色的。</p></section>
+<section class="pair"><p class="en">same tiny mono labels on top saying &quot;now booking&quot;.</p><p class="zh">顶部同样是小小的等宽字标签，写着「now booking」。</p></section>
+<section class="pair"><p class="en">same &quot;lisbon / new york&quot; in the corner.</p><p class="zh">角落里同样是「lisbon / new york」。</p></section>
+<section class="pair"><p class="en">slop usually isn&#x27;t ugly. it&#x27;s just every choice left on the default.</p><p class="zh">烂设计通常并不丑，只是每个选择都停留在默认值上。</p></section>
+<section class="pair"><p class="en">a model does that when it has nothing to look at. the safest font, the safest layout, the safest colour.</p><p class="zh">模型没东西可参考的时候就会这样：最保险的字体、最保险的布局、最保险的颜色。</p></section>
+<section class="pair"><p class="en">so i gave it something to look at.</p><p class="zh">所以我给了它一些可以参考的东西。</p></section>
+<section class="pair"><h2 class="en">What It Is</h2><h2 class="zh">它是什么</h2></section>
+<section class="pair"><p class="en">it&#x27;s called Construct Design. It&#x27;s a library inside my community; 223 designs, all live, all made by hand so they don&#x27;t look like AI:</p><p class="zh">它叫 Construct Design，是我社群里的一个库：223 个设计，全部是可运行的，全部手工制作，所以看起来不像 AI 做的：</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124269680122638822/2123992608703733760.jpg" alt="配图"></figure>
+<ul class="bl"><li><p class="en">36 website heroes</p><p class="zh">36 个网站首屏（hero）</p></li></ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124269680122638822/2123992363718647808.jpg" alt="配图"></figure>
+<ul class="bl"><li><p class="en">37 iphone app screens</p><p class="zh">37 个 iPhone App 界面</p></li></ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124269680122638822/2123992707668250624.jpg" alt="配图"></figure>
+<ul class="bl"><li><p class="en">150 components (buttons, cards, sliders, widgets and so on)</p><p class="zh">150 个组件（按钮、卡片、滑块、小组件等等）</p></li></ul>
+<section class="pair"><p class="en">each one started from an idea instead of a template. a brand studio where a light shows the colour photo hidden inside a black silhouette. a phone assistant with a glass orb that picks up before the second ring. a portfolio built like a page from someone&#x27;s notebook, where you can pick the polaroids up.</p><p class="zh">每一个都是从一个想法出发，而不是从模板出发。比如：一个品牌工作室页面，用一束光照出藏在黑色剪影里的彩色照片；一个手机助手，带一个玻璃球，在第二声铃响之前就接起电话；一个做成笔记本页面的作品集，你可以把拍立得照片拿起来。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124269680122638822/2123993131943084032.jpg" alt="配图"></figure>
+<section class="pair"><h2 class="en">How Claude Uses It</h2><h2 class="zh">Claude 怎么用它</h2></section>
+<section class="pair"><p class="en">the library comes with an MCP. you connect it once:</p><p class="zh">这个库配有一个 MCP。你只需要连接一次：</p></section>
+<pre class="pair"><div class="en">claude mcp add --transport http construct-design &quot;https://www.tobiadonadon.com/api/mcp?key=YOUR_KEY&quot;</div><div class="zh">（提示词原文，保留英文不翻译，便于直接复制使用）</div></pre>
+<section class="pair"><p class="en">then you ask claude the way you normally would: &quot;build the hero for my studio, use construct design&quot;.</p><p class="zh">然后像平时一样对 Claude 提要求：「给我的工作室做首屏，用 construct design」。</p></section>
+<section class="pair"><p class="en">behind the scenes it does three things:</p><p class="zh">它在后台做三件事：</p></section>
+<ul class="bl"><li><p class="en">search_designs finds the design whose idea fits your ask (it reads the descriptions, not just the names)</p><p class="zh">search_designs 找到想法最贴合你需求的设计（它读的是描述，不只是名字）</p></li><li><p class="en">design_guide reads how to design that kind of thing: process, type, colour, layout, motion, review</p><p class="zh">design_guide 读取这类东西该怎么设计：流程、字体、颜色、布局、动效、复查</p></li><li><p class="en">get_design pulls the real code, and claude writes the file into your project</p><p class="zh">get_design 拉取真实代码，Claude 把文件写进你的项目</p></li></ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2124269680122638822/2123994275696263168.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">it works in claude code, claude, cursor, codex and vs code.</p><p class="zh">它可以在 Claude Code、Claude、Cursor、Codex 和 VS Code 里使用。</p></section>
+<section class="pair"><h2 class="en">The Part That Actually Matters</h2><h2 class="zh">真正重要的部分</h2></section>
+<section class="pair"><p class="en">the designs save you time. the guide is what actually changes how claude designs.</p><p class="zh">这些设计能帮你省时间，但真正改变 Claude 设计方式的是那份指南。</p></section>
+<section class="pair"><p class="en">it&#x27;s the method from my two design skills (app designer pro and web designer pro), cut down so the model reads it while it builds. three ideas from it worth taking even if you never use the library:</p><p class="zh">它来自我的两个设计技能（app designer pro 和 web designer pro）的方法，被精简到模型在动手时能读完的长度。即使你从不使用这个库，其中有三点也值得带走：</p></section>
+<section class="pair"><p class="en">1. know the four default looks. generated pages almost always land in one of them: the paper edition (a serif headline with one word in italic and in the accent colour, mono labels everywhere, the one above), the launch page (black, purple glow, tilted screenshot), the dashboard (four KPI cards with sparklines) and the dark dev tool. if your page shares three features with one of them, go back to the idea.</p><p class="zh">1. 认清四种默认长相。生成的页面几乎总会落进其中一种：纸质刊物风（衬线大标题、一个词用斜体并用强调色，到处是等宽字标签，就是上面那一种）、发布页风（黑底、紫色光晕、倾斜的截图）、仪表盘风（四张带迷你折线图的 KPI 卡片）和暗色开发工具风。如果你的页面和其中某一种有三个共同特征，就回到想法本身。</p></section>
+<section class="pair"><p class="en">2. pick one signature move. one interaction someone would actually describe to a friend. fade-up on scroll doesn&#x27;t count, and neither does a hover lift.</p><p class="zh">2. 选定一个标志性动作。一个别人真的会向朋友描述的交互。滚动时淡入上浮不算，悬停时抬起也不算。</p></section>
+<section class="pair"><p class="en">3. try the swap test. put a competitor&#x27;s logo on your page. if nothing feels off, your idea never made it onto the page.</p><p class="zh">3. 做「换标测试」。把竞争对手的 logo 放到你的页面上。如果没有任何违和感，说明你的想法根本没有落到页面上。</p></section>
+<section class="pair"><p class="en">watch for the overcorrection too. tell a model &quot;don&#x27;t be generic&quot; and you get the studio portfolio: off-white, giant headline, numbered mono labels, a clock in the header. aim for specific. minimal is only one way to get there.</p><p class="zh">也要小心矫枉过正。对模型说「不要太通用」，你会得到那种工作室作品集：米白底、巨大的标题、编号的等宽字标签、页眉里有一个时钟。目标是具体。极简只是做到具体的其中一种方式。</p></section>
+<section class="pair"><h2 class="en">How To Start</h2><h2 class="zh">怎么开始</h2></section>
+<section class="pair"><p class="en">open the library and pick what you like, connect the MCP with one line, then ask for what you&#x27;re building and add &quot;use construct design&quot;. it finds the design, reads the guide and writes the file.</p><p class="zh">打开这个库，挑你喜欢的；用一行命令连接 MCP；然后说出你要做的东西，再加上「use construct design」。它会找到设计、读指南、写出文件。</p></section>
+<section class="pair"><p class="en">here&#x27;s the library: https://www.tobiadonadon.com/projects/construct/design</p><p class="zh">这是那个库：https://www.tobiadonadon.com/projects/construct/design</p></section>
+<hr>
+<p class="note">来源：<a href="https://x.com/tobiadonadon_/status/2124269680122638822">https://x.com/tobiadonadon_/status/2124269680122638822</a>。英文原文逐段对照，中文为译文；导读为根据原文所写。</p>
+</div>
+</body>
+</html>

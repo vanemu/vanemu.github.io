@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ElevenCreative 认为，用同样的模型和工作流，有人拿到 2,000 次收藏、有人无人问津，差别在于品味——而品味是可以练习的技能。文章先列出让 AI 创作显得千篇一律的四个错误，再给出从初衷、色板、角色、环境到细节与最终镜头的五个步骤，并说明每一步如何在 ElevenLabs 的 Flows 里搭建（Brand Kit、角色设定图、环境参考图、最终镜头），最后附一份发布前的 Tastemaker 检查清单。">
+<meta name="author" content="ElevenCreative（@ElevenCreative）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2129269239810814156.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="在 AI 时代成为品味引领者">
+<meta property="og:description" content="ElevenCreative 认为，用同样的模型和工作流，有人拿到 2,000 次收藏、有人无人问津，差别在于品味——而品味是可以练习的技能。文章先列出让 AI 创作显得千篇一律的四个错误，再给出从初衷、色板、角色、环境到细节与最终镜头的五个步骤，并说明每一步如何在 ElevenLabs 的 Flows 里搭建（Brand Kit、角色设定图、环境参考图、最终镜头），最后附一份发布前的 Tastemaker 检查清单。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2129269239810814156.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2129269239810814156/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2129269239810814156/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="ElevenCreative（@ElevenCreative）">
+<meta property="article:published_time" content="2026-12-05T17:38:41.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在 AI 时代成为品味引领者">
+<meta name="twitter:description" content="ElevenCreative 认为，用同样的模型和工作流，有人拿到 2,000 次收藏、有人无人问津，差别在于品味——而品味是可以练习的技能。文章先列出让 AI 创作显得千篇一律的四个错误，再给出从初衷、色板、角色、环境到细节与最终镜头的五个步骤，并说明每一步如何在 ElevenLabs 的 Flows 里搭建（Brand Kit、角色设定图、环境参考图、最终镜头），最后附一份发布前的 Tastemaker 检查清单。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2129269239810814156/cover.jpg">
+<title>在 AI 时代成为品味引领者</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.pair{display:block}
+ul.bl{padding-left:1.4em}
+ul.bl li p{margin:0 0 .3em}
+ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+hr{border:0;border-top:1px solid #ddd;margin:1.6em 0}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+pre.pair{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;white-space:pre-wrap;}
+pre.pair .zh{margin:.4rem 0 0;padding-left:.85rem;border-left:3px solid #c45c26;font-family:inherit}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>在 AI 时代成为品味引领者</h1>
+<p class="meta">ElevenCreative（@ElevenCreative）　发布（北京时间）：2026-12-06 01:38<br>原帖：<a href="https://x.com/ElevenCreative/status/2129269239810814156">https://x.com/ElevenCreative/status/2129269239810814156</a><br>X Article：<a href="https://x.com/i/article/2128214784361553920">https://x.com/i/article/2128214784361553920</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>ElevenCreative 认为，用同样的模型和工作流，有人拿到 2,000 次收藏、有人无人问津，差别在于品味——而品味是可以练习的技能。文章先列出让 AI 创作显得千篇一律的四个错误，再给出从初衷、色板、角色、环境到细节与最终镜头的五个步骤，并说明每一步如何在 ElevenLabs 的 Flows 里搭建（Brand Kit、角色设定图、环境参考图、最终镜头），最后附一份发布前的 Tastemaker 检查清单。</p>
+<ol>
+<li>四个错误：照搬别人的品味、让模型替你决定品味、只设计角色不设计环境、把一切都做得完美。AI 会用「最可能的答案」补全每一处空白，所以关键细节要由你来指定。</li><li>五个步骤的顺序是：初衷 → 色板 → 角色 → 环境 → 细节与最终镜头。先收集情绪板，再把它变成 Brand Kit，让每次生成都从你的风格出发。</li><li>在 Flows 里用 @ 引用 Brand Kit，并把角色设定图节点和环境节点连到最终镜头节点，是保持角色一致和画面统一的做法。文中还附了一份可直接用的 Claude 角色设定图提示词模板（提示词原文保留未翻译，便于复制）。</li><li>故意保留一点不完美（飞散的碎发、窗户上的污渍、背景里的一堆纸），反而更像真实——这对做产品宣传图、App 商店素材或社交媒体配图时的 AI 出图同样适用。</li><li>发布前过一遍六条检查：为什么做、是否「AI 式完美」、有无错误（皮肤、手、物理、光线）、角色是否融入世界、细节是否支撑叙事、是否原创。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">Same model. Same workflow. So why does one get 2,000 saves while the other gets ignored?</p><p class="zh">同样的模型，同样的工作流。为什么一个能拿到 2,000 次收藏，另一个却无人问津？</p></section>
+<section class="pair"><p class="en">Taste.</p><p class="zh">品味。</p></section>
+<section class="pair"><p class="en">It&#x27;s the reason two people can use the exact same tools and end up with completely different work. One feels real, specific and a little bold. The other feels like everything else on your feed.</p><p class="zh">这就是为什么两个人用完全一样的工具，最后做出来的东西却截然不同：一个真实、具体，还有点大胆；另一个像你信息流里的所有东西一样。</p></section>
+<section class="pair"><p class="en">Some say taste is something you either have or you don&#x27;t. But at the end of the day, taste is a skill, and like any skill, you can refine it, especially when you&#x27;re creating with AI. The more you create, the more you&#x27;ll learn what to keep, what to cut, and what to watch out for.</p><p class="zh">有人说品味是天生的，有就是有，没有就是没有。但归根结底，品味是一种技能，和任何技能一样，你可以打磨它，尤其是在用 AI 创作的时候。你创作得越多，就越清楚该留什么、该删什么、该提防什么。</p></section>
+<section class="pair"><p class="en">Here&#x27;s how to build yours and become a Tastemaker in the age of AI.</p><p class="zh">下面是怎样培养你自己的品味，在 AI 时代成为一个 Tastemaker（品味引领者）。</p></section>
+<section class="pair"><p class="en">To follow along with this guide, start a Flow using this link: https://elevenlabs.io/flows</p><p class="zh">想跟着这篇指南操作，请用这个链接新建一个 Flow：https://elevenlabs.io/flows</p></section>
+<section class="pair"><h3 class="en">From this article you&#x27;ll learn:</h3><h3 class="zh">读完这篇文章你会学到：</h3></section>
+<ul class="bl"><li><p class="en">The 4 mistakes that make AI creative look generic</p><p class="zh">让 AI 创作显得千篇一律的 4 个错误</p></li><li><p class="en">The 5 steps to add taste to any project, from the idea to the final shot</p><p class="zh">给任何项目加入品味的 5 个步骤，从想法到最终镜头</p></li><li><p class="en">How to build each step in Flows, including a Brand Kit and a character sheet</p><p class="zh">如何在 Flows 里搭建每个步骤，包括 Brand Kit 和角色设定图</p></li><li><p class="en">A ready-to-use Claude prompt for realistic character reference sheets</p><p class="zh">一份可直接使用的 Claude 提示词，用来生成逼真的角色参考设定图</p></li><li><p class="en">The Tastemaker checklist to run before you post anything</p><p class="zh">发帖前要过一遍的 Tastemaker 检查清单</p></li></ul>
+<section class="pair"><h2 class="en">Where creators go wrong:</h2><h2 class="zh">创作者哪里会出错：</h2></section>
+<section class="pair"><p class="en">Anyone can make AI creative that looks premium. Most creators are held back by these four mistakes.</p><p class="zh">任何人都能做出看起来高级的 AI 创作。大多数创作者被这四个错误拖了后腿。</p></section>
+<section class="pair"><h3 class="en">1. Borrowing someone else&#x27;s taste</h3><h3 class="zh">1. 借用别人的品味</h3></section>
+<section class="pair"><p class="en">There&#x27;s nothing wrong with inspiration, but copying the trend of the week frame for frame and changing only a few things is exactly how you end up with creative that looks like everyone else&#x27;s. Trends are a great way to grow on social media, but they shouldn&#x27;t override what your account is or your style of creation.</p><p class="zh">受灵感启发没什么不对，但如果逐帧照搬本周的流行玩法、只改几个小地方，你的作品就会和所有人的一样。追热点是在社交媒体上增长的好办法，但不该压过你账号本来的定位和你自己的创作风格。</p></section>
+<section class="pair"><h3 class="en">2. Letting the model decide what taste is</h3><h3 class="zh">2. 让模型来决定什么是品味</h3></section>
+<section class="pair"><p class="en">We&#x27;re all guilty of asking AI to write a prompt for us and immediately pasting it into the prompt box. But when you do this, you hand every taste decision over to the AI. AI is built on patterns, and it fills every gap with the most likely answer.  Most likely equals most common, and most common equals generic. When you specify key details like a character&#x27;s look, outfit, or environment, all of a sudden your piece starts to look unique.</p><p class="zh">我们都犯过这个错：让 AI 替我们写提示词，然后立刻粘贴到提示框里。这样做，你就把每一个品味决策都交给了 AI。AI 建立在模式之上，它会用最可能的答案填满每一个空缺。最可能就是最常见，最常见就是千篇一律。当你明确指定角色的长相、服装或环境等关键细节时，作品一下子就变得独特起来。</p></section>
+<section class="pair"><h3 class="en">3. Designing the character, but not the environment around it</h3><h3 class="zh">3. 只设计了角色，没设计角色周围的环境</h3></section>
+<section class="pair"><p class="en">A lot of creators focus on one element of an image or video, like the realism of their main character, but don&#x27;t give the same attention to the environment. This can result in stunning characters standing in flat, forgettable locations. When you spend time planning every part of the creative, you&#x27;re able to bring it all together into something cohesive that doesn&#x27;t look like you pasted it together last minute.</p><p class="zh">很多创作者只专注于图像或视频中的某一个元素，比如主角有多逼真，却没有给环境同样的关注。结果就是惊艳的角色站在平淡、让人记不住的场景里。当你把创作的每个部分都规划好，就能把它们整合成一个连贯的整体，而不是看起来像最后一刻拼凑出来的。</p></section>
+<section class="pair"><h3 class="en">4. Making everything perfect</h3><h3 class="zh">4. 把一切都做得完美</h3></section>
+<section class="pair"><p class="en">When you try to make everything look perfect, it starts to &quot;look AI.&quot; Let things get messy. Give characters flyaways, add smudges to the windows, show a pile of papers in the background. It can be curated, but it still needs to feel real.</p><p class="zh">当你想让一切都看起来完美，它反而会开始「看起来像 AI」。让事物乱一点：给角色加点飞散的碎发，在窗户上加些污渍，在背景里放一堆纸。作品可以经过精心策划，但仍然要让人觉得真实。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2128720713502560257.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">Pro Tip: Steal some of these prompts to make your character look Ultra-Realistic.</p><p class="zh">小贴士：照着这些提示词，让你的角色看起来超级逼真。</p></section>
+<section class="pair"><h2 class="en">The 5 Steps to fix a generic output (and how to build each one in Flows)</h2><h2 class="zh">修复千篇一律输出的 5 个步骤（以及如何在 Flows 里搭建每一步）</h2></section>
+<section class="pair"><h3 class="en">1. The Cause</h3><h3 class="zh">1. 初衷</h3></section>
+<section class="pair"><p class="en">Before you write a single prompt, ask yourself why you&#x27;re making this and who you&#x27;re making it for. The work people remember usually starts with something the creator genuinely cares about. A feeling, a memory, a story or an opinion that belongs to them. If you don&#x27;t care about it, nobody else will either.</p><p class="zh">在写下任何一个提示词之前，先问自己：为什么要做这个？是做给谁的？让人记住的作品，通常始于创作者真正在乎的东西：一种感觉、一段记忆、一个故事或一个属于自己的观点。如果你自己都不在乎，别人也不会在乎。</p></section>
+<section class="pair"><h3 class="en">Build it: Create a mood board.</h3><h3 class="zh">动手搭建：创建一个情绪板（mood board）。</h3></section>
+<section class="pair"><p class="en">Before you open any AI tool, collect what inspires you. Save images that match the vibe you&#x27;re going for, like colors, outfits, locations, lighting and textures.</p><p class="zh">在打开任何 AI 工具之前，先收集能激励你的东西。保存与你想要的氛围相符的图片，比如颜色、服装、地点、光线和质感。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2128662396797403136.jpg" alt="配图"></figure>
+<section class="pair"><h3 class="en">2. The Color Palette</h3><h3 class="zh">2. 色板</h3></section>
+<section class="pair"><p class="en">One of the simplest ways to make your AI generations look cohesive and more elevated is to pick a color palette before you start. Not only does this keep all of your content consistent, but it can make your work more recognizable and guide the viewer&#x27;s attention toward certain details.</p><p class="zh">让你的 AI 生成结果看起来更统一、更精致，最简单的办法之一就是在开始之前先选定一个色板。这不仅能让你的所有内容保持一致，还能让你的作品更容易被认出来，并把观众的注意力引向某些细节。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2128930958619426816.png" alt="配图"></figure>
+<section class="pair"><h3 class="en">Build it: Turn your mood board into a Brand Kit.</h3><h3 class="zh">动手搭建：把你的情绪板变成 Brand Kit。</h3></section>
+<section class="pair"><p class="en">A Brand Kit isn&#x27;t just for brands. It saves your personal style, so every generation starts from your taste.</p><p class="zh">Brand Kit 不只是给品牌用的。它保存你的个人风格，让每一次生成都从你的品味出发。</p></section>
+<ul class="bl"><li><p class="en">In ElevenCreative, go to Brand files and click Create brand kit.</p><p class="zh">在 ElevenCreative 里，进入 Brand files，点击 Create brand kit。</p></li><li><p class="en">Upload your mood board images, colors or fonts.</p><p class="zh">上传你的情绪板图片、颜色或字体。</p></li><li><p class="en">Hit Save.</p><p class="zh">点击 Save。</p></li></ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2128955640391348224.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">Pro Tip: Instead of adding references by hand, drop them into Claude and ask it to &quot;Build a brand kit using the ElevenLabs MCP.&quot;</p><p class="zh">小贴士：与其手动添加参考素材，不如把它们丢给 Claude，让它「用 ElevenLabs MCP 构建一个 brand kit」。</p></section>
+<section class="pair"><h3 class="en">3. The Character</h3><h3 class="zh">3. 角色</h3></section>
+<section class="pair"><p class="en">Now that you have your idea, who&#x27;s the right person to bring it to life? Begin jotting down traits of your main character. Be as detailed as possible when describing their age and build, their skin tone, their hair, the color of their eyes, any distinguishing features, the fit and material of their clothes, and any accessories they wear.</p><p class="zh">既然你有了想法，谁是把它呈现出来的合适人选？开始写下你主角的特征。尽可能详细地描述他们的年龄和体型、肤色、头发、眼睛颜色、任何显著特征、衣服的版型和材质，以及佩戴的配饰。</p></section>
+<section class="pair"><h3 class="en">Build it: Make a character sheet.</h3><h3 class="zh">动手搭建：做一张角色设定图。</h3></section>
+<section class="pair"><p class="en">It gives you one consistent reference from every angle, so your character looks like the same person in every shot.</p><p class="zh">它能给你一份从各个角度出发的统一参考，让你的角色在每个镜头里都像同一个人。</p></section>
+<ul class="bl"><li><p class="en">Open Flows in ElevenCreative and start a new flow.</p><p class="zh">在 ElevenCreative 里打开 Flows，新建一个 flow。</p></li><li><p class="en">Click the + button in the toolbar and choose Image generation.</p><p class="zh">点击工具栏里的 + 按钮，选择 Image generation（图像生成）。</p></li><li><p class="en">Type @ in the prompt box and select your Brand Kit. This pulls your color palette into the character&#x27;s outfit and accessories</p><p class="zh">在提示框里输入 @，选择你的 Brand Kit。这会把你的色板带进角色的服装和配饰里。</p></li><li><p class="en">Paste your prompt into the prompt box.</p><p class="zh">把你的提示词粘贴到提示框里。</p></li><li><p class="en">Choose your model, aspect ratio and resolution, then hit run.</p><p class="zh">选择模型、宽高比和分辨率，然后点击运行。</p></li></ul>
+<section class="pair"><p class="en">Paste the prompt below into Claude. Claude handles the structure, but the taste decisions are yours. The more you describe, the less it has to guess. Describe your character and Claude will give you a prompt ready to copy and paste into ElevenCreative.</p><p class="zh">把下面这段提示词粘贴到 Claude 里。结构由 Claude 负责，但品味决策是你的。你描述得越多，它需要猜的就越少。描述你的角色，Claude 会给你一个可以直接复制粘贴到 ElevenCreative 的提示词。</p></section>
+<pre class="pair"><div class="en">You write character reference sheet prompts for AI image generators. I&#x27;ll describe a character, and you turn my description into one finished prompt that follows the template and rules below exactly. Reply with the finished prompt only, no extra commentary.
+
+HOW TO FILL IT IN
+- Keep the template&#x27;s structure, headings, panel layout, wording and closing camera line exactly as written. Only replace the parts in [square brackets].
+- Use the right words for the character: &quot;man&quot;, &quot;woman&quot;, &quot;person&quot;, plus he/she/they and his/her/their, throughout.
+- Make the character look like a real, ordinary person, not a model. Keep everything natural and believable: no glamour, no exaggerated features, no perfect skin, no idealised body.
+- Describe the face with specific, concrete details: age, hair colour, length and texture, eye shape and colour, nose, skin texture and any lines, marks, scars or asymmetry. Small imperfections make a character more consistent and more real.
+- Describe the body: build, height impression, posture and anything distinctive about the hands or stance.
+- Describe the outfit from top to bottom, with a specific colour and material for every item, plus any wear, marks or details. Footwear always goes last in the outfit section.
+- Pick one signature detail on the outfit (a rag in a pocket, a patch, a keychain, a logo on the back). Choose the angle for panel 4 (behind at a three-quarter angle, or from behind) so that detail is clearly visible, and name it in panel 4.
+- For panel 1, give a neutral, relaxed, candid expression, plus one natural, distinctive mouth or face detail if the character has one (a gap in the teeth, a crooked smile, a chipped tooth). If they have none, simply describe a neutral, relaxed expression with the mouth slightly open so the teeth are visible.
+- Anything worn on the head (hat, glasses, earrings, piercings) appears only in panel 1, since the head is out of frame in panels 2 to 4. Describe these in the character section, not the outfit section.
+- If my description leaves something out, fill it in with realistic details that fit the character&#x27;s age, job, personality and background. Never leave a bracket empty or vague.
+- Never add text, labels, names, logos with words or extra people to the sheet.
+
+TEMPLATE
+
+A character reference sheet of one [man/woman/person], photographed in a studio against a single smooth, solid mid-gray background. The lighting is flat and even in every panel, with no directional shadows. The sheet is four photographs side by side in one row, with no text, labels, borders or dividing lines.
+
+THE CHARACTER
+A [man/woman/person] in [his/her/their] [age] who looks like [a real-world role or type that fits them], not a model. [Hair, facial hair if any, eyes, nose, and any scars, marks or asymmetry, in one or two sentences.] [Skin texture and lines.] [Build, posture, and anything distinctive about the hands or body.]
+
+THE OUTFIT
+[Top layer, with colour, material and wear details], worn over [under layer, with colour and material]. [Bottoms, with colour, material, marks and how they&#x27;re worn.] [Footwear, with colour, material and condition.] [The signature detail and exactly where it is on the body.]
+
+THE PANELS
+1. Left, the largest panel, about twice the width of the others: a head-and-shoulders close-up. [He/She/They] [looks/look] straight at the camera with a neutral, relaxed expression. [Mouth or face detail, written in a natural and candid manner.]
+2. [His/Her/Their] outfit from the front. [He/She/They] [stands/stand] relaxed with [his/her/their] arms by [his/her/their] sides, framed from the base of the neck down to the [footwear].
+3. [His/Her/Their] outfit from the side, in the same pose, framed from the base of the neck down to the [footwear].
+4. [His/Her/Their] outfit from [behind at a three-quarter angle / behind], in the same pose, framed from the base of the neck down to the [footwear], showing [the signature detail and where it is].
+Panels 2, 3 and 4 show the body and clothing only. [His/Her/Their] head is out of frame in all three, so no head, hair or face appears in them. The close-up is the only place [his/her/their] head appears on the sheet. [His/Her/Their] build, clothing and colours are identical in every panel.
+Shot on a full-frame mirrorless camera with a 50mm lens. Natural skin texture with visible pores and fine hairs, subtle film grain, muted realistic colour, no retouching.
+
+MY CHARACTER:</div><div class="zh">（提示词原文，保留英文不翻译，便于直接复制使用）</div></pre>
+<section class="pair"><p class="en">Your final prompt should end up looking like this:</p><p class="zh">你最终的提示词应该长这个样子：</p></section>
+<pre class="pair"><div class="en">A character reference sheet of one woman, photographed in a studio against a single smooth, solid mid-gray background. The lighting is flat and even in every panel, with no directional shadows. The sheet is four photographs side by side in one row, with no text, labels, borders or dividing lines.
+
+THE CHARACTER
+
+A white woman of European descent in her mid-twenties who looks like an ordinary assistant at a small architecture office, not a model. She has deep espresso-brown hair, a dark brunette with a faint warm brown tone where the light hits it, about 20 inches long in a fresh blowout: smooth and full at the roots, with soft volume through the lengths and ends that curve gently under and out, parted slightly off-center. In front it falls over her shoulders to below her chest, and in back it reaches the middle of her back. Her eyes are hazel-green, round with a visible eyelid crease and slightly heavy lids, her nose is straight with a slight bridge and a softly rounded tip, her face is oval with a defined jaw, and she has a small dark beauty mark just above the left side of her upper lip. She wears thin rimless oval glasses: clear oval lenses with no frame around them, held by a fine silver wire bridge across the nose, small silver metal hinges at the outer edges of the lenses, and thin silver wire temple arms. Her makeup is natural and glowy: dewy skin, soft rosy blush across the apples of her cheeks, a sparkly nude shimmer eyeshadow on the lids, a thin black winged liner, small natural-looking false lashes, softly groomed medium-brown brows, and a sheer nude-pink lip. Her fair skin has pink-neutral undertones, a few faint freckles across her nose, visible pores, a slight natural shine on the nose and cheekbones, and faint fine lines at the corners of her eyes. She wears a pair of large square clip-on earrings with softly rounded corners: a flat, glossy deep burgundy enamel center set in a polished gold bezel, surrounded by a second, slightly larger open gold square frame with a small gap between the two frames, each earring about the size of her earlobe and upper ear combined. She has a slim, average build at about average height, stands with a relaxed, slightly hip-shifted posture, and has short, natural nails with clear polish. With her right hand she holds a white vintage telephone handset to her right ear, the kind from an old corded desk phone, with a white coiled cord hanging down from the bottom of the handset.
+
+THE OUTFIT
+
+A crisp white cotton poplin button-down shirt with a pointed collar and long sleeves, fitted close through the shoulders and arms, with the collar points lying flat over the neckline of a maroon sweater vest. The vest is a chunky cable-knit wool in deep maroon, with vertical rows of rope cables down the front, a V-neck, and ribbed trim at the neckline, armholes and hem. It fits snugly and closely to her body, hugging her ribs and waist with no looseness or bagginess, and ends at her natural waist. The shirt is left untucked, with its hem showing a few inches below the vest, and the shirt cuffs show at the wrists, slightly wrinkled from wear. Chocolate-brown flare trousers in a matte cotton twill, low-rise and close-fitting through the hips and upper thighs, then widening into a long, wide flare from mid-thigh, with a single front crease down each leg and the hems falling long enough to nearly cover her shoes, just grazing the floor. The trousers have a small flap welt pocket on the front right hip closed with three small round tortoiseshell buttons in a row. Dark brown leather pointed-toe kitten heels, with only the pointed toes showing beneath the hems. On the back of the trousers, two flap welt pockets, each closed with a single small round tortoiseshell button.
+
+THE PANELS
+
+Left, the largest panel, about twice the width of the others: a head-and-shoulders close-up. She looks straight at the camera through the rimless oval glasses with a neutral, relaxed expression, holding the white vintage handset to her right ear, with the coiled cord falling down past her shoulder. Her left earring is fully visible, showing the glossy burgundy center and the double gold frame. Her lips are softly closed, the sheer lip has a light sheen, the shimmer on her eyelids and the winged liner are visible behind the lenses, and the small beauty mark just above her upper lip is clearly visible.
+
+Her outfit from the front. She stands relaxed with her left arm by her side and her right arm bent upward, her right hand out of frame at the top holding the handset, and the white coiled cord hanging down in front of her body past her hip. Framed from the base of the neck down to the kitten heels, showing the cable pattern of the fitted vest, the untucked shirt hem below it, and the three-button flap pocket on the front right hip.
+
+Her outfit from the side, in the same pose, framed from the base of the neck down to the kitten heels, showing how closely the vest follows her body, and how the trousers stay close through the hip and thigh, then flare wide below the knee.
+
+Her outfit from behind at a three-quarter angle, in the same pose, framed from the base of the neck down to the kitten heels, showing her dark brown hair falling to the middle of her back, the ribbed hem of the sweater vest with the shirt hem below it, and the two single-button flap pockets on the back of the trousers.
+
+Panels 2, 3 and 4 show the body and clothing only. Her head is out of frame in all three, so no face appears in them; only the lengths of her dark brown hair fall over her shoulders, chest and back. The close-up is the only place her face appears on the sheet. Her build, clothing and colours are identical in every panel.
+
+Shot on a full-frame mirrorless camera with a 50mm lens. Natural skin texture with visible pores and fine hairs, subtle film grain, muted realistic colour, no retouching.</div><div class="zh">（提示词原文，保留英文不翻译，便于直接复制使用）</div></pre>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2128919114030678017.jpg" alt="配图"></figure>
+<section class="pair"><h3 class="en">4. The Environment</h3><h3 class="zh">4. 环境</h3></section>
+<section class="pair"><p class="en">The environment is just as important as the main character. It sets the mood of the scene. Spend some time writing down details of what the environment should look like and how your character would interact with it.</p><p class="zh">环境和主角同样重要，它决定了场景的情绪。花点时间写下环境应该是什么样子，以及你的角色会如何与它互动。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2128932436503412736.jpg" alt="配图"></figure>
+<section class="pair"><h3 class="en">Build it: Create an Environment Reference</h3><h3 class="zh">动手搭建：创建一个环境参考图</h3></section>
+<ul class="bl"><li><p class="en">Add a new Image generation node.</p><p class="zh">添加一个新的 Image generation 节点。</p></li><li><p class="en">Type @ in the prompt box and select your Brand Kit.</p><p class="zh">在提示框里输入 @，选择你的 Brand Kit。</p></li><li><p class="en">Describe your environment in detail, including the location, time of day, lighting, textures and composition.</p><p class="zh">详细描述你的环境，包括地点、时间、光线、质感和构图。</p></li><li><p class="en">Choose your model, aspect ratio and resolution, then hit run.</p><p class="zh">选择模型、宽高比和分辨率，然后点击运行。</p></li></ul>
+<section class="pair"><h3 class="en">5. The Details and Final Shot</h3><h3 class="zh">5. 细节与最终镜头</h3></section>
+<section class="pair"><p class="en">Once your character and scene look right, it&#x27;s time to add the details. These are the small things that make your content feel real and help tell the story, like a pile of papers scattered across a desk or a lamp glowing in the background. Then lock in the bigger choices, like the pose and the lighting, so everything works together.</p><p class="zh">一旦角色和场景都对了，就该加入细节了。这些小东西让你的内容显得真实，并帮助讲故事，比如散落在桌上的一堆纸，或背景里亮着的一盏灯。然后再锁定更大的选择，比如姿势和光线，让一切协调一致。</p></section>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2129251042424463362.jpg" alt="配图"></figure>
+<section class="pair"><p class="en">Once you have the details planned, it&#x27;s time for the final generation.</p><p class="zh">细节规划好之后，就可以做最终生成了。</p></section>
+<section class="pair"><h3 class="en">Build it: The final shot</h3><h3 class="zh">动手搭建：最终镜头</h3></section>
+<ul class="bl"><li><p class="en">Add a new Image generation node.</p><p class="zh">添加一个新的 Image generation 节点。</p></li><li><p class="en">Draw a line from your character sheet node and your environment node into this new node.</p><p class="zh">从你的角色设定图节点和环境节点各拉一条线连到这个新节点。</p></li><li><p class="en">Type @ in the prompt box and select your Brand Kit.</p><p class="zh">在提示框里输入 @，选择你的 Brand Kit。</p></li><li><p class="en">Write a prompt for your final shot. Be as detailed as possible, including the lighting, pose, camera angle, and details.</p><p class="zh">为你的最终镜头写一个提示词。尽可能详细，包括光线、姿势、镜头角度和细节。</p></li><li><p class="en">Choose your model, aspect ratio and resolution, then hit run.</p><p class="zh">选择模型、宽高比和分辨率，然后点击运行。</p></li></ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2129269239810814156/2129257182659067904.jpg" alt="配图"></figure>
+<section class="pair"><h2 class="en">The Tastemaker checklist</h2><h2 class="zh">Tastemaker 检查清单</h2></section>
+<section class="pair"><p class="en">Before hitting post, run your content through this checklist. If you can tick all six, your project is Tastemaker approved.</p><p class="zh">发布之前，用这份清单过一遍你的内容。如果六条全部打钩，你的项目就算通过 Tastemaker 认证。</p></section>
+<ul class="bl"><li><p class="en">Why did I make this and who is it for?</p><p class="zh">我为什么做这个？它是给谁看的？</p></li><li><p class="en">Does anything look &quot;AI perfect&quot;?</p><p class="zh">有什么东西看起来「AI 式完美」吗？</p></li><li><p class="en">Are there any errors? Check the skin, the hands, the physics and the lighting.</p><p class="zh">有错误吗？检查皮肤、手、物理规律和光线。</p></li><li><p class="en">Does the character look like they fit in the world you built?</p><p class="zh">角色看起来和你构建的世界相称吗？</p></li><li><p class="en">Are the details supporting your storytelling or are they distracting from it?</p><p class="zh">这些细节是在支撑你的叙事，还是在分散注意力？</p></li><li><p class="en">Does it feel original or like something anyone could have made?</p><p class="zh">它显得原创，还是像是任何人都能做出来的东西？</p></li></ul>
+<section class="pair"><h2 class="en">Show us your Taste</h2><h2 class="zh">向我们展示你的品味</h2></section>
+<section class="pair"><p class="en">Save this article and use it for your next project. Tag us @ElevenCreative in what you create for a chance to be featured on our account.</p><p class="zh">收藏这篇文章，用在你的下一个项目里。在你的作品里标记 @ElevenCreative，就有机会被我们的账号展示。</p></section>
+<hr>
+<p class="note">来源：<a href="https://x.com/ElevenCreative/status/2129269239810814156">https://x.com/ElevenCreative/status/2129269239810814156</a>。英文原文逐段对照，中文为译文；导读为根据原文所写。</p>
+</div>
+</body>
+</html>
