@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prajwal Tomar 分享用 Google Stitch 2.0 加 Claude Code（MCP）重做 App 界面的工作流：把现有截图或 Dribbble 灵感图丢进 Stitch，一条聚焦提示词生成多个变体并挑选组合；Stitch 会在后台自动生成完整设计系统并导出 design.md，放进项目根目录后让 Claude Code 每次都参照，解决 AI 应用的设计漂移；再用 Stitch MCP 让 Claude Code 直接读取画板的 HTML/CSS 重建界面，并在同一会话接上 Supabase、Stripe、Resend 和 Vercel。文中也坦白列出局限。">
+<meta name="author" content="Prajwal Tomar（@PrajwalTomar_）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2037104246647382058.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Claude Code + 新版 Stitch 2.0 改变了我设计 App 的方式">
+<meta property="og:description" content="Prajwal Tomar 分享用 Google Stitch 2.0 加 Claude Code（MCP）重做 App 界面的工作流：把现有截图或 Dribbble 灵感图丢进 Stitch，一条聚焦提示词生成多个变体并挑选组合；Stitch 会在后台自动生成完整设计系统并导出 design.md，放进项目根目录后让 Claude Code 每次都参照，解决 AI 应用的设计漂移；再用 Stitch MCP 让 Claude Code 直接读取画板的 HTML/CSS 重建界面，并在同一会话接上 Supabase、Stripe、Resend 和 Vercel。文中也坦白列出局限。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2037104246647382058.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2037104246647382058/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2037104246647382058/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Prajwal Tomar（@PrajwalTomar_）">
+<meta property="article:published_time" content="2026-03-26T09:47:54.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code + 新版 Stitch 2.0 改变了我设计 App 的方式">
+<meta name="twitter:description" content="Prajwal Tomar 分享用 Google Stitch 2.0 加 Claude Code（MCP）重做 App 界面的工作流：把现有截图或 Dribbble 灵感图丢进 Stitch，一条聚焦提示词生成多个变体并挑选组合；Stitch 会在后台自动生成完整设计系统并导出 design.md，放进项目根目录后让 Claude Code 每次都参照，解决 AI 应用的设计漂移；再用 Stitch MCP 让 Claude Code 直接读取画板的 HTML/CSS 重建界面，并在同一会话接上 Supabase、Stripe、Resend 和 Vercel。文中也坦白列出局限。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2037104246647382058/cover.jpg">
+<title>Claude Code + 新版 Stitch 2.0 改变了我设计 App 的方式</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Claude Code + 新版 Stitch 2.0 改变了我设计 App 的方式</h1>
+<p class="meta">Prajwal Tomar（@PrajwalTomar_）　发布（北京时间）：2026-03-26 17:47<br>原帖：<a href="https://x.com/PrajwalTomar_/status/2037104246647382058">https://x.com/PrajwalTomar_/status/2037104246647382058</a><br>X Article：<a href="https://x.com/i/article/2037065160477859841">https://x.com/i/article/2037065160477859841</a><br>英文原题：Claude Code + NEW Stitch 2.0 just changed how I design apps<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Prajwal Tomar 分享用 Google Stitch 2.0 加 Claude Code（MCP）重做 App 界面的工作流：把现有截图或 Dribbble 灵感图丢进 Stitch，一条聚焦提示词生成多个变体并挑选组合；Stitch 会在后台自动生成完整设计系统并导出 design.md，放进项目根目录后让 Claude Code 每次都参照，解决 AI 应用的设计漂移；再用 Stitch MCP 让 Claude Code 直接读取画板的 HTML/CSS 重建界面，并在同一会话接上 Supabase、Stripe、Resend 和 Vercel。文中也坦白列出局限。</p>
+<ol>
+<li>design.md 是关键：字体层级、配色、组件规则集中在一个文件里，作为设计语言的唯一真相来源。</li><li>Stitch 先生成图像再写代码，所以不受 HTML/CSS 限制，设计更精致；多个变体要挑选组合而非照单全收。</li><li>MCP 让 Claude Code 读到真实的画板源码；要明确告诉它哪些功能实际存在，避免多出 Stitch 臆想的模块。</li><li>局限：字体和色阶有时要手调、复杂设计可能被理解偏差、很耗 token。</li><li>对「过期啦」：可以用 Stitch 出一套 design.md 统一界面风格（文末为作者社区课程推广）。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037104246647382058/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">Google Stitch 2.0 + Claude Code via MCP is the workflow I’ve been testing… and the results are genuinely insane.</p><p class="zh">Google Stitch 2.0 + 通过 MCP 连接的 Claude Code，是我最近一直在测试的工作流……结果真的离谱。</p></section>
+<section class="pair"><p class="en">I&#x27;ve been saying this for a while now. If your app looks like AI slop, that&#x27;s not an AI problem. That&#x27;s a workflow problem.</p><p class="zh">我说这话已经有一阵子了：如果你的 App 看起来像 AI 垃圾，那不是 AI 的问题，是工作流的问题。</p></section>
+<section class="pair"><p class="en">Most builders are stuck in the same cycle. You build something functional with AI. The features work. The logic is solid. But the UI looks generic and you know it. Your users know it too. And the moment someone lands on your product, they make a judgment in about two seconds.</p><p class="zh">大多数开发者都困在同一个循环里：你用 AI 做出了能用的东西，功能都正常，逻辑也扎实，但界面看起来千篇一律，你自己知道，你的用户也知道。而有人一落地到你的产品上，大约两秒钟就做出了判断。</p></section>
+<section class="pair"><p class="en">The old fix was to hire a designer. Spend $3,000 to $10,000. Wait weeks for Figma files. Then spend even more time getting someone to actually implement those designs into your codebase. By the time the design was live, you&#x27;d already lost momentum and burned through cash you didn&#x27;t need to spend.</p><p class="zh">过去的解决办法是请设计师：花 3000 到 10000 美元，等几周拿到 Figma 文件，然后再花更多时间找人把这些设计真正实现到你的代码里。等设计上线时，你已经失去了势头，还烧掉了本不必花的钱。</p></section>
+<section class="pair"><p class="en">That entire process is now optional.</p><p class="zh">这整套流程现在已经变成可选的了。</p></section>
+<section class="pair"><p class="en">I was able to take a client project that looked like every other vibe coded app and completely redesign it in under an hour. Professional typography. Consistent color system. A design language that actually holds together across every screen.</p><p class="zh">我把一个和其他氛围编程（vibe coding）App 长得一模一样的客户项目，在不到一小时内彻底重新设计：专业的字体排版、一致的配色系统、一套在每个界面上都真正统一的设计语言。</p></section>
+<section class="pair"><p class="en">This is the workflow I&#x27;m running now. And I think every builder shipping with AI needs to understand how it works.</p><p class="zh">这就是我现在在用的工作流。我认为每个用 AI 交付产品的开发者都需要理解它是怎么运作的。</p></section>
+<section class="pair"><h2 class="en">Why Stitch 2.0 Is Actually Different</h2><h2 class="zh">为什么 Stitch 2.0 真的不一样</h2></section>
+<section class="pair"><p class="en">I&#x27;ve tested a lot of AI design tools over the past year. Most of them generate something that looks decent on the first screen and then falls apart the moment you try to build a second page. Consistency is the problem. It always has been.</p><p class="zh">过去一年我测试过很多 AI 设计工具。大多数生成的东西第一屏看着还行，一旦你想做第二个页面就散架了。问题在于一致性，一直都是。</p></section>
+<section class="pair"><p class="en">Stitch 2.0 solves this in a way nothing else has.</p><p class="zh">Stitch 2.0 以前所未有的方式解决了这个问题。</p></section>
+<section class="pair"><p class="en">It&#x27;s an AI native canvas. You can feed it screenshots of your existing app, drop in inspiration images from places like Dribbble or 21st.dev, or even paste a URL and let it reverse engineer the design of any website you like. It takes those creative seeds and generates full UI designs with multiple variants you can pick from.</p><p class="zh">它是一个 AI 原生的画布。你可以喂给它现有 App 的截图，丢进来自 Dribbble 或 21st.dev 的灵感图，甚至粘贴一个 URL，让它逆向分析任何你喜欢的网站的设计。它把这些创意种子变成完整的 UI 设计，并给出多个变体供你挑选。</p></section>
+<section class="pair"><p class="en">But the real unlock is not the designs themselves. It&#x27;s what Stitch builds in the background while it&#x27;s designing.</p><p class="zh">但真正的突破不是设计本身，而是 Stitch 在设计时在后台构建的东西。</p></section>
+<section class="pair"><p class="en">A complete design system.</p><p class="zh">一套完整的设计系统。</p></section>
+<section class="pair"><p class="en">Typography scales covering display, headline, label, title, and body fonts. A primary, secondary, and tertiary color palette that&#x27;s auto generated to be complementary. Color scales for every shade. Component rules and patterns. Elevation and depth specs. Even dos and don&#x27;ts for your design language.</p><p class="zh">字号层级覆盖展示、大标题、标签、标题和正文字体；自动生成互补的主色、辅色和第三色调色板；每种色阶；组件规则与模式；层级与深度规范；甚至还有你设计语言的「该做与不该做」。</p></section>
+<section class="pair"><p class="en">All of this gets documented automatically in a file called design.md. This is a plain markdown file that captures every single design rule in one place. And this is the file that changes everything when you bring Claude Code into the picture.</p><p class="zh">所有这些都会自动记录在一个叫 design.md 的文件里。这是一个纯 markdown 文件，把每一条设计规则都集中在一处。而当你把 Claude Code 引入进来时，正是这个文件改变了一切。</p></section>
+<section class="pair"><h2 class="en">How I Actually Use This on Real Projects</h2><h2 class="zh">我在真实项目上实际怎么用</h2></section>
+<section class="pair"><p class="en">Let me walk you through exactly what I do. No theory. Just the workflow.</p><p class="zh">我来一步步讲我具体怎么做。不讲理论，只讲工作流。</p></section>
+<section class="pair"><p class="en">I start by taking screenshots of whatever I&#x27;m redesigning. If it&#x27;s a client project or something I&#x27;ve been building myself, I screenshot the main screens and drop them directly onto the Stitch canvas. If I&#x27;m starting fresh, I&#x27;ll grab two or three inspiration images from Dribbble instead. You don&#x27;t need more than that. You&#x27;re not looking for something to copy. You&#x27;re looking for a direction.</p><p class="zh">我先给要重新设计的东西截图。如果是客户项目或者我自己一直在做的东西，我就截下主要界面，直接拖到 Stitch 画布上。如果是从零开始，我会从 Dribbble 找两三张灵感图。不需要更多了。你不是在找东西抄，而是在找方向。</p></section>
+<section class="pair"><p class="en">Then I write one focused prompt. I tell Stitch what the app does, which screens I want redesigned, and the design direction I&#x27;m going for. Dark mode, minimal, editorial, whatever fits the product. I also specify font preferences because fonts are honestly the single fastest way to elevate how an app feels. Serif for headings, clean sans serif for body is a combination that works really well for most SaaS products.</p><p class="zh">然后我写一条聚焦的提示词：告诉 Stitch 这个 App 是做什么的、我想重新设计哪些界面、我要的设计方向——深色模式、极简、杂志感，看哪个适合产品。我还会指定字体偏好，因为字体说实话是提升 App 质感最快的单一手段。标题用衬线体、正文用干净的无衬线体，这个组合对大多数 SaaS 产品都很好用。</p></section>
+<section class="pair"><p class="en">Stitch generates multiple variants from that one prompt. This is important. Don&#x27;t just accept the first output. Look at each variant and pull the best elements from each. The typography from one, the layout from another, the color energy from a third. You&#x27;re curating, not just accepting.</p><p class="zh">Stitch 会根据这一条提示词生成多个变体。这一点很重要：不要直接接受第一个输出。看每个变体，从中挑出最好的元素——这个的字体、那个的布局、第三个的色彩氛围。你是在策展，而不只是接受。</p></section>
+<section class="pair"><p class="en">One thing most people miss about why Stitch produces such strong output is that it generates images first before any code. That means it&#x27;s not constrained by what HTML and CSS can do. It can imagine anything visually. Then you work backwards from that reference to build it. That&#x27;s why the designs feel so much more polished than what you get from prompting a coding tool directly.</p><p class="zh">大多数人没注意到 Stitch 输出这么强的一个原因是：它先生成图像，再写任何代码。这意味着它不受 HTML 和 CSS 能力的限制，视觉上可以想象任何东西，然后你再从这个参考倒推去实现。这就是为什么它的设计比直接给编程工具写提示词得到的东西精致得多。</p></section>
+<section class="pair"><p class="en">You can also talk to Stitch via voice now instead of typing. It transcribes your words into prompts automatically. Small feature but genuinely useful when you&#x27;re deep in a session and want to keep moving fast.</p><p class="zh">现在你也可以用语音和 Stitch 对话，不用打字，它会自动把你的话转成提示词。小功能，但当你沉浸在工作中想保持速度时真的很有用。</p></section>
+<section class="pair"><h2 class="en">Design.md Is the Real Game Changer</h2><h2 class="zh">Design.md 才是真正改变游戏规则的东西</h2></section>
+<section class="pair"><p class="en">Once you&#x27;re happy with your designs, go to the right hand panel in Stitch and click on Design Systems. You&#x27;ll see that Stitch has already created one for you automatically based on everything you&#x27;ve been designing.</p><p class="zh">对设计满意后，到 Stitch 右侧面板点击 Design Systems。你会看到 Stitch 已经根据你设计过的所有内容自动为你创建了一套设计系统。</p></section>
+<section class="pair"><p class="en">Click into it and you&#x27;ll find the full design system I described earlier. Typography, colors, components, rules, everything documented and organized.</p><p class="zh">点进去，就能看到我前面描述的完整设计系统：字体、颜色、组件、规则，一切都已记录并整理好。</p></section>
+<section class="pair"><p class="en">Now click on design.md.</p><p class="zh">现在点击 design.md。</p></section>
+<section class="pair"><p class="en">Copy the entire file. Go to your project. Create a new file called design.md in the root directory. Paste it in. Save it.</p><p class="zh">复制整个文件，回到你的项目，在根目录新建一个叫 design.md 的文件，粘贴进去，保存。</p></section>
+<section class="pair"><p class="en">That file is now the single source of truth for your entire design language.</p><p class="zh">这个文件现在就是你整个设计语言的唯一真相来源。</p></section>
+<section class="pair"><p class="en">Here&#x27;s why this matters so much. Before design.md, every time you prompted Claude Code to build a new screen or add a new feature, the design would drift. Colors would shift slightly. Fonts would change. Spacing would become inconsistent. Your app would end up looking like ten different people built it because effectively they did. Every prompt was a different context.</p><p class="zh">这为什么这么重要？在有 design.md 之前，每次你让 Claude Code 做一个新界面或加一个新功能，设计都会漂移：颜色稍微变了，字体换了，间距不一致了。你的 App 最后看起来像十个不同的人做的，因为实际上就是这样——每条提示词都是不同的上下文。</p></section>
+<section class="pair"><p class="en">After design.md, Claude Code references that file on every single prompt. Your design language stays locked across every screen, every component, and every new feature. The consistency problem that has plagued every AI built app is solved by one markdown file.</p><p class="zh">有了 design.md 之后，Claude Code 每条提示词都会参考这个文件。你的设计语言在每个界面、每个组件、每个新功能上都保持锁定。困扰所有 AI 构建的 App 的一致性问题，被一个 markdown 文件解决了。</p></section>
+<section class="pair"><p class="en">And you can keep updating it as your product evolves. Add new component rules. New patterns. New constraints. It grows with you.</p><p class="zh">随着产品演进，你还可以不断更新它：加入新的组件规则、新模式、新约束。它跟着你一起成长。</p></section>
+<section class="pair"><h2 class="en">Connecting Stitch to Claude Code via MCP</h2><h2 class="zh">通过 MCP 把 Stitch 连接到 Claude Code</h2></section>
+<section class="pair"><p class="en">This is where the workflow gets CRACKED.</p><p class="zh">这里是工作流真正起飞的地方。</p></section>
+<section class="pair"><p class="en">design.md gives Claude Code the rules. But the MCP connection gives Claude Code something even more powerful. Direct access to the actual HTML and CSS from your Stitch frames. Not a description of the design. The real source code.</p><p class="zh">design.md 给了 Claude Code 规则，而 MCP 连接给了 Claude Code 更强大的东西：直接访问你 Stitch 画板的真实 HTML 和 CSS。不是设计的描述，而是真正的源代码。</p></section>
+<section class="pair"><p class="en">Claude reads the layout, understands how every element fits together, and rebuilds it in your actual app. It even adds things you didn&#x27;t explicitly ask for like hover effects and transitions because it&#x27;s interpreting real design code rather than guessing from a text prompt.</p><p class="zh">Claude 读取布局，理解每个元素如何组合在一起，然后在你的真实 App 里重建。它甚至会加上你没明确要求的东西，比如悬停效果和转场，因为它是在解读真实的设计代码，而不是从文字提示里猜。</p></section>
+<section class="pair"><p class="en">Here&#x27;s the setup. Go to the Google Stitch documentation and search for Google Stitch MCP setup. You&#x27;ll find install commands for different platforms. Grab the one for your setup. Then go to Stitch Settings, navigate to the API section, and create an API key. Paste the install command along with your API key into your Claude Code terminal. Start a new session and Stitch will show as connected.</p><p class="zh">设置方法如下：去 Google Stitch 文档里搜索 Google Stitch MCP 的设置，你会找到不同平台的安装命令，选适合你的那个。然后进入 Stitch 设置，找到 API 部分，创建一个 API key。把安装命令连同 API key 粘贴到 Claude Code 终端里。开一个新会话，Stitch 就会显示已连接。</p></section>
+<section class="pair"><p class="en">Once connected, you prompt Claude Code something like this: &quot;Update the dashboard screen to match the layout of the desktop frame in Google Stitch using the Stitch MCP.&quot;</p><p class="zh">连接后，你可以这样给 Claude Code 写提示词：「使用 Stitch MCP，把仪表盘界面更新为与 Google Stitch 中桌面端画板一致的布局。」</p></section>
+<section class="pair"><p class="en">Claude Code will list your Stitch projects, find the right frame, fetch the source code, and rebuild your UI to match. The whole process takes minutes.</p><p class="zh">Claude Code 会列出你的 Stitch 项目，找到正确的画板，获取源代码，然后重建你的 UI 使之一致。整个过程只需几分钟。</p></section>
+<section class="pair"><p class="en">One thing to watch for though. Stitch sometimes designs features that don&#x27;t exist in your app yet. It might add a recent activity section or a notifications panel based on what it thinks your product should have. Be very explicit with Claude Code about what to include and what to skip. Tell it exactly which features are actually built in your codebase. Otherwise you&#x27;ll spend time removing things that shouldn&#x27;t be there.</p><p class="zh">不过有一点要注意：Stitch 有时会设计出你 App 里还不存在的功能。它可能根据它认为你的产品应该有的东西，加上一个最近活动区块或通知面板。一定要非常明确地告诉 Claude Code 哪些要包含、哪些要跳过，准确告诉它代码库里实际已经做了哪些功能。否则你会花时间删掉本不该出现的东西。</p></section>
+<section class="pair"><h2 class="en">Taking It All the Way to a Live Product</h2><h2 class="zh">一路做到上线产品</h2></section>
+<section class="pair"><p class="en">Once the design is solid, you can use Claude Code to handle everything else in the same session.</p><p class="zh">设计稳定之后，你可以在同一个会话里用 Claude Code 处理其他所有事情。</p></section>
+<section class="pair"><p class="en">For authentication, connect Supabase. Claude Code walks you through the entire process. You generate a token from Supabase, hand it over, and Claude sets up user accounts, login flows, and role level security. I&#x27;ve tested this and sessions persist on refresh which is exactly what you need for a real product.</p><p class="zh">认证：连接 Supabase。Claude Code 会带你走完整个流程：你从 Supabase 生成一个 token 交给它，Claude 就会搭好用户账户、登录流程和行级安全。我测试过，刷新后会话依然保持，这正是真实产品需要的。</p></section>
+<section class="pair"><p class="en">For payments, connect Stripe. Create a product in your Stripe dashboard with your pricing. Give Claude Code your public and secret keys. It finds the product ID automatically, builds the checkout flow, and connects it to your user system. Always test in Stripe&#x27;s sandbox mode first using the test card 4242 4242 4242 4242 before going live.</p><p class="zh">支付：连接 Stripe。在 Stripe 后台创建一个带定价的产品，把公钥和私钥给 Claude Code。它会自动找到产品 ID，构建结账流程，并把它连到你的用户系统。正式上线前，一定先在 Stripe 沙盒模式下用测试卡 4242 4242 4242 4242 测试。</p></section>
+<section class="pair"><p class="en">For email, connect Resend. Password resets, welcome emails, and notifications all get wired up automatically. Claude Code builds the edge functions and connects them to your auth flow.</p><p class="zh">邮件：连接 Resend。密码重置、欢迎邮件和通知都会自动接好。Claude Code 会构建边缘函数，并把它们接到你的认证流程上。</p></section>
+<section class="pair"><p class="en">For deployment, push to GitHub and deploy to Vercel. One click and your site is live. Every change you make in Claude Code from that point forward reflects on the live site automatically.</p><p class="zh">部署：推送到 GitHub，部署到 Vercel。一键上线。从那以后你在 Claude Code 里做的每一处改动都会自动反映到线上站点。</p></section>
+<section class="pair"><p class="en">The thing that makes this workflow so powerful is that Claude Code coaches you through every integration. You don&#x27;t need to understand how Stripe&#x27;s webhook system works or know the details of Supabase&#x27;s security model. You tell Claude what you want and it asks you for the specific credentials it needs. That&#x27;s it.</p><p class="zh">这个工作流强大之处在于，Claude Code 会在每一个集成上指导你。你不需要理解 Stripe 的 webhook 系统怎么运作，也不需要了解 Supabase 安全模型的细节。你告诉 Claude 你想要什么，它会向你要它需要的具体凭证。就这样。</p></section>
+<section class="pair"><h2 class="en">The Honest Caveats</h2><h2 class="zh">坦白说的局限</h2></section>
+<section class="pair"><p class="en">I always share what doesn&#x27;t work perfectly because I think that matters more than hype.</p><p class="zh">我总会分享哪些地方不完美，因为我认为这比炒作更重要。</p></section>
+<section class="pair"><p class="en">Fonts sometimes need a manual nudge after Claude Code applies the design from Stitch. Colors don&#x27;t always carry over at the exact right shade. The MCP reads HTML and CSS so if Stitch generates something particularly complex, Claude may interpret it slightly differently than what you see on the canvas. It&#x27;s also token hungry so longer sessions will cost more and you want to stay focused with your prompts.</p><p class="zh">Claude Code 应用了 Stitch 的设计后，字体有时需要手动调一下；颜色不一定能准确保持到正确的色阶。MCP 读取的是 HTML 和 CSS，所以如果 Stitch 生成的东西特别复杂，Claude 的理解可能和你在画布上看到的略有不同。它也很耗 token，所以会话越长花费越多，你的提示词要保持聚焦。</p></section>
+<section class="pair"><p class="en">But none of that changes the fundamental shift here. What used to cost thousands of dollars and weeks of waiting can now be done by one person in an afternoon. The workflow is not perfect yet. It&#x27;s just dramatically better than everything that came before it. And given how fast Google is shipping updates to Stitch, the gaps are closing quickly.</p><p class="zh">但这些都改变不了这里的根本转变：过去要花几千美元、等好几周的事，现在一个人一个下午就能做完。这个工作流还不完美，只是比以前的一切都好得多。而以 Google 更新 Stitch 的速度，这些差距正在快速缩小。</p></section>
+<section class="pair"><h2 class="en">This Is the New Standard</h2><h2 class="zh">这就是新标准</h2></section>
+<section class="pair"><p class="en">Here&#x27;s what I think most people are missing about this moment.</p><p class="zh">我认为大多数人没看清这个时刻的意义。</p></section>
+<section class="pair"><p class="en">Funded teams have always had designers. They have brand guidelines, Figma systems, and dedicated people maintaining design consistency across their entire product. Solo builders and small teams never had access to any of that.</p><p class="zh">有融资的团队一直都有设计师，他们有品牌规范、Figma 设计系统，以及专人维护整个产品的设计一致性。独立开发者和小团队从来没有这些。</p></section>
+<section class="pair"><p class="en">If you&#x27;re building with AI in 2026 and you&#x27;re still paying designers thousands for MVP level work, or you&#x27;re shipping apps that look like AI slop because you don&#x27;t know how to fix the design, this workflow exists now. It works. I&#x27;ve tested it.</p><p class="zh">如果你在 2026 年用 AI 做产品，却还在为 MVP 级别的工作付给设计师几千美元，或者因为不知道怎么修设计而交付看起来像 AI 垃圾的 App——这个工作流现在已经有了。它有效，我测试过。</p></section>
+<section class="pair"><p class="en">If you want to learn more workflows like this, I dropped a full course inside my free community. 10 videos. Idea to live product. Auth, payments, AI, database, deployment. The whole system.</p><p class="zh">如果你想学更多这样的工作流，我在我的免费社区里放了一整套课程：10 个视频，从想法到上线产品，认证、支付、AI、数据库、部署，完整体系。</p></section>
+<section class="pair"><p class="en">1,900+ builders already inside. FREE to join.</p><p class="zh">已有 1900 多位开发者加入，免费加入。</p></section>
+<section class="pair"><p class="en">Join here → https://www.skool.com/aimvpbuilders/about</p><p class="zh">在这里加入 → https://www.skool.com/aimvpbuilders/about</p></section>
+
+</div>
+</body>
+</html>

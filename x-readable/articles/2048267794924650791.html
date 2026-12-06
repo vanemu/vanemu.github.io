@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="来自 Linear 的作者在模型编程能力大跃升约六个月后写下的「谨慎乐观」笔记：做计划的价值在于对齐与承诺，AI 让构建更便宜，也让做错东西更容易；AI 工具会反过来引导你；专业知识让人更看得见 AI 的缺陷，也更会驾驭它；智能体编程已成常态，带宽增加明显（文中称 Linear 自家云端编程智能体每月修复 1000+ 问题），但难题依然难；设计仍应在可视化画布里做决策，再提炼给 AI 转成代码；不同领域需要不同程度的打磨。">
+<meta name="author" content="Karri Saarinen（@karrisaarinen）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2048267794924650791.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="关于 AI 现实的几点笔记">
+<meta property="og:description" content="来自 Linear 的作者在模型编程能力大跃升约六个月后写下的「谨慎乐观」笔记：做计划的价值在于对齐与承诺，AI 让构建更便宜，也让做错东西更容易；AI 工具会反过来引导你；专业知识让人更看得见 AI 的缺陷，也更会驾驭它；智能体编程已成常态，带宽增加明显（文中称 Linear 自家云端编程智能体每月修复 1000+ 问题），但难题依然难；设计仍应在可视化画布里做决策，再提炼给 AI 转成代码；不同领域需要不同程度的打磨。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2048267794924650791.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2048267794924650791/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2048267794924650791/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Karri Saarinen（@karrisaarinen）">
+<meta property="article:published_time" content="2026-04-26T05:07:51.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="关于 AI 现实的几点笔记">
+<meta name="twitter:description" content="来自 Linear 的作者在模型编程能力大跃升约六个月后写下的「谨慎乐观」笔记：做计划的价值在于对齐与承诺，AI 让构建更便宜，也让做错东西更容易；AI 工具会反过来引导你；专业知识让人更看得见 AI 的缺陷，也更会驾驭它；智能体编程已成常态，带宽增加明显（文中称 Linear 自家云端编程智能体每月修复 1000+ 问题），但难题依然难；设计仍应在可视化画布里做决策，再提炼给 AI 转成代码；不同领域需要不同程度的打磨。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2048267794924650791/cover.jpg">
+<title>关于 AI 现实的几点笔记</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>关于 AI 现实的几点笔记</h1>
+<p class="meta">Karri Saarinen（@karrisaarinen）　发布（北京时间）：2026-04-26 13:07<br>原帖：<a href="https://x.com/karrisaarinen/status/2048267794924650791">https://x.com/karrisaarinen/status/2048267794924650791</a><br>X Article：<a href="https://x.com/i/article/2048262343612940288">https://x.com/i/article/2048262343612940288</a><br>英文原题：Notes on AI Reality<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>来自 Linear 的作者在模型编程能力大跃升约六个月后写下的「谨慎乐观」笔记：做计划的价值在于对齐与承诺，AI 让构建更便宜，也让做错东西更容易；AI 工具会反过来引导你；专业知识让人更看得见 AI 的缺陷，也更会驾驭它；智能体编程已成常态，带宽增加明显（文中称 Linear 自家云端编程智能体每月修复 1000+ 问题），但难题依然难；设计仍应在可视化画布里做决策，再提炼给 AI 转成代码；不同领域需要不同程度的打磨。</p>
+<ol>
+<li>计划本身会过时，但「做计划」迫使团队选择优先级；没有方向时容易被 AI 带向最容易而非最重要的事。</li><li>专业知识悖论：越懂的领域越能看到 AI 的差距，专家价值转向方向、判断和「知道好是什么样」。</li><li>智能体编程最大的收益是带宽：以前太小太烦的问题现在能做了，但难题仍需理解系统和权衡。</li><li>作者希望 AI 图像与写作工具能局部修改而不是每次重塑整体。</li><li>对「过期啦」：像提醒类这种高频、手感强的工具，UX 打磨比后端型产品更重要。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2048267794924650791/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">We are nearing the six-month mark from the last large jump in model coding  capability. Six months is often the honeymoon period. After that, some of the reality starts to set in.</p><p class="zh">距离上一次模型编程能力的大跃升，已经快六个月了。六个月往往是蜜月期，在那之后，一些现实开始显现。</p></section>
+<section class="pair"><p class="en">I tend to be cautiously optimistic about AI. Mostly, I try to live in the current reality. Not in some far future where AGI branches off from humanity and forms it&#x27;s own TechnoCore society.</p><p class="zh">我对 AI 倾向于谨慎乐观。大多数时候，我尽量活在当下的现实里，而不是活在某个遥远的未来——在那里 AGI 从人类分道扬镳，组成自己的「科技核心」（TechnoCore）社会。</p></section>
+<section class="pair"><p class="en">The capabilities are real, but so are the limits. The interesting question is less “where does this end?” and more “what is actually different now?”</p><p class="zh">能力是真实的，局限也是真实的。更有意思的问题与其说是「这会走向哪里？」，不如说是「现在到底有什么不同了？」</p></section>
+<section class="pair"><p class="en">I find the current market narratives around AI too simplistic, and honestly a little disheartening. The conversation often leaves no room between optimism and doomerism.</p><p class="zh">我觉得当前市场上关于 AI 的叙事过于简单，说实话还有点让人沮丧。讨论常常在乐观和末日论之间不留任何空间。</p></section>
+<section class="pair"><p class="en">I’m more interested in the space between: what is actually changing, what is useful, what is overhyped, what carries real risk, and what we still do not understand.</p><p class="zh">我更感兴趣的是两者之间的地带：到底在发生什么变化，什么有用，什么被过度炒作，什么带来真实风险，以及我们仍然不理解什么。</p></section>
+<section class="pair"><p class="en">--</p><p class="zh">--</p></section>
+<section class="pair"><h2 class="en">Plans are worthless, but planning is everything</h2><h2 class="zh">计划毫无价值，但做计划就是一切</h2></section>
+<section class="pair"><p class="en">Recently, it seems planning is going out of fashion.</p><p class="zh">最近，做计划似乎过时了。</p></section>
+<section class="pair"><p class="en">The way I usually think about AI’s impact is to ask whether the same decision or activity could have been made before AI. As far as I know, there was never a hard requirement to do long planning cycles. If anything common wisdom was always to be more agile, and yet many companies ended up with annual or half-year planning cycles anyway.</p><p class="zh">我通常思考 AI 影响的方式是：问问同样的决定或活动在有 AI 之前能否做出。据我所知，从来没有硬性要求必须做长周期的计划。如果说有什么，通行的智慧一直是要更敏捷，可很多公司最后还是采用了年度或半年计划周期。</p></section>
+<section class="pair"><p class="en">So the question is: why? What problem were those planning cycles solving, and has AI actually solved that problem?</p><p class="zh">所以问题是：为什么？这些计划周期在解决什么问题，AI 真的解决了那个问题吗？</p></section>
+<section class="pair"><p class="en">I do not have the full answer, but I often think planning is not about the output (the plans) but exercise on an alignment and commitment. It forces the organization to come together and debate what actually matters, decide priorities, create meaning and then share that direction with everyone.</p><p class="zh">我没有完整的答案，但我常常认为，做计划不在于产出（计划本身），而是一场对齐与承诺的练习。它迫使组织聚到一起，讨论真正重要的是什么，决定优先级，创造意义，然后把这个方向分享给每个人。</p></section>
+<section class="pair"><p class="en">Sometimes is also to pre-work organizational complexities or boundaries, and the plans create shared terrain that various departments can navigate on. The plan is actually just a forcing function for all these meetings and discussions to happen.</p><p class="zh">有时它也是为了预先处理组织的复杂性或边界，计划创造出一片各部门都能在上面行动的共享地形。计划其实只是一个强制机制，让所有这些会议和讨论得以发生。</p></section>
+<section class="pair"><p class="en">So while AI may change the timelines and increase bandwidth, I do not yet quite see how it solves the other problems organizations were solving for. The need to choose still remains. In some ways, those may become more important as the cost of building goes down. If it becomes easier to make more things, it also becomes easier to make the wrong things.</p><p class="zh">所以，虽然 AI 可能改变时间线、增加带宽，但我还看不太出它如何解决组织原本在解决的其他问题。选择的需要依然存在。在某些方面，随着构建成本下降，这些问题可能变得更重要。如果做更多东西变得更容易，做错东西也会变得更容易。</p></section>
+<section class="pair"><p class="en">There is still some truth to the shift. Capabilities are changing quickly. Market preferences are in flux. Very long planning cycles now carry more risk, because the market may have moved before you complete the plan.</p><p class="zh">这种转变中仍有一些道理。能力在快速变化，市场偏好在变动。非常长的计划周期现在风险更大，因为在你完成计划之前，市场可能已经变了。</p></section>
+<section class="pair"><p class="en">There is also a clear argument for more experimentation. AI capabilities keep increasing, and our understanding of how to use them is still incomplete. Valuable use cases, tools, and workflows often have to emerge from trying things. They cannot always be planned in advance.</p><p class="zh">也有一个明确的理由支持更多实验。AI 能力不断提升，而我们对如何使用它们的理解仍不完整。有价值的用例、工具和工作流往往必须从尝试中涌现，它们并不总能提前计划好。</p></section>
+<section class="pair"><p class="en">This is how we have operated at Linear from the beginning. We have plans for at least six months, which set the overall direction. But we retain the ability to change the plan or priorities any month or week. The plan is always a belief about what we seemed worthwhile. As we learn or notice changes, we adjust it. We are also encouraging more experimentation now. More room to find emergent use cases, rather than only relying on the plan.</p><p class="zh">这就是我们在 Linear 从一开始的运作方式。我们至少有六个月的计划，设定整体方向。但我们保留每个月或每周改变计划或优先级的能力。计划永远是我们对什么看起来值得做的一种信念。随着我们学到东西或注意到变化，我们就调整它。我们现在也在鼓励更多实验，留出更多空间去发现涌现的用例，而不只是依赖计划。</p></section>
+<section class="pair"><p class="en">But having no plans, no planning, no direction, or only a very short roadmap can also make organizations rudderless. The risk becomes building the wrong things, for the wrong customers, and for the wrong reasons.</p><p class="zh">但没有计划、不做计划、没有方向，或只有很短的路线图，也会让组织失去舵。风险在于为错误的客户、出于错误的理由，构建错误的东西。</p></section>
+<section class="pair"><p class="en">Without thinking, direction, or a plan for what you actually want to achieve, you may end up doing whatever comes easily.</p><p class="zh">如果没有思考、没有方向、没有关于你真正想实现什么的计划，你最后可能就是做那些容易做的事。</p></section>
+<section class="pair"><p class="en">When you don&#x27;t do the planning exercise, you also never fail your thinking, commitments, plans, or timelines because you never make them. You can just build whatever and see whaat happens next, and potentially let the AI steer you toward what is easiest rather than what matters.</p><p class="zh">当你不做计划这个练习时，你的思考、承诺、计划或时间线也永远不会失败，因为你从没做过它们。你可以随便做点什么，看看接下来会怎样，还可能让 AI 把你引向最容易的东西，而不是重要的东西。</p></section>
+<section class="pair"><h2 class="en">You steer the AI, AI steers you</h2><h2 class="zh">你驾驭 AI，AI 也在驾驭你</h2></section>
+<section class="pair"><p class="en">This gets to something I have written about before: tools always steer and influence workflows. They always show you the path.</p><p class="zh">这涉及我以前写过的一点：工具总是在引导和影响工作流，它们总是在给你指路。</p></section>
+<section class="pair"><p class="en">AI tools are different because they are thinking tools, not just mechanical tools. Their ability to steer you and your work is greater than before.</p><p class="zh">AI 工具不同，因为它们是思考工具，而不只是机械工具。它们引导你和你的工作的能力比以往更强。</p></section>
+<section class="pair"><p class="en">There is a valid workflow where you do not fight the AI. You let it pull you. This is essentially what vibe coding done well can be: following the grain of the tool, moving quickly, accepting that the model has a direction and using that momentum.</p><p class="zh">有一种合理的工作流是你不去对抗 AI，而是让它拉着你走。这基本上就是做得好的氛围编程可以是的样子：顺着工具的纹理，快速推进，接受模型有自己的方向，并利用那股势头。</p></section>
+<section class="pair"><p class="en">It can be useful while not leading you exactly where you wanted to go. Then depends on the situation if that is good or not.</p><p class="zh">它可能有用，但不一定恰好把你带到你想去的地方。这是好是坏，要看情况。</p></section>
+<section class="pair"><h2 class="en">The expertise paradox</h2><h2 class="zh">专业知识悖论</h2></section>
+<section class="pair"><p class="en">AI often feels most impressive in domains where you know the least, which I think it&#x27;s largest contributor to the dissonance in the market. AI capabilities are described and understood as limitless to the casual observer.</p><p class="zh">AI 常常在你最不了解的领域显得最惊艳，我认为这是市场认知失调的最大原因。在不经意的旁观者眼中，AI 的能力被描述和理解为无限的。</p></section>
+<section class="pair"><p class="en">In areas you understand deeply, you see the gaps. The output is close but not quite right. It misses context, invents details, chooses the obvious path, or needs heavy steering before it becomes useful.</p><p class="zh">在你深刻理解的领域，你会看到差距：输出很接近，但不完全对。它缺少上下文、编造细节、选择显而易见的路，或者需要大量引导才变得有用。</p></section>
+<section class="pair"><p class="en">In areas you know less about, the same output can feel like magic because you lack the judgment to see what is missing. This is a kind of Gell-Mann Amnesia and Dunning-Kruger effect at scale.</p><p class="zh">在你不太了解的领域，同样的输出可能感觉像魔法，因为你缺乏判断力去看出缺了什么。这是一种规模化的盖尔曼失忆症和邓宁-克鲁格效应。</p></section>
+<section class="pair"><p class="en">The paradox is that expertise makes AI harder to use, but also more valuable if you know how to wield in a proper way. Experts see the slop, but they also know how to steer, constrain, and evaluate the model.</p><p class="zh">悖论在于，专业知识让 AI 更难用，但如果你知道如何正确驾驭，它也让 AI 更有价值。专家能看到垃圾，但他们也知道如何引导、约束和评估模型。</p></section>
+<section class="pair"><p class="en">So AI does not remove the value of expertise. It makes expertise more about direction, judgment, and knowing what good looks like.</p><p class="zh">所以 AI 并没有消除专业知识的价值。它让专业知识更多地关乎方向、判断，以及知道好的东西长什么样。</p></section>
+<section class="pair"><h2 class="en">Coding</h2><h2 class="zh">编程</h2></section>
+<section class="pair"><p class="en">Talking to customers and companies in the industry, it is clear that agentic coding is now fairly standard. But there is a spectrum. Almost no one privately says their agents write 100% of the code. Also I don&#x27;t hear lot of real stories from real companies running massive independent agent swarms.</p><p class="zh">和业内的客户与公司交流后，很明显，智能体编程现在已经相当标准了。但这是一个光谱。私下里几乎没有人说他们的智能体写了 100% 的代码。我也很少听到真实公司运行大规模独立智能体集群的真实故事。</p></section>
+<section class="pair"><p class="en">Engineers are still very much involved in the steering the agent, and often can maybe can only run couple of agents at once, and few cloud agents in the background to do more menial fixes. Any more than that you&#x27;re living in the world of Harrison Bergeron where something constantly pings you and disrupts your thinking process.</p><p class="zh">工程师仍然深度参与引导智能体，往往一次也许只能跑几个智能体，外加几个后台的云端智能体做些更琐碎的修复。再多的话，你就活在《哈里森·伯杰龙》的世界里了——总有东西不停地提醒你，打断你的思考。</p></section>
+<section class="pair"><p class="en">We see this in Linear as well. A majority of our paid workspaces now have a coding agent installed, and activity using those agents has increased more than 5x in few months. I do not know exactly how every company uses cloud agents internally, but the direction is clear: these tools are part of the normal development workflow.</p><p class="zh">我们在 Linear 也看到了这一点。我们大多数付费工作区现在都装了编程智能体，几个月内使用这些智能体的活跃度增长了 5 倍以上。我不确切知道每家公司内部怎么用云端智能体，但方向很清楚：这些工具已经是正常开发工作流的一部分。</p></section>
+<section class="pair"><p class="en">At Linear, engineers use various agents and have also seen our pace increase. With just our own cloud coding agent, we are now fixing more than 1,000 issues per month and it&#x27;s increasing fast. The biggest impact is see is increased bandwidth. We can tackle more smaller problems than before. The work that might have been too minor, too annoying, or too time-consuming now becomes easier to do.</p><p class="zh">在 Linear，工程师使用各种智能体，我们的节奏也确实加快了。仅靠我们自己的云端编程智能体，我们现在每月修复超过 1000 个问题，而且增长很快。我看到的最大影响是带宽增加了。我们能处理比以前更多的小问题。那些过去可能太小、太烦人或太耗时的工作，现在变得更容易做了。</p></section>
+<section class="pair"><p class="en">But hard problems remain hard. Agentic coding does not speed those up as much as the narrative often suggests. It helps around the edges, with scaffolding, refactoring, investigation, and smaller fixes. But the difficult parts still require understanding the system, making tradeoffs, and knowing what should exist.</p><p class="zh">但难题依然很难。智能体编程并没有像叙事常常暗示的那样大幅加快它们。它在边缘处有帮助，比如搭脚手架、重构、调查和较小的修复。但困难的部分仍然需要理解系统、做权衡，以及知道什么应该存在。</p></section>
+<section class="pair"><p class="en">In expert coding workflows, the value is usually not “AI writes the code and you accept it.” The value is acceleration around the work. It can explore approaches, scaffold implementation, debug errors, refactor code, write tests or large migrations, and handle smaller fixes.</p><p class="zh">在专家的编程工作流里，价值通常不是「AI 写代码，你接受」。价值在于工作周边的加速：它可以探索方案、搭建实现骨架、调试错误、重构代码、写测试或大规模迁移，以及处理较小的修复。</p></section>
+<section class="pair"><p class="en">The expert still supplies the taste, constraints, and final judgment.</p><p class="zh">专家仍然提供品味、约束和最终判断。</p></section>
+<section class="pair"><h2 class="en">Design</h2><h2 class="zh">设计</h2></section>
+<section class="pair"><p class="en">The new image generation and design capabilities are much better, but I still find them challenging.</p><p class="zh">新的图像生成和设计能力好了很多，但我仍然觉得它们很难用。</p></section>
+<section class="pair"><p class="en">Image generation seems to break down the more iterations you have. It is hard to make the AI change one specific thing in one specific way. It often changes many things at once. Each iteration also seems to add some kind of filter over the whole image, and you might have to start over with a new chat, new descriptions and new files to fix it.</p><p class="zh">图像生成似乎迭代次数越多越容易崩。很难让 AI 以某种特定方式改变某个特定的东西，它常常一次改动很多地方。每次迭代似乎还会给整张图加上某种滤镜，你可能得开一个新对话、写新的描述、用新的文件重新开始才能修好。</p></section>
+<section class="pair"><p class="en">I would like to see better tools for containing AI to specific areas, rather than allowing it to reinterpret the whole output every time. This also happens in writing, where asking for one change often causes the model to reshape the entire piece. I wish I would have better controls and workflows for the image generation.</p><p class="zh">我希望看到更好的工具，把 AI 限制在特定区域内，而不是每次都让它重新诠释整个输出。写作中也会这样，要求改一处常常导致模型重塑整篇文章。我希望图像生成能有更好的控制和工作流。</p></section>
+<section class="pair"><h2 class="en">Design and code</h2><h2 class="zh">设计与代码</h2></section>
+<section class="pair"><p class="en">I keep thinking about the value of having a design tool operate directly on the production codebase.</p><p class="zh">我一直在思考让设计工具直接作用于生产代码库的价值。</p></section>
+<section class="pair"><p class="en">Many design+code tools show a React component, like a button, and then let you change it with the design tool.</p><p class="zh">很多设计+代码工具会展示一个 React 组件，比如一个按钮，然后让你用设计工具修改它。</p></section>
+<section class="pair"><p class="en">But when I am designing, I can imagine how the button works. Whether it is a vector shape or a React button matters very little to me at that stage.</p><p class="zh">但我在设计时，可以想象按钮如何运作。在那个阶段，它是一个矢量形状还是一个 React 按钮，对我来说几乎无所谓。</p></section>
+<section class="pair"><p class="en">A lot of the design work I do is not production design. I am not trying to implement the final version or test every edge case. Most design work is about making decisions, understanding the problem, and finding the fit. That process generates many variations and messy ideas.</p><p class="zh">我做的很多设计工作不是生产设计。我不是在实现最终版本或测试每个边界情况。大多数设计工作是做决定、理解问题、找到契合点。这个过程会产生很多变体和凌乱的想法。</p></section>
+<section class="pair"><p class="en">I do not want every change to carry the speed or token cost of production code. I don&#x27;t want to get in to errors because my prompt wasn&#x27;t completed. I also do not want to design primarily through words or code. Design is a visual field, and for me it still works best in visual, canvas-based tools.</p><p class="zh">我不希望每一处改动都背负生产代码的速度或 token 成本。我不想因为提示词没写完整就陷入报错。我也不想主要通过文字或代码来设计。设计是一个视觉领域，对我来说，它仍然在可视化、基于画布的工具里效果最好。</p></section>
+<section class="pair"><p class="en">And if we put aside the debate about whether UI is needed anymore. Design is still a way to shape the problem and the solution. Most design work is about understanding how a feature fits into the existing system, how it interacts with other concepts, what its limits are, and what it is optimized for.</p><p class="zh">而且，如果我们先把「还需不需要 UI」的争论放一边：设计仍然是塑造问题和解决方案的一种方式。大多数设计工作是理解一个功能如何融入现有系统、它如何与其他概念互动、它的边界是什么、它为什么而优化。</p></section>
+<section class="pair"><p class="en">Even if a product is used through an MCP, CLI, or API, the concepts and workflows still need to make some kind of sense.</p><p class="zh">即使一个产品是通过 MCP、CLI 或 API 使用的，其中的概念和工作流仍然需要说得通。</p></section>
+<section class="pair"><p class="en">What I would find more useful are advanced visual tools, or semantic UI design tools, where you can define layouts and patterns more directly. Instead of drawing a rectangle, you are drawing a modal, and it can inherit some aspects of the system. AI could help fill screens, generate variations, and explore directions. The value is in the patterns, not that those patterns are backed by real production code.</p><p class="zh">我觉得更有用的是高级的可视化工具，或者语义化的 UI 设计工具，让你更直接地定义布局和模式。你画的不是一个矩形，而是一个模态框，它能继承系统的某些方面。AI 可以帮忙填充界面、生成变体、探索方向。价值在于模式，而不在于这些模式背后是真实的生产代码。</p></section>
+<section class="pair"><p class="en">Then, once I have something I actually want to prototype live, there should be a clear workflow for distilling the design file for an ai and translating it into code.</p><p class="zh">然后，一旦我有了真正想做成实时原型的东西，应该有一个清晰的工作流，把设计文件提炼给 AI，再转译成代码。</p></section>
+<section class="pair"><p class="en">In the AI world, design is like planning for me. It&#x27;s the /gstack running, asking you questions, but it is your own brain asking those questions, finding solutions on the screen.</p><p class="zh">在 AI 的世界里，设计之于我就像做计划。就像 /gstack 在运行、向你提问，只不过提问的是你自己的大脑，在屏幕上寻找解法。</p></section>
+<section class="pair"><h2 class="en">Domain matters</h2><h2 class="zh">领域很重要</h2></section>
+<section class="pair"><p class="en">With almost anything said about how a company uses AI, I try to ask: who are they, what is their domain, what stage are they at, what is their product, do they have customers, and who are those customers?</p><p class="zh">对于几乎任何关于一家公司如何使用 AI 的说法，我都会试着问：他们是谁，他们的领域是什么，处于什么阶段，产品是什么，有没有客户，客户是谁？</p></section>
+<section class="pair"><p class="en">The way I have always thought about products that they each need different levels of stability, trust, security or even things like product design is that each product needs a different level and type of design.</p><p class="zh">我一直认为，不同产品需要不同程度的稳定性、信任、安全，甚至产品设计——每个产品都需要不同程度和类型的设计。</p></section>
+<section class="pair"><p class="en">A frequent, tactile tool like email needs a lot of UX polish, because users feel every paper cut. They use it constantly. Small frictions compound.</p><p class="zh">像邮件这样高频、手感很强的工具需要大量 UX 打磨，因为用户能感受到每一个小划伤。他们一直在用，小摩擦会累积。</p></section>
+<section class="pair"><p class="en">A backend service is different. The value may be in the backend logic. The UI can be more limited, even rougher, and the product can still be valuable.</p><p class="zh">后端服务就不同了。价值可能在后端逻辑里，UI 可以更有限，甚至更粗糙，产品仍然有价值。</p></section>
+<section class="pair"><p class="en">I think many AI companies operate more like backend companies. The capability is the model. The harness and tools are being iterated above it, but so far they are often behind the scenes. This helps them move fast, because every feature can be another tool in the system without much visual or conceptual footprint.</p><p class="zh">我认为很多 AI 公司的运作更像后端公司。能力就是模型。上面的外壳和工具在不断迭代，但到目前为止往往在幕后。这有助于他们快速行动，因为每个功能都可以是系统里的又一个工具，没有太多视觉或概念上的足迹。</p></section>
+<section class="pair"><p class="en">It feels closer to classic UNIX systems, where programs are text based can be created independently and combined at runtime. The composability of the operating system is easier than compared to something like modern macOS.</p><p class="zh">这感觉更接近经典的 UNIX 系统：程序基于文本，可以独立创建并在运行时组合。和现代 macOS 之类的系统相比，这种操作系统的可组合性更容易实现。</p></section>
+<section class="pair"><p class="en">—</p><p class="zh">—</p></section>
+<section class="pair"><h2 class="en">The last argument is always that &quot;these are the worst as they ever be&quot;</h2><h2 class="zh">最后的论点总是「这已经是它们最差的时候了」</h2></section>
+<section class="pair"><p class="en">I agree, but I try to stay close to the capabilities as they are now, because I do not know exactly what they will become. That is where my cautious optimism comes from. I do not find much value in being a doomer, but I also do not find much value in wishful thinking.</p><p class="zh">我同意，但我尽量贴近它们当下的能力，因为我不确切知道它们会变成什么。这就是我谨慎乐观的来源。我不觉得当末日论者有多大价值，但也不觉得一厢情愿有多大价值。</p></section>
+<section class="pair"><p class="en">The more useful position is to observe carefully, try things, and keep judgment intact. AI is clearly changing things, but I don&#x27;t think we can build today just by believing harder. We need to be more real and noticing what is possible now, deciding what is worth doing, and adjusting as reality changes.</p><p class="zh">更有用的立场是仔细观察、动手尝试、保持判断力。AI 显然在改变事物，但我不认为今天靠更用力地相信就能把东西做出来。我们需要更务实：注意到现在什么是可能的，决定什么值得做，并随着现实变化而调整。</p></section>
+<section class="pair"><p class="en">Sort of how old nursery rhyme goes, if potential were revenue, all this CapEx would already be profit.</p><p class="zh">就像那首老童谣唱的那样：如果潜力就是收入，所有这些资本开支早就成了利润。</p></section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emanuele 总结 OpenAI 关于用 GPT-5.4 设计前端的官方博客：模型没有约束时会退回普通的卡片网格。做法是推理强度设为低/中、预先定义设计系统、提供视觉参考和真实内容；遵循「首屏一个构图、hero 不放卡片、最多两种字体一个强调色、每区块一件事」等规则；动手前写视觉论点、内容规划和交互论点；App 用 Linear 式克制；动效只做 2–3 个；并可安装开源的 frontend-skill。">
+<meta name="author" content="Emanuele Di Pietro（@emanueledpt）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2035402224260550921.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="用 Codex 做出惊艳的 UI">
+<meta property="og:description" content="Emanuele 总结 OpenAI 关于用 GPT-5.4 设计前端的官方博客：模型没有约束时会退回普通的卡片网格。做法是推理强度设为低/中、预先定义设计系统、提供视觉参考和真实内容；遵循「首屏一个构图、hero 不放卡片、最多两种字体一个强调色、每区块一件事」等规则；动手前写视觉论点、内容规划和交互论点；App 用 Linear 式克制；动效只做 2–3 个；并可安装开源的 frontend-skill。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2035402224260550921.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2035402224260550921/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2035402224260550921/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Emanuele Di Pietro（@emanueledpt）">
+<meta property="article:published_time" content="2026-03-21T17:04:40.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 Codex 做出惊艳的 UI">
+<meta name="twitter:description" content="Emanuele 总结 OpenAI 关于用 GPT-5.4 设计前端的官方博客：模型没有约束时会退回普通的卡片网格。做法是推理强度设为低/中、预先定义设计系统、提供视觉参考和真实内容；遵循「首屏一个构图、hero 不放卡片、最多两种字体一个强调色、每区块一件事」等规则；动手前写视觉论点、内容规划和交互论点；App 用 Linear 式克制；动效只做 2–3 个；并可安装开源的 frontend-skill。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2035402224260550921/cover.jpg">
+<title>用 Codex 做出惊艳的 UI</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>用 Codex 做出惊艳的 UI</h1>
+<p class="meta">Emanuele Di Pietro（@emanueledpt）　发布（北京时间）：2026-03-22 01:04<br>原帖：<a href="https://x.com/emanueledpt/status/2035402224260550921">https://x.com/emanueledpt/status/2035402224260550921</a><br>X Article：<a href="https://x.com/i/article/2035400822486421504">https://x.com/i/article/2035400822486421504</a><br>英文原题：How to build astonishing UI with Codex<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Emanuele 总结 OpenAI 关于用 GPT-5.4 设计前端的官方博客：模型没有约束时会退回普通的卡片网格。做法是推理强度设为低/中、预先定义设计系统、提供视觉参考和真实内容；遵循「首屏一个构图、hero 不放卡片、最多两种字体一个强调色、每区块一件事」等规则；动手前写视觉论点、内容规划和交互论点；App 用 Linear 式克制；动效只做 2–3 个；并可安装开源的 frontend-skill。</p>
+<ol>
+<li>4 个基础：低/中推理强度、先定设计系统、给视觉参考、用真实内容（占位文字只会带来占位式思考）。</li><li>落地页叙事顺序：Hero → 辅助图像 → 产品细节 → 社会证明 → 最终 CTA，每个区块只做一件事。</li><li>App/仪表盘：平静层级、少颜色、信息密而易读，只有卡片本身是交互时才用卡片。</li><li>动效只做 3 个：hero 入场、滚动联动/吸顶、一个悬停或布局转场，推荐 Framer Motion。</li><li>对「过期啦」官网和 App 界面：可直接用 $skill-installer frontend-skill 和这些试金石做设计自查。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2035402224260550921/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">𝗚𝗣𝗧-𝟱.𝟰 𝗰𝗮𝗻 𝗯𝘂𝗶𝗹𝗱 𝗯𝗲𝗮𝘂𝘁𝗶𝗳𝘂𝗹 𝗳𝗿𝗼𝗻𝘁𝗲𝗻𝗱𝘀. 𝗕𝘂𝘁 𝗼𝗻𝗹𝘆 𝗶𝗳 𝘆𝗼𝘂 𝗸𝗻𝗼𝘄 𝗵𝗼𝘄 𝘁𝗼 𝗮𝘀𝗸.</p><p class="zh">GPT-5.4 能做出漂亮的前端，但前提是你知道怎么提要求。</p></section>
+<section class="pair"><p class="en">Better output starts with tighter constraints, visual references, and real content.</p><p class="zh">更好的输出始于更严格的约束、视觉参考和真实内容。</p></section>
+<section class="pair"><p class="en">Here&#x27;s how to build intentional frontends with GPT-5.4.</p><p class="zh">下面讲怎么用 GPT-5.4 做出有意图的前端。</p></section>
+<section class="pair"><h2 class="en">𝗪𝗵𝘆 𝗚𝗣𝗧-𝟱.𝟰 𝗱𝗲𝗳𝗮𝘂𝗹𝘁𝘀 𝘁𝗼 𝗴𝗲𝗻𝗲𝗿𝗶𝗰</h2><h2 class="zh">为什么 GPT-5.4 默认会做得很普通</h2></section>
+<section class="pair"><p class="en">Without specific guidance, every model defaults to the most common patterns it saw during training.</p><p class="zh">没有具体指引时，每个模型都会退回到训练中最常见的模式。</p></section>
+<section class="pair"><p class="en">Generic card grids. Weak visual hierarchies. Safe, forgettable layouts.</p><p class="zh">千篇一律的卡片网格。薄弱的视觉层级。保险但让人记不住的布局。</p></section>
+<section class="pair"><p class="en">GPT-5.4 is significantly better at frontend work.</p><p class="zh">GPT-5.4 在前端工作上明显更强。</p></section>
+<section class="pair"><p class="en">It generates more visually ambitious UIs, understands images natively, and can use tools like Playwright to verify and refine its own output.</p><p class="zh">它能生成视觉上更大胆的界面，原生理解图片，还能用 Playwright 这类工具来验证和打磨自己的输出。</p></section>
+<section class="pair"><p class="en">But it still needs direction. The model is only as intentional as your prompt.</p><p class="zh">但它仍然需要方向。模型的意图感，取决于你的提示词。</p></section>
+<section class="pair"><h2 class="en">𝗦𝘁𝗮𝗿𝘁 𝗵𝗲𝗿𝗲: 𝟰 𝗳𝗼𝘂𝗻𝗱𝗮𝘁𝗶𝗼𝗻𝘀</h2><h2 class="zh">从这里开始：4 个基础</h2></section>
+<section class="pair"><p class="en">→ Set reasoning to low or medium</p><p class="zh">→ 把推理强度设为低或中</p></section>
+<section class="pair"><p class="en">Counterintuitive, but it leads to stronger results. Keeps the model fast and focused.</p><p class="zh">反直觉，但效果更好。让模型保持快速和专注。</p></section>
+<section class="pair"><p class="en">→ Define your design system upfront</p><p class="zh">→ 预先定义设计系统</p></section>
+<section class="pair"><p class="en">Typography, color palette, layout rules. Before any code.</p><p class="zh">字体、配色、布局规则。在写任何代码之前。</p></section>
+<section class="pair"><p class="en">→ Provide visual references</p><p class="zh">→ 提供视觉参考</p></section>
+<section class="pair"><p class="en">A screenshot, a mood board, anything. The model infers rhythm, spacing, and scale from images.</p><p class="zh">一张截图、一块情绪板，什么都行。模型会从图片里推断节奏、间距和尺度。</p></section>
+<section class="pair"><p class="en">→ Give it real content</p><p class="zh">→ 给它真实内容</p></section>
+<section class="pair"><p class="en">Real copy, real product context. Placeholder text produces placeholder thinking.</p><p class="zh">真实文案、真实产品背景。占位文字只会带来占位式的思考。</p></section>
+<section class="pair"><h2 class="en">𝗗𝗲𝘀𝗶𝗴𝗻 𝗿𝘂𝗹𝗲𝘀 𝘁𝗵𝗮𝘁 𝗮𝗰𝘁𝘂𝗮𝗹𝗹𝘆 𝘄𝗼𝗿𝗸</h2><h2 class="zh">真正有效的设计规则</h2></section>
+<section class="pair"><p class="en">Constrain the model hard. OpenAI&#x27;s own starter prompt includes rules like:</p><p class="zh">狠狠约束模型。OpenAI 自己的起步提示词里就有这样的规则：</p></section>
+<section class="pair"><p class="en">→ One composition — the first viewport must read as a single composition</p><p class="zh">→ 一个构图——首屏必须读起来是一个完整的构图</p></section>
+<section class="pair"><p class="en">→ No cards in the hero. Ever.</p><p class="zh">→ 首屏大图区（hero）里不要卡片，永远不要。</p></section>
+<section class="pair"><p class="en">→ Brand first — the product name must be hero-level on branded pages</p><p class="zh">→ 品牌优先——品牌页上产品名必须是 hero 级别</p></section>
+<section class="pair"><p class="en">→ Full-bleed hero by default on landing pages</p><p class="zh">→ 落地页默认使用通栏 hero</p></section>
+<section class="pair"><p class="en">→ Two typefaces max. One accent color.</p><p class="zh">→ 最多两种字体，一个强调色。</p></section>
+<section class="pair"><p class="en">→ One job per section. One purpose. One takeaway.</p><p class="zh">→ 每个区块只做一件事。一个目的，一个要点。</p></section>
+<section class="pair"><p class="en">Litmus check: if you remove the hero image and the page still works, the image was too weak.</p><p class="zh">试金石：如果去掉 hero 图片页面仍然成立，说明这张图太弱了。</p></section>
+<section class="pair"><h2 class="en">𝗦𝘁𝗿𝘂𝗰𝘁𝘂𝗿𝗲 𝘁𝗵𝗲 𝗽𝗮𝗴𝗲 𝗮𝘀 𝗮 𝗻𝗮𝗿𝗿𝗮𝘁𝗶𝘃𝗲</h2><h2 class="zh">把页面当作一段叙事来组织</h2></section>
+<section class="pair"><p class="en">Before you build, write three things:</p><p class="zh">动手之前，先写下三件事：</p></section>
+<section class="pair"><p class="en">→ Visual thesis — one sentence on the mood and energy</p><p class="zh">→ 视觉论点——用一句话说明情绪和能量</p></section>
+<section class="pair"><p class="en">→ Content plan — hero, support, detail, final CTA</p><p class="zh">→ 内容规划——hero、支撑、细节、最终 CTA</p></section>
+<section class="pair"><p class="en">→ Interaction thesis — 2-3 motion ideas</p><p class="zh">→ 交互论点——2–3 个动效想法</p></section>
+<section class="pair"><p class="en">Then follow this sequence:</p><p class="zh">然后按这个顺序来：</p></section>
+<section class="pair"><p class="en">1. Hero — establish identity and promise</p><p class="zh">1. Hero——确立身份与承诺</p></section>
+<section class="pair"><p class="en">2. Supporting imagery — show context</p><p class="zh">2. 辅助图像——展示使用情境</p></section>
+<section class="pair"><p class="en">3. Product detail — explain the offering</p><p class="zh">3. 产品细节——解释你提供什么</p></section>
+<section class="pair"><p class="en">4. Social proof — build credibility</p><p class="zh">4. 社会证明——建立可信度</p></section>
+<section class="pair"><p class="en">5. Final CTA — convert</p><p class="zh">5. 最终 CTA——促成转化</p></section>
+<section class="pair"><p class="en">Each section gets one job. If a section is trying to do two things, cut one.</p><p class="zh">每个区块只有一个任务。如果某个区块想做两件事，砍掉一件。</p></section>
+<section class="pair"><h2 class="en">𝗔𝗽𝗽𝘀 𝘃𝘀 𝗹𝗮𝗻𝗱𝗶𝗻𝗴 𝗽𝗮𝗴𝗲𝘀</h2><h2 class="zh">App 与落地页的区别</h2></section>
+<section class="pair"><p class="en">For apps and dashboards, different rules apply. Default to Linear-style restraint:</p><p class="zh">App 和仪表盘适用不同的规则，默认采用 Linear 式的克制：</p></section>
+<section class="pair"><p class="en">→ Calm surface hierarchy</p><p class="zh">→ 平静的界面层级</p></section>
+<section class="pair"><p class="en">→ Strong typography and spacing</p><p class="zh">→ 有力的字体和间距</p></section>
+<section class="pair"><p class="en">→ Few colors</p><p class="zh">→ 少量颜色</p></section>
+<section class="pair"><p class="en">→ Dense but readable information</p><p class="zh">→ 信息密集但易读</p></section>
+<section class="pair"><p class="en">→ Cards only when the card IS the interaction</p><p class="zh">→ 只有当卡片本身就是交互时才用卡片</p></section>
+<section class="pair"><p class="en">Avoid dashboard-card mosaics, thick borders on every region, decorative gradients, multiple competing accent colors.</p><p class="zh">避免仪表盘卡片拼贴、每个区域都加粗边框、装饰性渐变、多个互相抢戏的强调色。</p></section>
+<section class="pair"><p class="en">Litmus check: if an operator scans only headings, labels, and numbers — can they understand the page immediately?</p><p class="zh">试金石：如果操作者只扫一眼标题、标签和数字，能否立刻看懂这个页面？</p></section>
+<section class="pair"><h2 class="en">𝗠𝗼𝘁𝗶𝗼𝗻: 𝘀𝗵𝗶𝗽 𝟮-𝟯, 𝗻𝗼𝘁 𝟭𝟬</h2><h2 class="zh">动效：做 2–3 个，不要 10 个</h2></section>
+<section class="pair"><p class="en">Motion creates presence and hierarchy. Not noise.</p><p class="zh">动效制造存在感和层级，而不是噪音。</p></section>
+<section class="pair"><p class="en">Pick three intentional motions and commit to them:</p><p class="zh">挑选三个有意图的动效并坚持下去：</p></section>
+<section class="pair"><p class="en">→ One entrance sequence in the hero</p><p class="zh">→ hero 里的一段入场序列</p></section>
+<section class="pair"><p class="en">→ One scroll-linked or sticky effect</p><p class="zh">→ 一个随滚动联动或吸顶的效果</p></section>
+<section class="pair"><p class="en">→ One hover, reveal, or layout transition</p><p class="zh">→ 一个悬停、展开或布局转场</p></section>
+<section class="pair"><p class="en">Framer Motion is the recommended stack. If a motion is only decorative, remove it.</p><p class="zh">推荐用 Framer Motion。如果某个动效只是装饰，就删掉。</p></section>
+<section class="pair"><h2 class="en">𝗧𝗵𝗲 𝗳𝗿𝗼𝗻𝘁𝗲𝗻𝗱 𝘀𝗸𝗶𝗹𝗹</h2><h2 class="zh">前端技能（frontend skill）</h2></section>
+<section class="pair"><p class="en">OpenAI released an open-source skill that encodes all of this into one reusable prompt layer.</p><p class="zh">OpenAI 发布了一个开源技能，把以上所有内容编码成一个可复用的提示词层。</p></section>
+<section class="pair"><p class="en">Install it with:</p><p class="zh">安装方式：</p></section>
+<section class="pair"><p class="en">$skill-installer frontend-skill</p><p class="zh">$skill-installer frontend-skill</p></section>
+<section class="pair"><p class="en">It forces the model to define a visual thesis, content plan, and interaction thesis before touching any code. Worth running before your next build.</p><p class="zh">它会强制模型在动任何代码之前，先定义视觉论点、内容规划和交互论点。下次开工前值得跑一遍。</p></section>
+<section class="pair"><h2 class="en">𝗧𝗹𝗱𝗿</h2><h2 class="zh">太长不看版</h2></section>
+<section class="pair"><p class="en">GPT-5.4 can generate genuinely good frontends. But only when you:</p><p class="zh">GPT-5.4 能生成真正不错的前端，但只有当你：</p></section>
+<section class="pair"><p class="en">→ Constrain the layout system upfront</p><p class="zh">→ 预先约束布局系统</p></section>
+<section class="pair"><p class="en">→ Give it visual references to work from</p><p class="zh">→ 给它可参照的视觉参考</p></section>
+<section class="pair"><p class="en">→ Structure the page as a narrative, not a document</p><p class="zh">→ 把页面组织成叙事，而不是文档</p></section>
+<section class="pair"><p class="en">→ Use real content, not placeholders</p><p class="zh">→ 使用真实内容，而不是占位符</p></section>
+<section class="pair"><p class="en">→ Keep reasoning low or medium</p><p class="zh">→ 把推理强度保持在低或中</p></section>
+<section class="pair"><p class="en">The model is capable. The prompt is the design brief.</p><p class="zh">模型有能力。提示词就是设计简报。</p></section>
+<section class="pair"><p class="en">What&#x27;s the first thing you&#x27;re building with it? 👇</p><p class="zh">你打算先用它做什么？👇</p></section>
+<section class="pair"><p class="en">Full article here:</p><p class="zh">完整文章在这里：</p></section>
+<section class="pair"><p class="en">https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4</p><p class="zh">https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4</p></section>
+
+</div>
+</body>
+</html>

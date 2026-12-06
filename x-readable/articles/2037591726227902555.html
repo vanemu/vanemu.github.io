@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paul Solt 复盘自己 App（Super Easy Slides）截图的错误：把截图当设计任务、文案写成功能清单。他引用 ASO 专家 Theodora（@DesignerAnts）的观点——截图效果 70% 来自叠加文字，有 App 只改文案就提升 80% 转化——主张展示用户的改变而非功能，按「痛点 → 转变 → 证据 → 功能」顺序排列截图，先写 8 个词以内的标题再设计界面，并给出自己文案的改写前后对比。">
+<meta name="author" content="Paul Solt（@PaulSolt）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2037591726227902555.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="App Store 截图：从功能清单改为用户收益">
+<meta property="og:description" content="Paul Solt 复盘自己 App（Super Easy Slides）截图的错误：把截图当设计任务、文案写成功能清单。他引用 ASO 专家 Theodora（@DesignerAnts）的观点——截图效果 70% 来自叠加文字，有 App 只改文案就提升 80% 转化——主张展示用户的改变而非功能，按「痛点 → 转变 → 证据 → 功能」顺序排列截图，先写 8 个词以内的标题再设计界面，并给出自己文案的改写前后对比。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2037591726227902555.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2037591726227902555/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2037591726227902555/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Paul Solt（@PaulSolt）">
+<meta property="article:published_time" content="2026-03-27T18:04:58.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Store 截图：从功能清单改为用户收益">
+<meta name="twitter:description" content="Paul Solt 复盘自己 App（Super Easy Slides）截图的错误：把截图当设计任务、文案写成功能清单。他引用 ASO 专家 Theodora（@DesignerAnts）的观点——截图效果 70% 来自叠加文字，有 App 只改文案就提升 80% 转化——主张展示用户的改变而非功能，按「痛点 → 转变 → 证据 → 功能」顺序排列截图，先写 8 个词以内的标题再设计界面，并给出自己文案的改写前后对比。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2037591726227902555/cover.jpg">
+<title>App Store 截图：从功能清单改为用户收益</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>App Store 截图：从功能清单改为用户收益</h1>
+<p class="meta">Paul Solt（@PaulSolt）　发布（北京时间）：2026-03-28 02:04<br>原帖：<a href="https://x.com/PaulSolt/status/2037591726227902555">https://x.com/PaulSolt/status/2037591726227902555</a><br>X Article：<a href="https://x.com/i/article/2037544806176485376">https://x.com/i/article/2037544806176485376</a><br>英文原题：The Screenshot Mistake That&#x27;s Costing You Downloads Every Day<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Paul Solt 复盘自己 App（Super Easy Slides）截图的错误：把截图当设计任务、文案写成功能清单。他引用 ASO 专家 Theodora（@DesignerAnts）的观点——截图效果 70% 来自叠加文字，有 App 只改文案就提升 80% 转化——主张展示用户的改变而非功能，按「痛点 → 转变 → 证据 → 功能」顺序排列截图，先写 8 个词以内的标题再设计界面，并给出自己文案的改写前后对比。</p>
+<ol>
+<li>用户在问「这适合我吗」，而不是「这个 App 做什么」；功能清单像更新日志。</li><li>测试：遮住界面只读文字，它讲故事还是列功能？</li><li>推荐顺序：截图 1 痛点、2 转变、3 证据、4–5 兑现承诺的功能；每张只说一件事。</li><li>每张截图像广告：痛点/欲望 → 结果 → 功能支撑。</li><li>对「过期啦」：可直接用这套方法重写商店截图文案，跑 30 天看 App Analytics 转化率。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037591726227902555/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">I&#x27;ve been building iOS and macOS apps for a while, and there&#x27;s one thing I kept getting wrong after shipping: the screenshots.</p><p class="zh">我做 iOS 和 macOS App 已经有一段时间了，有一件事我在上架后一直做错：截图。</p></section>
+<section class="pair"><p class="en">I treated them like a design task. Pick five good screens, add overlay text describing the features, and export at the right sizes. Done. Meanwhile, downloads were flat (I&#x27;m looking at you: Super Easy Slides).</p><p class="zh">我把截图当成设计任务：挑五个好看的界面，加上描述功能的叠加文字，按正确尺寸导出，完事。与此同时，下载量一直平平（说的就是你：Super Easy Slides）。</p></section>
+<section class="pair"><p class="en">Here&#x27;s what I learned from Theodora: 70% of screenshot effectiveness comes from the text overlay — not the UI. One app saw an 80% conversion lift just from rewriting the copy on existing screenshots.</p><p class="zh">我从 Theodora 那里学到的是：截图效果的 70% 来自叠加文字，而不是界面。有一款 App 只是改写了现有截图上的文案，转化率就提升了 80%。</p></section>
+<section class="pair"><p class="en">The design didn&#x27;t change.</p><p class="zh">设计没变。</p></section>
+<section class="pair"><p class="en">The words did.</p><p class="zh">变的是文字。</p></section>
+<section class="pair"><p class="en">This is the thing most developers never fix.</p><p class="zh">这是大多数开发者从来没修正过的地方。</p></section>
+<section class="pair"><h2 class="en">Want the Full Playbook?</h2><h2 class="zh">想要完整的打法手册吗？</h2></section>
+<section class="pair"><p class="en">Download the App Store Screenshot Optimization Playbook — 100 best practices drawn from @DesignerAnts, the expert behind 1,000+ App Store screenshots. Drop it into Claude or Codex and fix your listing this afternoon.</p><p class="zh">下载《App Store 截图优化手册》——100 条最佳实践，来自做过 1000+ 套 App Store 截图的专家 @DesignerAnts。把它丢进 Claude 或 Codex，今天下午就能修好你的商店页。</p></section>
+<section class="pair"><p class="en">Want her to do it for you? Hire Theodora →</p><p class="zh">想让她直接帮你做？雇用 Theodora →</p></section>
+<section class="pair"><h2 class="en">The mistake is easy to make</h2><h2 class="zh">这个错误很容易犯</h2></section>
+<section class="pair"><p class="en">When you&#x27;re deep in building, you know your app inside out. So when it&#x27;s time to write screenshot text, you naturally describe what the app does:</p><p class="zh">当你深陷开发时，你对自己的 App 了如指掌。所以到写截图文案时，你自然会描述 App 做什么：</p></section>
+<section class="pair"><p class="en">&quot;Dark mode support.&quot;</p><p class="zh">「支持深色模式。」</p></section>
+<section class="pair"><p class="en">&quot;iCloud sync.&quot;</p><p class="zh">「iCloud 同步。」</p></section>
+<section class="pair"><p class="en">&quot;Customizable widgets.&quot;</p><p class="zh">「可自定义的小组件。」</p></section>
+<section class="pair"><p class="en">Those statements are true. They&#x27;re also completely useless to someone who doesn&#x27;t know why they&#x27;d want your app.</p><p class="zh">这些说法都对，但对一个还不知道自己为什么需要你这个 App 的人来说，完全没用。</p></section>
+<section class="pair"><p class="en">Feature descriptions answer the wrong question. A user scanning your App Store page isn&#x27;t asking &quot;what does this app do?&quot; They&#x27;re asking &quot;is this for me?&quot; Feature lists don&#x27;t answer that.</p><p class="zh">功能描述回答了错误的问题。浏览你 App Store 页面的用户不是在问「这个 App 做什么？」，而是在问「这适合我吗？」功能列表回答不了这个问题。</p></section>
+<section class="pair"><p class="en">Your screenshots read like patch notes to someone who hasn&#x27;t bought in yet.</p><p class="zh">对一个还没被说服的人来说，你的截图读起来就像更新日志。</p></section>
+<section class="pair"><h2 class="en">What actually works</h2><h2 class="zh">真正有效的做法</h2></section>
+<section class="pair"><p class="en">Change your mindset: stop describing features. Show what changes for the user.</p><p class="zh">换个思路：别再描述功能，展示用户会发生什么改变。</p></section>
+<section class="pair"><p class="en">Not: &quot;customizable dashboard&quot;</p><p class="zh">不要写：「可自定义的仪表盘」</p></section>
+<section class="pair"><p class="en">Rewrite:  &quot;see everything that matters, at a glance.&quot;</p><p class="zh">改写为：「重要的一切，一眼看清。」</p></section>
+<section class="pair"><p class="en">Another example:</p><p class="zh">再举一个例子：</p></section>
+<section class="pair"><p class="en">Not: &quot;workout tracking&quot;</p><p class="zh">不要写：「健身记录」</p></section>
+<section class="pair"><p class="en">Rewrite: &quot;you&#x27;ll never forget what you lifted again.&quot;</p><p class="zh">改写为：「你再也不会忘记自己练了多重。」</p></section>
+<section class="pair"><p class="en">Same app. Same screen. Different download rate.</p><p class="zh">同一个 App，同一个界面，不同的下载率。</p></section>
+<section class="pair"><p class="en">The reason this works: specificity makes the promise real. &quot;Productivity app&quot; is invisible. &quot;Never lose a meeting note again&quot; is a reason to download. The more precisely you describe the user&#x27;s life after your app, the more they can see themselves using it.</p><p class="zh">有效的原因：具体让承诺变得真实。「效率 App」毫无存在感，「再也不会丢失会议笔记」才是下载的理由。你把用户用了 App 之后的生活描述得越精确，他们就越能看到自己在用它。</p></section>
+<section class="pair"><p class="en">Cover your UI with your hand and read only the text. Does it tell a story? Or does it list features?</p><p class="zh">用手遮住界面，只读文字。它讲了一个故事吗？还是在罗列功能？</p></section>
+<section class="pair"><p class="en">Most apps fail this test immediately. Mine included.</p><p class="zh">大多数 App 立刻就挂在这个测试上，包括我的。</p></section>
+<section class="pair"><h2 class="en">The sequence that converts</h2><h2 class="zh">能带来转化的顺序</h2></section>
+<section class="pair"><p class="en">Your screenshots should only make sense in order. If they work in any sequence, you have a catalog, not a story.</p><p class="zh">你的截图应该只有按顺序看才讲得通。如果它们以任何顺序都成立，那你做的是一份目录，而不是一个故事。</p></section>
+<section class="pair"><p class="en">Here&#x27;s the sequence @designerants recommends:</p><p class="zh">这是 @designerants 推荐的顺序：</p></section>
+<section class="pair"><p class="en">Screenshot 1 — Name the pain. Their frustration, before they found you. (&quot;Buried in notes you&#x27;ll never find again?&quot;)</p><p class="zh">截图 1——点出痛点。他们在找到你之前的挫败感。（「淹没在再也找不到的笔记里？」）</p></section>
+<section class="pair"><p class="en">Screenshot 2 — State the shift. What changes when they use your app. (&quot;Everything you capture, organized automatically.&quot;)</p><p class="zh">截图 2——说明转变。用了你的 App 之后有什么改变。（「你记下的一切，自动整理好。」）</p></section>
+<section class="pair"><p class="en">Screenshot 3 — Show proof. Numbers, users, and a concrete result. (&quot;Used by 10,000 developers every day.&quot;)</p><p class="zh">截图 3——展示证据。数字、用户量和具体结果。（「每天有 10,000 名开发者在用。」）</p></section>
+<section class="pair"><p class="en">Screenshots 4–5 — Feature delivery. The one or two capabilities that actually deliver the promise from Screenshot 2.</p><p class="zh">截图 4–5——交付功能。真正兑现截图 2 承诺的那一两个能力。</p></section>
+<section class="pair"><p class="en">Each screenshot does one job. One message. If it needs two sentences to explain, split it into two screens.</p><p class="zh">每张截图只做一件事、只传达一个信息。如果需要两句话解释，就拆成两张。</p></section>
+<section class="pair"><h2 class="en">One more rule: text is the product</h2><h2 class="zh">还有一条规则：文字就是产品</h2></section>
+<section class="pair"><p class="en">Your UI is evidence. Your text is the argument.</p><p class="zh">你的界面是证据，你的文字是论点。</p></section>
+<section class="pair"><p class="en">Write the headline for each screenshot before designing the screen. If you can&#x27;t say the change in 8 words, you don&#x27;t understand it well enough yet. Then let the UI behind it serve as the visual proof.</p><p class="zh">设计界面之前，先写好每张截图的标题。如果你没法用 8 个词说清这个改变，说明你还没理解透。然后让背后的界面充当视觉证据。</p></section>
+<section class="pair"><p class="en">Treat the words as the product. Everything else is supporting material.</p><p class="zh">把文字当作产品，其他一切都是辅助材料。</p></section>
+<section class="pair"><h2 class="en">What I Shipped vs. What I’d Ship Now</h2><h2 class="zh">我当初上架的 vs 我现在会上架的</h2></section>
+<section class="pair"><p class="en">I never planned to publish this app. I built it for myself.</p><p class="zh">我从没打算发布这个 App，它是我给自己做的。</p></section>
+<section class="pair"><p class="en">But a friend asked about it—so I quickly put together my App Store sales page before I discovered these screenshot tactics.</p><p class="zh">但有个朋友问起，于是我在发现这些截图技巧之前，匆忙拼了一个 App Store 销售页。</p></section>
+<section class="pair"><p class="en">This is the copy Super Easy Slides launched with:</p><p class="zh">这是 Super Easy Slides 上线时的文案：</p></section>
+<section class="pair"><p class="en">Notes -&gt; Slides. Instantly.</p><p class="zh">Notes -&gt; Slides. Instantly.（笔记→幻灯片，即刻完成。）</p></section>
+<section class="pair"><p class="en">Full Screen Always Readable.</p><p class="zh">Full Screen Always Readable.（全屏，始终清晰可读。）</p></section>
+<section class="pair"><p class="en">Slides Over Any App.</p><p class="zh">Slides Over Any App.（幻灯片悬浮在任何 App 之上。）</p></section>
+<section class="pair"><p class="en">Auto-Numbering that Works.</p><p class="zh">Auto-Numbering that Works.（真正好用的自动编号。）</p></section>
+<section class="pair"><p class="en">At the time, this felt right.</p><p class="zh">当时，这感觉没问题。</p></section>
+<section class="pair"><p class="en">I was trying to:</p><p class="zh">我当时想要：</p></section>
+<section class="pair"><p class="en">Clearly explain what the app does</p><p class="zh">清楚解释 App 做什么</p></section>
+<section class="pair"><p class="en">Highlight key features</p><p class="zh">突出关键功能</p></section>
+<section class="pair"><p class="en">Keep everything simple and direct</p><p class="zh">保持一切简单直接</p></section>
+<section class="pair"><p class="en">And on paper, it checks out.</p><p class="zh">纸面上看，它都做到了。</p></section>
+<section class="pair"><h2 class="en">What’s wrong with this</h2><h2 class="zh">这有什么问题</h2></section>
+<section class="pair"><p class="en">Looking at it now, the problem is obvious:</p><p class="zh">现在再看，问题很明显：</p></section>
+<section class="pair"><p class="en">This describes the product—but it doesn’t sell it.</p><p class="zh">它描述了产品，却没有卖出产品。</p></section>
+<section class="pair"><p class="en">These read like feature labels, not headlines</p><p class="zh">这些读起来像功能标签，而不是标题</p></section>
+<section class="pair"><p class="en">There’s no clear user pain or motivation</p><p class="zh">没有清晰的用户痛点或动机</p></section>
+<section class="pair"><p class="en">Nothing really grabs attention or stops the scroll</p><p class="zh">没有任何东西能真正抓住注意力、让人停止滑动</p></section>
+<section class="pair"><p class="en">It assumes the user already understands why this matters</p><p class="zh">它假设用户已经明白这为什么重要</p></section>
+<section class="pair"><p class="en">This is the mistake I made:</p><p class="zh">这就是我犯的错误：</p></section>
+<section class="pair"><p class="en">I focused on what the app does instead of why someone would want it.</p><p class="zh">我关注的是 App 做什么，而不是为什么有人会想要它。</p></section>
+<section class="pair"><h2 class="en">The rule I missed</h2><h2 class="zh">我错过的规则</h2></section>
+<section class="pair"><p class="en">From Theodora’s approach:</p><p class="zh">来自 Theodora 的方法：</p></section>
+<section class="pair"><p class="en">Each screenshot should work like an ad.</p><p class="zh">每张截图都应该像一则广告那样工作。</p></section>
+<section class="pair"><p class="en">That means:</p><p class="zh">也就是说：</p></section>
+<section class="pair"><p class="en">Lead with a pain or desire</p><p class="zh">以痛点或欲望开头</p></section>
+<section class="pair"><p class="en">Show the outcome</p><p class="zh">展示结果</p></section>
+<section class="pair"><p class="en">Support it with the feature</p><p class="zh">用功能来支撑</p></section>
+<section class="pair"><p class="en">Not the other way around.</p><p class="zh">而不是反过来。</p></section>
+<section class="pair"><h2 class="en">What I’d change</h2><h2 class="zh">我会怎么改</h2></section>
+<section class="pair"><p class="en">Here’s how I’d rewrite the same ideas:</p><p class="zh">同样的想法，我会这样改写：</p></section>
+<section class="pair"><p class="en">Before</p><p class="zh">改写前</p></section>
+<section class="pair"><p class="en">Notes → Slides. Instantly.</p><p class="zh">Notes → Slides. Instantly.（笔记→幻灯片，即刻完成。）</p></section>
+<section class="pair"><p class="en">After</p><p class="zh">改写后</p></section>
+<section class="pair"><p class="en">Stop Designing Slides</p><p class="zh">Stop Designing Slides（别再设计幻灯片了）</p></section>
+<section class="pair"><p class="en">Write notes. Start presenting.</p><p class="zh">Write notes. Start presenting.（写下笔记，直接开讲。）</p></section>
+<section class="pair"><p class="en">Before</p><p class="zh">改写前</p></section>
+<section class="pair"><p class="en">Full Screen Always Readable</p><p class="zh">Full Screen Always Readable（全屏，始终清晰可读）</p></section>
+<section class="pair"><p class="en">After</p><p class="zh">改写后</p></section>
+<section class="pair"><p class="en">Stay Focused While You Present</p><p class="zh">Stay Focused While You Present（演示时保持专注）</p></section>
+<section class="pair"><p class="en">Clean slides. No distractions.</p><p class="zh">Clean slides. No distractions.（干净的幻灯片，没有干扰。）</p></section>
+<section class="pair"><p class="en">Before</p><p class="zh">改写前</p></section>
+<section class="pair"><p class="en">Slides Over Any App</p><p class="zh">Slides Over Any App（幻灯片悬浮在任何 App 之上）</p></section>
+<section class="pair"><p class="en">After</p><p class="zh">改写后</p></section>
+<section class="pair"><p class="en">Stay In Your Flow</p><p class="zh">Stay In Your Flow（保持你的节奏）</p></section>
+<section class="pair"><p class="en">Present without breaking your momentum.</p><p class="zh">Present without breaking your momentum.（演示时不打断你的势头。）</p></section>
+<section class="pair"><p class="en">Before</p><p class="zh">改写前</p></section>
+<section class="pair"><p class="en">Auto-Numbering that Works</p><p class="zh">Auto-Numbering that Works（真正好用的自动编号）</p></section>
+<section class="pair"><p class="en">After</p><p class="zh">改写后</p></section>
+<section class="pair"><p class="en">Never Fix Slides Manually Again</p><p class="zh">Never Fix Slides Manually Again（再也不用手动修幻灯片）</p></section>
+<section class="pair"><p class="en">Your structure stays clean automatically.</p><p class="zh">Your structure stays clean automatically.（你的结构自动保持整洁。）</p></section>
+<section class="pair"><h2 class="en">Why this is better</h2><h2 class="zh">为什么这样更好</h2></section>
+<section class="pair"><p class="en">The new version:</p><p class="zh">新版本：</p></section>
+<section class="pair"><p class="en">Leads with outcome, not implementation</p><p class="zh">以结果开头，而不是实现方式</p></section>
+<section class="pair"><p class="en">Makes sense instantly (even to non-developers)</p><p class="zh">一看就懂（连非开发者也是）</p></section>
+<section class="pair"><p class="en">Connects to real pain: time, focus, clarity</p><p class="zh">连接真实痛点：时间、专注、清晰</p></section>
+<section class="pair"><p class="en">Uses the feature as support—not the headline</p><p class="zh">把功能当作支撑，而不是标题</p></section>
+<section class="pair"><h2 class="en">What to do this week</h2><h2 class="zh">这周该做什么</h2></section>
+<section class="pair"><p class="en">You don&#x27;t need a designer. You need an afternoon.</p><p class="zh">你不需要设计师，只需要一个下午。</p></section>
+<section class="pair"><p class="en">Pull up your screenshots. Cover the UI. Read only the headlines out loud. Rewrite anything that sounds like a feature list. Then run the new version for 30 days and check the conversion rate in App Analytics.</p><p class="zh">打开你的截图，遮住界面，只把标题大声读出来。任何听起来像功能列表的都改写掉。然后让新版本跑 30 天，在 App Analytics 里检查转化率。</p></section>
+<section class="pair"><p class="en">One rewrite session will tell you more than months of keyword optimization.</p><p class="zh">一次改写，告诉你的会比几个月的关键词优化更多。</p></section>
+<section class="pair"><h2 class="en">100 App Store Screenshot Best Practices</h2><h2 class="zh">100 条 App Store 截图最佳实践</h2></section>
+<section class="pair"><p class="en">These best practices come from @Designerants — the ASO expert who&#x27;s optimized 1,000+ App Store screenshots and driven an 80% conversion lift for one app alone.</p><p class="zh">这些最佳实践来自 @Designerants——优化过 1000+ 套 App Store 截图、仅一款 App 就带来 80% 转化提升的 ASO 专家。</p></section>
+<section class="pair"><p class="en">I distilled her work into a free PDF: 100 App Store Screenshot Best Practices. Feed it to Claude or Codex and rewrite your listing today.</p><p class="zh">我把她的方法提炼成一份免费 PDF：《100 条 App Store 截图最佳实践》。把它喂给 Claude 或 Codex，今天就改写你的商店页。</p></section>
+<section class="pair"><p class="en">Building iOS and macOS apps with AI tools? I write about the workflows I&#x27;m using with Codex and Xcode. Follow @PaulSolt</p><p class="zh">在用 AI 工具做 iOS 和 macOS App？我会写我用 Codex 和 Xcode 的工作流。关注 @PaulSolt</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037591726227902555/2037582010613403649.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037591726227902555/2037584717567209472.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037591726227902555/2037581679422808064.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037591726227902555/2037558700412665856.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037591726227902555/2037587132756480000.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037591726227902555/2037584333595357184.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

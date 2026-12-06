@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paul Solt 从 Viktor Seraleev 的案例（一款老 App 多年卡在每月 250–300 美元，靠小而持续的改动和自然流量涨到 5000 美元 MRR）出发，认为卡在低收入的 App 大多是「包装问题」而非流量问题，并总结 Viktor 每款 App 都用的 5 条规则：醒目可读的图标、讲故事的截图（前 3 张最关键）、3–4 屏展示结果而非教程的新手引导、紧跟价值时刻的付费墙（含定价区间与对比手法）、一屏一动作的简单流程。">
+<meta name="author" content="Paul Solt（@PaulSolt）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2045580498232373433.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="250 美元做到 5000 美元月收入：App Store 包装的 5 条有效规则">
+<meta property="og:description" content="Paul Solt 从 Viktor Seraleev 的案例（一款老 App 多年卡在每月 250–300 美元，靠小而持续的改动和自然流量涨到 5000 美元 MRR）出发，认为卡在低收入的 App 大多是「包装问题」而非流量问题，并总结 Viktor 每款 App 都用的 5 条规则：醒目可读的图标、讲故事的截图（前 3 张最关键）、3–4 屏展示结果而非教程的新手引导、紧跟价值时刻的付费墙（含定价区间与对比手法）、一屏一动作的简单流程。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2045580498232373433.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2045580498232373433/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2045580498232373433/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Paul Solt（@PaulSolt）">
+<meta property="article:published_time" content="2026-04-18T19:09:30.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="250 美元做到 5000 美元月收入：App Store 包装的 5 条有效规则">
+<meta name="twitter:description" content="Paul Solt 从 Viktor Seraleev 的案例（一款老 App 多年卡在每月 250–300 美元，靠小而持续的改动和自然流量涨到 5000 美元 MRR）出发，认为卡在低收入的 App 大多是「包装问题」而非流量问题，并总结 Viktor 每款 App 都用的 5 条规则：醒目可读的图标、讲故事的截图（前 3 张最关键）、3–4 屏展示结果而非教程的新手引导、紧跟价值时刻的付费墙（含定价区间与对比手法）、一屏一动作的简单流程。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2045580498232373433/cover.jpg">
+<title>250 美元做到 5000 美元月收入：App Store 包装的 5 条有效规则</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>250 美元做到 5000 美元月收入：App Store 包装的 5 条有效规则</h1>
+<p class="meta">Paul Solt（@PaulSolt）　发布（北京时间）：2026-04-19 03:09<br>原帖：<a href="https://x.com/PaulSolt/status/2045580498232373433">https://x.com/PaulSolt/status/2045580498232373433</a><br>X Article：<a href="https://x.com/i/article/2045511460873211904">https://x.com/i/article/2045511460873211904</a><br>英文原题：$250 to $5K MRR: 5 App Store Packaging Rules That Actually Work<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Paul Solt 从 Viktor Seraleev 的案例（一款老 App 多年卡在每月 250–300 美元，靠小而持续的改动和自然流量涨到 5000 美元 MRR）出发，认为卡在低收入的 App 大多是「包装问题」而非流量问题，并总结 Viktor 每款 App 都用的 5 条规则：醒目可读的图标、讲故事的截图（前 3 张最关键）、3–4 屏展示结果而非教程的新手引导、紧跟价值时刻的付费墙（含定价区间与对比手法）、一屏一动作的简单流程。</p>
+<ol>
+<li>图标要在搜索结果缩略图里一眼可辨；早期多做图标实验，可用 ChatGPT 生成 9 宫格情绪板。</li><li>截图讲故事，前 3 张出现在搜索结果里最重要；新手引导强化同一信息，尽快到「啊哈」时刻。</li><li>付费墙放在新手引导之后让所有人看到：若只有 1% 用户看到、10% 转化，1000 次下载才换来 1 个付费用户。</li><li>定价参考：周订阅 5.99–7.99 美元、年订阅 29.99–59.99 美元，用折扣对比、按周折算、评分做社会证明。</li><li>对「过期啦」：可逐条对照图标、截图、引导、付费墙位置与定价做实验。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">If your app is stuck between $10 - $300/month, you don&#x27;t have a traffic problem. You have a packaging problem. You need to get users to stop scrolling and tap on your app. (Nothing else matters!)</p><p class="zh">如果你的 App 卡在每月 10–300 美元之间，你没有流量问题，你有的是包装问题。你需要让用户停止滑动、点进你的 App。（其他都不重要！）</p></section>
+<section class="pair"><h2 class="en">New App Developer?</h2><h2 class="zh">新手 App 开发者？</h2></section>
+<section class="pair"><p class="en">If you don&#x27;t have an app, look at the top ranking App Store apps and mimic something that you would use. Simplify the design to 1-3 screens and ship it. Make a great product, and don&#x27;t worry about revenue.</p><p class="zh">如果你还没有 App，去看看 App Store 排名靠前的 App，模仿一个你自己会用的。把设计简化到 1–3 个界面然后上架。做一个好产品，先别担心收入。</p></section>
+<section class="pair"><h2 class="en">From $250 to $5,000 MRR</h2><h2 class="zh">从 250 美元到 5000 美元 MRR</h2></section>
+<section class="pair"><p class="en">Viktor Seraleev (@seraleev) shared this moving story, which is what inspired this week&#x27;s article (read the full tweet here):</p><p class="zh">Viktor Seraleev（@seraleev）分享了这个打动人的故事，也是本周这篇文章的灵感来源（完整推文在这里）：</p></section>
+<section class="pair"><p class="en">One of Viktor&#x27;s followers had an old app that was making money, but it was stuck on a plateau. The monthly recurring revenue (MRR) was $250-$300/month for years on end.</p><p class="zh">Viktor 的一位关注者有一款能赚钱的老 App，但一直卡在平台期，月经常性收入（MRR）多年来都是每月 250–300 美元。</p></section>
+<section class="pair"><p class="en">That developer started following @seraleev and made a few small changes:</p><p class="zh">这位开发者开始关注 @seraleev，并做了几个小改动：</p></section>
+<section class="pair"><p class="en">A year ago he started following me. No drastic moves: just small, consistent changes. Organic traffic only. A few Reddit posts, some comments. The result? The MRR chart speaks for itself.</p><p class="zh">「一年前他开始关注我。没有大动作，只有小而持续的改变。只靠自然流量，发了几篇 Reddit 帖子、一些评论。结果呢？MRR 曲线说明了一切。」</p></section>
+<section class="pair"><p class="en">If your app isn&#x27;t selling, you don&#x27;t have a traffic problem. You have a packaging problem.</p><p class="zh">如果你的 App 卖不动，你没有流量问题，你有的是包装问题。</p></section>
+<section class="pair"><p class="en">Try these 12 experiments from Viktor that you can run in the next 48 hours.</p><p class="zh">试试 Viktor 的这 12 个实验，你可以在接下来 48 小时内跑起来。</p></section>
+<section class="pair"><p class="en">Here are the top 5 rules Viktor uses on every app he launches.</p><p class="zh">下面是 Viktor 在他上线的每款 App 上都会用的 5 条规则。</p></section>
+<section class="pair"><h2 class="en">1. Icon</h2><h2 class="zh">1. 图标</h2></section>
+<section class="pair"><p class="en">The icon is the first thing users see. If it doesn&#x27;t earn the tap, nothing else gets a chance. It is important to have a simple design that conveys the idea of the app.</p><p class="zh">图标是用户看到的第一样东西。如果它赢不来点击，其他一切都没机会。图标设计要简单，能传达 App 的概念。</p></section>
+<section class="pair"><p class="en">It needs to feel polished and professional, or users will scroll past it. Customers make decisions in seconds.</p><p class="zh">它需要显得精致、专业，否则用户会直接划过去。用户在几秒内就做出决定。</p></section>
+<section class="pair"><p class="en">Look at his Video Templates &amp; Audio Trends app for creating reels. Bold color. One clear subject. I needs to read clearly on the App Store search.</p><p class="zh">看看他那款做短视频的 Video Templates &amp; Audio Trends App：大胆的颜色，一个清晰的主体。它需要在 App Store 搜索结果里清晰可辨。</p></section>
+<section class="pair"><p class="en">It doesn&#x27;t have to be a professionally designed icon, but it does need to stand out. If you&#x27;re early to the App Store, don&#x27;t get attached to your app icon design. Experimenting will get you more downloads.</p><p class="zh">它不一定要是专业设计的图标，但必须足够醒目。如果你刚进入 App Store，别对你的图标设计太执着，多做实验能带来更多下载。</p></section>
+<section class="pair"><p class="en">Here are more examples of app icons from Viktor:</p><p class="zh">下面是 Viktor 更多的 App 图标例子：</p></section>
+<section class="pair"><p class="en">ChatGPT can give you a starting app icon while you iterate. Use this style of prompt to explore app concepts (icon or app screens).</p><p class="zh">迭代时可以让 ChatGPT 给你一个起步图标。用这种风格的提示词来探索 App 概念（图标或界面）。</p></section>
+<section class="pair"><p class="en">Create a prompt for a prompt, and then generate variations to find your style:</p><p class="zh">先写一个「生成提示词的提示词」，再生成多个变体，找到你的风格：</p></section>
+<section class="pair"><p class="en">Create a prompt for a mood board for an iOS app icon that creates photo collages. Create 9 icons in a grid to explore variations. Be creative, keep the design simple so it is readable at 60x60 points.</p><p class="zh">为一个制作照片拼贴的 iOS App 图标写一个情绪板提示词。用网格生成 9 个图标来探索变体。要有创意，设计保持简单，确保在 60x60 点的尺寸下也能看清。</p></section>
+<section class="pair"><p class="en">Read the full prompt here.</p><p class="zh">完整提示词在这里。</p></section>
+<section class="pair"><p class="en">Here is the resulting icon mood board.</p><p class="zh">这是生成的图标情绪板。</p></section>
+<section class="pair"><p class="en">These are all great starting points that you can refine for composition. They aren&#x27;t perfect, but they are very colorful and give you a sense of direction.</p><p class="zh">这些都是很好的起点，你可以继续优化构图。它们不完美，但色彩丰富，能给你一个方向感。</p></section>
+<section class="pair"><p class="en">Let&#x27;s take a look at how Viktor&#x27;s Baby Frame app stands out versus the competition. Here are the top 23 apps for the term: Baby Frame.</p><p class="zh">来看看 Viktor 的 Baby Frame App 如何在竞品中脱颖而出。这是搜索词「Baby Frame」排名前 23 的 App。</p></section>
+<section class="pair"><p class="en">If you&#x27;re stuck at 1% conversion, you need to start experimenting. Download 12 experiments you can run this weekend to make your app convert better.</p><p class="zh">如果你卡在 1% 的转化率，就需要开始做实验了。下载这 12 个本周末就能跑的实验，让你的 App 转化更好。</p></section>
+<section class="pair"><h2 class="en">2. Screenshots</h2><h2 class="zh">2. 截图</h2></section>
+<section class="pair"><p class="en">Stylize real screens from your app. Use large readable text and tell a story across the sequence.</p><p class="zh">把 App 的真实界面做风格化处理。用大而易读的文字，并在整组截图里讲一个故事。</p></section>
+<section class="pair"><p class="en">Take a look at this App Store search result with screenshots from Gifmo, one of Viktor&#x27;s apps. It&#x27;s a video to GIF generator:</p><p class="zh">看看这个 App Store 搜索结果，里面是 Viktor 的 App 之一 Gifmo 的截图，这是一个视频转 GIF 的生成器：</p></section>
+<section class="pair"><p class="en">Gifmo&#x27;s screenshots show a story:</p><p class="zh">Gifmo 的截图讲了一个故事：</p></section>
+<section class="pair"><p class="en">First: Paint the picture with recognizable memes</p><p class="zh">第一张：用大家熟悉的表情包描绘场景</p></section>
+<section class="pair"><p class="en">Second: The template picker tool is teased</p><p class="zh">第二张：预告模板选择工具</p></section>
+<section class="pair"><p class="en">Third: The GIF video editor is shown</p><p class="zh">第三张：展示 GIF 视频编辑器</p></section>
+<section class="pair"><p class="en">You understand the app before you ever tap Get. It&#x27;s not a tutorial of how to use the app.</p><p class="zh">在点「获取」之前你就已经理解了这个 App。它不是一份使用教程。</p></section>
+<section class="pair"><p class="en">The first 3 screenshots are the most important because these are seen from the Search results on iOS (Look at the image above to see what customers see).</p><p class="zh">前 3 张截图最重要，因为它们会出现在 iOS 的搜索结果里（看上图就知道用户看到的是什么）。</p></section>
+<section class="pair"><p class="en">Read my article featuring @designerants&#x27; best practices for App Store screenshots.</p><p class="zh">阅读我那篇介绍 @designerants App Store 截图最佳实践的文章。</p></section>
+<section class="pair"><h2 class="en">3. Onboarding</h2><h2 class="zh">3. 新手引导</h2></section>
+<section class="pair"><p class="en">Make your onboarding process 3–4 screens and show the outcome.</p><p class="zh">把新手引导做成 3–4 个界面，展示结果。</p></section>
+<section class="pair"><p class="en">Do not teach how to use the app.</p><p class="zh">不要教用户怎么用 App。</p></section>
+<section class="pair"><p class="en">It should not be a tutorial.</p><p class="zh">它不应该是一个教程。</p></section>
+<section class="pair"><p class="en">Use one action per step.</p><p class="zh">每一步只有一个动作。</p></section>
+<section class="pair"><p class="en">Don&#x27;t make the user work to understand what the app is.</p><p class="zh">不要让用户费劲去理解这个 App 是什么。</p></section>
+<section class="pair"><p class="en">Reinforce the messaging from the App Store screens in your onboarding.</p><p class="zh">在新手引导里强化 App Store 截图上的信息。</p></section>
+<section class="pair"><p class="en">Here is the onboarding from Gifmo:</p><p class="zh">这是 Gifmo 的新手引导：</p></section>
+<section class="pair"><p class="en">The GOAL: Get the user to the &quot;aha&quot; moment as fast as possible. If they have to think or don&#x27;t understand your app, you&#x27;ve lost them. They will close and delete your app.</p><p class="zh">目标：尽快让用户到达「啊哈」时刻。如果他们需要思考，或者看不懂你的 App，你就失去他们了。他们会关掉并删除你的 App。</p></section>
+<section class="pair"><p class="en">Use a &quot;Continue&quot; button or a swipe gesture to guide the user to the next screen. Videos in onboarding improve conversions over static images. Try it.</p><p class="zh">用一个「继续」按钮或滑动手势引导用户进入下一屏。新手引导里用视频比用静态图转化更好，试试看。</p></section>
+<section class="pair"><h2 class="en">4. Paywall</h2><h2 class="zh">4. 付费墙</h2></section>
+<section class="pair"><p class="en">If you want to monetize the app, you need this step. 75% of Viktor&#x27;s revenue comes from asking for money before using the app.</p><p class="zh">如果你想让 App 赚钱，就需要这一步。Viktor 75% 的收入来自在使用 App 之前就请用户付费。</p></section>
+<section class="pair"><p class="en">If you&#x27;ve ever sold a paid app for $5, this is no different.</p><p class="zh">如果你卖过 5 美元的付费 App，这其实没什么不同。</p></section>
+<section class="pair"><p class="en">You&#x27;ve already been able to get a user to download your app.</p><p class="zh">你已经成功让用户下载了你的 App。</p></section>
+<section class="pair"><p class="en">Let&#x27;s show there is value worth paying for in the first session.</p><p class="zh">让我们在第一次使用时就展示出值得付费的价值。</p></section>
+<section class="pair"><p class="en">Think of your onboarding screens as a free trial into what your app can do.</p><p class="zh">把新手引导的几个界面当作 App 能力的免费试用。</p></section>
+<section class="pair"><p class="en">If you can&#x27;t do it now, you won&#x27;t be able to do it later.</p><p class="zh">如果你现在做不到，以后也做不到。</p></section>
+<section class="pair"><p class="en">I once shipped a paywall that only 1% of users ever saw.</p><p class="zh">我曾经上线过一个只有 1% 用户看到过的付费墙。</p></section>
+<section class="pair"><p class="en">Do the math: 1 in 100 vs. ALL 100 customers.</p><p class="zh">算一算：100 个里 1 个 vs. 全部 100 个用户。</p></section>
+<section class="pair"><p class="en">If only 1% of users see your paywall and you convert at 10%, you would need 1,000 people to download your app to get one paying customer.</p><p class="zh">如果只有 1% 的用户看到你的付费墙，转化率是 10%，那你需要 1000 人下载你的 App 才能得到一个付费用户。</p></section>
+<section class="pair"><p class="en">That&#x27;s HARD!</p><p class="zh">这太难了！</p></section>
+<section class="pair"><p class="en">Here is the Gifmo paywall:</p><p class="zh">这是 Gifmo 的付费墙：</p></section>
+<section class="pair"><p class="en">Viktor puts the paywall right after the value moment. No hidden close button. No fake urgency. No price tricks.</p><p class="zh">Viktor 把付费墙放在价值时刻之后。没有隐藏的关闭按钮，没有虚假的紧迫感，没有价格把戏。</p></section>
+<section class="pair"><p class="en">Clear offer and clear value.</p><p class="zh">清晰的报价，清晰的价值。</p></section>
+<section class="pair"><p class="en">The App Store keeps changing rules, and you may not be able to do the &quot;Free trial&quot; toggle shown above. But you can leverage some of the tactics here:</p><p class="zh">App Store 的规则一直在变，你可能无法使用上面那种「免费试用」开关。但你可以借用这里的一些策略：</p></section>
+<section class="pair"><p class="en">Experiment with a 3-day, 7-day, or 30-day free trial</p><p class="zh">试验 3 天、7 天或 30 天的免费试用</p></section>
+<section class="pair"><p class="en">Weekly pricing: $5.99 - $7.99/week</p><p class="zh">周订阅定价：每周 5.99–7.99 美元</p></section>
+<section class="pair"><p class="en">Annual pricing: $29.99 - $59.99/year</p><p class="zh">年订阅定价：每年 29.99–59.99 美元</p></section>
+<section class="pair"><p class="en">Skip lifetime deals to drive recurring revenue</p><p class="zh">不做买断，以带来经常性收入</p></section>
+<section class="pair"><p class="en">We&#x27;re not making an app you would pay for; we&#x27;re making an app that solves a problem the user is searching for.</p><p class="zh">我们不是在做一个你自己会付钱的 App，而是在做一个解决用户正在搜索的问题的 App。</p></section>
+<section class="pair"><p class="en">If you price it based on your preferences, you will leave money on the table.</p><p class="zh">如果你按自己的喜好定价，就会少赚钱。</p></section>
+<section class="pair"><p class="en">Let&#x27;s break down the paywall above:</p><p class="zh">来拆解一下上面这个付费墙：</p></section>
+<section class="pair"><p class="en">Annual pricing highlights the 90% discount ($312.34 vs $29.99)</p><p class="zh">年付价格突出 90% 的折扣（312.34 美元 vs 29.99 美元）</p></section>
+<section class="pair"><p class="en">Weekly math is calculated: $5.99/week vs. $0.58/week</p><p class="zh">计算了按周折算：每周 5.99 美元 vs. 每周 0.58 美元</p></section>
+<section class="pair"><p class="en">App Store rating is shown for trust and social proof</p><p class="zh">展示 App Store 评分，用于建立信任和社会证明</p></section>
+<section class="pair"><p class="en">These are all known sales tactics that work. If you want to sell something you need to use comparison, multiple offers, and easy numbers.</p><p class="zh">这些都是公认有效的销售手法。如果你想卖东西，就要用对比、多个选项和简单的数字。</p></section>
+<section class="pair"><p class="en">Don&#x27;t make a user think twice about your pricing. If they do, you&#x27;ve already lost the sale.</p><p class="zh">别让用户对你的定价犹豫第二次。一旦犹豫，你就已经失去这笔交易了。</p></section>
+<section class="pair"><p class="en">If you want the exact experiments to run this weekend (icon tests, screenshot swaps, paywall placement), grab the 12-experiments here.</p><p class="zh">如果你想要本周末就能跑的具体实验（图标测试、截图替换、付费墙位置），在这里获取这 12 个实验。</p></section>
+<section class="pair"><h2 class="en">5. Simple User Flow</h2><h2 class="zh">5. 简单的用户流程</h2></section>
+<section class="pair"><p class="en">One screen. One action. Create a clear path forward.</p><p class="zh">一个界面，一个动作，开辟一条清晰的前进路径。</p></section>
+<section class="pair"><p class="en">Every extra tap is a chance to lose the user. Every decision they have to make is a chance for them to bounce. Remove anything that makes them stop and think.</p><p class="zh">每多一次点击，就多一次失去用户的机会；每多一个需要用户做的决定，就多一次让他们离开的机会。去掉任何让他们停下来思考的东西。</p></section>
+<section class="pair"><p class="en">This is why Viktor&#x27;s apps feel obvious. He&#x27;s already cut the clutter.</p><p class="zh">这就是 Viktor 的 App 让人觉得一目了然的原因：他已经砍掉了杂乱。</p></section>
+<section class="pair"><p class="en">Focus on these 5 Key Points:</p><p class="zh">聚焦这 5 个要点：</p></section>
+<section class="pair"><p class="en">Icon: bold, clear, readable at thumbnail size</p><p class="zh">图标：大胆、清晰，在缩略图尺寸下可读</p></section>
+<section class="pair"><p class="en">Screenshots: story sequence, value in position one</p><p class="zh">截图：讲故事的顺序，价值放在第一张</p></section>
+<section class="pair"><p class="en">Onboarding: 3 to 4 screens or videos, paint the outcome</p><p class="zh">新手引导：3 到 4 个界面或视频，描绘结果</p></section>
+<section class="pair"><p class="en">Paywall: right after onboarding, simple math</p><p class="zh">付费墙：紧跟在新手引导之后，数字简单</p></section>
+<section class="pair"><p class="en">Flow: one screen, one action, clear path</p><p class="zh">流程：一个界面，一个动作，路径清晰</p></section>
+<section class="pair"><p class="en">If you want to monetize your app, find the value, tell a story, and improve your packaging.</p><p class="zh">如果你想让 App 赚钱，就找到价值、讲好故事，并改进你的包装。</p></section>
+<section class="pair"><p class="en">Which of the five are you getting wrong right now? Reply below.</p><p class="zh">这五点里你现在哪一点做错了？在下面回复。</p></section>
+<section class="pair"><p class="en">Building iOS/macOS apps with AI tools? Follow @PaulSolt for the workflows I&#x27;m actually using.</p><p class="zh">在用 AI 工具开发 iOS/macOS App？关注 @PaulSolt，看我实际在用的工作流。</p></section>
+<section class="pair"><p class="en">P.S. Want to dig deeper? Read this post from Viktor and watch the video that @adamlyttleapps created about this app strategy.</p><p class="zh">附：想深入了解？读一读 Viktor 的这篇帖子，并看看 @adamlyttleapps 关于这个 App 策略做的视频。</p></section>
+<section class="pair"><p class="en">P.P.S. Download 12 experiments you can run this weekend — inspired by Viktor Seraleev.</p><p class="zh">再附：下载这 12 个本周末就能跑的实验——灵感来自 Viktor Seraleev。</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045517160387153920.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045520793728401408.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045527410594971648.jpg" src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045527410594971648.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045515629667418113.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045529035724443648.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045531817453760512.jpg" src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045531817453760512.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045516808598499329.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045521238257229824.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2045580498232373433/2045522798617960448.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

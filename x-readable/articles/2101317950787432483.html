@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="@twostraws同时用最高档的 Codex 和 Claude 做 App 开发，他比较两边各自的长短：Claude 找 bug 更强（Opus 胜过 Astra）、CLI 体验和子智能体出色、Ask User Question 很好用，但常抢跑进入实现、会迎合语气；Codex 更周到，适合约 80% 的苦活累活和无障碍细节，但爱过度设计、需要推一把才做漂亮 UI 和子智能体、常忽略 AGENTS.md、写面向用户的文案乏味。最重要的建议是：把大部分时间花在给智能体写简报上。">
+<meta name="author" content="Paul Hudson（@twostraws）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2101317950787432483.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Codex 与 Claude：开发 App 该选哪个">
+<meta property="og:description" content="@twostraws同时用最高档的 Codex 和 Claude 做 App 开发，他比较两边各自的长短：Claude 找 bug 更强（Opus 胜过 Astra）、CLI 体验和子智能体出色、Ask User Question 很好用，但常抢跑进入实现、会迎合语气；Codex 更周到，适合约 80% 的苦活累活和无障碍细节，但爱过度设计、需要推一把才做漂亮 UI 和子智能体、常忽略 AGENTS.md、写面向用户的文案乏味。最重要的建议是：把大部分时间花在给智能体写简报上。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2101317950787432483.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2101317950787432483/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2101317950787432483/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Paul Hudson（@twostraws）">
+<meta property="article:published_time" content="2026-09-19T14:30:14.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codex 与 Claude：开发 App 该选哪个">
+<meta name="twitter:description" content="@twostraws同时用最高档的 Codex 和 Claude 做 App 开发，他比较两边各自的长短：Claude 找 bug 更强（Opus 胜过 Astra）、CLI 体验和子智能体出色、Ask User Question 很好用，但常抢跑进入实现、会迎合语气；Codex 更周到，适合约 80% 的苦活累活和无障碍细节，但爱过度设计、需要推一把才做漂亮 UI 和子智能体、常忽略 AGENTS.md、写面向用户的文案乏味。最重要的建议是：把大部分时间花在给智能体写简报上。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2101317950787432483/cover.jpg">
+<title>Codex 与 Claude：开发 App 该选哪个</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Codex 与 Claude：开发 App 该选哪个</h1>
+<p class="meta">Paul Hudson（@twostraws）　发布（北京时间）：2026-09-19 22:30<br>原帖：<a href="https://x.com/twostraws/status/2101317950787432483">https://x.com/twostraws/status/2101317950787432483</a><br>X Article：<a href="https://x.com/i/article/2101212359402340352">https://x.com/i/article/2101212359402340352</a><br>英文原题：Codex vs Claude for app development<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>@twostraws同时用最高档的 Codex 和 Claude 做 App 开发，他比较两边各自的长短：Claude 找 bug 更强（Opus 胜过 Astra）、CLI 体验和子智能体出色、Ask User Question 很好用，但常抢跑进入实现、会迎合语气；Codex 更周到，适合约 80% 的苦活累活和无障碍细节，但爱过度设计、需要推一把才做漂亮 UI 和子智能体、常忽略 AGENTS.md、写面向用户的文案乏味。最重要的建议是：把大部分时间花在给智能体写简报上。</p>
+<ol>
+<li>分工：Fable 留给需要灵气的特殊场合，Codex 做大部分扎实工程，调试时多用 Claude/Opus。</li><li>不用再给代码加路标注释，智能体用 ripgrep 几秒就找到；Apple 文档 URL 末尾加「md」可省 token。</li><li>Codex 过度设计时，让它带你过一遍代码和决策；UI 不满意直接说「再努力点」也有效。</li><li>面向用户的文案让 Astra 放占位符，自己手写。</li><li>核心：花一两天在规划模式把想法变成约 50 KB 的计划文件——代码质量始于简报质量。对「过期啦」iOS 开发很实用；文中有作者的 Kickstart 推广。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2101317950787432483/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">I use both Codex and Claude for app development work, both with the highest-tier subscription. Here&#x27;s how I&#x27;ve found the two compare, plus some tips for success…</p><p class="zh">我做 App 开发时同时用 Codex 和 Claude，两边都是最高档订阅。下面是我对两者的比较，外加一些成功的小技巧……</p></section>
+<section class="pair"><h2 class="en">TL;DR</h2><h2 class="zh">太长不看</h2></section>
+<section class="pair"><p class="en">I use both agents extensively, but I use Codex significantly more than Claude.</p><p class="zh">两个智能体我都用得很多，但用 Codex 明显比 Claude 多。</p></section>
+<section class="pair"><p class="en">Fable 5.1 is very clever, and has a real flair for design. If I want a pleasant surprise or a neat twist on an idea, I use Fable.</p><p class="zh">Fable 5.1 非常聪明，在设计上真有灵气。想要一个惊喜，或者给某个想法来点巧妙的变化时，我会用 Fable。</p></section>
+<section class="pair"><p class="en">But it burns tokens so fast that I don&#x27;t get enough serious use out of it. Maybe a dozen times a week, tops. Believe it or not, I still consider it worth the money because the flair thing is a serious help – I save Fable for special occasions.</p><p class="zh">但它烧 token 太快了，我没法拿它做足够多的正经工作，一周最多十几次。信不信由你，我仍然觉得它值这个钱，因为那份灵气真的很有帮助——我把 Fable 留给特殊场合。</p></section>
+<section class="pair"><p class="en">Opus 5.0 isn&#x27;t quite as clever, but it is both extremely fast and extremely cheap even on xhigh. I&#x27;ve never had the need to go below xhigh – I literally can&#x27;t use the tokens fast enough.</p><p class="zh">Opus 5.0 没那么聪明，但即使在 xhigh 档也极快、极便宜。我从来没需要降到 xhigh 以下——我根本用不完那些 token。</p></section>
+<section class="pair"><p class="en">Astra is a solid, reliable coding partner that chews through work on all Apple platforms very well. I feel like I can trust Astra with most things – and Sol too, to be fair.</p><p class="zh">Astra 是一个稳健可靠的编程搭档，在所有 Apple 平台上都能很好地啃下工作。我觉得大多数事情都可以放心交给 Astra——公平地说，Sol 也可以。</p></section>
+<section class="pair"><p class="en">Astra is better than Sol, but the difference for app development isn&#x27;t that great. It spots more corner cases, and also asks more intelligent questions, but in terms of actual app development results you can do just fine on Sol.</p><p class="zh">Astra 比 Sol 强，但对 App 开发来说差距没那么大。它能发现更多边界情况，也会问更聪明的问题，但就实际 App 开发结果而言，用 Sol 也完全够用。</p></section>
+<section class="pair"><p class="en">Some people using Astra have reported burning through an entire Pro token allowance in a few hours. I&#x27;ve managed it sometimes, but only on Fast mode – I run Astra at xhigh all the time, usually across multiple tabs at a time, and rarely hit a problem unless I&#x27;m doing image or video work.</p><p class="zh">有些用 Astra 的人反映几小时就烧光了整个 Pro 的 token 额度。我偶尔也会，但只在 Fast 模式下——我一直用 xhigh 跑 Astra，通常同时开多个标签页，除非在做图片或视频工作，很少遇到问题。</p></section>
+<section class="pair"><p class="en">I no longer add signposting to my code, even in large projects – both Claude and Codex use ripgrep to find things in seconds with zero signposting. (This used to be a large part of my AGENTS.md file, describing where various functionality is. Not any more; it ended up being counterproductive.)</p><p class="zh">我已经不再在代码里加路标式的注释了，即使是大项目——Claude 和 Codex 都用 ripgrep，几秒钟就能找到东西，完全不需要路标。（这曾是我 AGENTS.md 里很大的一部分，描述各种功能在哪里。现在不这么做了，最后反而适得其反。）</p></section>
+<section class="pair"><p class="en">Both agents really benefit from an app-focused skill. I have a SwiftUI agent skill here, and also host a library of community links here. If you aren&#x27;t a fan of skills for some reason, at the very least add an AGENTS.md file like this.</p><p class="zh">两个智能体都能从一个专注 App 开发的 skill 中受益很多。我在这里放了一个 SwiftUI 智能体 skill，也在这里维护了一个社区链接库。如果你出于某种原因不喜欢 skill，至少加一个像这样的 AGENTS.md 文件。</p></section>
+<section class="pair"><p class="en">Make sure your agent knows to add &quot;md&quot; to the end of Apple&#x27;s documentation URLs to get plain Markdown, otherwise you&#x27;re burning tokens unnecessarily.</p><p class="zh">确保你的智能体知道在 Apple 文档 URL 末尾加上「md」来获取纯 Markdown，否则你就在白白烧 token。</p></section>
+<section class="pair"><p class="en">Brief your agents thoroughly before letting them near code. Brief, brief, and brief some more. (See the end for details.)</p><p class="zh">在让智能体碰代码之前，先给它充分的简报。简报、简报、再简报。（详见文末。）</p></section>
+<section class="pair"><p class="en">If you&#x27;re serious about making money on the App Store, you should get my Kickstart app for your Mac. Point your agent at its MCP and you can find keyword popularity, check competitor reviews, make TikTok videos, and more.</p><p class="zh">如果你认真想在 App Store 上赚钱，应该给你的 Mac 装上我的 Kickstart App。把你的智能体指向它的 MCP，就能查关键词热度、看竞品评价、做 TikTok 视频等等。</p></section>
+<section class="pair"><h2 class="en">Where Claude wins</h2><h2 class="zh">Claude 赢在哪里</h2></section>
+<section class="pair"><p class="en">For finding bugs, Opus beats Astra and it&#x27;s not close. Yes, Opus, not even Fable. Example: I was working on an MCP, and – 10 times over – Opus found significant issues whereas Astra found maybe one or two small things each time. Opus also found those issues in maybe half the time Astra took – it was extremely impressive, and has convinced me to use Claude more in debugging.</p><p class="zh">找 bug 方面，Opus 胜过 Astra，而且差距很大。对，是 Opus，甚至不是 Fable。举例：我在做一个 MCP，前后 10 次，Opus 每次都找到了重大问题，而 Astra 每次大概只找到一两个小问题。Opus 找到这些问题的时间大概也只有 Astra 的一半——非常令人印象深刻，也说服我在调试时更多地用 Claude。</p></section>
+<section class="pair"><p class="en">On the command line, Claude is in a different league from Codex. The official response from OpenAI appears to be &quot;don&#x27;t use the command line&quot;, which sucks. Voice mode? Nope. Subagent management? Nope. Sticky headers? Nope. Only Anthropic seems serious about making a great CLI – I didn&#x27;t realize OpenAI was quite so short on engineering resources that they couldn&#x27;t devote people to this task.</p><p class="zh">在命令行上，Claude 和 Codex 完全不是一个级别。OpenAI 的官方回应似乎是「别用命令行」，这很糟糕。语音模式？没有。子智能体管理？没有。吸顶标题栏？没有。似乎只有 Anthropic 认真在做一个出色的 CLI——我没想到 OpenAI 的工程资源这么紧张，连人手都抽不出来做这件事。</p></section>
+<section class="pair"><p class="en">Claude is excellent at spawning subagents. I&#x27;ve seen it spawn dozens at a time to get work done quickly. (Note: Codex has gotten a lot better at this too, but I still need to kick it into action sometimes.)</p><p class="zh">Claude 非常擅长生成子智能体。我见过它一次生成几十个来快速完成工作。（注：Codex 在这方面也进步了很多，但我有时仍需要推它一把。）</p></section>
+<section class="pair"><p class="en">The Ask User Question tool remains unbeaten. Usually it helps me catch mistakes in my thinking / things I hadn&#x27;t thought of, but very often it presents wholly new ideas too.</p><p class="zh">Ask User Question 工具依然无可匹敌。它通常能帮我发现思路里的错误或我没想到的地方，但也常常会提出全新的想法。</p></section>
+<section class="pair"><p class="en">&quot;auto&quot; mode is basically flawless. I was worried when they said it would be turned on by default, but I was wrong – they nailed it. No notes.</p><p class="zh">「auto」模式基本完美。当他们说要默认开启时我还挺担心，但我错了——他们做得很到位，无可挑剔。</p></section>
+<section class="pair"><p class="en">I&#x27;ll admit that Claude does feel more fun; it actually has some personality to it.</p><p class="zh">我承认 Claude 确实更有趣，它真的有点个性。</p></section>
+<section class="pair"><h2 class="en">Where Codex wins</h2><h2 class="zh">Codex 赢在哪里</h2></section>
+<section class="pair"><p class="en">Both Astra and Sol are much more thorough than Opus and Fable. It&#x27;s the difference between working with a grouchy, battle-worn coding veteran and a hotshot new recruit freshly dropped out of a CS degree – Codex seems to lap up all the really thankless tasks, and will do a careful job of implementing them with solid tests.</p><p class="zh">Astra 和 Sol 都比 Opus 和 Fable 周到得多。这就像和一位脾气不好、身经百战的编程老兵共事，与和一个刚从计算机专业辍学的热血新人共事的区别——Codex 似乎乐意接下所有真正吃力不讨好的任务，并且会仔细实现，配上扎实的测试。</p></section>
+<section class="pair"><p class="en">Honestly, this kind of work is ~80% of software engineering, which is why Codex gets so much use from me. Passkeys? Codex. Unit tests? Codex. Gnarly API design? Codex. Fable&#x27;s flair is lovely, but honestly not needed most of the time.</p><p class="zh">说实话，这类工作占软件工程的大约 80%，这就是我大量使用 Codex 的原因。Passkeys？Codex。单元测试？Codex。棘手的 API 设计？Codex。Fable 的灵气很可爱，但老实说大多数时候用不上。</p></section>
+<section class="pair"><p class="en">Having no 5-hour limit on Pro subscriptions is critical to my workflow – I can&#x27;t imagine going back to the old way of working now. It allows me to work in bursts: massive intensity across 7-8 agents for a day, then a break.</p><p class="zh">Pro 订阅没有 5 小时限制，这对我的工作流至关重要——我现在无法想象回到旧的工作方式。它让我能爆发式工作：一天之内同时高强度驱动 7–8 个智能体，然后休息。</p></section>
+<section class="pair"><p class="en">Of the two tools, Codex seems to do Apple platform accessibility better. It frequently and proactively thinks about Reduce Motion, color blindness, VoiceOver, and more, where Claude will only sometimes do so.</p><p class="zh">两者之中，Codex 在 Apple 平台的无障碍方面似乎做得更好。它经常主动考虑减弱动态效果、色盲、VoiceOver 等，而 Claude 只是偶尔会这么做。</p></section>
+<section class="pair"><p class="en">You will – occasionally – get banked resets that you can use at will. These are like afterburners for those ideas you&#x27;ve been itching to try, and have enabled me to do some genuinely breakthrough development I would otherwise never have attempted. (Sadly they also push back your regular reset time, so they aren&#x27;t quite as generous as you might hope.)</p><p class="zh">你偶尔会得到可以随时使用的「储存重置」。它们就像加力燃烧器，可以用来尝试那些你一直跃跃欲试的想法，让我做出了一些否则永远不会尝试的真正突破性的开发。（遗憾的是，它们也会推迟你的常规重置时间，所以没有你期望的那么慷慨。）</p></section>
+<section class="pair"><h2 class="en">Where Claude loses</h2><h2 class="zh">Claude 输在哪里</h2></section>
+<section class="pair"><p class="en">I&#x27;m really tired of Anthropic doing things their own special way. It shouldn&#x27;t have taken so long to get AGENTS.md supported, but that&#x27;s just one example – I don&#x27;t want to have to make a Claude marketplace file for a basic skill.</p><p class="zh">我真的受够了 Anthropic 什么都要按自己那套特殊方式来。支持 AGENTS.md 本不该花这么久，而这只是一个例子——我不想为了一个基础 skill 还得做一个 Claude marketplace 文件。</p></section>
+<section class="pair"><p class="en">You&#x27;re going to see &quot;Update installed · Restart to update&quot; so often it will feel like gaslighting. I get that shipping regular updates is great, but maybe make that appear when it actually matters?</p><p class="zh">你会频繁看到「更新已安装 · 重启以更新」，频繁到让你觉得自己在被 PUA。我理解经常发布更新是好事，但也许只在真正重要时才弹出来？</p></section>
+<section class="pair"><p class="en">Claude frequently runs straight to implementation when I&#x27;m still firmly in planning mode. You need to give it a tight leash, otherwise it will just start getting into code when you aren&#x27;t ready.</p><p class="zh">在我明明还在规划阶段时，Claude 经常直接冲去实现。你得把它拴紧，否则在你还没准备好时它就开始写代码了。</p></section>
+<section class="pair"><p class="en">The downside to Claude feeling more fun is that it also adapts to your tone. If you come in all excited for something, Claude will mirror that and basically engage Maximum Glaze Overload, and that&#x27;s rarely helpful. Codex maintains a quiet disinterest no matter how excited (or otherwise) you get.</p><p class="zh">Claude 更有趣的副作用是它也会迎合你的语气。如果你兴冲冲地来，Claude 会照着你的情绪，基本上开启「最大吹捧模式」，而这很少有帮助。无论你多兴奋（或者不兴奋），Codex 都保持一种安静的冷淡。</p></section>
+<section class="pair"><p class="en">They don&#x27;t have an equivalent of Tibo. He seems to spend a lot of time on Twitter just listening to the general pulse of discussion – he&#x27;s actively engaged and seems to care about making a difference. (Although I do wish he would recognize that when he publicly replies to someone it easily turns into a massive pile-on from passing strangers with too much time on their hands.)</p><p class="zh">他们没有一个像 Tibo 那样的人。他似乎花很多时间在 Twitter 上倾听大家讨论的整体脉搏——他积极参与，看起来真心想带来改变。（不过我确实希望他能意识到，他公开回复某人时，很容易引来一大群闲得发慌的路人围攻。）</p></section>
+<section class="pair"><p class="en">Did I mention Fable&#x27;s wallet-melting token cost? Yes, yes I did.</p><p class="zh">我提过 Fable 那让钱包融化的 token 成本吗？对，我提过了。</p></section>
+<section class="pair"><h2 class="en">Where Codex loses</h2><h2 class="zh">Codex 输在哪里</h2></section>
+<section class="pair"><p class="en">Codex consistently over-engineers tasks. At least once a week I have to talk it down off a cliff of its own creation, when it has invented impossible scenarios and written a thousand lines of code to defend against them. When this happens to you – and it is when, not if – you can at least ask it to walk you through the code and decisions so you can spot and resolve the problem areas. (Yesterday it wrote a gigantic regex-based parser for SQL to check for a data migration… for something that had never shipped. Really clever. Really pointless.)</p><p class="zh">Codex 总是过度设计。每周至少有一次，我得把它从它自己搭的悬崖上劝下来：它臆想出不可能发生的场景，然后写上千行代码去防御。当这种事发生在你身上时——是「何时」而不是「是否」——你至少可以让它带你过一遍代码和决策，这样你能发现并解决问题所在。（昨天它为一个数据迁移检查写了一个巨大的基于正则的 SQL 解析器……而那个东西根本从未上线过。非常聪明，也非常无意义。）</p></section>
+<section class="pair"><p class="en">Astra is perfectly capable of designing beautiful user interfaces, but seems to prefer to avoid doing so unless explicitly instructed. Initially I tried providing detailed design feedback – padding, fonts, colors, shapes, etc – but over time I realized it just needs a kick. Seriously, even saying &quot;that looks lousy; try harder&quot; will immediately make it improve.</p><p class="zh">Astra 完全有能力设计漂亮的用户界面，但除非明确要求，它似乎倾向于避免这么做。一开始我试着给出详细的设计反馈——内边距、字体、颜色、形状等等——但后来我意识到它只是需要被踢一脚。真的，哪怕只说一句「这看起来很烂，再努力点」，它都会立刻改进。</p></section>
+<section class="pair"><p class="en">Astra will often spawn subagents, but maybe 20-30% of the time I need to kick it to do so. I even have &quot;Can&#x27;t this work be done in parallel using subagents?&quot; as a macOS text replacement for &quot;tsub&quot; because I got tired of typing it.</p><p class="zh">Astra 经常会生成子智能体，但大约 20–30% 的时候我需要推它去做。我甚至把「这项工作不能用子智能体并行完成吗？」设成了 macOS 的文本替换，输入「tsub」就出来，因为我打烦了。</p></section>
+<section class="pair"><p class="en">Both Astra and Sol will often ignore rules in AGENTS.md. For example, a pet peeve of mine is using the very small Dynamic Type options on macOS – caption and caption2 – along with a secondary foreground style, which effectively makes text invisible. I ban it outright in skills and AGENTS.md, but Astra brings it back a few times each week.</p><p class="zh">Astra 和 Sol 都经常忽略 AGENTS.md 里的规则。比如我特别讨厌在 macOS 上用非常小的动态字体选项——caption 和 caption2——再配上次要前景样式，这基本上会让文字看不见。我在 skill 和 AGENTS.md 里明令禁止，但 Astra 每周还是会把它带回来几次。</p></section>
+<section class="pair"><p class="en">For anything human-facing – websites, etc – Astra will write some of the most tedious text you can imagine. Even if you provide copious amounts of sample material, your best bet is to tell it to make placeholders that you fill in manually. (Bonus: Astra also loves to describe implementation details in user-facing text, which… 🤷‍♂️)</p><p class="zh">任何面向人的内容——网站等——Astra 都会写出你能想象到的最乏味的文字。即使你提供大量范例素材，最好的办法也是让它放占位符，由你手动填写。（附赠：Astra 还很喜欢在面向用户的文字里描述实现细节，这……🤷‍♂️）</p></section>
+<section class="pair"><p class="en">Sol used to proactively run adversarial reviews of its work to catch problems, but Astra seems to rarely do so even when it&#x27;s beneficial. Again, you need to ask for it to happen, and it will nearly always find and fix problems.</p><p class="zh">Sol 过去会主动对自己的工作做对抗性审查来发现问题，但 Astra 似乎很少这么做，即使有好处时也是。同样，你需要主动要求，而它几乎总能找到并修复问题。</p></section>
+<section class="pair"><h2 class="en">The most important thing to do</h2><h2 class="zh">最重要的一件事</h2></section>
+<section class="pair"><p class="en">Use Claude if you want, or use Codex if you prefer; I&#x27;m not tied to either, and honestly I think it&#x27;s weird when people get attached to one specific tool.</p><p class="zh">想用 Claude 就用 Claude，喜欢 Codex 就用 Codex；我不绑定任何一个，说实话，我觉得人们执着于某个特定工具挺奇怪的。</p></section>
+<section class="pair"><p class="en">But whatever you choose, I suggest you do one thing:</p><p class="zh">但无论你选哪个，我建议你做一件事：</p></section>
+<section class="pair"><p class="en">Spend the majority of your time briefing your agent. Anything you don&#x27;t specify leaves holes in your spec, and those holes will simply be filled with a bland average of the internet.</p><p class="zh">把大部分时间花在给智能体做简报上。任何你没说明的东西都会在你的规格里留下漏洞，而这些漏洞只会被互联网的平庸平均值填满。</p></section>
+<section class="pair"><p class="en">I sometimes spend a day or two just in planning mode, going from a rough idea to a comprehensive plan file that lives in source control alongside my code.</p><p class="zh">我有时会花一两天只待在规划模式，把一个粗略的想法变成一份完整的计划文件，和代码一起放进版本控制。</p></section>
+<section class="pair"><p class="en">I start by bouncing ideas back and forth to find the extent of the idea, then turn things around and have the agent ask me questions to clarify things, and then spend time looking for – and filling – any holes in my thinking.</p><p class="zh">我先来回抛想法，摸清这个想法的边界，然后反过来让智能体问我问题来澄清，再花时间寻找并填补我思路中的任何漏洞。</p></section>
+<section class="pair"><p class="en">The result is usually a plan file of around 50 KB, which I then feel confident enough to hand over to an agent to implement. Even then it won&#x27;t be perfect, and that&#x27;s okay – it will be close enough that I can take over the reins and make it great.</p><p class="zh">结果通常是一份大约 50 KB 的计划文件，这时我才有足够信心把它交给智能体去实现。即便如此它也不会完美，但没关系——它会足够接近，让我可以接手把它做好。</p></section>
+<section class="pair"><p class="en">There&#x27;s a simple rule here: the quality of the code starts with the quality of the brief.</p><p class="zh">这里有一条简单的规则：代码的质量始于简报的质量。</p></section>
+<section class="pair"><h2 class="en">Still here?</h2><h2 class="zh">还在看？</h2></section>
+<section class="pair"><p class="en">Do yourself a favor and download Kickstart for your Mac – it&#x27;s designed to help indie app developers grow their success on the App Store, and works with any agent you want.</p><p class="zh">帮自己一个忙，给你的 Mac 下载 Kickstart——它专为帮助独立 App 开发者在 App Store 上成长而设计，可以配合任何你想用的智能体。</p></section>
+<section class="pair"><p class="en">PS: This article opened by saying &quot;Here&#x27;s how I&#x27;ve found the two compare&quot;, but I&#x27;m sure some randos will respond saying I&#x27;m wrong. About my own experience. It&#x27;s almost as if LLMs aren&#x27;t deterministic…</p><p class="zh">附：这篇文章开头说的是「下面是我对两者的比较」，但我敢肯定还是会有路人回复说我错了。说我自己的体验错了。简直就好像 LLM 不是确定性的一样……</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2101317950787432483/2101241872911925248.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

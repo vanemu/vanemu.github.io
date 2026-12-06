@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emanuele 介绍 Codex 新上线的子智能体：单线程会被探索笔记、测试日志等噪音塞满，子智能体让主智能体派出多个并行的专职智能体，完成后回传干净总结。文章讲怎么用（直接在提示词里要求）、为主/子智能体选模型与推理强度、三个内置智能体（default、worker、explorer）、用 TOML 自定义智能体、最佳场景与不适用场景，并给出一个快速上手提示词。">
+<meta name="author" content="Emanuele Di Pietro（@emanueledpt）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2033651724603240688.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="如何在 Codex 里运行子智能体">
+<meta property="og:description" content="Emanuele 介绍 Codex 新上线的子智能体：单线程会被探索笔记、测试日志等噪音塞满，子智能体让主智能体派出多个并行的专职智能体，完成后回传干净总结。文章讲怎么用（直接在提示词里要求）、为主/子智能体选模型与推理强度、三个内置智能体（default、worker、explorer）、用 TOML 自定义智能体、最佳场景与不适用场景，并给出一个快速上手提示词。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2033651724603240688.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2033651724603240688/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2033651724603240688/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Emanuele Di Pietro（@emanueledpt）">
+<meta property="article:published_time" content="2026-03-16T21:08:49.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何在 Codex 里运行子智能体">
+<meta name="twitter:description" content="Emanuele 介绍 Codex 新上线的子智能体：单线程会被探索笔记、测试日志等噪音塞满，子智能体让主智能体派出多个并行的专职智能体，完成后回传干净总结。文章讲怎么用（直接在提示词里要求）、为主/子智能体选模型与推理强度、三个内置智能体（default、worker、explorer）、用 TOML 自定义智能体、最佳场景与不适用场景，并给出一个快速上手提示词。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2033651724603240688/cover.jpg">
+<title>如何在 Codex 里运行子智能体</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>如何在 Codex 里运行子智能体</h1>
+<p class="meta">Emanuele Di Pietro（@emanueledpt）　发布（北京时间）：2026-03-17 05:08<br>原帖：<a href="https://x.com/emanueledpt/status/2033651724603240688">https://x.com/emanueledpt/status/2033651724603240688</a><br>X Article：<a href="https://x.com/i/article/2033649853277081603">https://x.com/i/article/2033649853277081603</a><br>英文原题：How to run subagents in Codex<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Emanuele 介绍 Codex 新上线的子智能体：单线程会被探索笔记、测试日志等噪音塞满，子智能体让主智能体派出多个并行的专职智能体，完成后回传干净总结。文章讲怎么用（直接在提示词里要求）、为主/子智能体选模型与推理强度、三个内置智能体（default、worker、explorer）、用 TOML 自定义智能体、最佳场景与不适用场景，并给出一个快速上手提示词。</p>
+<ol>
+<li>用法：「用并行子智能体审查这个分支，一个看安全、一个看测试缺口、一个看可维护性，全部完成后汇总」。</li><li>主智能体用强模型高推理，worker 用快模型低推理并行扫描。</li><li>自定义智能体：写 TOML 放进 .codex/agents/ 或 ~/.codex/agents/。</li><li>不适合：并行写同一文件、前后依赖的顺序任务、简单单文件改动；且更耗 token。</li><li>对你：书签处理这类可拆分的批量任务（如多篇翻译）正适合子智能体并行。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2033651724603240688/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">Codex just dropped subagents.</p><p class="zh">Codex 刚刚上线了子智能体（subagents）。</p></section>
+<section class="pair"><p class="en">Here&#x27;s everything you need to know.</p><p class="zh">下面是你需要知道的一切。</p></section>
+<section class="pair"><h2 class="en">𝗪𝗵𝗮𝘁 𝗮𝗿𝗲 𝘀𝘂𝗯𝗮𝗴𝗲𝗻𝘁𝘀?</h2><h2 class="zh">什么是子智能体？</h2></section>
+<section class="pair"><p class="en">When you use Codex today, everything runs in one single thread.</p><p class="zh">今天你用 Codex 时，所有事情都在同一个线程里运行。</p></section>
+<section class="pair"><p class="en">You give it a task. It explores your codebase. It writes code. It runs tests. All together.</p><p class="zh">你给它一个任务，它探索代码库、写代码、跑测试，全都混在一起。</p></section>
+<section class="pair"><p class="en">The problem is that over time, the thread fills up with noise — exploration notes, test logs, stack traces. Codex starts losing context. Performance drops.</p><p class="zh">问题在于，随着时间推移，线程里塞满了噪音——探索笔记、测试日志、堆栈信息。Codex 开始丢失上下文，表现下滑。</p></section>
+<section class="pair"><p class="en">Subagents fix this.</p><p class="zh">子智能体解决了这个问题。</p></section>
+<section class="pair"><p class="en">Instead of one agent doing everything, Codex now spawns multiple specialized agents that run in parallel. Each one handles a specific task. When they&#x27;re done, they report back to the main agent with clean summaries.</p><p class="zh">Codex 不再让一个智能体包办一切，而是生成多个并行运行的专职智能体，每个负责一个具体任务。完成后，它们把干净的总结汇报给主智能体。</p></section>
+<section class="pair"><p class="en">One brain coordinating a team.</p><p class="zh">一个大脑协调一支团队。</p></section>
+<section class="pair"><h2 class="en">𝗛𝗼𝘄 𝘁𝗼 𝘂𝘀𝗲 𝘁𝗵𝗲𝗺</h2><h2 class="zh">怎么用</h2></section>
+<section class="pair"><p class="en">No complex setup. You just tell Codex what you want.</p><p class="zh">不需要复杂配置，直接告诉 Codex 你想要什么就行。</p></section>
+<section class="pair"><p class="en">Example prompt:</p><p class="zh">示例提示词：</p></section>
+<section class="pair"><p class="en">&quot;Review this branch with parallel subagents. Spawn one for security risks, one for test gaps, one for maintainability. Wait for all three, then summarize.&quot;</p><p class="zh">「用并行子智能体审查这个分支。一个看安全风险，一个看测试缺口，一个看可维护性。等三个都完成后再汇总。」</p></section>
+<section class="pair"><p class="en">Codex spawns 3 agents. They work simultaneously. Each explores a different angle. The main agent combines everything into one clean output.</p><p class="zh">Codex 生成 3 个智能体，同时工作，各自从不同角度探索，主智能体再把所有结果合成一份干净的输出。</p></section>
+<section class="pair"><h2 class="en">𝗖𝗵𝗼𝗼𝘀𝗶𝗻𝗴 𝘁𝗵𝗲 𝗿𝗶𝗴𝗵𝘁 𝗺𝗼𝗱𝗲𝗹 𝗳𝗼𝗿 𝗲𝗮𝗰𝗵 𝗮𝗴𝗲𝗻𝘁</h2><h2 class="zh">为每个智能体选对模型</h2></section>
+<section class="pair"><p class="en">This is where it gets interesting.</p><p class="zh">这里开始变得有意思了。</p></section>
+<section class="pair"><p class="en">You can let Codex pick the model automatically, or you can specify it yourself.</p><p class="zh">你可以让 Codex 自动选模型，也可以自己指定。</p></section>
+<section class="pair"><p class="en">→ 𝗴𝗽𝘁-𝟱.𝟰 — For your main agent and anything requiring deep reasoning. Complex logic, ambiguous tasks, security analysis.</p><p class="zh">→ gpt-5.4——用于主智能体和任何需要深度推理的事：复杂逻辑、含糊的任务、安全分析。</p></section>
+<section class="pair"><p class="en">→ 𝗴𝗽𝘁-𝟱.𝟯-𝗰𝗼𝗱𝗲𝘅-𝘀𝗽𝗮𝗿𝗸 — Optimized for speed. Exploration, scanning, quick summaries. Use this for your worker agents.</p><p class="zh">→ gpt-5.3-codex-spark——为速度优化：探索、扫描、快速总结。把它用于干活的 worker 智能体。</p></section>
+<section class="pair"><p class="en">Or actually any model you like and want!</p><p class="zh">或者其实用任何你喜欢、想用的模型都行！</p></section>
+<section class="pair"><p class="en">You can also set reasoning effort per agent:</p><p class="zh">你还可以为每个智能体设置推理强度：</p></section>
+<section class="pair"><p class="en">→ high — complex logic, edge case analysis → medium — balanced default → low — when speed matters more than depth</p><p class="zh">→ high：复杂逻辑、边界情况分析 → medium：均衡的默认值 → low：速度比深度更重要时</p></section>
+<section class="pair"><p class="en">Practical example:</p><p class="zh">实际例子：</p></section>
+<section class="pair"><p class="en">Your main agent runs gpt-5.4 with high reasoning. It spawns 3 spark agents with low reasoning to scan your codebase in parallel. They report back. Main agent synthesizes everything.</p><p class="zh">主智能体用 gpt-5.4、高推理强度，生成 3 个低推理强度的 spark 智能体并行扫描代码库。它们汇报回来，主智能体综合所有内容。</p></section>
+<section class="pair"><p class="en">Codex also ships with 3 built-in agents out of the box:</p><p class="zh">Codex 还开箱自带 3 个内置智能体：</p></section>
+<section class="pair"><p class="en">→ default — general-purpose fallback</p><p class="zh">→ default——通用的兜底智能体</p></section>
+<section class="pair"><p class="en">→ worker — execution-focused, for implementation tasks</p><p class="zh">→ worker——专注执行，用于实现类任务</p></section>
+<section class="pair"><p class="en">→ explorer — read-heavy, for exploration and scanning</p><p class="zh">→ explorer——以读取为主，用于探索和扫描</p></section>
+<section class="pair"><p class="en">You can use these directly without any config. If you need something custom and deterministic, define your own agent in a TOML file:</p><p class="zh">这些无需任何配置就能直接用。如果需要定制且行为确定的智能体，就在 TOML 文件里定义自己的：</p></section>
+<section class="pair"><p class="en">name = &quot;security-reviewer&quot;</p><p class="zh">name = &quot;security-reviewer&quot;</p></section>
+<section class="pair"><p class="en">description = &quot;Scans for security vulnerabilities&quot;</p><p class="zh">description = &quot;Scans for security vulnerabilities&quot;（扫描安全漏洞）</p></section>
+<section class="pair"><p class="en">developer_instructions = &quot;Focus only on security risks. Report findings clearly.&quot;</p><p class="zh">developer_instructions = &quot;Focus only on security risks. Report findings clearly.&quot;（只关注安全风险，清楚地报告发现。）</p></section>
+<section class="pair"><p class="en">model = &quot;gpt-5.3-codex-spark&quot;</p><p class="zh">model = &quot;gpt-5.3-codex-spark&quot;</p></section>
+<section class="pair"><p class="en">model_reasoning_effort = &quot;high&quot;</p><p class="zh">model_reasoning_effort = &quot;high&quot;</p></section>
+<section class="pair"><p class="en">Drop it in .codex/agents/ in your project (or ~/.codex/agents/ for personal use). Codex picks it up automatically.</p><p class="zh">把它放进项目里的 .codex/agents/（个人使用则放 ~/.codex/agents/），Codex 会自动识别。</p></section>
+<section class="pair"><h2 class="en">𝗕𝗲𝘀𝘁 𝘂𝘀𝗲 𝗰𝗮𝘀𝗲𝘀</h2><h2 class="zh">最佳使用场景</h2></section>
+<section class="pair"><p class="en">→ Code review — one agent per concern (security, performance, readability)</p><p class="zh">→ 代码审查——每个关注点一个智能体（安全、性能、可读性）</p></section>
+<section class="pair"><p class="en">→ Bug triage — one agent per reported bug, all running at the same time</p><p class="zh">→ Bug 分诊——每个上报的 bug 一个智能体，同时运行</p></section>
+<section class="pair"><p class="en">→ Large codebase exploration — split the repo, each agent scans a section</p><p class="zh">→ 大型代码库探索——拆分仓库，每个智能体扫描一部分</p></section>
+<section class="pair"><p class="en">→ Test coverage — one writes tests, another checks edge cases, another validates</p><p class="zh">→ 测试覆盖——一个写测试，一个查边界情况，一个做验证</p></section>
+<section class="pair"><p class="en">→ Documentation — agents scan different modules and generate docs in parallel</p><p class="zh">→ 文档——多个智能体并行扫描不同模块并生成文档</p></section>
+<section class="pair"><p class="en">→ Refactoring — agents analyze different patterns across your codebase at once</p><p class="zh">→ 重构——多个智能体同时分析代码库中的不同模式</p></section>
+<section class="pair"><p class="en">The rule is simple: if the work can be split into independent chunks, subagents are the right tool.</p><p class="zh">规则很简单：如果工作能拆成相互独立的块，子智能体就是合适的工具。</p></section>
+<section class="pair"><h2 class="en">𝗪𝗵𝗲𝗻 𝗡𝗢𝗧 𝘁𝗼 𝘂𝘀𝗲 𝘁𝗵𝗲𝗺</h2><h2 class="zh">什么时候不该用</h2></section>
+<section class="pair"><p class="en">→ Parallel writes to the same files — you&#x27;ll get conflicts</p><p class="zh">→ 并行写同一批文件——会产生冲突</p></section>
+<section class="pair"><p class="en">→ Sequential tasks where step 2 depends on step 1 — agents can&#x27;t coordinate mid-run</p><p class="zh">→ 第 2 步依赖第 1 步的顺序任务——智能体无法在运行中途协调</p></section>
+<section class="pair"><p class="en">→ Simple single-file changes — unnecessary overhead</p><p class="zh">→ 简单的单文件改动——徒增开销</p></section>
+<section class="pair"><p class="en">Also worth knowing: subagents consume more tokens since each one does its own model and tool work independently. Use them when parallelism actually makes sense.</p><p class="zh">还要知道：子智能体会消耗更多 token，因为每个都独立做自己的模型和工具调用。只在并行真正有意义时使用。</p></section>
+<section class="pair"><h2 class="en">𝗤𝘂𝗶𝗰𝗸 𝘀𝘁𝗮𝗿𝘁</h2><h2 class="zh">快速上手</h2></section>
+<section class="pair"><p class="en">Open Codex and try this:</p><p class="zh">打开 Codex，试试这个：</p></section>
+<section class="pair"><p class="en">&quot;Review my project. Spawn 3 subagents:</p><p class="zh">「审查我的项目。生成 3 个子智能体：</p></section>
+<section class="pair"><p class="en">Check for security vulnerabilities</p><p class="zh">检查安全漏洞</p></section>
+<section class="pair"><p class="en">Identify missing test coverage</p><p class="zh">找出缺失的测试覆盖</p></section>
+<section class="pair"><p class="en">Suggest performance improvements Wait for all three, then give me a prioritized action list.&quot;</p><p class="zh">提出性能改进建议。等三个都完成后，给我一份按优先级排序的行动清单。」</p></section>
+<section class="pair"><p class="en">That&#x27;s it.</p><p class="zh">就这样。</p></section>
+<section class="pair"><p class="en">Subagents are one of those features that feel obvious once you see them. The main agent focuses on decisions. The subagents handle the noise.</p><p class="zh">子智能体是那种一看到就觉得理所当然的功能。主智能体专注决策，子智能体处理噪音。</p></section>
+<section class="pair"><p class="en">Cleaner context. Faster results. Better output.</p><p class="zh">上下文更干净，结果更快，输出更好。</p></section>
+<section class="pair"><p class="en">What&#x27;s the first task you&#x27;d split into parallel agents? 👇</p><p class="zh">你会把哪个任务第一个拆给并行智能体？👇</p></section>
+
+</div>
+</body>
+</html>

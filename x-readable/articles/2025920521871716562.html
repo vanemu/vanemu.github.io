@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Elvis 用 OpenClaw 做编排层：编排器 Zoe 持有 Obsidian 里的全部业务上下文（客户、会议记录、过往决策），负责界定需求、写提示词、选模型、派出 Codex/Claude Code 智能体，并在 PR 达到「完成定义」后通过 Telegram 通知他。文章详细拆解 8 步流程：独立 worktree + tmux、每 10 分钟的确定性监控脚本、三模型代码审查、UI 改动必须附截图的 CI 规则、带业务上下文重写提示词的「Ralph Loop V2」，以及内存成为新瓶颈。成果数字为作者自述。">
+<meta name="author" content="Elvis（@elvissun）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2025920521871716562.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="OpenClaw + Codex/Claude Code 智能体集群：一人开发团队（完整搭建）">
+<meta property="og:description" content="Elvis 用 OpenClaw 做编排层：编排器 Zoe 持有 Obsidian 里的全部业务上下文（客户、会议记录、过往决策），负责界定需求、写提示词、选模型、派出 Codex/Claude Code 智能体，并在 PR 达到「完成定义」后通过 Telegram 通知他。文章详细拆解 8 步流程：独立 worktree + tmux、每 10 分钟的确定性监控脚本、三模型代码审查、UI 改动必须附截图的 CI 规则、带业务上下文重写提示词的「Ralph Loop V2」，以及内存成为新瓶颈。成果数字为作者自述。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2025920521871716562.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2025920521871716562/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2025920521871716562/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Elvis（@elvissun）">
+<meta property="article:published_time" content="2026-02-23T13:07:46.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenClaw + Codex/Claude Code 智能体集群：一人开发团队（完整搭建）">
+<meta name="twitter:description" content="Elvis 用 OpenClaw 做编排层：编排器 Zoe 持有 Obsidian 里的全部业务上下文（客户、会议记录、过往决策），负责界定需求、写提示词、选模型、派出 Codex/Claude Code 智能体，并在 PR 达到「完成定义」后通过 Telegram 通知他。文章详细拆解 8 步流程：独立 worktree + tmux、每 10 分钟的确定性监控脚本、三模型代码审查、UI 改动必须附截图的 CI 规则、带业务上下文重写提示词的「Ralph Loop V2」，以及内存成为新瓶颈。成果数字为作者自述。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2025920521871716562/cover.jpg">
+<title>OpenClaw + Codex/Claude Code 智能体集群：一人开发团队（完整搭建）</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>OpenClaw + Codex/Claude Code 智能体集群：一人开发团队（完整搭建）</h1>
+<p class="meta">Elvis（@elvissun）　发布（北京时间）：2026-02-23 21:07<br>原帖：<a href="https://x.com/elvissun/status/2025920521871716562">https://x.com/elvissun/status/2025920521871716562</a><br>X Article：<a href="https://x.com/i/article/2025654698590748672">https://x.com/i/article/2025654698590748672</a><br>英文原题：OpenClaw + Codex/ClaudeCode Agent Swarm: The One-Person Dev Team [Full Setup]<br>原文为英文，下为英中段落对照（中文为可读版译文）。 原文中的命令、脚本、JSON 示例和对比表为代码块或图片，X 纯文本未返回。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Elvis 用 OpenClaw 做编排层：编排器 Zoe 持有 Obsidian 里的全部业务上下文（客户、会议记录、过往决策），负责界定需求、写提示词、选模型、派出 Codex/Claude Code 智能体，并在 PR 达到「完成定义」后通过 Telegram 通知他。文章详细拆解 8 步流程：独立 worktree + tmux、每 10 分钟的确定性监控脚本、三模型代码审查、UI 改动必须附截图的 CI 规则、带业务上下文重写提示词的「Ralph Loop V2」，以及内存成为新瓶颈。成果数字为作者自述。</p>
+<ol>
+<li>上下文窗口是零和的：编排器装业务上下文，编程智能体只装代码，两层分工。</li><li>「完成」要明确定义：PR 已建、与 main 同步、CI 通过、三家 AI 审查通过、UI 改动附截图，之后才通知人。</li><li>监控用确定性脚本读任务登记 JSON、查 tmux/PR/CI，省 token，失败最多自动重派 3 次。</li><li>失败重试时不是重复同一提示词，而是带着业务上下文改写提示词；成功模式会被记录复用。</li><li>对你：Grok Bot 的定时例程 + Codex 任务可借鉴「完成定义」「只在需要决策时提醒」和截图验收。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025920521871716562/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">I don&#x27;t use Codex or Claude Code directly anymore.</p><p class="zh">我已经不再直接使用 Codex 或 Claude Code 了。</p></section>
+<section class="pair"><p class="en">I use OpenClaw as my orchestration layer. My orchestrator, Zoe, spawns the agents, writes their prompts, picks the right model for each task, monitors progress, and pings me on Telegram when PRs are ready to merge.</p><p class="zh">我把 OpenClaw 当作编排层。我的编排器 Zoe 负责派出智能体、为它们写提示词、为每个任务挑选合适的模型、监控进度，并在 PR 可以合并时通过 Telegram 通知我。</p></section>
+<section class="pair"><p class="en">Proof points from the last 4 weeks:</p><p class="zh">过去 4 周的证据：</p></section>
+<ul class="bl"><li><p class="en">94 commits in one day. My most productive day - I had 3 client calls and didn&#x27;t open my editor once. The average is around 50 commits a day.</p><p class="zh">一天 94 个提交。这是我最高产的一天——我开了 3 个客户电话，一次编辑器都没打开。平均每天大约 50 个提交。</p></li><li><p class="en">7 PRs in 30 minutes. Idea to production are blazing fast because coding and validations are mostly automated.</p><p class="zh">30 分钟 7 个 PR。从想法到生产快得飞起，因为编码和验证大部分是自动化的。</p></li><li><p class="en">Commits → MRR: I use this for a real B2B SaaS I&#x27;m building — bundling it with founder-led sales to deliver most feature requests same-day. Speed converts leads into paying customers.</p><p class="zh">提交 → MRR：我把它用在我正在做的一个真实 B2B SaaS 上——配合创始人主导的销售，大多数功能需求当天就能交付。速度把潜在客户变成付费客户。</p></li></ul>
+<section class="pair"><p class="en">My git history looks like I just hired a dev team. In reality it&#x27;s just me going from managing claude code, to managing an openclaw agent that manages a fleet of other claude code and codex agents.</p><p class="zh">我的 git 历史看起来像刚雇了一支开发团队。实际上只是我从管理 Claude Code，变成了管理一个 OpenClaw 智能体，再由它管理一整队 Claude Code 和 Codex 智能体。</p></section>
+<section class="pair"><p class="en">Success rate: The system one-shots almost all small to medium tasks without any intervention.</p><p class="zh">成功率：这个系统几乎能一次性完成所有中小型任务，无需任何干预。</p></section>
+<section class="pair"><p class="en">Cost: ~$100/month for Claude and $90/month for Codex, but you can start with $20.</p><p class="zh">成本：Claude 每月约 100 美元，Codex 每月 90 美元，但你可以从 20 美元起步。</p></section>
+<section class="pair"><p class="en">Here&#x27;s why this works better than using Codex or Claude Code directly:</p><p class="zh">下面说说为什么这比直接用 Codex 或 Claude Code 效果更好：</p></section>
+<section class="pair"><p class="en">&gt;Codex and Claude Code have very little context about your business.</p><p class="zh">&gt;Codex 和 Claude Code 对你的业务几乎没有上下文。</p></section>
+<section class="pair"><p class="en">They see code. They don&#x27;t see the full picture of your business.</p><p class="zh">它们看到的是代码，看不到你业务的全貌。</p></section>
+<section class="pair"><p class="en">OpenClaw changes the equation. It acts as the orchestration layer between you and all agents — it holds all my business context (customer data, meeting notes, past decisions, what worked, what failed) inside my Obsidian vault, and translates historical context into precise prompts for each coding agent. The agents stay focused on code. The orchestrator stays at the high strategy level.</p><p class="zh">OpenClaw 改变了这个等式。它充当你和所有智能体之间的编排层——它把我全部的业务上下文（客户数据、会议记录、过去的决策、什么有效、什么失败了）保存在我的 Obsidian 知识库里，并把历史上下文转化成给每个编程智能体的精确提示词。智能体专注于代码，编排器停留在高层策略。</p></section>
+<section class="pair"><p class="en">Here&#x27;s how the system works at a high level:</p><p class="zh">系统的高层运作方式如下：</p></section>
+<section class="pair"><p class="en">Last week Stripe wrote about their background agent system called &quot;Minions&quot; — parallel coding agents backed by a centralized orchestration layer. I accidentally built the same thing but it runs locally on my Mac mini.</p><p class="zh">上周 Stripe 写了他们名为「Minions」的后台智能体系统——由一个集中编排层支撑的并行编程智能体。我误打误撞做出了同样的东西，只不过它跑在我本地的 Mac mini 上。</p></section>
+<section class="pair"><p class="en">Before I tell you how to set this up, you should know WHY you need an agent orchestrator.</p><p class="zh">在告诉你怎么搭建之前，你应该先知道为什么需要一个智能体编排器。</p></section>
+<section class="pair"><h2 class="en">Why One AI Can&#x27;t Do Both</h2><h2 class="zh">为什么一个 AI 不能两头兼顾</h2></section>
+<section class="pair"><p class="en">Context windows are zero-sum. You have to choose what goes in.</p><p class="zh">上下文窗口是零和的，你必须选择放什么进去。</p></section>
+<section class="pair"><p class="en">Fill it with code → no room for business context. Fill it with customer history → no room for the codebase. This is why the two-tier system works: each AI is loaded with exactly what it needs.</p><p class="zh">塞满代码 → 没空间放业务上下文。塞满客户历史 → 没空间放代码库。这就是两层系统有效的原因：每个 AI 只装载它恰好需要的东西。</p></section>
+<section class="pair"><p class="en">OpenClaw and Codex have drastically different context:</p><p class="zh">OpenClaw 和 Codex 的上下文截然不同：</p></section>
+<section class="pair"><p class="en">Specialization through context, not through different models.</p><p class="zh">通过上下文实现专业化，而不是通过不同的模型。</p></section>
+<section class="pair"><h2 class="en">The Full 8-step Workflow</h2><h2 class="zh">完整的 8 步工作流</h2></section>
+<section class="pair"><p class="en">Let me walk through a real example from last week.</p><p class="zh">我用上周的一个真实例子来讲。</p></section>
+<section class="pair"><h2 class="en">Step 1: Customer Request → Scoping with Zoe</h2><h2 class="zh">第 1 步：客户需求 → 与 Zoe 一起界定范围</h2></section>
+<section class="pair"><p class="en">I had a call with an agency customer. They wanted to reuse configurations they&#x27;ve already set up across the team.</p><p class="zh">我和一个代理商客户通了电话。他们想复用已经在团队里设置好的配置。</p></section>
+<section class="pair"><p class="en">After the call, I talked through the request with Zoe. Because all my meeting notes sync automatically to my obsidian vault, zero explanation was needed on my end. We scoped out the feature together — and landed on a template system that lets them save and edit their existing configurations.</p><p class="zh">通话后，我和 Zoe 讨论了这个需求。因为我所有的会议记录都会自动同步到我的 Obsidian 知识库，我完全不用解释。我们一起界定了功能范围——最后定为一个模板系统，让他们能保存和编辑现有的配置。</p></section>
+<section class="pair"><p class="en">Then Zoe does three things:</p><p class="zh">然后 Zoe 做了三件事：</p></section>
+<section class="pair"><p class="en">Tops up credits to unblock customer immediately — she has admin API access</p><p class="zh">给客户充值额度，立即解除阻塞——她有管理员 API 权限</p></section>
+<section class="pair"><p class="en">Pulls customer config from prod database — she has read-only prod DB access (my codex agents will never have this) to retrieve their existing setup, which gets included in the prompt</p><p class="zh">从生产数据库拉取客户配置——她有生产库的只读权限（我的 Codex 智能体永远不会有），用来获取他们现有的设置，并写进提示词</p></section>
+<section class="pair"><p class="en">Spawns a Codex agent — with a detailed prompt containing all the context</p><p class="zh">派出一个 Codex 智能体——附带包含全部上下文的详细提示词</p></section>
+<section class="pair"><h2 class="en">Step 2: Spawn the Agent</h2><h2 class="zh">第 2 步：派出智能体</h2></section>
+<section class="pair"><p class="en">Each agent gets its own worktree (isolated branch) and tmux session:</p><p class="zh">每个智能体都有自己的 worktree（隔离分支）和 tmux 会话：</p></section>
+<section class="pair"><p class="en">The agent runs in a tmux session with full terminal logging via a script.</p><p class="zh">智能体在 tmux 会话里运行，通过一个脚本记录完整的终端日志。</p></section>
+<section class="pair"><p class="en">Here&#x27;s how we launch agents:</p><p class="zh">我们是这样启动智能体的：</p></section>
+<section class="pair"><p class="en">I used to use codex exec or claude -p, but switch to tmux recently:</p><p class="zh">我以前用 codex exec 或 claude -p，最近换成了 tmux：</p></section>
+<section class="pair"><p class="en">tmux is far better because mid-task redirection is powerful. Agent going the wrong direction? Don&#x27;t kill it:</p><p class="zh">tmux 好得多，因为任务中途改方向非常有用。智能体走错方向了？不用杀掉它：</p></section>
+<section class="pair"><p class="en">The task gets tracked in .clawdbot/active-tasks.json:</p><p class="zh">任务被记录在 .clawdbot/active-tasks.json 里：</p></section>
+<section class="pair"><p class="en">When complete, it updates with PR number and checks. (More on this in step 5)</p><p class="zh">完成后，它会更新 PR 编号和检查结果。（第 5 步会详细讲）</p></section>
+<section class="pair"><h2 class="en">Step 3: Monitoring in a loop</h2><h2 class="zh">第 3 步：循环监控</h2></section>
+<section class="pair"><p class="en">A cron job runs every 10 minutes to babysit all agents. This pretty much functions as an improved Ralph Loop, more on it later.</p><p class="zh">一个定时任务每 10 分钟运行一次，照看所有智能体。它基本上就是一个改进版的 Ralph Loop，后面会详细讲。</p></section>
+<section class="pair"><p class="en">But it doesn&#x27;t poll the agents directly — that would be expensive. Instead, it runs a script that reads the JSON registry and checks:</p><p class="zh">但它不直接轮询智能体——那样太贵了。它运行一个脚本，读取 JSON 登记表并检查：</p></section>
+<section class="pair"><p class="en">The script is 100% deterministic and extremely token-efficient:</p><p class="zh">这个脚本 100% 确定性，而且极其节省 token：</p></section>
+<ul class="bl"><li><p class="en">Checks if tmux sessions are alive</p><p class="zh">检查 tmux 会话是否还活着</p></li><li><p class="en">Checks for open PRs on tracked branches</p><p class="zh">检查被跟踪分支上是否有开放的 PR</p></li><li><p class="en">Checks CI status via gh cli</p><p class="zh">通过 gh cli 检查 CI 状态</p></li><li><p class="en">Auto-respawns failed agents (max 3 attempts) if CI fails or critical review feedback</p><p class="zh">如果 CI 失败或有关键审查反馈，自动重新派出失败的智能体（最多 3 次）</p></li><li><p class="en">Only alerts if something needs human attention</p><p class="zh">只在需要人类关注时才提醒</p></li></ul>
+<section class="pair"><p class="en">I&#x27;m not watching terminals. The system tells me when to look.</p><p class="zh">我不盯着终端。系统会告诉我什么时候该看。</p></section>
+<section class="pair"><h2 class="en">Step 4: Agent Creates PR</h2><h2 class="zh">第 4 步：智能体创建 PR</h2></section>
+<section class="pair"><p class="en">The agent commits, pushes, and opens a PR via `gh pr create --fill`. At this point I do NOT get notified — a PR alone isn&#x27;t done.</p><p class="zh">智能体提交、推送，并通过 `gh pr create --fill` 开 PR。此时我不会收到通知——光有 PR 不算完成。</p></section>
+<section class="pair"><p class="en">Definition of done (very important your agent knows this):</p><p class="zh">完成的定义（让你的智能体知道这一点非常重要）：</p></section>
+<ul class="bl"><li><p class="en">PR created</p><p class="zh">PR 已创建</p></li><li><p class="en">Branch synced to main (no merge conflicts)</p><p class="zh">分支已与 main 同步（没有合并冲突）</p></li><li><p class="en">CI passing (lint, types, unit tests, E2E)</p><p class="zh">CI 通过（lint、类型、单元测试、E2E）</p></li><li><p class="en">Codex review passed</p><p class="zh">Codex 审查通过</p></li><li><p class="en">Claude Code review passed</p><p class="zh">Claude Code 审查通过</p></li><li><p class="en">Gemini review passed</p><p class="zh">Gemini 审查通过</p></li><li><p class="en">Screenshots included (if UI changes)</p><p class="zh">附有截图（如果有 UI 改动）</p></li></ul>
+<section class="pair"><h2 class="en">Step 5: Automated Code Review</h2><h2 class="zh">第 5 步：自动代码审查</h2></section>
+<section class="pair"><p class="en">Every PR gets reviewed by three AI models. They catch different things:</p><p class="zh">每个 PR 都由三个 AI 模型审查，它们能抓到不同的东西：</p></section>
+<section class="pair"><p class="en">Codex Reviewer — Exceptional at edge cases. Does the most thorough review. Catches logic errors, missing error handling, race conditions. False positive rate is very low.</p><p class="zh">Codex 审查者——擅长边界情况，审查最彻底，能抓到逻辑错误、缺失的错误处理、竞态条件。误报率很低。</p></section>
+<section class="pair"><p class="en">Gemini Code Assist Reviewer — Free and incredibly useful. Catches security issues, scalability problems other agents miss. And suggests specific fixes. No brainer to install.</p><p class="zh">Gemini Code Assist 审查者——免费而且非常有用，能抓到其他智能体漏掉的安全问题和可扩展性问题，还会建议具体修复。不装白不装。</p></section>
+<section class="pair"><p class="en">Claude Code Reviewer — Mostly useless - tends to be overly cautious. Lots of &quot;consider adding...&quot; suggestions that are usually overengineering. I skip everything unless it&#x27;s marked critical. It rarely finds critical issues on its own but validates what the other reviewers flag.</p><p class="zh">Claude Code 审查者——基本没用，往往过于谨慎。一大堆「考虑添加……」的建议，通常是过度设计。除非标为关键，否则我都跳过。它自己很少找到关键问题，但能印证其他审查者标出的问题。</p></section>
+<section class="pair"><p class="en">All three post comments directly on the PR.</p><p class="zh">三者都直接在 PR 上发评论。</p></section>
+<section class="pair"><h2 class="en">Step 6: Automated Testing</h2><h2 class="zh">第 6 步：自动测试</h2></section>
+<section class="pair"><p class="en">Our CI pipeline runs a heavy amount of automated tests:</p><p class="zh">我们的 CI 流水线跑大量自动化测试：</p></section>
+<ul class="bl"><li><p class="en">Lint and TypeScript checks</p><p class="zh">Lint 和 TypeScript 检查</p></li><li><p class="en">Unit tests</p><p class="zh">单元测试</p></li><li><p class="en">E2E tests</p><p class="zh">E2E 测试</p></li><li><p class="en">Playwright tests against a preview environment (identical to prod)</p><p class="zh">在预览环境（与生产完全相同）上跑 Playwright 测试</p></li></ul>
+<section class="pair"><p class="en">I added a new rule last week: if the PR changes any UI, it must include a screenshot in the PR description. Otherwise CI fails. This dramatically shortens review time — I can see exactly what changed without clicking through the preview.</p><p class="zh">上周我加了一条新规则：如果 PR 改动了任何 UI，就必须在 PR 描述里附截图，否则 CI 失败。这大大缩短了审查时间——我不用点进预览就能确切看到改了什么。</p></section>
+<section class="pair"><h2 class="en">Step 7: Human Review</h2><h2 class="zh">第 7 步：人工审查</h2></section>
+<section class="pair"><p class="en">Now I get the Telegram notification: &quot;PR #341 ready for review.&quot;</p><p class="zh">现在我收到 Telegram 通知：「PR #341 可以审查了。」</p></section>
+<section class="pair"><p class="en">By this point:</p><p class="zh">到这一步：</p></section>
+<ul class="bl"><li><p class="en">CI passed</p><p class="zh">CI 已通过</p></li><li><p class="en">Three AI reviewers approved the code</p><p class="zh">三个 AI 审查者已批准代码</p></li><li><p class="en">Screenshots show the UI changes</p><p class="zh">截图展示了 UI 改动</p></li><li><p class="en">All edge cases are documented in review comments</p><p class="zh">所有边界情况都记录在审查评论里</p></li></ul>
+<section class="pair"><p class="en">My review takes 5-10 minutes. Many PRs I merge without reading the code — the screenshot shows me everything I need.</p><p class="zh">我的审查只需 5–10 分钟。很多 PR 我不读代码就合并——截图已经告诉我需要知道的一切。</p></section>
+<section class="pair"><h2 class="en">Step 8: Merge</h2><h2 class="zh">第 8 步：合并</h2></section>
+<section class="pair"><p class="en">PR merges. A daily cron job cleans up orphaned worktrees and task registry json.</p><p class="zh">PR 合并。一个每日定时任务清理孤立的 worktree 和任务登记 JSON。</p></section>
+<section class="pair"><h2 class="en">The Ralph Loop V2</h2><h2 class="zh">Ralph Loop V2</h2></section>
+<section class="pair"><p class="en">This is essentially the Ralph Loop, but better.</p><p class="zh">这本质上就是 Ralph Loop，但更好。</p></section>
+<section class="pair"><p class="en">The Ralph Loop pulls context from memory, generate output, evaluate results, save learnings. But most implementations run the same prompt each cycle. The distilled learnings improve future retrievals, but the prompt itself stays static.</p><p class="zh">Ralph Loop 从记忆中拉取上下文、生成输出、评估结果、保存经验。但大多数实现每个循环跑的是同一条提示词。提炼出的经验能改善后续检索，但提示词本身是静态的。</p></section>
+<section class="pair"><p class="en">Our system is different. When an agent fails, Zoe doesn&#x27;t just respawn it with the same prompt. She looks at the failure with full business context and figures out how to unblock it:</p><p class="zh">我们的系统不同。当一个智能体失败时，Zoe 不会用同样的提示词重新派出它。她会带着完整的业务上下文审视这次失败，想办法解除阻塞：</p></section>
+<section class="pair"><p class="en">Agent ran out of context? &quot;Focus only on these three files.&quot;</p><p class="zh">智能体上下文用完了？「只关注这三个文件。」</p></section>
+<section class="pair"><p class="en">Agent went the wrong direction? &quot;Stop. The customer wanted X, not Y. Here&#x27;s what they said in the meeting.&quot;</p><p class="zh">智能体方向错了？「停。客户要的是 X，不是 Y。这是他们在会上说的话。」</p></section>
+<section class="pair"><p class="en">Agent need clarification? &quot;Here&#x27;s customer&#x27;s email and what their company does.&quot;</p><p class="zh">智能体需要澄清？「这是客户的邮件，以及他们公司是做什么的。」</p></section>
+<section class="pair"><p class="en">Zoe babysits agents through to completion. She has context the agents don&#x27;t — customer history, meeting notes, what we tried before, why it failed. She uses that context to write better prompts on each retry.</p><p class="zh">Zoe 一路照看智能体直到完成。她拥有智能体没有的上下文——客户历史、会议记录、我们以前试过什么、为什么失败。她用这些上下文在每次重试时写出更好的提示词。</p></section>
+<section class="pair"><p class="en">But she also doesn&#x27;t wait for me to assign tasks. She finds work proactively:</p><p class="zh">而且她不等我分配任务，她会主动找活干：</p></section>
+<section class="pair"><p class="en">Morning: Scans Sentry → finds 4 new errors → spawns 4 agents to investigate and fix</p><p class="zh">早上：扫描 Sentry → 发现 4 个新错误 → 派出 4 个智能体去调查和修复</p></section>
+<section class="pair"><p class="en">After meetings: Scans meeting notes → flags 3 feature requests customers mentioned → spawns 3 Codex agents</p><p class="zh">会后：扫描会议记录 → 标出客户提到的 3 个功能需求 → 派出 3 个 Codex 智能体</p></section>
+<section class="pair"><p class="en">Evening: Scans git log → spawns Claude Code to update changelog and customer docs</p><p class="zh">晚上：扫描 git log → 派出 Claude Code 更新变更日志和客户文档</p></section>
+<section class="pair"><p class="en">I take a walk after a customer call. Come back to Telegram: &quot;7 PRs ready for review. 3 features, 4 bug fixes.&quot;</p><p class="zh">客户电话后我去散个步，回来看 Telegram：「7 个 PR 待审查。3 个功能，4 个 bug 修复。」</p></section>
+<section class="pair"><p class="en">When agents succeed, the pattern gets logged. &quot;This prompt structure works for billing features.&quot; &quot;Codex needs the type definitions upfront.&quot; &quot;Always include the test file paths.&quot;</p><p class="zh">智能体成功时，模式会被记录下来：「这种提示词结构适用于计费功能。」「Codex 需要预先给出类型定义。」「始终写上测试文件路径。」</p></section>
+<section class="pair"><p class="en">The reward signals are: CI passing, all three code reviews passing, human merge. Any failure triggers the loop. Over time, Zoe writes better prompts because she remembers what shipped.</p><p class="zh">奖励信号是：CI 通过、三个代码审查全部通过、人工合并。任何失败都会触发循环。随着时间推移，Zoe 写的提示词越来越好，因为她记得什么上线了。</p></section>
+<section class="pair"><h2 class="en">Choosing the Right Agent</h2><h2 class="zh">选对智能体</h2></section>
+<section class="pair"><p class="en">Not all coding agents are equal. Quick reference:</p><p class="zh">编程智能体并不都一样。速查：</p></section>
+<section class="pair"><p class="en">Codex is my workhorse. Backend logic, complex bugs, multi-file refactors, anything that requires reasoning across the codebase. It&#x27;s slower but thorough. I use it for 90% of tasks.</p><p class="zh">Codex 是我的主力。后端逻辑、复杂 bug、多文件重构，任何需要跨代码库推理的工作。它较慢但很彻底。我 90% 的任务都用它。</p></section>
+<section class="pair"><p class="en">Claude Code is faster and better at frontend work. It also has fewer permission issues, so it&#x27;s great for git operations. (I used to use this more to drive day to day, but Codex 5.3 is simply better and faster now)</p><p class="zh">Claude Code 更快，前端工作更好。它的权限问题也更少，所以很适合 git 操作。（我以前更多用它做日常驱动，但现在 Codex 5.3 就是更好更快）</p></section>
+<section class="pair"><p class="en">Gemini has a different superpower — design sensibility. For beautiful UIs, I&#x27;ll have Gemini generate an HTML/CSS spec first, then hand that to Claude Code to implement in our component system. Gemini designs, Claude builds.</p><p class="zh">Gemini 有不同的超能力——设计感。要做漂亮的 UI 时，我会先让 Gemini 生成一份 HTML/CSS 规格，再交给 Claude Code 在我们的组件系统里实现。Gemini 设计，Claude 构建。</p></section>
+<section class="pair"><p class="en">Zoe picks the right agent for each task and routes outputs between them. A billing system bug goes to Codex. A button style fix goes to Claude Code. A new dashboard design starts with Gemini.</p><p class="zh">Zoe 为每个任务挑选合适的智能体，并在它们之间传递输出。计费系统的 bug 交给 Codex，按钮样式修复交给 Claude Code，新的仪表盘设计从 Gemini 开始。</p></section>
+<section class="pair"><h2 class="en">How to Set This Up</h2><h2 class="zh">如何搭建</h2></section>
+<section class="pair"><p class="en">Copy this entire article into OpenClaw and tell it: &quot;Implement this agent swarm setup for my codebase.&quot;</p><p class="zh">把整篇文章复制进 OpenClaw，告诉它：「为我的代码库实现这套智能体集群设置。」</p></section>
+<section class="pair"><p class="en">It&#x27;ll read the architecture, create the scripts, set up the directory structure, and configure cron monitoring. Done in 10 minutes.</p><p class="zh">它会读懂架构、创建脚本、建立目录结构、配置定时监控。10 分钟搞定。</p></section>
+<section class="pair"><p class="en">No course to sell you.</p><p class="zh">没有课程要卖给你。</p></section>
+<section class="pair"><h2 class="en">The Bottleneck Nobody Expects</h2><h2 class="zh">没人预料到的瓶颈</h2></section>
+<section class="pair"><p class="en">Here&#x27;s the ceiling I&#x27;m hitting right now: RAM.</p><p class="zh">我现在碰到的天花板是：内存。</p></section>
+<section class="pair"><p class="en">Each agent needs its own worktree. Each worktree needs its own `node_modules`. Each agent runs builds, type checks, tests. Five agents running simultaneously means five parallel TypeScript compilers, five test runners, five sets of dependencies loaded into memory.</p><p class="zh">每个智能体需要自己的 worktree，每个 worktree 需要自己的 `node_modules`，每个智能体都要跑构建、类型检查、测试。五个智能体同时运行，就是五个并行的 TypeScript 编译器、五个测试运行器、五套依赖加载进内存。</p></section>
+<section class="pair"><p class="en">My Mac Mini with 16GB tops out at 4-5 agents before it starts swapping — and I need to be lucky they don&#x27;t try to build at the same time.</p><p class="zh">我那台 16GB 的 Mac Mini 跑到 4–5 个智能体就开始交换内存了——还得运气好，它们没在同一时间构建。</p></section>
+<section class="pair"><p class="en">So I bought a Mac Studio M4 max with 128GB RAM ($3,500) to power this system. It arrives end of March and I&#x27;ll share if it&#x27;s worth it.</p><p class="zh">所以我买了一台 128GB 内存的 Mac Studio M4 Max（3500 美元）来支撑这个系统。它 3 月底到货，到时我会分享值不值。</p></section>
+<section class="pair"><h2 class="en">Up Next: The One-Person Million-Dollar Company</h2><h2 class="zh">接下来：一人百万美元公司</h2></section>
+<section class="pair"><p class="en">We&#x27;re going to see a ton of one-person million-dollar companies starting in 2026. The leverage is massive for those who understand how to build recursively self-improving agents.</p><p class="zh">从 2026 年开始，我们会看到大量一人百万美元公司。对于懂得构建递归自我改进智能体的人来说，杠杆是巨大的。</p></section>
+<section class="pair"><p class="en">This is what it looks like: an AI orchestrator as an extension of yourself (like what Zoe is to me), delegating work to specialized agents that handle different business functions. Engineering. Customer support. Ops. Marketing. Each agent focused on what it&#x27;s good at. You maintain laser focus and full control.</p><p class="zh">它看起来是这样的：一个作为你自身延伸的 AI 编排器（就像 Zoe 之于我），把工作委派给处理不同业务职能的专业智能体——工程、客服、运营、市场。每个智能体专注于自己擅长的事。你保持高度专注和完全掌控。</p></section>
+<section class="pair"><p class="en">The next generation of entrepreneurs won&#x27;t hire a team of 10 to do what one person with the right system can do. They&#x27;ll build like this — staying small, moving fast, shipping daily.</p><p class="zh">下一代创业者不会雇 10 个人的团队去做一个拥有正确系统的人就能做的事。他们会这样构建——保持小规模、快速行动、每天交付。</p></section>
+<section class="pair"><p class="en">There&#x27;s so much AI-generated slop right now. So much hype around agents and &quot;mission controls&quot; without building anything actually useful. Fancy demos with no real-world benefits.</p><p class="zh">现在 AI 生成的垃圾太多了。大量围绕智能体和「任务控制中心」的炒作，却没造出任何真正有用的东西。花哨的演示，没有现实收益。</p></section>
+<section class="pair"><p class="en">I&#x27;m trying to do the opposite: less hype, more documentation of building an actual business. Real customers, real revenue, real commits that ship to production, and real loss too.</p><p class="zh">我想反其道而行：少些炒作，多记录建设一门真实生意的过程。真实的客户、真实的收入、真实地上线到生产的提交，也有真实的损失。</p></section>
+<section class="pair"><p class="en">What am I building? Agentic PR — a one-person company taking on the enterprise PR incumbents. Agents that help startups get press coverage without a $10k/month retainer.</p><p class="zh">我在做什么？Agentic PR——一家挑战企业公关巨头的一人公司。用智能体帮初创公司获得媒体报道，而不用每月花 1 万美元请公关顾问。</p></section>
+<section class="pair"><p class="en">If you want to see how far I take this, follow along.</p><p class="zh">如果你想看我能把这件事推进多远，欢迎关注。</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025920521871716562/2025660629109895168.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025920521871716562/2025790010293669888.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2025920521871716562/2025780043406864384.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

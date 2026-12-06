@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Relate Studio 联合创始人 Alex 演示如何用 AI 为 Yoru 项目设计品牌吉祥物：在 Figma 收集并混合参考、用 Krea 生成粗略概念、挑选轮廓与比例最强的版本、用 Nano Banana 2 一次一个小改动地清理细节、按姿势参考生成新姿势、把角色放进海报构图证明它是视觉系统的一部分，最后在锁定核心视觉语言后扩展到更多场景。">
+<meta name="author" content="Alex（@semochkin_alex）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2097664889032434119.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="用 AI（Krea）设计品牌吉祥物，零经验也行">
+<meta property="og:description" content="Relate Studio 联合创始人 Alex 演示如何用 AI 为 Yoru 项目设计品牌吉祥物：在 Figma 收集并混合参考、用 Krea 生成粗略概念、挑选轮廓与比例最强的版本、用 Nano Banana 2 一次一个小改动地清理细节、按姿势参考生成新姿势、把角色放进海报构图证明它是视觉系统的一部分，最后在锁定核心视觉语言后扩展到更多场景。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2097664889032434119.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2097664889032434119/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2097664889032434119/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Alex（@semochkin_alex）">
+<meta property="article:published_time" content="2026-09-09T12:34:16.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 AI（Krea）设计品牌吉祥物，零经验也行">
+<meta name="twitter:description" content="Relate Studio 联合创始人 Alex 演示如何用 AI 为 Yoru 项目设计品牌吉祥物：在 Figma 收集并混合参考、用 Krea 生成粗略概念、挑选轮廓与比例最强的版本、用 Nano Banana 2 一次一个小改动地清理细节、按姿势参考生成新姿势、把角色放进海报构图证明它是视觉系统的一部分，最后在锁定核心视觉语言后扩展到更多场景。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2097664889032434119/cover.jpg">
+<title>用 AI（Krea）设计品牌吉祥物，零经验也行</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>用 AI（Krea）设计品牌吉祥物，零经验也行</h1>
+<p class="meta">Alex（@semochkin_alex）　发布（北京时间）：2026-09-09 20:34<br>原帖：<a href="https://x.com/semochkin_alex/status/2097664889032434119">https://x.com/semochkin_alex/status/2097664889032434119</a><br>X Article：<a href="https://x.com/i/article/2095499771372863491">https://x.com/i/article/2095499771372863491</a><br>英文原题：How to design brand mascots with AI (krea). No experience needed<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Relate Studio 联合创始人 Alex 演示如何用 AI 为 Yoru 项目设计品牌吉祥物：在 Figma 收集并混合参考、用 Krea 生成粗略概念、挑选轮廓与比例最强的版本、用 Nano Banana 2 一次一个小改动地清理细节、按姿势参考生成新姿势、把角色放进海报构图证明它是视觉系统的一部分，最后在锁定核心视觉语言后扩展到更多场景。</p>
+<ol>
+<li>参考不必和最终效果一样，混合 2D/3D 风格反而更有个性。</li><li>先选轮廓、性格、比例都对的版本，小瑕疵后面再修。</li><li>精修用小步提示词，一次只改一处，更可控。</li><li>生成新姿势时明确要求「严格保持第一张图的外观和结构，只参考第二张图的姿势」。</li><li>对「过期啦」：如果想做品牌吉祥物或 App 图标角色，这套 Krea → Nano Banana 流程可直接试；文中提示词保留了英文原文。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">Hi, I&#x27;m Alex, cofounder at @relate_studio. In this tutorial, I&#x27;ll walk you through how we design brand mascots with AI: finding first concepts in Krea, refining the best direction in Nano Banana 2, generating new poses and angles, and turning everything into a concept you can scale.</p><p class="zh">大家好，我是 Alex，@relate_studio 的联合创始人。在这篇教程里，我会带你走一遍我们如何用 AI 设计品牌吉祥物：在 Krea 里找到最初的概念，在 Nano Banana 2 里打磨最好的方向，生成新的姿势和角度，并把一切变成一个可以扩展的概念。</p></section>
+<section class="pair"><p class="en">A lot of brand designers shy away from projects like this because mascot design feels like something that requires strong illustration or 3D skills. In reality, AI tools alone can already get you to a result strong enough to present to a client and detailed enough for a motion designer to use as reference for a full 3D build. For the sake of this article, I will show you how we made the following mascot for the Yoru project</p><p class="zh">很多品牌设计师会回避这类项目，因为吉祥物设计看起来需要很强的插画或 3D 功底。但实际上，光靠 AI 工具就已经能做出足以拿给客户看的成果，而且细节足够让动效设计师当作完整 3D 建模的参考。为了这篇文章，我会展示我们如何为 Yoru 项目做出下面这个吉祥物</p></section>
+<section class="pair"><h2 class="en">1. Gather references and define the mascot</h2><h2 class="zh">1. 收集参考，定义吉祥物</h2></section>
+<section class="pair"><p class="en">Start by collecting references in Figma and deciding what kind of personality, proportions, materials, and overall style you want. For this mascot, we wanted a stylized 3D anthropomorphic character. Most of my references were 3D, but I also included a few 2D examples. One of them actually had more personality than any of the 3D references.</p><p class="zh">先在 Figma 里收集参考，确定你想要的性格、比例、材质和整体风格。这个吉祥物我们想要一个风格化的 3D 拟人角色。我的参考大多是 3D 的，但也放了几个 2D 例子，其中一个反而比所有 3D 参考都更有个性。</p></section>
+<section class="pair"><p class="en">Don&#x27;t limit yourself to references that look exactly like the final result. Mixing different styles can lead to more interesting generations.</p><p class="zh">不要只找和最终效果一模一样的参考。混合不同风格往往能生成更有意思的结果。</p></section>
+<section class="pair"><h2 class="en">2. Generate rough concepts in Krea</h2><h2 class="zh">2. 在 Krea 里生成粗略概念</h2></section>
+<section class="pair"><p class="en">For early exploration, we used Krea. It&#x27;s convenient because you can access multiple AI models from a single interface instead of constantly jumping between tools. Upload a few references and start generating rough concepts. At this stage, the goal isn&#x27;t to get a perfect mascot. You&#x27;re just looking for interesting shapes, proportions, clothes, expressions, and personalities worth developing further.</p><p class="zh">早期探索我们用的是 Krea。它很方便，因为你能在一个界面里使用多个 AI 模型，不用在工具之间来回切换。上传几张参考图，开始生成粗略概念。这个阶段的目标不是做出完美的吉祥物，而是寻找值得进一步发展的有趣造型、比例、服装、表情和性格。</p></section>
+<section class="pair"><p class="en">Prompt: &quot;3D stylized mascot character, anthropomorphic rabbit, cocky and playful attitude, standing pose, wearing dark bomber jacket, soft rubber/plastic material look, rounded friendly proportions, big expressive eyes, thick fluffy tail, clean isolated character on dark background, front three-quarter view, high detail, centered composition.&quot;</p><p class="zh">提示词：&quot;3D stylized mascot character, anthropomorphic rabbit, cocky and playful attitude, standing pose, wearing dark bomber jacket, soft rubber/plastic material look, rounded friendly proportions, big expressive eyes, thick fluffy tail, clean isolated character on dark background, front three-quarter view, high detail, centered composition.&quot;（3D 风格化吉祥物角色，拟人兔子，自信又俏皮，站姿，穿深色飞行员夹克，柔软的橡胶/塑料质感，圆润友好的比例，大而有神的眼睛，蓬松的粗尾巴，深色背景上干净的独立角色，正面四分之三视角，高细节，居中构图。）</p></section>
+<section class="pair"><p class="en">Pro-tip: You can also let Krea generate the prompt for you by dragging a reference image into the prompt field.</p><p class="zh">小技巧：你也可以把参考图拖进提示词框，让 Krea 替你生成提示词。</p></section>
+<section class="pair"><h2 class="en">3. Pick the strongest base</h2><h2 class="zh">3. 选出最强的基础版本</h2></section>
+<section class="pair"><p class="en">Then, after multiple generations, select the best result. Don&#x27;t worry about small mistakes yet! The version I picked had a strange artifact on the pant leg and inconsistent color on the jacket, but the overall anatomy and proportions were strong.</p><p class="zh">多次生成之后，选出最好的结果。先别担心小错误！我选的版本裤腿上有个奇怪的瑕疵，夹克颜色也不一致，但整体结构和比例很强。</p></section>
+<section class="pair"><p class="en">At this stage, it&#x27;s much more important to get the silhouette, personality, and proportions right than to polish every detail.</p><p class="zh">这个阶段，把轮廓、性格和比例做对，远比打磨每个细节重要。</p></section>
+<section class="pair"><h2 class="en">4. Refine the mascot in Nano Banana 2</h2><h2 class="zh">4. 在 Nano Banana 2 里打磨吉祥物</h2></section>
+<section class="pair"><p class="en">Next, take the strongest concept into Nano Banana 2 and clean it up. You can fix textures, colors, clothing details, backgrounds, and unwanted artifacts with simple prompts.</p><p class="zh">接下来，把最强的概念拿到 Nano Banana 2 里清理。用简单的提示词就能修正材质、颜色、服装细节、背景和不想要的瑕疵。</p></section>
+<section class="pair"><p class="en">Prompt: &quot;Remove the noise from the BG, make the BG white. Remove the pocket outline from the bomber jacket.&quot;</p><p class="zh">提示词：&quot;Remove the noise from the BG, make the BG white. Remove the pocket outline from the bomber jacket.&quot;（去掉背景噪点，把背景改成白色。去掉飞行员夹克上的口袋轮廓线。）</p></section>
+<section class="pair"><p class="en">Instead of trying to solve everything in one huge prompt, I usually make small changes one at a time. It&#x27;s easier to control the result and understand what each prompt changed.</p><p class="zh">我通常不会试图在一个超长提示词里解决所有问题，而是一次只做一个小改动。这样更容易控制结果，也更清楚每个提示词改了什么。</p></section>
+<section class="pair"><h2 class="en">5. Generate new poses and angles</h2><h2 class="zh">5. 生成新的姿势和角度</h2></section>
+<section class="pair"><p class="en">Once the main character design is locked, you can start generating different poses. Find pose references you like and ask the model to reproduce them while keeping the mascot&#x27;s appearance, anatomy, clothes, and proportions consistent.</p><p class="zh">主角色设计锁定后，就可以开始生成不同姿势。找到喜欢的姿势参考，让模型在保持吉祥物外观、结构、服装和比例一致的前提下复现它。</p></section>
+<section class="pair"><p class="en">Prompt: &quot;Create a new pose strictly using the appearance and anatomy of the mascot on the first image. Use the second image as a pose reference. Do not change the clothes of the mascot and his appearance.&quot;</p><p class="zh">提示词：&quot;Create a new pose strictly using the appearance and anatomy of the mascot on the first image. Use the second image as a pose reference. Do not change the clothes of the mascot and his appearance.&quot;（严格使用第一张图中吉祥物的外观和身体结构生成一个新姿势。以第二张图作为姿势参考。不要改变吉祥物的服装和外观。）</p></section>
+<section class="pair"><h2 class="en">6. Build the presentation</h2><h2 class="zh">6. 制作展示</h2></section>
+<section class="pair"><p class="en">The final step is to put the mascot into actual design compositions.</p><p class="zh">最后一步，是把吉祥物放进真正的设计构图里。</p></section>
+<section class="pair"><p class="en">For this project, I created three posters around the character. This helps prove that the mascot isn&#x27;t just an isolated AI generation, but part of a visual system that can work across the brand.</p><p class="zh">这个项目我围绕角色做了三张海报。这有助于证明吉祥物不只是一张孤立的 AI 生成图，而是能在整个品牌中运作的视觉系统的一部分。</p></section>
+<section class="pair"><p class="en">At this point, you already have a coherent concept you can put in front of a client. You don&#x27;t necessarily need to build the final production-ready 3D model yourself. These generations can serve as a detailed visual reference for an illustrator, 3D artist, or motion designer who takes the mascot into production (which we often do at @relate_studio.</p><p class="zh">到这一步，你已经有一个可以拿给客户看的完整概念。你不一定要自己做最终可投产的 3D 模型。这些生成图可以作为详细的视觉参考，交给插画师、3D 艺术家或动效设计师去落地（我们在 @relate_studio 经常这么做）。</p></section>
+<section class="pair"><h2 class="en">7. Scaling the approach</h2><h2 class="zh">7. 扩展这套方法</h2></section>
+<section class="pair"><p class="en">Once the character is established, you can keep expanding it with new poses, expressions, compositions, environments, and campaign ideas.</p><p class="zh">角色确立后，你可以不断用新的姿势、表情、构图、场景和活动创意来扩展它。</p></section>
+<section class="pair"><p class="en">The important part is locking the character&#x27;s core visual language first. From there, AI becomes a fast way to explore how the mascot can live across websites, social media, motion, advertising, and other brand materials.</p><p class="zh">关键是先锁定角色的核心视觉语言。从那以后，AI 就成了快速探索吉祥物如何出现在网站、社交媒体、动效、广告和其他品牌物料中的方法。</p></section>
+<section class="pair"><p class="en">You don&#x27;t need to be an illustrator or 3D designer to explore mascot concepts anymore. You mainly need a strong visual direction, good references, and the ability to judge which outputs are actually worth developing.</p><p class="zh">探索吉祥物概念，已经不再需要你是插画师或 3D 设计师。你主要需要的是清晰的视觉方向、好的参考，以及判断哪些产出真正值得发展的能力。</p></section>
+<section class="pair"><p class="en">However, for concepts that you&#x27;d like to scale, like we did with Jupiter, it can be helpful to handcraft the mascot after you achieve a great concept</p><p class="zh">不过，对于想要规模化使用的概念（比如我们为 Jupiter 做的那样），在得到一个很好的概念之后再手工精修吉祥物会很有帮助</p></section>
+<section class="pair"><h2 class="en">About Us</h2><h2 class="zh">关于我们</h2></section>
+<section class="pair"><p class="en">@relate_studio is an international, full-cycle design studio. Our portfolio includes Jupiter, Sui, Solana, fomo, Mysten Labs, Crypto.com, and hundreds of other companies.</p><p class="zh">@relate_studio 是一家国际化的全流程设计工作室，作品包括 Jupiter、Sui、Solana、fomo、Mysten Labs、Crypto.com 以及数百家其他公司。</p></section>
+<section class="pair"><p class="en">We use AI regularly, but not as a replacement for design thinking. We use it where it saves time without sacrificing quality.</p><p class="zh">我们经常使用 AI，但不是用来替代设计思考，而是用在能节省时间又不牺牲质量的地方。</p></section>
+<section class="pair"><p class="en">If you need help with design, schedule a call at relate.studio.</p><p class="zh">如果你需要设计方面的帮助，可以在 relate.studio 预约通话。</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2095502617212268547.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2095502914265776128.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2097663761238949888.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2097663892562599936.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2095503925952892928.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2097663718742183936.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2095504075009806343.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2097664889032434119/2095503747418132480.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>
