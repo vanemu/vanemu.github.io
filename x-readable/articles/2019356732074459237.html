@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作者基于 OpenClaw 源码，拆解它的系统提示词工程：提示词不是一大段静态文本，而是 20 多个模块按场景动态组合。文章依次讲模块化架构、Full / Minimal / None 三种提示词模式、工作区文件与 SOUL.md 的上下文注入、技能的按需加载、记忆检索与记忆刷新、心跳与静默回复，最后总结最小必要、安全优先、上下文感知和高度可定制等设计原则。">
+<meta name="author" content="VerySmallWoods（@verysmallwoods）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2019356732074459237.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="OpenClaw 提示词工程大赏：如何让 AI Agent 更聪明地工作">
+<meta property="og:description" content="作者基于 OpenClaw 源码，拆解它的系统提示词工程：提示词不是一大段静态文本，而是 20 多个模块按场景动态组合。文章依次讲模块化架构、Full / Minimal / None 三种提示词模式、工作区文件与 SOUL.md 的上下文注入、技能的按需加载、记忆检索与记忆刷新、心跳与静默回复，最后总结最小必要、安全优先、上下文感知和高度可定制等设计原则。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2019356732074459237.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2019356732074459237/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2019356732074459237/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="VerySmallWoods（@verysmallwoods）">
+<meta property="article:published_time" content="2026-02-05T10:25:37.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenClaw 提示词工程大赏：如何让 AI Agent 更聪明地工作">
+<meta name="twitter:description" content="作者基于 OpenClaw 源码，拆解它的系统提示词工程：提示词不是一大段静态文本，而是 20 多个模块按场景动态组合。文章依次讲模块化架构、Full / Minimal / None 三种提示词模式、工作区文件与 SOUL.md 的上下文注入、技能的按需加载、记忆检索与记忆刷新、心跳与静默回复，最后总结最小必要、安全优先、上下文感知和高度可定制等设计原则。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2019356732074459237/cover.jpg">
+<title>OpenClaw 提示词工程大赏：如何让 AI Agent 更聪明地工作</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>OpenClaw 提示词工程大赏：如何让 AI Agent 更聪明地工作</h1>
+<p class="meta">VerySmallWoods（@verysmallwoods）　发布（北京时间）：2026-02-05 18:25<br>原帖：<a href="https://x.com/verysmallwoods/status/2019356732074459237">https://x.com/verysmallwoods/status/2019356732074459237</a><br>X Article：<a href="https://x.com/i/article/2019348237119873024">https://x.com/i/article/2019348237119873024</a><br>原文为中文，下为原文全文。 （原文中的代码块与示例输出未包含在 X 返回的文本里，本页没有这些部分。）</p>
+<div class="guide">
+<h2>导读</h2>
+<p>作者基于 OpenClaw 源码，拆解它的系统提示词工程：提示词不是一大段静态文本，而是 20 多个模块按场景动态组合。文章依次讲模块化架构、Full / Minimal / None 三种提示词模式、工作区文件与 SOUL.md 的上下文注入、技能的按需加载、记忆检索与记忆刷新、心跳与静默回复，最后总结最小必要、安全优先、上下文感知和高度可定制等设计原则。</p>
+<ol>
+<li>模块化：20+ 个模块动态拼装，每个模块根据 isMinimal 等标志决定是否输出；主智能体用 Full 模式，子智能体用 Minimal 以省 token、避免与父指令冲突。</li><li>上下文注入：自动加载 .env、SOUL.md（人格）、HEARTBEAT.md、MEMORY.md 等工作区文件，并实时注入运行时信息（主机、系统、模型、渠道、思考级别）。</li><li>技能按需加载：恰好一个适用才读取，多个适用选最具体的，没有就不读，延迟加载以节省 token。</li><li>记忆与心跳：回答过去的事之前先 memory_search；压缩前触发记忆刷新；心跳无任务时返回 HEARTBEAT_OK；发过 message 工具后用静默回复避免重复。</li><li>对你的 Grok Bot / Codex 工作流：可借鉴「子智能体用精简提示词」「SOUL.md 定义人格」「记忆先检索再回答」。</li><li>注意：X 接口返回的纯文本不含原文里的代码块和示例输出，所以本页缺少这些片段。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2019356732074459237/cover.jpg" alt="封面"></figure>
+<p>OpenClaw 强大的智能体任务执行能力，归功于其精良的系统设计。今天，让我们一起来瞧瞧它的提示词工程系统 - 这是让 Agent 真正&quot;聪明&quot;起来的核心。</p>
+<h2>一、为什么提示词工程如此重要？</h2>
+<p>一个 AI Agent 的表现，很大程度上取决于它收到的系统提示词。好的提示词能够：</p>
+<p>让 Agent 理解自己的能力边界</p>
+<p>引导 Agent 采用正确的工作方式</p>
+<p>注入必要的上下文信息</p>
+<p>建立安全护栏防止不当行为</p>
+<p>OpenClaw 的提示词系统之所以强大，是因为它将这些需求系统化、模块化，并能根据场景动态调整。</p>
+<h2>二、模块化提示词架构</h2>
+<p>OpenClaw 的提示词不是一个静态的大文本，而是由 20+ 个独立模块 动态组合而成。</p>
+<h2>2.1 核心架构</h2>
+<p>来自 `src/agents/system-prompt.ts`：</p>
+<h2>2.2 模块列表</h2>
+<h2>2.3 模块示例：安全护栏</h2>
+<p>设计亮点：</p>
+<p>明确禁止自我保存、复制、资源获取等行为</p>
+<p>要求在冲突时暂停并询问</p>
+<p>禁止绕过安全措施</p>
+<p>灵感来自 Anthropic 宪法原则</p>
+<h2>2.4 模块示例：工具调用风格</h2>
+<p>为什么这很重要：</p>
+<p>减少不必要的&quot;让我来...&quot;等废话</p>
+<p>在复杂操作时提供透明度</p>
+<p>在敏感操作（如删除）时明确告知</p>
+<p>保持输出简洁高效</p>
+<h2>三、提示词模式：按场景裁剪</h2>
+<p>OpenClaw 定义了三种提示词模式：</p>
+<h2>3.1 模式控制的核心逻辑</h2>
+<p>模式切换通过一个简单的 `isMinimal` 标志实现：</p>
+<p>每个模块构建函数都检查这个标志，决定是否输出内容：</p>
+<h2>3.2 模块依赖关系图</h2>
+<h2>3.3 Full 模式（主智能体）</h2>
+<p>主智能体使用完整提示词，包含所有模块：</p>
+<p>Full 模式独有的模块（`isMinimal = false` 时启用）：</p>
+<h2>3.4 Minimal 模式（子智能体）</h2>
+<p>子智能体使用精简提示词，只保留核心模块：</p>
+<p>Minimal 模式保留的模块（始终包含）：</p>
+<p>为什么子智能体使用精简提示词？</p>
+<p>减少 token 消耗</p>
+<p>子智能体通常执行特定任务</p>
+<p>不需要心跳、记忆等复杂功能</p>
+<p>避免与父智能体的指令冲突</p>
+<h2>3.5 None 模式（特殊场景）</h2>
+<p>仅返回基础身份声明：</p>
+<h2>四、动态上下文注入</h2>
+<h2>4.1 Bootstrap 文件系统</h2>
+<p>OpenClaw 自动加载工作区的配置文件并注入到提示词中：</p>
+<p>支持的文件类型：</p>
+<p>`.env` - 环境变量</p>
+<p>`SOUL.md` - 人格定义</p>
+<p>`HEARTBEAT.md` - 心跳任务</p>
+<p>`MEMORY.md` - 记忆存储</p>
+<p>会话特定配置文件</p>
+<h2>4.2 SOUL.md 人格系统</h2>
+<p>这是 OpenClaw 的一个创新设计：</p>
+<p>用户可以通过 SOUL.md 定义：</p>
+<p>Agent 的说话风格</p>
+<p>人格特点</p>
+<p>回复偏好</p>
+<p>专业领域知识</p>
+<h2>4.3 技能系统</h2>
+<p>技能从多个来源加载（优先级递增）：</p>
+<p>额外目录 → 内置技能 → 托管技能 → 工作区技能</p>
+<p>技能选择逻辑：</p>
+<p>设计亮点：</p>
+<p>&quot;恰好一个适用则读取&quot; - 避免过度加载</p>
+<p>&quot;多个可能适用则选最具体的&quot; - 精确匹配</p>
+<p>&quot;无明确适用则不读取&quot; - 减少干扰</p>
+<p>&quot;选择后才读取&quot; - 延迟加载优化 token</p>
+<h2>五、记忆系统提示词</h2>
+<h2>5.1 记忆回溯</h2>
+<p>关键指导：</p>
+<p>在回答关于过去工作、决定、日期、人物、偏好或待办事项之前，先搜索记忆</p>
+<p>使用 `memory_search` 搜索，`memory_get` 获取具体内容</p>
+<p>如果搜索后仍不确定，要说明已经检查过</p>
+<h2>5.2 记忆刷新提示词</h2>
+<p>在会话压缩前，OpenClaw 会触发一轮记忆刷新：</p>
+<p>机制说明：</p>
+<p>当 session token 接近压缩阈值时触发</p>
+<p>提示 Agent 将重要信息持久化到文件</p>
+<p>使用日期命名的文件组织记忆</p>
+<h2>六、心跳系统</h2>
+<h2>6.1 心跳提示词</h2>
+<h2>6.2 心跳响应规则</h2>
+<p>设计要点：</p>
+<p>心跳是定时触发的检查机制</p>
+<p>读取 HEARTBEAT.md 执行预定任务</p>
+<p>没有任务时返回 HEARTBEAT_OK</p>
+<p>有任务时返回具体内容（不含 HEARTBEAT_OK）</p>
+<h2>七、静默回复机制</h2>
+<p>系统提示词中的规则：</p>
+<p>为什么需要静默回复？</p>
+<p>Agent 使用 `message` 工具发送消息后，不应再输出重复内容</p>
+<p>某些场景下确实没有需要回复的内容</p>
+<p>避免发送空消息或无意义确认</p>
+<h2>八、运行时信息注入</h2>
+<p>示例输出：</p>
+<p>注入的信息：</p>
+<p>Agent ID</p>
+<p>主机名</p>
+<p>Git 仓库根目录</p>
+<p>操作系统和架构</p>
+<p>Node.js 版本</p>
+<p>当前模型</p>
+<p>消息渠道和能力</p>
+<p>思考级别</p>
+<h2>九、Channel 特定定制</h2>
+<h2>9.1 Telegram 内联按钮</h2>
+<p>提示词指导：</p>
+<h2>9.2 反应表情策略</h2>
+<h2>9.3 TTS 语音提示</h2>
+<h2>十、设计优势分析</h2>
+<h2>10.1 为什么模块化有效？</h2>
+<h2>10.2 关键设计原则</h2>
+<p>OpenClaw 的提示词系统遵循几个核心设计原则。首先是最小必要原则：子智能体只收到完成任务必要的信息，技能只在需要时加载，从而减少无关内容对模型的干扰。</p>
+<p>安全优先贯穿整个系统设计。安全护栏始终被包含在提示词中，明确定义行为禁令，并要求 Agent 在遇到冲突指令时暂停执行。</p>
+<p>系统还提供清晰的行为引导，包括工具调用风格的指导、何时应该解释何时应该直接执行的规则，以及保持输出简洁的要求。</p>
+<p>上下文感知让 Agent 能够理解运行环境：运行时信息被实时注入，渠道能力被动态检测，工作区文件被自动加载。</p>
+<p>最后，系统具有高度可定制性：用户可以通过 SOUL.md 定义 Agent 的人格，通过技能系统扩展其能力，通过配置覆盖默认行为。</p>
+<h2>10.3 为什么能让 Agent 更聪明？</h2>
+<p>这种设计让 Agent 变得更聪明，原因在于：Agent 拥有精确的能力边界，清楚知道自己能做什么、不能做什么；掌握正确的工作方式，明白何时需要解释、何时应该直接执行；拥有丰富的上下文，包括记忆、技能和环境信息；遵循安全的行为模式，有明确的红线和护栏；以及高效利用资源，按需加载内容、最小化 token 消耗。</p>
+<p>OpenClaw 的提示词系统展示了一个成熟的 AI Agent 框架应该如何设计提示词：</p>
+<p>这种设计不仅让 Agent 更聪明，也让整个系统更可维护、更安全、更高效。</p>
+<p>本文基于 OpenClaw 源码分析，所有代码片段均来自实际实现。*</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2019356732074459237/2019353871538102272.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2019356732074459237/2019355934112235520.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2019356732074459237/2019356276442976256.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作者介绍 Google 设计工具 Stitch 的大更新：核心概念是「vibe design」，用对话描述风格和感受就能生成高保真 UI 设计稿。新版有主题色卡、无限画布、DESIGN.md 设计规范文件、可点击的即时原型和 MCP 服务器。作者的用法是先让 Stitch 出整套 UI，再把下载的代码和设计图交给 Claude Code 或 Codex 继续开发。">
+<meta name="author" content="sitin（@sitinme）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2037413373906985053.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Google Stitch 2.0 太牛了！UI 丑的问题有救了">
+<meta property="og:description" content="作者介绍 Google 设计工具 Stitch 的大更新：核心概念是「vibe design」，用对话描述风格和感受就能生成高保真 UI 设计稿。新版有主题色卡、无限画布、DESIGN.md 设计规范文件、可点击的即时原型和 MCP 服务器。作者的用法是先让 Stitch 出整套 UI，再把下载的代码和设计图交给 Claude Code 或 Codex 继续开发。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2037413373906985053.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2037413373906985053/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2037413373906985053/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="sitin（@sitinme）">
+<meta property="article:published_time" content="2026-03-27T06:16:16.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Stitch 2.0 太牛了！UI 丑的问题有救了">
+<meta name="twitter:description" content="作者介绍 Google 设计工具 Stitch 的大更新：核心概念是「vibe design」，用对话描述风格和感受就能生成高保真 UI 设计稿。新版有主题色卡、无限画布、DESIGN.md 设计规范文件、可点击的即时原型和 MCP 服务器。作者的用法是先让 Stitch 出整套 UI，再把下载的代码和设计图交给 Claude Code 或 Codex 继续开发。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2037413373906985053/cover.jpg">
+<title>Google Stitch 2.0 太牛了！UI 丑的问题有救了</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Google Stitch 2.0 太牛了！UI 丑的问题有救了</h1>
+<p class="meta">sitin（@sitinme）　发布（北京时间）：2026-03-27 14:16<br>原帖：<a href="https://x.com/sitinme/status/2037413373906985053">https://x.com/sitinme/status/2037413373906985053</a><br>X Article：<a href="https://x.com/i/article/2037055573364269057">https://x.com/i/article/2037055573364269057</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>作者介绍 Google 设计工具 Stitch 的大更新：核心概念是「vibe design」，用对话描述风格和感受就能生成高保真 UI 设计稿。新版有主题色卡、无限画布、DESIGN.md 设计规范文件、可点击的即时原型和 MCP 服务器。作者的用法是先让 Stitch 出整套 UI，再把下载的代码和设计图交给 Claude Code 或 Codex 继续开发。</p>
+<ol>
+<li>Stitch 2.0：主题色卡改色后会全局更新；无限画布；可编辑设计稿文字；一键「播放」预览多页跳转。</li><li>DESIGN.md：AI 友好的设计规范文件，可从已有网址提取字体、颜色、组件风格，并在项目间导入导出。</li><li>作者的小技巧：让编程工具按设计稿重构页面时，加上子代理逐项审计间距、字号、颜色和层级，直到零问题才提交。</li><li>MCP 服务器：可在 Claude Code 或 Cursor 里直接调用 Stitch（作者自己还没试过）。</li><li>对你的 App 设计流程：可先用 Stitch 出界面，再把 DESIGN.md 和设计图交给 Codex 开发。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/cover.jpg" alt="封面"></figure>
+<p>之前写过 Google 的一个页面设计工具 Stitch 的介绍，当时就觉得这工具太牛了。我现在做的网站基本上设计这块都靠它，AI 直出的还是不得行。</p>
+<p>【出海工具推荐】Stitch：一句话直接生成一整套原型图/figma设计稿</p>
+<p>前不久 Google 发布了一个大更新，必须要体验一下，写下来给大家参考。</p>
+<p>网址是这个：https://stitch.withgoogle.com/</p>
+<p>它网站的背景改了，现在看上去就更加高级，有科技感。使用方式没什么变化，还是在对话框里面描述你想要的设计，或者给出你的参考图，可以选择生成 App 还是Web 端的设计图。</p>
+<p>我注意到还有一个选项可以选择主题，有十来种色彩搭配吧，选择你中意的，也可以让stitch决定。</p>
+<h2>什么是 Vibe Design</h2>
+<p>Google 这次发布的核心概念叫 “vibe design”，类比“vibe coding”来的。</p>
+<p>Vibe coding 的意思是你不用一行一行写代码，描述清楚你要什么，AI 帮你写。</p>
+<p>Vibe design 同理，你不用在设计软件里拖拖点点，描述你想要的风格、想给用户的感受、想解决的业务问题，AI 直接生成高保真的 UI 设计稿。</p>
+<p>其实它之前的版本就已经可以做到了。</p>
+<h2>体验一下</h2>
+<p>有主题色卡了，看着非常专业。</p>
+<p>右键编辑就可以自己调整相应的配色，这对于审美比较好的人，或者有些美术功底的人，就是神助。</p>
+<p>而且你改完主题色，它是会自动给你更新已经设计好的页面的，相当于你的颜色调整可以应用到全局，轻松达到统一的效果。</p>
+<p>还有一种更改主题色的方式，对话框里面选择其它主题，选择保存并应用。解决了配色不好看的问题。</p>
+<p>另外还有一些细节，比如可以编辑设计图上的文本内容。自己改或者AI生成。不过我感觉这个问题不大，后期网站开发的时候都可以调整。</p>
+<p>无限画布。界面整个重新设计了，现在是一个可以无限延展的画布，有点像 Figma 的感觉，交互效果更好了。</p>
+<p>拿到设计图之后，我的习惯是全选下载，得到的是一个压缩包，里面有每个页面的html代码以及设计图。</p>
+<p>文件夹给到你的编程工具，让它根据设计图重构页面。</p>
+<p>这里有一个技巧，有时候AI复刻页面会跑偏，用下面的指令亲测效果比较好，因为加上了subagent验证的逻辑。一个改一个校验，直到全部做完没问题了才会结束，一步到位，比较节省时间。</p>
+<p>指令是这个：</p>
+<p>“工作流：</p>
+<p>读取stitch设计参考</p>
+<p>实现变更</p>
+<p>验证编译</p>
+<p>生成一个 sub-agent 审计每个改动的视图——检查间距、字号、颜色、布局层级</p>
+<p>如果审计发现不匹配，修复后重新验证</p>
+<p>重复直到审计 agent 报告零问题</p>
+<p>用变更摘要和自动修正内容提交 commit</p>
+<p>DESIGN.md。这个功能我觉得挺好用的。它新增了一种叫 DESIGN.md 的文件格式，是个 AI 友好的 Markdown 文件，里面存的是你的设计规范，字体、颜色、组件风格这些。你可以从一个已有的网站 URL 直接提取出设计系统，也可以在不同项目之间导入导出这个文件。这样每次开新项目不用重头来过，风格一致性也好控制。</p>
+<p>即时可交互原型。设计稿生成之后，可以把多个页面“Stitch”在一起，就点击画布右上角的一个播放按钮就能预览完整的跳转流程。而且它能自动推断你点了某个按钮应该跳到哪个页面，不用手动连线。快速验证交互逻辑挺方便的。</p>
+<p>MCP Server。Stitch 现在有了 MCP 服务器，可以在 Claude Code 或 Cursor 里直接调用 Stitch 的能力。也就是说你可以边写代码边生成对应的 UI，两边同步。</p>
+<p>这个我还没试过 ，感兴趣可以试一下。</p>
+<h2>它能解决什么问题</h2>
+<p>总结一下，我自己的用法是这样的：做产品的时候，我先用 Stitch 生成整套 UI 设计稿，然后把下载的代码和设计图丢给编程工具（比如 Claude code 或者 codex）继续开发。</p>
+<p>Stitch 帮我解决了UI图丑的问题，一句话出个原型，不满意继续改，改到差不多了再交给开发工具。</p>
+<p>当然，Stitch 生成的 UI 有时候也需要调整。如果你对设计有很高要求，还是要花时间校对一下。但对于独立开发者或者小团队来说，它的门槛和效率已经很不错了。</p>
+<p>原文：https://mp.weixin.qq.com/s/e0aJA7Z8QppZhrKcU1XXlA</p>
+<p>简单介绍下自己，方便大家交流</p>
+<p>1. Python程序员，在成都，创业4年</p>
+<p>2. 主要做知识付费，爬虫，RPA自动化机器人，AI工具等等。</p>
+<p>如果你对 OpenClaw 感兴趣，或者在实践中遇到问题，欢迎添加vx：257735或扫码，加入 OpenClaw 中文交流群。</p>
+<p>99 元入群，送 $50 aigocode.com 算力额度。群里都是实际在用 OpenClaw 的玩家，每天分享使用技巧和踩坑经验，氛围很活跃。</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037056977520779266.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037057483341258753.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037056489282740224.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037055811571380224.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037055942253305857.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037056715645214726.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037056162471043073.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037055659863310336.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037056835459710976.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037057284292173824.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037057989300092928.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037057710802558982.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2037413373906985053/2037056330440335360.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>
