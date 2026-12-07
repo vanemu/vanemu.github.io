@@ -1,5 +1,5 @@
 {
-  "count": 170,
+  "count": 171,
   "items": [
     {
       "id": "2103142706134294775",
@@ -1360,6 +1360,14 @@
       "url": "https://x.com/nicbstme/status/2023501562480644501",
       "tweet_url": "https://x.com/nicbstme/status/2023501562480644501",
       "author": "nicbstme"
+    },
+    {
+      "id": "2129810628533440681",
+      "title_zh": "提示词终极指南：土豆姐 lauren 是怎么跟 AI 对话的？（附 12 套大白话提示词写法）",
+      "public_path": "articles/2129810628533440681.html",
+      "url": "https://x.com/SUOHA_AI/status/2129810628533440681",
+      "tweet_url": "https://x.com/SUOHA_AI/status/2129810628533440681",
+      "author": "SUOHA_AI"
     }
   ]
 }
