@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dan Silvertown（@dansilvertown）团队做过 Lapse、Frenzy 等 3 款登上美国 App Store 榜首的社交 App（累计 3000 万以上下载）。这条 thread 复盘他们在新手引导中加入「邀请 3 位朋友才能通过」页面的经验：宁要更少但连接紧密的用户，这个页面从最初 50% 转化做到今天 75–85%，并谈到年龄对邀请意愿的影响、Lapse 失败的真正原因以及 Frenzy 的留存数据。">
+<meta name="author" content="Dan Silvertown（@dansilvertown）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2130418107994783831.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="做出 3 款登顶 App Store 的社交 App：用「邀请好友才能进入」解决冷启动">
+<meta property="og:description" content="Dan Silvertown（@dansilvertown）团队做过 Lapse、Frenzy 等 3 款登上美国 App Store 榜首的社交 App（累计 3000 万以上下载）。这条 thread 复盘他们在新手引导中加入「邀请 3 位朋友才能通过」页面的经验：宁要更少但连接紧密的用户，这个页面从最初 50% 转化做到今天 75–85%，并谈到年龄对邀请意愿的影响、Lapse 失败的真正原因以及 Frenzy 的留存数据。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2130418107994783831.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2130418107994783831/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2130418107994783831/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Dan Silvertown（@dansilvertown）">
+<meta property="article:published_time" content="2026-12-08T21:43:52.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="做出 3 款登顶 App Store 的社交 App：用「邀请好友才能进入」解决冷启动">
+<meta name="twitter:description" content="Dan Silvertown（@dansilvertown）团队做过 Lapse、Frenzy 等 3 款登上美国 App Store 榜首的社交 App（累计 3000 万以上下载）。这条 thread 复盘他们在新手引导中加入「邀请 3 位朋友才能通过」页面的经验：宁要更少但连接紧密的用户，这个页面从最初 50% 转化做到今天 75–85%，并谈到年龄对邀请意愿的影响、Lapse 失败的真正原因以及 Frenzy 的留存数据。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2130418107994783831/cover.jpg">
+<title>做出 3 款登顶 App Store 的社交 App：用「邀请好友才能进入」解决冷启动</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>做出 3 款登顶 App Store 的社交 App：用「邀请好友才能进入」解决冷启动</h1>
+<p class="meta">Dan Silvertown（@dansilvertown）　发布（北京时间）：2026-12-09 05:43<br>原帖：<a href="https://x.com/dansilvertown/status/2130418107994783831">https://x.com/dansilvertown/status/2130418107994783831</a><br>形式：X 长帖<br>原文为英文，下为英中段落对照（中文为可读版译文）。 本页由该 thread 的 12 条帖子合并整理。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Dan Silvertown（@dansilvertown）团队做过 Lapse、Frenzy 等 3 款登上美国 App Store 榜首的社交 App（累计 3000 万以上下载）。这条 thread 复盘他们在新手引导中加入「邀请 3 位朋友才能通过」页面的经验：宁要更少但连接紧密的用户，这个页面从最初 50% 转化做到今天 75–85%，并谈到年龄对邀请意愿的影响、Lapse 失败的真正原因以及 Frenzy 的留存数据。</p>
+<ol>
+<li>社交产品最大的挑战是留存，其次才是冷启动；而且不先解决冷启动，就无法验证留存。还要同时做到获客成本接近 0、首日就交付价值。</li><li>产品决策：不再最大化完成新手引导的人数，而是最大化「带着有意义的社交关系进入产品」的人数。邀请 3 位朋友的门槛首测转化 50%，经 9 个月 A/B 测试做到 75–85%。</li><li>邀请意愿随年龄下降，约 25 岁后变成厌烦，所以邀请门槛只适合面向年轻用户的产品。</li><li>Lapse 不是死于邀请门槛，而是因为拍照对多数人是每周习惯而非每天习惯；Frenzy 在 Z/Alpha 世代的 D135 留存超过 30%，近半用户每天使用。</li><li>对照「过期啦」等工具类 App：强制邀请门槛并不适用，但「以带着关系链/真实使用场景进入产品为目标设计引导」和「先找到每天发生的核心行为」值得借鉴。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2130418107994783831/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">This is us.</p><p class="zh">这就是我们。</p></section>
+<section class="pair"><p class="en">We’ve built 3 consumer social apps that have reached #1 in the US App Store (30M+ downloads).</p><p class="zh">我们做出过 3 款登上美国 App Store 榜首的消费级社交 App（累计下载 3000 万以上）。</p></section>
+<section class="pair"><p class="en">One of the ways that we’ve grown is by asking users to bring friends with them in order to access the app.</p><p class="zh">我们的增长方式之一，是要求用户带朋友一起来，才能进入 App。</p></section>
+<section class="pair"><p class="en">This has created a lot of discourse on X, so we thought we’d share some learnings for the benefit of anyone building in the space.</p><p class="zh">这在 X 上引发了不少讨论，所以我们想分享一些经验，供所有在这个领域做产品的人参考。</p></section>
+<section class="pair"><p class="en">There are a wealth of amazing consumer builders &amp; investors on X who we’ve quietly learnt from over the years (including but not limited to @nikitabier, @jacobandreou, @soleio, @ngavini, @bonatsos, @sameer_singh17, @soundboy, @lennysan, @hunterrice, @hunterjisaacson, @rmstein), so this is our opportunity to pay forward some of our learnings.</p><p class="zh">X 上有很多出色的消费级产品人和投资人，这些年我们一直在默默向他们学习（包括但不限于 @nikitabier、@jacobandreou、@soleio、@ngavini、@bonatsos、@sameer_singh17、@soundboy、@lennysan、@hunterrice、@hunterjisaacson、@rmstein），所以这是我们把学到的东西传递下去的机会。</p></section>
+<section class="pair"><p class="en">Thread below👇</p><p class="zh">下面是正文串👇</p></section>
+<section class="pair"><p class="en">1/ When seeding a new social platform, your 2nd greatest challenge will be overcoming the cold start problem and creating a valuable network out of thin air.</p><p class="zh">1/ 在为一个新社交平台播种时，你面临的第二大挑战，是克服冷启动问题，凭空造出一个有价值的网络。</p></section>
+<section class="pair"><p class="en">Your 1st greatest challenge will be compelling users to stick around.</p><p class="zh">你面临的第一大挑战，是让用户留下来。</p></section>
+<section class="pair"><p class="en">The difficulty is you can’t validate that you’ve solved challenge 1 without first solving challenge 2.</p><p class="zh">难点在于：不先解决挑战 2，你就无法验证自己是否解决了挑战 1。</p></section>
+<section class="pair"><p class="en">2/ To compound the difficulty of the above, you have to find a way to solve the cold start problem whilst also:</p><p class="zh">2/ 更难的是，你在解决冷启动问题的同时还必须：</p></section>
+<section class="pair"><p class="en">a) keeping CAC as close to $0 as possible, and</p><p class="zh">a）让获客成本（CAC）尽可能接近 0 美元；以及</p></section>
+<section class="pair"><p class="en">b) delivering user value in the first session. Consumer patience is thin and so your margin for value delivery rarely extends past D1.</p><p class="zh">b）在第一次使用中就交付用户价值。消费者的耐心很薄，你交付价值的窗口很少能超过第 1 天（D1）。</p></section>
+<section class="pair"><p class="en">Anyone who has built in this space knows how difficult this is.</p><p class="zh">在这个领域做过产品的人都知道这有多难。</p></section>
+<section class="pair"><p class="en">3/ After six months of building Lapse in 2023, we made an important product decision: we&#x27;d rather have fewer, well-connected users than more, unconnected users.</p><p class="zh">3/ 2023 年做 Lapse 的第六个月，我们做了一个重要的产品决定：宁可要更少但彼此连接紧密的用户，也不要更多但互不相连的用户。</p></section>
+<section class="pair"><p class="en">We stopped thinking about maximising the number of people completing onboarding and started thinking about maximising the number of people who arrived in the product with a meaningful social graph.</p><p class="zh">我们不再想着最大化完成新手引导的人数，而是开始想着最大化「带着有意义的社交关系进入产品」的人数。</p></section>
+<section class="pair"><p class="en">4/ We tested a screen in onboarding where a user signing up had to invite 3 friends in order to pass.</p><p class="zh">4/ 我们在新手引导里测试了一个页面：注册用户必须邀请 3 位朋友才能通过。</p></section>
+<section class="pair"><p class="en">We thought it would bomb. To our amazement, it converted at 50%.</p><p class="zh">我们以为它会彻底失败。没想到，它的转化率达到了 50%。</p></section>
+<section class="pair"><p class="en">Suddenly, the users who were making it through had friends, they were taking photos, and there was a spark of initial retention and a flywheel forming.</p><p class="zh">突然之间，走完流程的用户都有了朋友，他们在拍照，初始留存有了火花，飞轮开始形成。</p></section>
+<section class="pair"><p class="en">5/ We spent 9 months a/b testing, optimising, and kneading out every 0.5pp of conversion.</p><p class="zh">5/ 我们花了 9 个月做 A/B 测试、优化，抠出每 0.5 个百分点的转化率。</p></section>
+<section class="pair"><p class="en">The challenge you will face in the early days is trying to ascertain signal through the noise on cohorts of 50 users signing up per day.</p><p class="zh">早期你会面临的挑战，是要在每天只有 50 个新注册用户的群组里，从噪音中分辨出信号。</p></section>
+<section class="pair"><p class="en">What took us 9 months with Lapse, took us 3 with Frenzy.</p><p class="zh">Lapse 上花了 9 个月的事，在 Frenzy 上只用了 3 个月。</p></section>
+<section class="pair"><p class="en">6/ Today, that screen converts at 75-85% depending on:</p><p class="zh">6/ 如今，这个页面的转化率在 75–85% 之间，取决于：</p></section>
+<section class="pair"><p class="en">1) the age of the user, and</p><p class="zh">1）用户的年龄；以及</p></section>
+<section class="pair"><p class="en">2) how many invites they receive.</p><p class="zh">2）他们收到了多少邀请。</p></section>
+<section class="pair"><p class="en">7/ When you’re young, being the first to discover a new app and tell people about it is cool. (A seminal piece of reading on this is Status as a Service by @eugenewei. We made the whole team read it).</p><p class="zh">7/ 年轻的时候，第一个发现一款新 App 并告诉别人，是件很酷的事。（这方面一篇奠基性的文章是 @eugenewei 的《Status as a Service》，我们让整个团队都读了。）</p></section>
+<section class="pair"><p class="en">As people get older, the excitement fades into reluctance, and somewhere around the age of 25 it turns into annoyance.</p><p class="zh">随着年龄增长，兴奋会逐渐变成不情愿，大约到 25 岁左右，就变成了厌烦。</p></section>
+<section class="pair"><p class="en">Depending who your product is for, this will either matter or it won’t.</p><p class="zh">取决于你的产品是给谁用的，这一点要么很重要，要么无所谓。</p></section>
+<section class="pair"><p class="en">We build apps for the younger generation and so for us it doesn’t.</p><p class="zh">我们做的是面向年轻一代的 App，所以对我们来说无所谓。</p></section>
+<section class="pair"><p class="en">8/ In the end, Lapse didn’t die because of the invite gate.</p><p class="zh">8/ 最终，Lapse 并不是死于邀请门槛。</p></section>
+<section class="pair"><p class="en">It died because photo capture for most people is a weekly habit, not a daily one.</p><p class="zh">它死于这样一个事实：对大多数人来说，拍照是每周一次的习惯，而不是每天的习惯。</p></section>
+<section class="pair"><p class="en">9/ As for solving the challenge to make a platform compelling for the long term, every ounce of our focus from the last year has been poured into making Frenzy valuable for the long term for our core users.</p><p class="zh">9/ 至于如何让一个平台长期保持吸引力，过去一年我们把全部精力都投入到让 Frenzy 对核心用户长期有价值上。</p></section>
+<section class="pair"><p class="en">Mixpanel built the 360 day retention feature at our request (previously you could only measure up to D60, IYKYK).</p><p class="zh">Mixpanel 应我们的要求做了 360 天留存功能（以前最多只能看到第 60 天，懂的都懂）。</p></section>
+<section class="pair"><p class="en">Our D135 retention in our core demographic of Gen Z/Alpha users is &gt;30%, and we’ve only made the platform stronger since then.</p><p class="zh">我们在 Z 世代 / Alpha 世代核心用户群中的第 135 天留存率超过 30%，而且此后平台只变得更强。</p></section>
+<section class="pair"><p class="en">Nearly half of those users use the app every day and together they’re sending &gt;150 million messages and posts per month.</p><p class="zh">这些用户中近一半每天都在使用，他们每月合计发送超过 1.5 亿条消息和帖子。</p></section>
+<section class="pair"><p class="en">10/ Over the last few months DAUs have been growing sustainably at 3-4%/day.</p><p class="zh">10/ 过去几个月，日活（DAU）一直以每天 3–4% 的速度稳定增长。</p></section>
+<section class="pair"><p class="en">The last week has accelerated to &gt;12%/day.</p><p class="zh">上周加速到每天超过 12%。</p></section>
+<section class="pair"><p class="en">From this week, we will be limiting sign-ups to take some heat out the system and ensure we have the space to stay laser focused on building the best possible product for our core demographic.</p><p class="zh">从本周起，我们将限制注册，给系统降降温，确保我们有空间专注于为核心用户群打造最好的产品。</p></section>
+<section class="pair"><p class="en">11/ We&#x27;re still learning every day, but hopefully some of the above is useful to others building in the space.</p><p class="zh">11/ 我们每天都还在学习，希望以上内容对其他在这个领域做产品的人有所帮助。</p></section>
+<section class="pair"><p class="en">We’ll be sharing more insights and learnings in due course under our new company umbrella, @scifico.</p><p class="zh">之后我们会以新公司 @scifico 的名义分享更多洞察和经验。</p></section>
+<h2>文中配图</h2><p class="note">以下为原帖附带的其余图片/视频。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2130418107994783831/2130418975032872960.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>
