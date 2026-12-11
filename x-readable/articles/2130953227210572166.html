@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vane（@VaneAILab）用 Gemini 4 Neon 为 dinggao.design 做了 4 套完整的 4 屏 App UI，总结出 6 条让 AI 摆脱「廉价模板均值」的方法：给视觉黑名单、用影棚 3D 渲染加透明抠图替代代码硬画、一屏只留一个主角、清掉装饰小字、加入物理手感与跨屏状态联动，以及强制 AI 读自己的渲染图自检；文末附可直接复制的设计提示词模板。">
+<meta name="author" content="不叫韦恩（@VaneAILab）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2130953227210572166.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="怎么让 Gemini 4 Neon 做出设计师级别的 App UI">
+<meta property="og:description" content="Vane（@VaneAILab）用 Gemini 4 Neon 为 dinggao.design 做了 4 套完整的 4 屏 App UI，总结出 6 条让 AI 摆脱「廉价模板均值」的方法：给视觉黑名单、用影棚 3D 渲染加透明抠图替代代码硬画、一屏只留一个主角、清掉装饰小字、加入物理手感与跨屏状态联动，以及强制 AI 读自己的渲染图自检；文末附可直接复制的设计提示词模板。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2130953227210572166.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2130953227210572166/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2130953227210572166/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="不叫韦恩（@VaneAILab）">
+<meta property="article:published_time" content="2026-12-10T09:10:15.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="怎么让 Gemini 4 Neon 做出设计师级别的 App UI">
+<meta name="twitter:description" content="Vane（@VaneAILab）用 Gemini 4 Neon 为 dinggao.design 做了 4 套完整的 4 屏 App UI，总结出 6 条让 AI 摆脱「廉价模板均值」的方法：给视觉黑名单、用影棚 3D 渲染加透明抠图替代代码硬画、一屏只留一个主角、清掉装饰小字、加入物理手感与跨屏状态联动，以及强制 AI 读自己的渲染图自检；文末附可直接复制的设计提示词模板。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2130953227210572166/cover.jpg">
+<title>怎么让 Gemini 4 Neon 做出设计师级别的 App UI</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>怎么让 Gemini 4 Neon 做出设计师级别的 App UI</h1>
+<p class="meta">不叫韦恩（@VaneAILab）　发布（北京时间）：2026-12-10 17:10<br>原帖：<a href="https://x.com/VaneAILab/status/2130953227210572166">https://x.com/VaneAILab/status/2130953227210572166</a><br>X Article：<a href="https://x.com/i/article/2130953227210572166">https://x.com/i/article/2130953227210572166</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Vane（@VaneAILab）用 Gemini 4 Neon 为 dinggao.design 做了 4 套完整的 4 屏 App UI，总结出 6 条让 AI 摆脱「廉价模板均值」的方法：给视觉黑名单、用影棚 3D 渲染加透明抠图替代代码硬画、一屏只留一个主角、清掉装饰小字、加入物理手感与跨屏状态联动，以及强制 AI 读自己的渲染图自检；文末附可直接复制的设计提示词模板。</p>
+<ol>
+<li>别说「高级感」，给黑名单和真实设计流派：禁紫色渐变、霓虹光晕、黑金配色，全局只留一个强调色；想要工业风就直接点名 Dieter Rams / Braun / Teenage Engineering。</li><li>主体不要让 AI 用 CSS/SVG 硬画：先生成纯白底的影棚 3D 渲染，再用 Node + ffmpeg 抠成真透明 WebP，放进 HTML 做 60fps 物理动效，文件只有十几 KB。</li><li>一屏只保留「1 个视觉主角 + 1 个核心交互区」，其余狠心删掉。</li><li>每次出稿后专门发一句清掉 AI 自造的假专业小字（OUTPUT BUS、GAIN、KL-001 等），封面图上不叠字。</li><li>要明确要求物理惯性和 4 屏共享同一条状态总线，让多屏联动像真产品。</li><li>强迫 AI 渲染 390×844 @2x 截图自己读图，能抓到白底穿帮、脚本静默报错白屏等问题；人只需当敢说丑的艺术总监。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2130953227210572166/cover.jpg" alt="封面"></figure>
+<p>很多人试过让 AI 写 App 界面，结果几乎一模一样：</p>
+<p>深蓝配紫色的霓虹光晕、卡片套卡片、黑底配金色大字、每个角落塞满没人看的灰色小字，中间再飘一个用 CSS 硬画出来的发光圆球。</p>
+<p>一眼假，根本没法直接拿去用。</p>
+<p>但这几天，我全程用 Gemini 4 Neon 给 dinggao.design 做了 4 套完整的 4 屏 App UI。每一套都能真实操作，4 个手机屏幕之间的状态还会实时同步。</p>
+<p>做完这 4 套，我踩了一路的坑，也彻底摸透了一件事：</p>
+<p>Gemini 4 Neon 写代码和还原细节的上限极高，但如果你不给它设计总监级的约束，它会默认滑向互联网上最廉价的模板均值。</p>
+<p>下面这 6 条方法，全部来自这 4 套作品真实推倒重来的经验，直接抄就能见效。</p>
+<h3>1. 别再说高级感，先给它一张黑名单</h3>
+<p>跟 AI 提需求，最没用的词就是高级感、简约大气、有质感。</p>
+<p>在模型的默认审美里，金融高级感= 黑金渐变 + 暖米色卡片 + 黄色按钮。我做第三套银行 App时，第一版出来就是满屏黑金土味，看着浑身难受。</p>
+<p>后来我直接放弃形容词，改成给视觉黑名单：</p>
+<p>严禁紫色、蓝紫渐变、霓虹外发光、背景装饰光斑</p>
+<p>严禁黑金 / 米金「尊贵 VIP」配色，严禁黑底黄字按钮</p>
+<p>严禁同心圆环、无意义的微弱网格和多余卡片嵌套</p>
+<p>全局只允许 1 个克制的强调色，且只用在关键物理状态点（比如唱针指示灯、进度弧、核心选中点）</p>
+<p>把黑名单一贴，银行第二版直接切回 纯苹果白 #FFFFFF + #F5F5F7 + 纯黑 #111111。一秒钟，塑料感全没了。</p>
+<p>进阶技巧：用真实设计流派替代形容词。</p>
+<p>想做暗黑硬件播放器，别说酷炫科技感，直接说：</p>
+<p>「参考 Dieter Rams / Braun / Teenage Engineering 暗黑工业风：纯黑 OLED #08080A 底色，阳极氧化铝面板，只在指示灯和推子中线用一抹博朗国际橙 #FF5500。」</p>
+<p>模型见过无数真实的高分工业设计作品，只要你喊出准确的名字，它就能把对应的克制感调出来。</p>
+<h3>2. 核心破局点：别让 AI 用代码硬画主体，改用影棚 3D 渲染 + 透明抠图</h3>
+<p>这是我这轮迭代里提升最大、也是大多数人完全没用过的一招。</p>
+<p>以前让 AI 做银行 App 或音乐 App，它会习惯性地用 CSS 渐变、SVG 或 Canvas 2D 帮你硬画一枚硬币、一张黑胶，或者几个几何图形假装专辑封面。</p>
+<p>结果永远像 2012 年的扁平图标，怎么调光影都假。</p>
+<p>我的新工作流分三步：</p>
+<p>1. 让图像模型生成影棚级 3D 实物渲染，强制要求纯白无影底（#FFFFFF）</p>
+<p>银行里的拉丝钛金币：Cinema4D / Apple 发布会打光质感，零文字、零阴影、纯白背景。</p>
+<p>黑胶唱机里的 180g 黑胶 LP：严格 90° 正顶视，真实斜向沟槽反光 + 博朗橙炭黑几何盘心，纯白背景。</p>
+<p>2. 让 Gemini 4 Neon 写一段 Node + ffmpeg 脚本，把白底精准抠成真透明 WebP</p>
+<p>边缘泛洪去白底 + 保留最大连通区域（顺手清掉残余小黑点）；</p>
+<p>黑胶唱片直接计算像素级圆心和半径，把中心轴孔也一起镂空，再重新居中裁切。</p>
+<p>成品极轻：3D 钛金币 13 KB，512×512 零偏心旋转的 3D 黑胶 26.6 KB。</p>
+<p>3. 把真透明 WebP 放进 HTML 里做 60fps 物理动效</p>
+<p>金币叠上动态地面投影，拖拽旋转、点击 720° 抛转，完全看不出是图片；</p>
+<p>黑胶在凹陷的拉丝金属盘槽里匀速旋转，旁边搭一根精密铝制唱臂，质感直接跨代。</p>
+<p>专辑封面、商品图这类内容视觉也同理。</p>
+<p>做黑胶唱片架时，第一版封面是代码画的几何圆和方框，放在 3D 黑胶旁边显得特别假。后来我直接生成了 4 张 ECM Records 风格的艺术摄影封面——清水混凝土里的一束橙色落日、黑水面上的银盐雨滴涟漪、拉丝金属上的微距暖光电子管、北欧冷雾悬崖。</p>
+<p>每张压缩到 8–14 KB，加上一道极细的硬纸板书脊折痕，整块屏幕立马有了真想拿在手里翻看的欲望。</p>
+<h3>3. 一屏只留「1 个主角 + 1 个交互区」，狠心做减法</h3>
+<p>AI 有一种根深蒂固的强迫症：怕你觉得它偷懒，拼命把一屏塞满。</p>
+<p>做银行 01 屏时，一开始屏幕上半部分是 3D 金币和大号余额，下面又塞了 4 行消费记录。每个元素单独看都没错，合在一起就觉得喘不过气。</p>
+<p>我的硬性规矩很简单：一屏只保留 1 个视觉主角 + 1 个核心交互区，其他全砍。</p>
+<p>最后我们把下面那 4 行消费记录全删了，换成一条极简的净资产曲线。手指可以在曲线上左右搓动看历史净值，搓动的同时，上面的 3D 金币会实时跟着左右倾斜。</p>
+<p>信息变少了，反而高级得不像话。</p>
+<h3>4. 专门加一道工序：清光所有假装专业的小字</h3>
+<p>AI 非常喜欢在界面里自动发明各种技术标签，用来假装产品很专业：</p>
+<p>调音台顶部写一行 OUTPUT BUS · 24-BIT / 96KHZ</p>
+<p>唱片底下写一行 SIDE A-1 · 180G</p>
+<p>旋钮上面加个 GAIN、MASTER GAIN</p>
+<p>专辑封面上硬叠编号 KL-001、2026，列表上面再加个 CATALOG INDEX / TIME</p>
+<p>这些小字单独看无伤大雅，凑在一起就是满屏视觉噪音。</p>
+<p>每次 4 屏画完初稿，我现在都会专门发一句：</p>
+<p>「把 UI 界面里多余的小字都去掉，封面图上不要叠任何文字。」</p>
+<p>清完之后再看对比图，你会发现整套 App 的呼吸感瞬间翻倍。</p>
+<h3>5. 拒绝静态花瓶：给足物理手感 + 多屏状态联动</h3>
+<p>如果只是长得好看，那叫平面稿，不叫 App UI。</p>
+<p>Gemini 4 Neon 真正强的地方，在于它能一次性把物理惯性和跨屏联动全写出来。但你得明确提要求，否则它默认只给一个敷衍的 opacity 或 scale(0.95)。</p>
+<p>我在做这 4 套时，强制要求了三点：</p>
+<p>动作幅度要大、玩法要多样：银行金币不光能跟着鼠标倾角反光，按住能像真硬币一样甩出角动量惯性，连点还会轮换触发 720° 抛转、陀螺摇摆、3D 侧翻 3 种动作。</p>
+<p>把硬件手感做真：黑胶唱盘可以直接用手指画圆搓盘快进倒带；点击右上角铝制唱臂能真实抬针暂停、落针续播；5 段 EQ 推子和滚花音量旋钮全部支持连续拖拽。</p>
+<p>4 屏共享同一条状态总线：</p>
+<p>在唱盘主屏（01）抬起唱臂暂停 → 调音台（02）双声道 VU 电平表立刻归零，唱片架（03）状态变为 Resume on Platter，歌词屏（04）小黑胶同步停转。</p>
+<p>在划卡支付屏（02）划掉一张账单 → 金库主页（01）余额与曲线实时扣除，月度结单屏（04）已结清数量同步 +1。</p>
+<p>当你把 4 部手机并排摊在画布上，动其中一台、另外三台跟着同时响应时，那种真产品的震撼力是静态图完全给不了的。</p>
+<h3>6. 一定要强迫 AI 看自己的渲染图</h3>
+<p>这一点最容易被忽略，也最救命。</p>
+<p>AI 写完 HTML 之后，它脑子里以为页面完美无缺，但实际跑进浏览器里经常暗藏雷区。我们这几轮实测里，光靠看渲染图就抓出了两个致命 Bug：</p>
+<p>1. 白底穿帮：银行金币第一版跳起来幅度加大后，背后的白色矩形底把顶部导航栏直接盖住了。读图一眼发现，立刻改用真透明 RGBA WebP + 提升顶栏层级解决。</p>
+<p>2. 脚本静默报错导致白屏：黑胶套件第一次烘焙 4 屏时，01 屏完美，但 02 / 03 / 04 屏里推子、唱片列表、歌词全空的。看图后立刻定位到原因——截图脚本在同一个浏览器页面里连续加载 4 屏，顶层 const 重复声明报错，把每屏脚本包进独立 IIFE 作用域瞬间修复。</p>
+<p>标准动作：写完代码 → 无头浏览器渲染 390×844 @2x 截图 → 让模型自己读图检查（有没有白屏、遮挡、裁切、白边、多余小字）→ 发现问题就地重改重截，直到 4 张图全过关再交付。</p>
+<h2>人的工作其实很简单：当好那个敢说丑的艺术总监</h2>
+<p>回看我做这 4 套 App 时的聊天记录，我几乎没写过一行代码，发得最多的全是这种一两句的短反馈：</p>
+<p>这个好丑啊，还不如换成金币，这个颜色也不好看</p>
+<p>界面和配色上 AI 味太重了</p>
+<p>金币的动作可以幅度大一些吗？动作多样一些</p>
+<p>01 屏感觉内容太多了，下面的消费记录可以用什么代替？我们来商量一下</p>
+<p>03 屏唱片上是专辑封面吗？用个真实适配的封面代替</p>
+<p>把 UI 界面里多余的小字都去掉</p>
+<p>别怕说丑，别怕推倒重来。</p>
+<p>对 AI 来说，精准指出哪一屏、哪个元素不对，比客气地说「整体再精致一点」有用一百倍。</p>
+<h2>直接抄走：设计师级 App UI 提示词模板</h2>
+<p>把方括号里的内容换成你的产品，直接发给 Gemini 4 Neon 即可：</p>
+<pre class="prompt"><code># Role
+你是一名资深 iOS 设计工程师（Design Engineer），擅长 Dieter Rams / Apple HIG 级别的克制视觉与精确排版。
+
+# Task
+为【产品定位，例如：极简记账 / 专注计时 App】设计并实现 1 个核心主屏（逻辑视口 390×844），输出为单文件、零外部依赖的可交互 HTML。
+
+# 1. Design Tokens &amp; Visual Language
+- 参照流派：【例如：Apple 纯白画廊风 / Braun 暗黑工业风】
+- 色阶克制（严格 4 阶体系）：
+  - Canvas 底色：【纯白 #FFFFFF 或纯黑 OLED #08080A】
+  - Surface 表面：【#F5F5F7 或 #121215】，仅用 1px 极细描边区分层次，禁止重投影堆砌
+  - Ink 文字层级：主信息 100% 对比度，次级信息 55%，禁止灰蒙蒙的低对比度正文
+  - Accent 强调色：全局仅限 1 个高克制色值，只用于核心 CTA 与关键激活状态点
+- 视觉黑名单（硬红线）：
+  - 严禁蓝紫渐变、霓虹外发光、发光球体、背景光晕与装饰性同心圆环
+  - 严禁黑金 / 米色「VIP 奢华风」、严禁黑底黄字按钮
+  - 严禁卡片嵌套卡片、严禁用低精度 CSS/Canvas 硬画复杂写实物体
+
+# 2. Typography &amp; Spatial Grid (390×844)
+- 字体栈：SF Pro Display / Inter；所有数字、金额、时间、进度强制启用 tabular-nums 等宽对齐
+- 构图铁律：「1 个雕塑级视觉焦点 + 1 个核心交互区」，留白面积 ≥ 35%
+- 安全区与节奏：顶部保留标准 iOS 状态栏（52px），水平边距 22–26px，底部导航悬浮留足 Home Indicator 呼吸感
+- 文案减法：删掉所有装饰性英文小字、编造的编号、无意义技术参数与模块副标题，图片/封面上严禁叠字
+
+# 3. Interaction &amp; State Matrix
+- 必须完整实现 3 种核心交互状态：默认态（Default）、按压/拖拽态（Active，带自然阻尼反馈）、切换态（Selected/Empty）
+- 动效曲线：统一采用克制减速曲线 cubic-bezier(0.22, 1, 0.36, 1)，拒绝生硬线性跳变或浮夸弹跳
+
+# 4. Visual Self-Audit Checklist（交付前必做）
+渲染 390×844 @2x 截图并亲自读图核查以下 5 项，任一不通过先自行修复：
+1. 首屏是否存在超过 2 个互相抢戏的视觉重心？
+2. 是否有动态元素遮挡顶栏、文字换行挤压或按钮裁切？
+3. 是否残留多余灰色小字、标签噪音或违反黑名单的配色？
+4. 所有数字是否对齐、核心文字对比度是否清晰可读？
+5. 主交互控件点击/拖动是否真实触发状态变化？</code></pre>
+<h2>最后</h2>
+<p>这 4 套用 Gemini 4 Neon 打磨出来的完整 4 屏 App UI，已经全部上线到 dinggao.design。</p>
+<p>你可以直接点进去，双击任意一块手机屏幕体验真交互（搓黑胶、抬唱臂、推 5 段 EQ、抛 3D 钛金币、划卡支付），也能在 4 屏画布里亲眼看跨屏实时联动：</p>
+<p>👉 https://dinggao.design/library?category=app</p>
+<p>如果这篇文章对你有启发，欢迎转发或收藏，之后每做出新一批高完成度的设计定稿，我也会继续把踩坑过程和提示词拆出来分享。</p>
+<p>—— Vane（@VaneAILab）</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130676682210394112.jpg" src="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130676682210394112.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130673873951813632.jpg" src="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130673873951813632.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130677823828529152.jpg" src="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130677823828529152.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130672757650358272.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130677189687607297.jpg" src="https://blog.vanemu.com/x-readable/media/2130953227210572166/2130677189687607297.mp4"></video><p class="caption">配图（视频）</p></figure>
+</div>
+</body>
+</html>

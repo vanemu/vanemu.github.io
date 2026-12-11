@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jin（@Jinlikethedrink）按用途列出小团队 2026 年做 Apple Ads 与 ASO 的 15 项工具与方法，大多免费：Apple 官方的关键词推荐、搜索词报告、展示份额、App 分析、预览工具、素材库、自定义产品页、产品页优化与 Campaign Management API；第三方的 AppTweak、MobileAction、SplitMetrics、lokalise、crowdin；以及归因设置。">
+<meta name="author" content="Jin（@Jinlikethedrink）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2130714352512532741.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="小团队 2026 年的 Apple Ads 与 ASO 工具栈：15 项工具与方法">
+<meta property="og:description" content="Jin（@Jinlikethedrink）按用途列出小团队 2026 年做 Apple Ads 与 ASO 的 15 项工具与方法，大多免费：Apple 官方的关键词推荐、搜索词报告、展示份额、App 分析、预览工具、素材库、自定义产品页、产品页优化与 Campaign Management API；第三方的 AppTweak、MobileAction、SplitMetrics、lokalise、crowdin；以及归因设置。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2130714352512532741.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Jin（@Jinlikethedrink）">
+<meta property="article:published_time" content="2026-12-09T17:21:03.000Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="小团队 2026 年的 Apple Ads 与 ASO 工具栈：15 项工具与方法">
+<meta name="twitter:description" content="Jin（@Jinlikethedrink）按用途列出小团队 2026 年做 Apple Ads 与 ASO 的 15 项工具与方法，大多免费：Apple 官方的关键词推荐、搜索词报告、展示份额、App 分析、预览工具、素材库、自定义产品页、产品页优化与 Campaign Management API；第三方的 AppTweak、MobileAction、SplitMetrics、lokalise、crowdin；以及归因设置。">
+<title>小团队 2026 年的 Apple Ads 与 ASO 工具栈：15 项工具与方法</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>小团队 2026 年的 Apple Ads 与 ASO 工具栈：15 项工具与方法</h1>
+<p class="meta">Jin（@Jinlikethedrink）　发布（北京时间）：2026-12-10 01:21<br>原帖：<a href="https://x.com/Jinlikethedrink/status/2130714352512532741">https://x.com/Jinlikethedrink/status/2130714352512532741</a><br>形式：X 长帖<br>英文原题：The Apple Ads and ASO stack I&#x27;d use for a small team in 2026<br>原文为英文，下为英中段落对照（中文为可读版译文）。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Jin（@Jinlikethedrink）按用途列出小团队 2026 年做 Apple Ads 与 ASO 的 15 项工具与方法，大多免费：Apple 官方的关键词推荐、搜索词报告、展示份额、App 分析、预览工具、素材库、自定义产品页、产品页优化与 Campaign Management API；第三方的 AppTweak、MobileAction、SplitMetrics、lokalise、crowdin；以及归因设置。</p>
+<ol>
+<li>Apple 官方免费工具已覆盖大部分需求：关键词推荐（热度评级≈免费搜索量）、搜索词报告、展示份额报告、App Store Connect 分析。</li><li>自定义产品页可按关键词主题各建一页，并与 Apple Ads 广告组关联；产品页优化是 Apple 自带的 A/B 测试。</li><li>Campaign Management API 免费，一段短脚本即可自动化报告与否定关键词。</li><li>第三方：AppTweak（关键词与竞品）、MobileAction / SplitMetrics（投放管理）、lokalise / crowdin（本地化翻译）。</li><li>别漏了归因：AdServices token 必须传到归因系统，否则 Apple Ads 安装会被算成自然量。</li><li>从零开始，第一个月先用第 1、2、4 项。</li>
+</ol>
+</div>
+<section class="pair"><p class="en">The Apple Ads and ASO stack I&#x27;d use for a small team in 2026, sorted by job. 15 entries, most of them free.</p><p class="zh">我会给小团队推荐的 2026 年 Apple Ads 与 ASO 工具栈，按用途分类。共 15 项，大多免费。</p></section>
+<section class="pair"><h2 class="en">Free, from Apple</h2><h2 class="zh">Apple 官方（免费）</h2></section>
+<section class="pair"><p class="en">1. Apple Ads keyword recommendations. Each suggestion has a popularity rating, the closest thing to free search volume</p><p class="zh">1. Apple Ads 关键词推荐。每条建议都带有热度评级，是最接近免费搜索量的指标</p></section>
+<section class="pair"><p class="en">2. The search terms report. What people actually typed when your ad showed</p><p class="zh">2. 搜索词报告。广告展示时用户实际输入了什么</p></section>
+<section class="pair"><p class="en">3. Impression share reports. Apple reports share for the first position and for all positions, which matters since ads can show lower in results</p><p class="zh">3. 展示份额报告。Apple 会报告首位和所有位置的份额，这很重要，因为广告可能出现在搜索结果靠后的位置</p></section>
+<section class="pair"><p class="en">4. App Analytics in App Store Connect. Impressions, page views and conversion by source</p><p class="zh">4. App Store Connect 里的 App 分析。按来源查看展示、页面浏览和转化</p></section>
+<section class="pair"><p class="en">5. The App Store Connect preview tool. See your screenshots, assets and metadata in search results and on your page before you submit, including Dark Mode</p><p class="zh">5. App Store Connect 预览工具。提交前就能看到你的截图、素材和元数据在搜索结果与产品页里的样子，包括深色模式</p></section>
+<section class="pair"><p class="en">6. The Asset Library. Upload and get creative approved ahead of a campaign</p><p class="zh">6. 素材库（Asset Library）。在投放前上传并让创意通过审核</p></section>
+<section class="pair"><p class="en">7. Custom product pages. One page per keyword theme, linked to Apple Ads ad groups, with optional deep links on iOS 18 and later</p><p class="zh">7. 自定义产品页。每个关键词主题一个页面，与 Apple Ads 广告组关联，在 iOS 18 及以上还可选配深度链接</p></section>
+<section class="pair"><p class="en">8. Product page optimization. Apple&#x27;s built in A/B test for your page</p><p class="zh">8. 产品页优化。Apple 自带的产品页 A/B 测试</p></section>
+<section class="pair"><p class="en">9. The Apple Ads Campaign Management API. Free, and enough to automate reports and negatives with a short script</p><p class="zh">9. Apple Ads Campaign Management API。免费，用一段简短的脚本就足以自动化报告和否定关键词</p></section>
+<section class="pair"><h2 class="en">Third party</h2><h2 class="zh">第三方工具</h2></section>
+<section class="pair"><p class="en">10. @AppTweak. Keyword research and competitor tracking across storefronts</p><p class="zh">10. @AppTweak。跨商店区域的关键词调研与竞品追踪</p></section>
+<section class="pair"><p class="en">11. @MobileAction. Apple Ads management and market data. Their 2026 report on the extra search ad slots is the best public read on that change</p><p class="zh">11. @MobileAction。Apple Ads 管理与市场数据。他们关于新增搜索广告位的 2026 年报告，是目前关于这一变化最好的公开解读</p></section>
+<section class="pair"><p class="en">12. @SplitMetrics. Apple Ads campaign management, plus store page testing outside Apple&#x27;s tools</p><p class="zh">12. @SplitMetrics。Apple Ads 投放管理，外加 Apple 工具之外的商店页测试</p></section>
+<section class="pair"><p class="en">13. @lokalise. Translation management for app strings and store metadata in one place</p><p class="zh">13. @lokalise。把 App 字符串和商店元数据的翻译集中管理</p></section>
+<section class="pair"><p class="en">14. @crowdin. Same job, popular with teams that use community translators</p><p class="zh">14. @crowdin。同样的用途，在使用社区译者的团队中很受欢迎</p></section>
+<section class="pair"><h2 class="en">Measurement</h2><h2 class="zh">效果衡量</h2></section>
+<section class="pair"><p class="en">15. Your attribution setup. Make sure the AdServices token reaches it, or Apple Ads installs show up as organic</p><p class="zh">15. 你的归因设置。确保 AdServices token 能传到归因系统，否则 Apple Ads 带来的安装会被当成自然量</p></section>
+<section class="pair"><p class="en">If you&#x27;re starting from zero, 1, 2 and 4 cover most of what you need for the first month.</p><p class="zh">如果你从零开始，第一个月只用 1、2 和 4 就覆盖了大部分所需。</p></section>
+
+</div>
+</body>
+</html>
