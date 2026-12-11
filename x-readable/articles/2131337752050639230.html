@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ian（@ianneo_ai）用 Gemini 4 Neon 把一套浅色 Liquid Glass 风格做成三版智能家居首页，复盘「从 0 到 1 磨出高质量第一稿」的五步做法。本页为 X 接口返回的正文，只包含前三步：拆透参考机制并定场景、并排出三版初稿并果断重做、拆掉卡片框让主角和控件从场景里长出来。">
+<meta name="author" content="Ian (伊恩)（@ianneo_ai）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2131337752050639230.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="别再直接把参考图丢给 AI 了，怎么用 Gemini 4 Neon 从 0 到 1 磨出高质量第一稿？">
+<meta property="og:description" content="Ian（@ianneo_ai）用 Gemini 4 Neon 把一套浅色 Liquid Glass 风格做成三版智能家居首页，复盘「从 0 到 1 磨出高质量第一稿」的五步做法。本页为 X 接口返回的正文，只包含前三步：拆透参考机制并定场景、并排出三版初稿并果断重做、拆掉卡片框让主角和控件从场景里长出来。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2131337752050639230.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2131337752050639230/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2131337752050639230/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Ian (伊恩)（@ianneo_ai）">
+<meta property="article:published_time" content="2026-12-11T10:38:13.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="别再直接把参考图丢给 AI 了，怎么用 Gemini 4 Neon 从 0 到 1 磨出高质量第一稿？">
+<meta name="twitter:description" content="Ian（@ianneo_ai）用 Gemini 4 Neon 把一套浅色 Liquid Glass 风格做成三版智能家居首页，复盘「从 0 到 1 磨出高质量第一稿」的五步做法。本页为 X 接口返回的正文，只包含前三步：拆透参考机制并定场景、并排出三版初稿并果断重做、拆掉卡片框让主角和控件从场景里长出来。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2131337752050639230/cover.jpg">
+<title>别再直接把参考图丢给 AI 了，怎么用 Gemini 4 Neon 从 0 到 1 磨出高质量第一稿？</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>别再直接把参考图丢给 AI 了，怎么用 Gemini 4 Neon 从 0 到 1 磨出高质量第一稿？</h1>
+<p class="meta">Ian (伊恩)（@ianneo_ai）　发布（北京时间）：2026-12-11 18:38<br>原帖：<a href="https://x.com/ianneo_ai/status/2131337752050639230">https://x.com/ianneo_ai/status/2131337752050639230</a><br>X Article：<a href="https://x.com/i/article/2131337752050639230">https://x.com/i/article/2131337752050639230</a><br>原文为中文，下为原文全文。 说明：X 接口返回的正文在第三步结束处截止（原文称共五步，第四、五步及 2 段对应提示词未随接口返回），本页仅收录已返回部分。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Ian（@ianneo_ai）用 Gemini 4 Neon 把一套浅色 Liquid Glass 风格做成三版智能家居首页，复盘「从 0 到 1 磨出高质量第一稿」的五步做法。本页为 X 接口返回的正文，只包含前三步：拆透参考机制并定场景、并排出三版初稿并果断重做、拆掉卡片框让主角和控件从场景里长出来。</p>
+<ol>
+<li>别把参考图或链接直接丢给 AI：它会照搬花哨装饰或只学到皮毛；底子没立住的第一稿，补二十轮也救不回来。</li><li>先让 AI 把参考站点一遍，拆出好看背后的机制和短板，再倒推选场景；「高级、通透」这类虚词要拆成感受、联想画面和具体视觉手法。</li><li>第一轮一次并排出三版不同布局（同一套数据，只换构图和主角），遮住方案名看能否一眼分清；局部问题顺手改，底子歪了就整版重来。</li><li>拆掉多余的圆角外框和卡片嵌套，让每版只留一个写实主角，删掉看不清的装饰小字；两个写实主角互相抢戏时，直接拿掉其中一个。</li><li>文中附带 4 段可直接复用的提示词（拆参考、出三版、整版打回、打破拘谨版式）。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/cover.jpg" alt="封面"></figure>
+<p>刷到一个爆火的风格参考，你兴冲冲连着链接或截图丢给 AI，心想照着这么好看的规范做，这把第一稿肯定稳了。结果三分钟出来一看，要么把参考里的花哨装饰硬搬过来，要么只学了个皮毛，看着还是廉价半成品。</p>
+<p>不少人卡在这一步，第一反应是顺着 AI 交的初版硬改，一会儿调阴影、一会儿换底色，折腾十几轮越改越散。</p>
+<p>其实底子没立住的第一稿，在上面补二十轮都救不回来。第一稿定的是后面整套页面的基调和标准，底子起不来，后面扩页怎么改都白搭。</p>
+<p>前几天用 Gemini 4 Neon，拿最近比较火的浅色 Liquid Glass 做下面这套智能家居首页，第一版出来照样不合格，我直接让它推翻重来。后面几轮把版式和材质一点点抠顺，磨出这三版不同布局的首页。</p>
+<p>这条发出去以后，不少小伙伴想蹲具体做法，问得多的是从 0 到 1 怎么先把高质量第一稿做出来。整套磨下来最实在的一点感受是，AI 出第一稿快是真快，可高质量的第一稿不光要好看，还得贴合产品场景、把风格真正融进界面里，底子稳不稳全看你前几轮怎么判断。</p>
+<p>下面把我从拿到风格参考到磨好这三版首页的五步完整摊开。每一步怎么拆参考、看到烂初稿怎么打回、怎么放大抠掉塑料感全写在里面，换到你自己的项目照着走就行。</p>
+<p>动手前的准备很简单。</p>
+<p>能读写本地文件的 AI 编程工具（比如 Antigravity、Claude Code），搭配自带或顺手的生图模型</p>
+<p>一份想学的风格参考，这次用的是 Liquid Glass 规范站拉齐精细度</p>
+<h2>第一步：先拆透参考机制，把风格和场景定实</h2>
+<p>拿到 Liquid Glass 规范站以后，我先没让 AI 动手画界面，而是让它先把参考站从头到尾点一遍，拆出好看背后的机制，顺手挑出原站的短板。</p>
+<p>拆下来很快能看清，Liquid Glass 立得住靠两件事，玻璃底下得有值得折射的光色或刻度，画面里得有让人想拖想滑的动作。</p>
+<p>摸清这两条，后面选方向就清楚了。如果你已经在做自己的产品，一眼就能看出这套风格合不合适。我这次是先定风格再倒推，最后选了浅色移动端的智能家居中控，调色温、滑亮度、拉窗帘，底下的光色和手势刚好全对得上。</p>
+<p>场景定完，还有一个细节得提前说透。平时嘴上跟 AI 说想要高级、通透、松弛，这几个词太虚了，直接丢过去，它脑子里的通透和高级十有八九会滑向暗黑底配发光渐变。</p>
+<p>定视觉风格有个很好用的土办法，挑两三个关键词，顺着感受、联想画面和视觉手法往下拆一层。</p>
+<p>拿这套智能家居想要的清晨通透感来说，感受是周末上午站在客厅里的安静利落，联想画面是白纱帘晨光、暖白墙面和一块压在细刻度上的水晶玻璃。</p>
+<p>落到视觉手法上就清楚了，暖白画廊底、极克制的浅灰，加上靠边缘真实折射立起来的液态玻璃控件。</p>
+<h2>我的做法</h2>
+<p>先让 AI 把 Liquid Glass 规范站在浅色模式点一遍，拆出核心机制和原站短板，再顺着机制倒推出浅色智能家居中控</p>
+<p>把想要的气质拆成具体的光影、底色和控件手法，别只给几个形容词让 AI 自己猜</p>
+<p>用一句话定清使用瞬间，比如周末上午在客厅打开手机，一眼看清室温和光线，随手一拖就能调灯和窗帘</p>
+<h2>拆风格选场景这么说</h2>
+<pre class="prompt"><code>先别做界面。帮我把 https://liquidglass.onemorethink.dev/ 切到浅色模式点一遍，拆出它好看背后的材质、光影和交互机制，顺手挑出两三处短板。再顺着这些机制，推荐几个能放大它长处、大家爱看的产品场景</code></pre>
+<p>如果你已经在做自己的产品，把最后一句换成让它结合你自己的项目，挑出适合参考的地方和别硬套的地方就行。</p>
+<h2>这一步的判断和取舍</h2>
+<p>选浅色不选暗黑 → 暗黑配霓虹太像 AI 默认画风，暖白浅色更贴合白天采光，细节磨到位了也更耐看</p>
+<p>风格参考和品质参考分开给 → 规范站只借折射和控件质感，想拉高整体精细度，顺手附一两张自己存的好界面，别指望靠一个链接让 AI 全猜对</p>
+<p>好参考靠平时攒 → 临时开工很难现搜出合心意的参考，平时每天看点好作品存下来，真要动手时直接拿出来用就行</p>
+<p>要是不知道去哪看、该看什么，也可以顺手翻翻我之前公开整理的审美开眼（https://ianneo.notion.site/taste），里面攒了不少值得细看的案例。</p>
+<h2>第二步：先出三版初稿探方向，该修的修、底子歪了就重来</h2>
+<p>风格和场景定实以后，就可以让 AI 动手出第一版界面了。</p>
+<p>第一轮别急着把圆角多大、字号多少全塞进去，细节太多反而会把大架子绑死，先交代清楚页面形态、使用瞬间，以及风格参考里重点吸收什么质感就行。</p>
+<p>这一步我习惯一次并排跑出三版不同布局，别只出一版碰运气。多方案对比就像拿同一批衣服搭出几套穿法，场景和数据保持一样，只换构图和主角，才能看出哪版更顺眼。</p>
+<p>审第一轮多方案有个好用的土标准，把方案名字遮住，只看版式和主视觉能不能一眼分清谁是谁。</p>
+<p>要是只差些局部细节，顺着调几轮就行；但如果只是换了张头图、下半截撞车，或者整体底子明显没立住，硬补只会越改越散，不如直接整版重来。</p>
+<h2>我的做法</h2>
+<p>用同一套虚构的客厅数据，单文件并排跑出 A、B、C 三版首页</p>
+<p>初版出来先退远扫大方向，看三版拉没拉开、有没有硬搬参考里的装饰、配图干不干净</p>
+<p>局部问题顺手改，真遇到整体底子起不来时，点名硬伤直接让它重排</p>
+<h2>出三版初稿这么说</h2>
+<pre class="prompt"><code>帮我做一个浅色模式的智能家居客厅首页，英文界面，用单文件 HTML 并排给我出 A、B、C 三套不同风格的方案。使用场景是周末上午在客厅看室温、调光和窗帘，三版用同一套虚构数据，但布局和视觉方向要真正拉开，别只换张头图、下面全长得一样。质感往 Liquid Glass 浅色那种通透折射的感觉靠，直接按成品水准做精细一点，别出成草稿</code></pre>
+<p>第一版跑出来以后，我退远扫了一眼，没去修细节，直接让它推翻重来。</p>
+<h2>整版打回重做这么说</h2>
+<pre class="prompt"><code>这版整体还不够格，别在上面小修小补了，直接推翻重做吧。第二个方案把参考站演示用的橘蓝彩条直接垫在字后面，看着太廉价了。三版也只是换了张头图，下半截全是一模一样的滑条和默认蓝开关，配图发灰，点击交互也很敷衍。按成熟产品的高保真水准，把三套方案各自重新做一遍，拉出三个真正不一样的布局方向</code></pre>
+<h2>这一步的判断和调整</h2>
+<p>第一版 B 方案直接套了参考站的橘蓝演示彩条 → 这种演示装饰放进真实界面里只会显乱，重做时全拿掉</p>
+<p>三版下半截全用了同一套滑条和默认蓝开关 → 只换头图不算真正的多方案，直接打回，让三版从上到下各自独立排</p>
+<p>底子起不来就别硬耗 → 局部小毛病顺手改就行，但一整轮看完都没感觉，多半是方向或理解偏了，直接重来比硬磨细节更省时间</p>
+<h2>第三步：拆掉常规卡片框，让主角和控件从场景里长出来</h2>
+<p>重做后的第二版干净多了，三个方向也拉开了。可多看两眼还是有点拘谨，上面切半张图框在圆角盒子里，下面塞几张小卡，底部还空出一大块。</p>
+<p>这种拘谨感，大多是因为主角没撑开，AI 下意识退回了常见的卡片堆叠，一眼看过去还是模板感。</p>
+<p>想跳出模板感，不用刻意搞花哨排版，试着让颜色、主视觉和控件都从产品自己的世界里长出来，每一样都说得出出处。比如这套暖白底来自日光墙面和白瓷，橙黄和晴蓝取自真实色温光谱，连调光控件也顺着眼前的家居场景走。</p>
+<p>拆掉多余外框的同时，顺手把页面里的内容松紧也调一下。底部一大块空着，角落里却堆着看不清的装饰小字，画面自然显得散。把没用的装饰字删掉，把真正要用的控件排稳，整页一下就利落了。</p>
+<h2>我的做法</h2>
+<p>拆掉多余的圆角外框和卡片嵌套，让三版各自立住一个主角（日光客厅配竖向调光条、无框俯视户型配空间锚点、吊灯配弧形调光条）</p>
+<p>补齐底部的温湿度和场景切换，把空着的留白收稳，顺手删掉角落里那些看不清的小号装饰字</p>
+<p>每版只留一个写实主角，别把两个互相抢戏的大件硬塞进同一个画面</p>
+<h2>打破拘谨版式这么说</h2>
+<pre class="prompt"><code>这版干净多了，不过排版还是有点拘谨，上面框半张图、下面排几张小卡，底部还空了一大片。把多余的圆角外框拆掉，放开重新排一下三版的布局，让每一版就突出一个跟家居场景贴合的大主角，再顺着配一个专属的液态玻璃控件。内容排匀一点，别底下空荡荡的，也别为了凑数往角落里塞看不清的装饰小字</code></pre>
+<h2>这一步的判断和调整</h2>
+<p>方案 B 的户型图原本框在圆角盒子里，底下空荡荡的 → 拆掉外框让户型图直接浮在画面上，下面补齐温控、光色和场景按钮</p>
+<p>方案 A 早期的实景图透视有点歪，右侧滑块还压在窗帘上 → 重新生成一张正面平视的白墙客厅，右边留出干净的白墙放滑块，生图时就得提前给控件留好位置</p>
+<p>另外，做到方案 C 时还踩过一个挺典型的坑。我在吊灯下面加了一枚很大的 3D 实体旋钮，不管换拉丝铝还是白瓷怎么调材质都别扭。</p>
+<p>退远一看才明白，根源出在结构上，上面挂着侧视吊灯，中间又压着一个正视旋钮，两个写实主角互相打架。遇到这种情况别在错结构里硬磨质感，直接拿掉厚重的旋钮外壳，只留吊灯当唯一主角，下面换成轻巧的弧形调光条，整屏一下就轻快了。</p>
+<p>还有，如果你在跳出常规卡片、想新布局时一时没思路，做一轮快速的竞品调研特别管用。去 Mobbin（https://mobbin.com/）翻一圈同品类或相邻品类的成熟 App 首页，或者从自己平时攒的灵感库里挑一两张构图利落的截图丢给 AI，只让它参考版式层次和留白节奏，内容照旧按你自己的来。</p>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131334152968638464.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131333339802148865.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131333705591672832.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131334248737165312.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131333032707764224.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131333862802530304.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131334497451065344.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131334879115894785.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131333601048596480.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131337752050639230/2131334062094901248.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>
