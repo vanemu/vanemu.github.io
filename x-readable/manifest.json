@@ -1,5 +1,5 @@
 {
-  "count": 178,
+  "count": 180,
   "items": [
     {
       "id": "2103142706134294775",
@@ -1424,6 +1424,22 @@
       "url": "https://x.com/addyosmani/status/2130198795678015606",
       "tweet_url": "https://x.com/addyosmani/status/2130198795678015606",
       "author": "addyosmani"
+    },
+    {
+      "id": "2131144556624384330",
+      "title_zh": "如何借助 Claude，让你在社交媒体上「科学地不可能不爆」（完整指南）",
+      "public_path": "articles/2131144556624384330.html",
+      "url": "https://x.com/densancar/status/2131144556624384330",
+      "tweet_url": "https://x.com/densancar/status/2131144556624384330",
+      "author": "densancar"
+    },
+    {
+      "id": "2130749150522114306",
+      "title_zh": "万能主提示词：修好任何 vibe coding 项目",
+      "public_path": "articles/2130749150522114306.html",
+      "url": "https://x.com/gabriel1/status/2130749150522114306",
+      "tweet_url": "https://x.com/gabriel1/status/2130749150522114306",
+      "author": "gabriel1"
     }
   ]
 }

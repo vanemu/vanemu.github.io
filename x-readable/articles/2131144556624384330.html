@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Deniz Sancar（@densancar，短视频增长工具 Virlo 的创始人之一）把「爆火」拆成可布置的条件：先找到所在领域里已经赢过的视频再动手拍，再用每天坚持的小动作积累势头，最后让接入 Virlo 数据的 Claude 去算「小账号离群爆款」并归纳出可复用的钩子、形式和角度。文末附一段可直接粘贴给 Claude 的提示词；文章兼有产品推广性质，作者也坦言单条视频永远没有保证。">
+<meta name="author" content="Deniz Sancar（@densancar）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2131144556624384330.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="如何借助 Claude，让你在社交媒体上「科学地不可能不爆」（完整指南）">
+<meta property="og:description" content="Deniz Sancar（@densancar，短视频增长工具 Virlo 的创始人之一）把「爆火」拆成可布置的条件：先找到所在领域里已经赢过的视频再动手拍，再用每天坚持的小动作积累势头，最后让接入 Virlo 数据的 Claude 去算「小账号离群爆款」并归纳出可复用的钩子、形式和角度。文末附一段可直接粘贴给 Claude 的提示词；文章兼有产品推广性质，作者也坦言单条视频永远没有保证。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2131144556624384330.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2131144556624384330/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2131144556624384330/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Deniz Sancar（@densancar）">
+<meta property="article:published_time" content="2026-12-10T21:50:31.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何借助 Claude，让你在社交媒体上「科学地不可能不爆」（完整指南）">
+<meta name="twitter:description" content="Deniz Sancar（@densancar，短视频增长工具 Virlo 的创始人之一）把「爆火」拆成可布置的条件：先找到所在领域里已经赢过的视频再动手拍，再用每天坚持的小动作积累势头，最后让接入 Virlo 数据的 Claude 去算「小账号离群爆款」并归纳出可复用的钩子、形式和角度。文末附一段可直接粘贴给 Claude 的提示词；文章兼有产品推广性质，作者也坦言单条视频永远没有保证。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2131144556624384330/cover.jpg">
+<title>如何借助 Claude，让你在社交媒体上「科学地不可能不爆」（完整指南）</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>如何借助 Claude，让你在社交媒体上「科学地不可能不爆」（完整指南）</h1>
+<p class="meta">Deniz Sancar（@densancar）　发布（北京时间）：2026-12-11 05:50<br>原帖：<a href="https://x.com/densancar/status/2131144556624384330">https://x.com/densancar/status/2131144556624384330</a><br>X Article：<a href="https://x.com/i/article/2131131930783440896">https://x.com/i/article/2131131930783440896</a><br>英文原题：How to Make it Scientifically Impossible to Not Go Viral on Social Media with Claude (Full Guide)<br>原文为英文，下为英中段落对照（中文为可读版译文）。 原文含 10 段短视频（每段约 7–11 秒），X 接口不返回它们在正文中的位置，集中放在文末。文末原有指向 virlo.ai 的推广链接。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Deniz Sancar（@densancar，短视频增长工具 Virlo 的创始人之一）把「爆火」拆成可布置的条件：先找到所在领域里已经赢过的视频再动手拍，再用每天坚持的小动作积累势头，最后让接入 Virlo 数据的 Claude 去算「小账号离群爆款」并归纳出可复用的钩子、形式和角度。文末附一段可直接粘贴给 Claude 的提示词；文章兼有产品推广性质，作者也坦言单条视频永远没有保证。</p>
+<ol>
+<li>把内容等式倒过来：不是拍完再祈祷，而是开拍前先找 3 条领域内的「胜利视频」，在它们之上做自己的版本——难的是找点子，不是拍和剪。</li><li>离群爆款的算法很简单：只和创作者自己的播放中位数比，≥10 倍即算（中位数 3,000 → 30,000 以上）；只研究小账号，大号发什么都有量，没有参考价值。</li><li>EAAR 测试循环（实验、评估、调整、重复）：头几周不看播放量，每条只测一个要素，每条记下钩子/形式/角度，2–6 周后把表现最好的并排找共同点。</li><li>「势头制造器」要小到状态最差的日子也能坚持，类比钢人队的《Renegade》、利物浦的《你永远不会独行》；作者每天 8 点跑 4 个 Claude 智能体自动找选题。</li><li>对 Mu 的「过期啦」等 App 做小红书/抖音短视频推广时，可直接借用「10× 中位数离群爆款 + 一行记录钩子/形式/角度」的选题方法；文中的 Virlo 接入与战绩数据为作者自述，需自行判断。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131144556624384330/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">500K TikTok followers in 6 months.</p><p class="zh">6 个月涨到 50 万 TikTok 粉丝。</p></section>
+<section class="pair"><p class="en">That was a faceless page I ran at 20, and if I started it today, I&#x27;d make it go viral on purpose and let Claude do most of my maths.</p><p class="zh">那是我 20 岁时运营的一个不露脸账号。如果今天从头再来，我会有意识地让它爆火，并让 Claude 替我算大部分的数。</p></section>
+<section class="pair"><p class="en">Because you can actually set up conditions for going viral.</p><p class="zh">因为爆火的条件，其实是可以事先布置好的。</p></section>
+<section class="pair"><p class="en">Elite sports teams do it with winning, every single week, and you can do exactly that with your videos.</p><p class="zh">顶级运动队每周都在用这种方式布置胜利，你也完全可以把它用在自己的视频上。</p></section>
+<section class="pair"><p class="en">Meanwhile some people post every day for years and never get anywhere.</p><p class="zh">与此同时，有些人每天发帖、坚持好几年，却始终毫无起色。</p></section>
+<section class="pair"><p class="en">So in this full guide I&#x27;m turning it into a method you can test yourself, step by step.</p><p class="zh">所以在这篇完整指南里，我把它整理成一套你可以自己一步步验证的方法。</p></section>
+<section class="pair"><p class="en">You&#x27;ll get my law of inevitability, a testing loop I call EAAR, and a Claude setup to go with it.</p><p class="zh">你会看到我的「必然性法则」、一个我称为 EAAR 的测试循环，以及配套的 Claude 设置。</p></section>
+<section class="pair"><p class="en">It&#x27;s long. Trust me, it&#x27;s worth it. Step 3 ends with a full prompt you can paste straight into Claude to find your next outlier.</p><p class="zh">文章很长，但相信我，值得读完。第 3 步末尾有一段完整的提示词，你可以直接粘贴进 Claude，找到你的下一个「离群爆款」。</p></section>
+<section class="pair"><p class="en">Here&#x27;s what&#x27;s actually in it.</p><p class="zh">下面是本文的实际内容。</p></section>
+<section class="pair"><p class="en">What makes winning inevitable</p><p class="zh">是什么让胜利成为必然</p></section>
+<section class="pair"><p class="en">Step 1: flip your content equation</p><p class="zh">第 1 步：把你的内容等式倒过来</p></section>
+<section class="pair"><p class="en">Why elite sports teams do this on purpose</p><p class="zh">为什么顶级运动队会刻意这么做</p></section>
+<section class="pair"><p class="en">Step 2: build momentum you can keep</p><p class="zh">第 2 步：建立你能坚持下去的势头</p></section>
+<section class="pair"><p class="en">Step 3: let Claude do your maths</p><p class="zh">第 3 步：让 Claude 帮你算数</p></section>
+<section class="pair"><p class="en">What this can&#x27;t do</p><p class="zh">这套方法做不到什么</p></section>
+<section class="pair"><p class="en">What it&#x27;s done for me</p><p class="zh">它为我带来了什么</p></section>
+<section class="pair"><h2 class="en">What makes winning inevitable</h2><h2 class="zh">是什么让胜利成为必然</h2></section>
+<section class="pair"><p class="en">Let me share one of my most powerful concepts on this planet.</p><p class="zh">我来分享一个我认为世界上最强大的概念之一。</p></section>
+<section class="pair"><p class="en">It&#x27;s quite esoteric, but when used correctly it&#x27;ll literally enable you to bend reality to your will.</p><p class="zh">它有点玄，但用对了，真的能让你随心所欲地扭转现实。</p></section>
+<section class="pair"><p class="en">Have you ever watched a football game where one team is three nil up and dominating?</p><p class="zh">你有没有看过这样的足球比赛：一支球队 3 比 0 领先、完全压制对手？</p></section>
+<section class="pair"><p class="en">Then their opponents score one goal, momentum completely shifts, and it seems inevitable they&#x27;re going to at least draw or win it.</p><p class="zh">然后对手进了一个球，势头彻底逆转，看起来他们至少扳平甚至赢下比赛已成必然。</p></section>
+<section class="pair"><p class="en">That is an example of a law of inevitability.</p><p class="zh">这就是「必然性法则」的一个例子。</p></section>
+<section class="pair"><p class="en">It doesn&#x27;t matter how hard you push or pull, you&#x27;re not going to stop something inevitable.</p><p class="zh">无论你怎么推、怎么拉，都挡不住一件必然会发生的事。</p></section>
+<section class="pair"><p class="en">So this is what most creators get told.</p><p class="zh">而大多数创作者被告知的是这样的：</p></section>
+<section class="pair"><p class="en">You have to post more.</p><p class="zh">你得发更多。</p></section>
+<section class="pair"><p class="en">You&#x27;ve got to put in more effort on every edit, and eventually someone will notice.</p><p class="zh">每一次剪辑都要投入更多精力，总有一天会有人注意到你。</p></section>
+<section class="pair"><p class="en">Now, let me tell you why I think that&#x27;s terrible advice.</p><p class="zh">现在我来说说，为什么我认为这是糟糕的建议。</p></section>
+<section class="pair"><p class="en">It&#x27;s why some people work so hard their entire life and still don&#x27;t get what they want.</p><p class="zh">这就是为什么有些人一辈子拼命努力，仍然得不到想要的东西。</p></section>
+<section class="pair"><p class="en">They&#x27;re fighting a law of inevitability, so they&#x27;re always climbing an uphill battle trying to get what they want.</p><p class="zh">他们在和必然性法则对抗，所以永远在逆流而上，苦苦追求想要的东西。</p></section>
+<section class="pair"><p class="en">Embrace it, use it to your advantage, and growing an account can feel like tiptoeing.</p><p class="zh">拥抱它、利用它，做号就会像踮着脚尖走路一样轻松。</p></section>
+<section class="pair"><p class="en">So I&#x27;ve explained it, now how do you use it?</p><p class="zh">概念讲完了，那该怎么用？</p></section>
+<section class="pair"><p class="en">It&#x27;s very, very simple. You&#x27;ve got to put conditions in place which make winning inevitable.</p><p class="zh">非常非常简单：你要布置好让胜利成为必然的条件。</p></section>
+<section class="pair"><p class="en">Number one, momentum builders, and number two, simple maths.</p><p class="zh">第一是「势头制造器」，第二是简单的数学。</p></section>
+<section class="pair"><p class="en">Each step below is one of those two.</p><p class="zh">下面每一步，都属于这两者之一。</p></section>
+<section class="pair"><h2 class="en">Step 1: flip your content equation</h2><h2 class="zh">第 1 步：把你的内容等式倒过来</h2></section>
+<section class="pair"><p class="en">Let&#x27;s start with simple maths.</p><p class="zh">先从简单的数学说起。</p></section>
+<section class="pair"><p class="en">If I give you a simple equation like 3 + 3 = 6, then 6 = 3 + 3 too, right?</p><p class="zh">如果我给你一个简单的等式，比如 3 + 3 = 6，那么 6 = 3 + 3 也成立，对吧？</p></section>
+<section class="pair"><p class="en">3 + 3 = 6</p><p class="zh">3 + 3 = 6</p></section>
+<section class="pair"><p class="en">6 = 3 + 3</p><p class="zh">6 = 3 + 3</p></section>
+<section class="pair"><p class="en">An equals sign dictates that both sides match, so it doesn&#x27;t matter which order you put them in, it&#x27;s one outcome.</p><p class="zh">等号意味着两边相等，所以无论你按什么顺序写，结果都是同一个。</p></section>
+<section class="pair"><p class="en">Now, this is going to sound silly.</p><p class="zh">接下来这个听起来会有点傻。</p></section>
+<section class="pair"><p class="en">Let&#x27;s say you&#x27;re a tennis player, and every time you win a match you eat ice cream.</p><p class="zh">假设你是网球运动员，每次赢球都会吃冰淇淋。</p></section>
+<section class="pair"><p class="en">You play 30 matches and win 20 of them. You eat ice cream after each win. For those 10 you lose, no ice cream.</p><p class="zh">你打了 30 场、赢了 20 场，每赢一场就吃冰淇淋；输掉的那 10 场，没有冰淇淋。</p></section>
+<section class="pair"><p class="en">So you basically ingrain it into your head, winning a match equals eating ice cream.</p><p class="zh">于是你基本上把这个等式刻进了脑子里：赢球等于吃冰淇淋。</p></section>
+<section class="pair"><p class="en">Now what happens if you flip it?</p><p class="zh">那如果把它倒过来会怎样？</p></section>
+<section class="pair"><p class="en">Start eating ice cream before your matches, and by that equation, you&#x27;re going to start winning more.</p><p class="zh">赛前就开始吃冰淇淋，按照这个等式，你就会开始赢得更多。</p></section>
+<section class="pair"><p class="en">You may say, Deniz, that&#x27;s ridiculous, no one is going to believe that.</p><p class="zh">你可能会说：Deniz，这太荒谬了，没人会信。</p></section>
+<section class="pair"><p class="en">Stick with me, because you should literally plan your content this way.</p><p class="zh">先别走，因为你真的应该这样规划内容。</p></section>
+<section class="pair"><p class="en">Right now you probably film something, post it, and just hope it does numbers.</p><p class="zh">现在你大概是先拍点东西、发出去，然后祈祷它有数据。</p></section>
+<section class="pair"><p class="en">Flip it. Start with a win that&#x27;s already happened in your niche, then build your video on top of it.</p><p class="zh">把它倒过来：从你所在领域里已经发生过的一次胜利出发，再在它的基础上做你的视频。</p></section>
+<section class="pair"><p class="en">Recording content and editing it is VERY easy nowadays.</p><p class="zh">如今录制和剪辑内容非常容易。</p></section>
+<section class="pair"><p class="en">Finding ideas is what&#x27;s actually hard, and that&#x27;s what this step fixes.</p><p class="zh">真正难的是找点子，而这一步解决的正是这个问题。</p></section>
+<section class="pair"><p class="en">By a winning video I mean an outlier, a video that did far more than its creator normally gets.</p><p class="zh">我说的「胜利视频」指的是离群爆款：一条远超其创作者平常数据的视频。</p></section>
+<section class="pair"><p class="en">Step 3 shows you how to spot one.</p><p class="zh">第 3 步会教你怎么识别它。</p></section>
+<section class="pair"><p class="en">Your job in step 1: find three winning videos in your niche before you film anything. (I find mine with Virlo, I&#x27;ll show you how in step 3.)</p><p class="zh">你在第 1 步的任务：开拍之前，先在你的领域里找到三条胜利视频。（我用 Virlo 找，第 3 步会演示。）</p></section>
+<section class="pair"><h2 class="en">Why elite sports teams do this on purpose</h2><h2 class="zh">为什么顶级运动队会刻意这么做</h2></section>
+<section class="pair"><p class="en">Well, what if I tell you elite sports teams literally take advantage of this?</p><p class="zh">那么，如果我告诉你，顶级运动队真的在利用这一点呢？</p></section>
+<section class="pair"><p class="en">There&#x27;s an NFL team called Pittsburgh Steelers who have an unofficial song called Renegade.</p><p class="zh">NFL 有支球队叫匹兹堡钢人队，他们有一首非官方的歌叫《Renegade》。</p></section>
+<section class="pair"><p class="en">They only play it at home, in a third or fourth quarter, with their defence on.</p><p class="zh">他们只在主场、第三或第四节、本队防守时播放它。</p></section>
+<section class="pair"><p class="en">When that song plays, their crowd knows to get up, wave their Terrible Towels and get involved.</p><p class="zh">这首歌一响，主场观众就知道该站起来，挥舞他们的「Terrible Towel」（可怕毛巾），一起参与进来。</p></section>
+<section class="pair"><p class="en">Now, you&#x27;d think that&#x27;s just a ritual. But someone actually ran numbers on it.</p><p class="zh">你可能觉得那只是个仪式。但真有人对它做过统计。</p></section>
+<section class="pair"><p class="en">A Point Park University study, reported by CBS Pittsburgh, covered 54 home games from 2014 to 2021 where Renegade played.</p><p class="zh">据 CBS Pittsburgh 报道，Point Park 大学的一项研究统计了 2014 到 2021 年间播放过《Renegade》的 54 场主场比赛。</p></section>
+<section class="pair"><p class="en">Pittsburgh lost... 7.</p><p class="zh">匹兹堡只输了……7 场。</p></section>
+<section class="pair"><p class="en">Opponents were seven times more likely to fumble or lose possession on their next play.</p><p class="zh">对手在下一次进攻中掉球或丢失球权的可能性高出七倍。</p></section>
+<section class="pair"><p class="en">Look how small that action is, right?</p><p class="zh">看看这个动作有多小，对吧？</p></section>
+<section class="pair"><p class="en">A crowd stands up and waves a towel, at one moment, every home game.</p><p class="zh">每个主场、在某个时刻，观众站起来挥一挥毛巾。</p></section>
+<section class="pair"><p class="en">Don&#x27;t get me wrong, a song on its own doesn&#x27;t win you a football game.</p><p class="zh">别误会，单靠一首歌赢不了一场橄榄球赛。</p></section>
+<section class="pair"><p class="en">What it does do is tie a small, repeatable action to a big moment, every single time.</p><p class="zh">它真正做到的，是每一次都把一个小小的、可重复的动作和一个关键时刻绑在一起。</p></section>
+<section class="pair"><p class="en">That&#x27;s part two of this law. You make simple low friction actions contribute to big wins.</p><p class="zh">这就是这条法则的第二部分：让简单、低阻力的动作为大胜利添砖加瓦。</p></section>
+<section class="pair"><p class="en">So let&#x27;s look at football.</p><p class="zh">再来看看足球。</p></section>
+<section class="pair"><p class="en">Liverpool fans sing You&#x27;ll Never Walk Alone before every home game.</p><p class="zh">利物浦球迷在每个主场比赛前都会唱《你永远不会独行》（You&#x27;ll Never Walk Alone）。</p></section>
+<section class="pair"><p class="en">Arsenal play North London Forever before home games at Emirates Stadium.</p><p class="zh">阿森纳在酋长球场的主场比赛前会播放《North London Forever》。</p></section>
+<section class="pair"><p class="en">You think these anthems exist for no reason?</p><p class="zh">你以为这些队歌的存在毫无理由？</p></section>
+<section class="pair"><p class="en">They&#x27;re momentum builders. They build an inevitability that your team is going to win before kick-off.</p><p class="zh">它们是势头制造器，在开球之前就建立起「我们队必胜」的必然感。</p></section>
+<section class="pair"><p class="en">And I&#x27;ll say it as an Arsenal fan, Arsenal didn&#x27;t just manifest a title, they really engineered it.</p><p class="zh">作为阿森纳球迷我也要说一句：阿森纳的冠军不只是「显化」出来的，而是实打实设计出来的。</p></section>
+<section class="pair"><h2 class="en">Step 2: build momentum you can keep</h2><h2 class="zh">第 2 步：建立你能坚持下去的势头</h2></section>
+<section class="pair"><p class="en">Your content needs its own Renegade.</p><p class="zh">你的内容需要它自己的《Renegade》。</p></section>
+<section class="pair"><p class="en">Very small, frictionless things you do every single time, tied to a win.</p><p class="zh">就是那些每一次都会做、非常小、毫无阻力，并且和胜利绑定的事情。</p></section>
+<section class="pair"><p class="en">I teach a framework for this called EAAR: experiment, assess, adapt, repeat.</p><p class="zh">我为此教一个框架，叫 EAAR：实验（experiment）、评估（assess）、调整（adapt）、重复（repeat）。</p></section>
+<section class="pair"><p class="en">It&#x27;s my scientific content testing loop.</p><p class="zh">这是我的科学化内容测试循环。</p></section>
+<section class="pair"><p class="en">For your first few weeks, we&#x27;re not caring about views.</p><p class="zh">最初几周，我们不在乎播放量。</p></section>
+<section class="pair"><p class="en">We&#x27;re not caring about virality either.</p><p class="zh">也不在乎是否爆火。</p></section>
+<section class="pair"><p class="en">This is all about testing, one feature per video, so you can scientifically see what&#x27;s actually driving engagement.</p><p class="zh">这一切都是为了测试：每条视频只测一个要素，这样你就能科学地看清到底是什么在驱动互动。</p></section>
+<section class="pair"><p class="en">Your job in step 2: pick momentum builders you&#x27;d keep up on a bad day.</p><p class="zh">你在第 2 步的任务：挑选即使状态很差的日子也能坚持的势头制造器。</p></section>
+<ul class="bl"><li><p class="en">check which trends are rising in your niche each morning</p><p class="zh">每天早上查看你所在领域里哪些趋势正在上升</p></li><li><p class="en">test one feature per video, so you know what drove engagement</p><p class="zh">每条视频只测一个要素，这样你就知道是什么带来了互动</p></li><li><p class="en">keep a simple note of hook, format and angle for every post</p><p class="zh">每条帖子都简单记下它的钩子、形式和切入角度</p></li><li><p class="en">after two to six weeks, pull up your best performers side by side</p><p class="zh">两到六周后，把表现最好的几条并排拿出来看</p></li><li><p class="en">ask what they share, then do more of that</p><p class="zh">问问它们有什么共同点，然后多做那一类</p></li></ul>
+<section class="pair"><p class="en">None of these take long, and every single one stacks your next win a little higher.</p><p class="zh">这些都不费时间，而每一项都会把你的下一次胜利再垫高一点。</p></section>
+<section class="pair"><p class="en">You&#x27;re basically trying to make momentum boring, so it happens without any willpower whatsoever.</p><p class="zh">你基本上是在把「积累势头」变得无聊，让它不需要任何意志力就能自动发生。</p></section>
+<section class="pair"><p class="en">Here&#x27;s my version.</p><p class="zh">下面是我的做法。</p></section>
+<section class="pair"><p class="en">Every morning at 8am, four Claude agents run for me.</p><p class="zh">每天早上 8 点，有四个 Claude 智能体为我运行。</p></section>
+<section class="pair"><p class="en">Two of them use Virlo&#x27;s API, one to find ranking videos for my YouTube channel, one to find viral football ideas for 38-0-0.</p><p class="zh">其中两个调用 Virlo 的 API：一个为我的 YouTube 频道找排名靠前的视频，一个为 38-0-0 找足球类的爆款点子。</p></section>
+<section class="pair"><p class="en">Then they make content from what they found.</p><p class="zh">然后它们根据找到的东西做出内容。</p></section>
+<section class="pair"><p class="en">That&#x27;s my Renegade, and it plays every single day without me.</p><p class="zh">这就是我的《Renegade》，它每天都在播放，不需要我在场。</p></section>
+<section class="pair"><h2 class="en">Step 3: let Claude do your maths</h2><h2 class="zh">第 3 步：让 Claude 帮你算数</h2></section>
+<section class="pair"><p class="en">Now you&#x27;re probably thinking, Deniz, how do I actually find these outliers? By hand it eats most of your time, so let&#x27;s make it simple.</p><p class="zh">你现在大概在想：Deniz，我到底该怎么找到这些离群爆款？手动找会吃掉你大部分时间，所以我们把它变简单。</p></section>
+<section class="pair"><p class="en">Bookmark this, because these four rules are a whole method on their own.</p><p class="zh">把这段收藏起来，因为这四条规则本身就是一整套方法。</p></section>
+<section class="pair"><p class="en">1. Stop studying viral videos, study outliers from small accounts instead.</p><p class="zh">1. 别再研究爆款视频了，改为研究小账号的离群爆款。</p></section>
+<section class="pair"><p class="en">A big account going viral tells you nothing.</p><p class="zh">大账号爆火，对你毫无参考价值。</p></section>
+<section class="pair"><p class="en">They can get views on practically anything.</p><p class="zh">他们几乎发什么都能有播放量。</p></section>
+<section class="pair"><p class="en">Smaller creators have to make videos that are perfect in concept to blow up.</p><p class="zh">小创作者的视频必须在概念上近乎完美，才能爆起来。</p></section>
+<section class="pair"><p class="en">So when a small account breaks out, that&#x27;s a concept you should take.</p><p class="zh">所以当一个小账号突然爆了，那就是你该拿来用的概念。</p></section>
+<section class="pair"><p class="en">So my maths is really simple here.</p><p class="zh">所以我这里的数学非常简单。</p></section>
+<section class="pair"><p class="en">Look at a creator&#x27;s last batch of videos.</p><p class="zh">看一位创作者最近一批视频。</p></section>
+<section class="pair"><p class="en">If any of them get 10 times their creator&#x27;s own median views, it&#x27;s an outlier.</p><p class="zh">如果其中任何一条的播放量达到该创作者自己播放量中位数的 10 倍，它就是离群爆款。</p></section>
+<section class="pair"><p class="en">You only compare a video with its creator&#x27;s own median, so follower count never comes into it.</p><p class="zh">你只拿一条视频和它创作者自己的中位数比，所以粉丝数根本不参与计算。</p></section>
+<ul class="bl"><li><p class="en">creator&#x27;s median: 3,000</p><p class="zh">创作者的中位数：3,000</p></li><li><p class="en">outlier line: 3,000 × 10 = 30,000</p><p class="zh">离群线：3,000 × 10 = 30,000</p></li><li><p class="en">any video over 30,000 = outlier</p><p class="zh">任何超过 30,000 的视频 = 离群爆款</p></li></ul>
+<section class="pair"><p class="en">2. Look for what winners have in common.</p><p class="zh">2. 找出赢家的共同点。</p></section>
+<section class="pair"><p class="en">One outlier could be luck.</p><p class="zh">一条离群爆款可能只是运气。</p></section>
+<section class="pair"><p class="en">But several outliers on one hook or one format, that&#x27;s a pattern you can actually use.</p><p class="zh">但如果好几条离群爆款用的是同一种钩子或同一种形式，那就是一个你真正能用的规律。</p></section>
+<section class="pair"><p class="en">I ask myself every time, was it a particular hook, a format, or an angle?</p><p class="zh">我每次都会问自己：是因为某个特定的钩子、某种形式，还是某个切入角度？</p></section>
+<section class="pair"><p class="en">Write each answer down in one line, like question hook, talking head, saving money angle.</p><p class="zh">把每个答案写成一行，比如「提问式钩子、真人出镜口播、省钱角度」。</p></section>
+<section class="pair"><p class="en">After two to six weeks you&#x27;ll see those lines come up again and again, and that&#x27;s your recipe.</p><p class="zh">两到六周后，你会看到这些行反复出现，那就是你的配方。</p></section>
+<section class="pair"><p class="en">3. When yours hits, repeat its recipe.</p><p class="zh">3. 当你的视频爆了，重复它的配方。</p></section>
+<section class="pair"><p class="en">There&#x27;s no point going viral unless you know what caused it and have a process to do it again.</p><p class="zh">如果你不知道爆火的原因、也没有一套能再做一次的流程，那爆火就毫无意义。</p></section>
+<section class="pair"><p class="en">I&#x27;ve tested this on my own Instagram.</p><p class="zh">我在自己的 Instagram 上测试过这一点。</p></section>
+<section class="pair"><p class="en">I found an example of someone talking about a training video for Anthropic that got over a hundred thousand views.</p><p class="zh">我发现有人讲 Anthropic 一段培训视频的内容，播放量超过十万。</p></section>
+<section class="pair"><p class="en">So I took this concept and applied it myself.</p><p class="zh">于是我拿来这个概念，自己做了一条。</p></section>
+<section class="pair"><p class="en">It became my most viewed Instagram short in a fortnight.</p><p class="zh">它成了我两周内播放量最高的 Instagram 短视频。</p></section>
+<section class="pair"><p class="en">4. Hand all of this to Claude.</p><p class="zh">4. 把这一切交给 Claude。</p></section>
+<section class="pair"><p class="en">By hand, rules 1 to 3 mean hours of scrolling and guesswork at midnight.</p><p class="zh">手动执行规则 1 到 3，意味着半夜花几个小时刷视频、靠猜。</p></section>
+<section class="pair"><p class="en">Claude can do it in one message, as long as it has all that social media data.</p><p class="zh">只要 Claude 拿到全部社交媒体数据，一条消息就能做完。</p></section>
+<section class="pair"><p class="en">You don&#x27;t need to code anything, you connect it once and talk to Claude like normal.</p><p class="zh">你不需要写任何代码：连接一次，然后像平常一样和 Claude 对话即可。</p></section>
+<section class="pair"><p class="en">So we built Virlo, which gives Claude a social media brain.</p><p class="zh">所以我们做了 Virlo，给 Claude 装上一个「社交媒体大脑」。</p></section>
+<section class="pair"><p class="en">It passes 40M+ viral videos from TikTok, Instagram Reels, YouTube Shorts and Meta ads straight over to Claude and ChatGPT.</p><p class="zh">它把来自 TikTok、Instagram Reels、YouTube Shorts 和 Meta 广告的 4000 万+ 条爆款视频直接传给 Claude 和 ChatGPT。</p></section>
+<section class="pair"><p class="en">Once it&#x27;s plugged in, here&#x27;s what Claude can do.</p><p class="zh">接入之后，Claude 能做这些事：</p></section>
+<ul class="bl"><li><p class="en">find outliers from small accounts in your niche</p><p class="zh">在你的领域里找出小账号的离群爆款</p></li><li><p class="en">read each outlier&#x27;s hook, format and angle</p><p class="zh">解读每条离群爆款的钩子、形式和切入角度</p></li><li><p class="en">pull trends to copy, with a stage on each one: fresh, rising, peaking or fading</p><p class="zh">拉取可以跟进的趋势，并标出每个趋势所处的阶段：新鲜、上升、见顶或衰退</p></li><li><p class="en">skip paid and boosted posts, because they&#x27;re flagged and never count as outliers</p><p class="zh">跳过付费和加热推广的帖子，因为它们会被标记出来，永远不算离群爆款</p></li></ul>
+<section class="pair"><p class="en">That&#x27;s how I use Claude to build me a pipeline that finds viral outliers for me on demand.</p><p class="zh">这就是我用 Claude 搭出一条按需为我找爆款离群视频的流水线的方法。</p></section>
+<section class="pair"><p class="en">One of our customers, Matt Berman at Emerald Digital, sends a weekly outlier drop to brands he works with.</p><p class="zh">我们的一位客户、Emerald Digital 的 Matt Berman，每周给合作品牌发送一份离群爆款清单。</p></section>
+<section class="pair"><p class="en">One client video from it did 11,645,949 views in 28 days.</p><p class="zh">其中一位客户的视频在 28 天内获得了 11,645,949 次播放。</p></section>
+<section class="pair"><p class="en">Your job in step 3: start for $0, give Claude your niche, and paste in this prompt.</p><p class="zh">你在第 3 步的任务：零成本起步，告诉 Claude 你的领域，然后粘贴这段提示词。</p></section>
+<pre class="prompt pair"><div class="en">You have Virlo connected. My niche is [your niche] on [TikTok / Instagram / YouTube].
+
+1. Use find_videos to pull videos in my niche from this month. Leave out paid and boosted posts, and keep to small accounts (under [20,000] followers) where you can see follower counts.
+2. Work out each outlier yourself. For each creator, take their videos you can see, find their median views, and divide each video&#x27;s views by it. Keep only videos at 10 or more.
+3. If you can&#x27;t see enough of a creator&#x27;s videos to work out their median, tell me and leave that video out. Never guess a number.
+4. For each outlier, give me its hook, format and angle, one line each, with a link and its views next to its creator&#x27;s median.
+5. Use get_content_trends and tell me which trends in my niche are fresh or rising right now.
+6. Group my outliers by shared hook or format, and tell me which pattern shows up most.
+7. Write me 3 video ideas that copy that pattern with my own angle, each with a spoken hook and an on-screen text hook.</div><div class="zh">我已连接 Virlo。我的领域是 [你的领域]，平台是 [TikTok / Instagram / YouTube]。
+
+1. 用 find_videos 拉取本月我所在领域的视频。排除付费和加热推广的帖子，并只保留能看到粉丝数的小账号（粉丝少于 [20,000]）。
+2. 自己算出每条离群爆款。对每位创作者，取你能看到的他的视频，求出播放量中位数，再用每条视频的播放量除以它。只保留倍数在 10 及以上的视频。
+3. 如果某位创作者你能看到的视频不够、算不出中位数，就告诉我，并把那条视频剔除。绝不要猜数字。
+4. 对每条离群爆款，分别用一行给出它的钩子、形式和切入角度，并附上链接，以及它的播放量与该创作者中位数的对比。
+5. 用 get_content_trends 告诉我，我所在领域里现在有哪些趋势是新鲜的或正在上升的。
+6. 按共同的钩子或形式给这些离群爆款分组，告诉我哪种规律出现得最多。
+7. 给我写 3 个照搬这一规律、但用我自己角度的视频点子，每个都附一句口播钩子和一句屏幕文字钩子。</div></pre>
+<section class="pair"><p class="en">Swap in your niche and platform, and that&#x27;s rules 1 to 3 in one message. Job done.</p><p class="zh">换上你的领域和平台，一条消息就完成了规则 1 到 3。搞定。</p></section>
+<section class="pair"><h2 class="en">What this can&#x27;t do</h2><h2 class="zh">这套方法做不到什么</h2></section>
+<section class="pair"><p class="en">Honestly, it&#x27;s quite esoteric, and it&#x27;s easy to not believe.</p><p class="zh">老实说，这个概念有点玄，很容易让人不信。</p></section>
+<section class="pair"><p class="en">So here&#x27;s where it falls down.</p><p class="zh">所以下面是它不灵的地方。</p></section>
+<section class="pair"><p class="en">One giant hit on a tiny account can still be luck.</p><p class="zh">小账号上的一次巨大爆款，仍然可能只是运气。</p></section>
+<section class="pair"><p class="en">That&#x27;s why I look for accounts that broke out more than once.</p><p class="zh">所以我会找那些不止一次爆过的账号。</p></section>
+<section class="pair"><p class="en">When I say scientific, I mean testing over a run of videos. No single video is ever guaranteed, and you&#x27;ll still have flops.</p><p class="zh">我说「科学」，指的是在一系列视频上做测试。没有哪一条视频是有保证的，你仍然会有扑街的作品。</p></section>
+<section class="pair"><p class="en">It also won&#x27;t turn a bad video into a good one.</p><p class="zh">它也不会把一条烂视频变成好视频。</p></section>
+<section class="pair"><p class="en">If your hook is right and your edit is painful to watch, people still scroll.</p><p class="zh">如果你的钩子对了，但剪辑看着让人难受，观众照样会划走。</p></section>
+<section class="pair"><p class="en">If you&#x27;re starting from scratch, those first two to six weeks of testing will feel slow, so pick momentum builders you&#x27;d keep up even when nothing&#x27;s landing.</p><p class="zh">如果你从零开始，最初两到六周的测试会感觉很慢，所以要挑选那种即使什么都没起色、你也能坚持下去的势头制造器。</p></section>
+<section class="pair"><p class="en">Whether this law actually exists or it&#x27;s a placebo effect, it&#x27;s working for me.</p><p class="zh">无论这条法则是真实存在还是安慰剂效应，它在我身上都奏效了。</p></section>
+<section class="pair"><h2 class="en">What it&#x27;s done for me</h2><h2 class="zh">它为我带来了什么</h2></section>
+<section class="pair"><p class="en">I can only speak from personal experience, so here it is.</p><p class="zh">我只能从个人经历出发，以下就是。</p></section>
+<ul class="bl"><li><p class="en">500K TikTok followers in 6 months on that faceless page</p><p class="zh">那个不露脸账号 6 个月涨到 50 万 TikTok 粉丝</p></li><li><p class="en">my follower count going from 20,000 to 50,000 in just over 24 hours</p><p class="zh">粉丝数在 24 小时多一点的时间里从 2 万涨到 5 万</p></li><li><p class="en">1M players in its first 5 days for 38-0-0, my football game, no paid ads</p><p class="zh">我的足球游戏 38-0-0 上线头 5 天 100 万玩家，没有投放付费广告</p></li><li><p class="en">UK&#x27;s No. 1 free app on 9 June 2026, above Fortnite</p><p class="zh">2026 年 6 月 9 日登上英国免费 App 榜第 1 名，排在 Fortnite（堡垒之夜）之前</p></li><li><p class="en">over 3 million players since, all organic, marketed with Virlo data</p><p class="zh">此后累计超过 300 万玩家，全部自然增长，用 Virlo 数据做营销</p></li><li><p class="en">120,000+ sign-ups for Virlo, grown organically through content</p><p class="zh">Virlo 注册用户 12 万+，全部通过内容自然增长</p></li></ul>
+<section class="pair"><p class="en">I marketed 38-0-0 with Virlo data and no paid ads, so that&#x27;s my biggest test of all this, by a mile.</p><p class="zh">我用 Virlo 的数据、零付费广告来推广 38-0-0，所以这是对这一切最大的检验，遥遥领先。</p></section>
+<section class="pair"><p class="en">Since I started doing this, things have literally fallen into place.</p><p class="zh">自从我开始这么做，事情真的就水到渠成了。</p></section>
+<section class="pair"><p class="en">So start building momentum with very small frictionless things.</p><p class="zh">所以，从非常小、毫无阻力的事情开始积累势头。</p></section>
+<section class="pair"><p class="en">And start making it inevitable that you tie actions to wins.</p><p class="zh">并开始让「把行动与胜利绑定」成为必然。</p></section>
+<section class="pair"><p class="en">→ Give Claude a social media brain for $0</p><p class="zh">→ 零成本给 Claude 装上社交媒体大脑</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133788155416576.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133788155416576.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133001811574784.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133001811574784.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133247937462272.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133247937462272.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133128987099136.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133128987099136.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133901816860672.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133901816860672.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131132226163097600.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131132226163097600.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133487340027904.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133487340027904.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133626062340096.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133626062340096.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133368506974208.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131133368506974208.mp4"></video><p class="caption">配图（视频）</p></figure><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131132640174493696.jpg" src="https://blog.vanemu.com/x-readable/media/2131144556624384330/2131132640174493696.mp4"></video><p class="caption">配图（视频）</p></figure>
+</div>
+</body>
+</html>
