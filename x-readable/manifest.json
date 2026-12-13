@@ -1,5 +1,5 @@
 {
-  "count": 180,
+  "count": 181,
   "items": [
     {
       "id": "2103142706134294775",
@@ -1440,6 +1440,14 @@
       "url": "https://x.com/gabriel1/status/2130749150522114306",
       "tweet_url": "https://x.com/gabriel1/status/2130749150522114306",
       "author": "gabriel1"
+    },
+    {
+      "id": "2131987170575696166",
+      "title_zh": "模型升级后给 AI 规则做体检：Astra 6.3 自检与迁移提示词",
+      "public_path": "articles/2131987170575696166.html",
+      "url": "https://x.com/hzlzh/status/2131987170575696166",
+      "tweet_url": "https://x.com/hzlzh/status/2131987170575696166",
+      "author": "hzlzh"
     }
   ]
 }
