@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Baye（@waylybaye）分享他在 Xcode 里用多个 Agent 并行开发时的编译工作流：每个 worktree 单独一份 DerivedData，开启全局共享的 CAS 编译缓存，并配好 Prefix Mapping（含 worktree 根目录映射），让跨 worktree 的缓存命中接近 100%。他说每个 worktree 冷编译只需几十秒，这套做法也用在了 CI 中，能节省大量成本。">
+<meta name="author" content="Baye（@waylybaye）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2125881503905460570.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="使用 Xcode 多 Agent 并行开发时，最快的编译方式">
+<meta property="og:description" content="Baye（@waylybaye）分享他在 Xcode 里用多个 Agent 并行开发时的编译工作流：每个 worktree 单独一份 DerivedData，开启全局共享的 CAS 编译缓存，并配好 Prefix Mapping（含 worktree 根目录映射），让跨 worktree 的缓存命中接近 100%。他说每个 worktree 冷编译只需几十秒，这套做法也用在了 CI 中，能节省大量成本。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2125881503905460570.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2125881503905460570/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2125881503905460570/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Baye（@waylybaye）">
+<meta property="article:published_time" content="2026-11-26T09:17:02.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用 Xcode 多 Agent 并行开发时，最快的编译方式">
+<meta name="twitter:description" content="Baye（@waylybaye）分享他在 Xcode 里用多个 Agent 并行开发时的编译工作流：每个 worktree 单独一份 DerivedData，开启全局共享的 CAS 编译缓存，并配好 Prefix Mapping（含 worktree 根目录映射），让跨 worktree 的缓存命中接近 100%。他说每个 worktree 冷编译只需几十秒，这套做法也用在了 CI 中，能节省大量成本。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2125881503905460570/cover.jpg">
+<title>使用 Xcode 多 Agent 并行开发时，最快的编译方式</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+
+.pair.quote{margin-left:1rem;padding:.6rem .9rem;background:#f7f7f7;border-radius:6px;font-style:italic}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>使用 Xcode 多 Agent 并行开发时，最快的编译方式</h1>
+<p class="meta">Baye（@waylybaye）　发布（北京时间）：2026-11-26 17:17<br>原帖：<a href="https://x.com/waylybaye/status/2125881503905460570">https://x.com/waylybaye/status/2125881503905460570</a><br>X Article：<a href="https://x.com/i/article/2125875151351033856">https://x.com/i/article/2125875151351033856</a><br>原文为中文，下为原文全文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>Baye（@waylybaye）分享他在 Xcode 里用多个 Agent 并行开发时的编译工作流：每个 worktree 单独一份 DerivedData，开启全局共享的 CAS 编译缓存，并配好 Prefix Mapping（含 worktree 根目录映射），让跨 worktree 的缓存命中接近 100%。他说每个 worktree 冷编译只需几十秒，这套做法也用在了 CI 中，能节省大量成本。</p>
+<ol>
+<li>问题所在：DerivedData 同一时间只能有一个编译进程写入，多 Agent、多 worktree 并行时如果共用或排队编译，就会互相等待。</li><li>CAS：Xcode 26 起引入基于内容寻址的编译缓存（Compilation Cache / CAS），编译结果存进全局目录，多个 xcodebuild 可并发安全读写；新 worktree 的 DerivedData 即使是空的，也能复用之前编好的产物。</li><li>Prefix Mapping：CAS 默认把文件绝对路径算进 cache key，换个 worktree 目录就会大量 miss；Xcode 27 起支持 Prefix Mapping，让缓存与目录位置无关。</li><li>文末给出示例 xcodebuild 参数（需要 Xcode 27）：COMPILATION_CACHE_ENABLE_CACHING、共享的 COMPILATION_CACHE_CAS_PATH、Swift/Clang 的 Prefix Mapping 开关与 $WORKTREE_ROOT 映射，并关闭索引存储。</li><li>对 Mu 的 iOS 开发（如「过期啦」）可参考：让多个 Agent 各用一个 worktree 并行改代码时，用这套参数避免编译互相排队；同样适用于 CI。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2125881503905460570/cover.jpg" alt="封面"></figure>
+<p>看到很多人多 Agent 并行开发 Xcode 项目时，还在用比较笨的排队编译的方法。分享一下我的工作流，应该是目前最快的编译方式。每个 worktree 冷编译只需要几十秒。我还用在了 CI 中，能节省大量成本。</p>
+<p>太长不看版，直接告诉你的 Agent：「每个 worktree 单独 DerivedData，开启全局共享的 CAS 编译缓存，并配好 Prefix Mapping（含 worktree 根目录映射），确保跨 worktree 的 Cache Hit 接近 100%。」</p>
+<h2>什么是 Derived Data？</h2>
+<p>Derived Data 就是 Xcode 的编译目录，几 G 到几十 G 大小。缺点是同一时间只能有一个编译进程写入。所以每个 worktree 需要各自隔离一份。</p>
+<h2>什么是 CAS？</h2>
+<p>Xcode 26 开始引入了基于内容寻址的编译缓存（Compilation Cache / CAS）。可以把编译结果存进一个全局目录，支持多个 xcodebuild 并发安全读写。哪怕新开的 worktree DerivedData 是空的，也能直接复用之前编好的产物。</p>
+<h2>什么是 CAS Prefix Mapping？</h2>
+<p>CAS 默认会把文件的绝对路径算进 cache key。但每个 worktree 的路径都不一样，同一份代码换个目录就会大量 miss。 Xcode 27 开始支持用 Prefix Mapping，可以让缓存与目录位置无关。</p>
+<p>示例 xcodebuild 参数（需要 Xcode 27）：</p>
+<pre class="prompt"><code>COMPILATION_CACHE_ENABLE_CACHING=YES \
+COMPILATION_CACHE_CAS_PATH=~/Library/Developer/Xcode/DerivedData/CompilationCache.noindex \
+SWIFT_ENABLE_PREFIX_MAPPING=YES SWIFT_ENABLE_PROJECT_PREFIX_MAPPING=YES \
+CLANG_ENABLE_PREFIX_MAPPING=YES CLANG_ENABLE_PROJECT_PREFIX_MAPPING=YES \
+SWIFT_OTHER_PREFIX_MAPPINGS=&quot;$WORKTREE_ROOT=/^wt&quot; \
+CLANG_OTHER_PREFIX_MAPPINGS=&quot;$WORKTREE_ROOT=/^wt&quot; \
+COMPILER_INDEX_STORE_ENABLE=NO INDEX_ENABLE_DATA_STORE=NO</code></pre>
+
+</div>
+</body>
+</html>
