@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="独立开发者 Frederick James（@frederickjames）复盘他的 Agent「fredbot」如何几乎全自动地运营一款健康与身心状态类 iOS App，做到约 2,500 美元 MRR：人选细分领域、定价并做 V1，fredbot 跑在 Hetzner VPS 上的 Claude Code 里，用自研的 slideshow.sh 生成并发布 TikTok 内容，用 reception.sh 处理用户反馈、追加销售和挽留流失。他也坦白局限：营销像抽奖、流失率高、远程 Agent 编译发布 iOS 构建很难，下一步打算转向 B2C Web App。">
+<meta name="author" content="Frederick James（@frederickjames）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2132464555163083148.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="我的 Agent fredbot 如何用 iOS App 创造被动收入（2.5k MRR）">
+<meta property="og:description" content="独立开发者 Frederick James（@frederickjames）复盘他的 Agent「fredbot」如何几乎全自动地运营一款健康与身心状态类 iOS App，做到约 2,500 美元 MRR：人选细分领域、定价并做 V1，fredbot 跑在 Hetzner VPS 上的 Claude Code 里，用自研的 slideshow.sh 生成并发布 TikTok 内容，用 reception.sh 处理用户反馈、追加销售和挽留流失。他也坦白局限：营销像抽奖、流失率高、远程 Agent 编译发布 iOS 构建很难，下一步打算转向 B2C Web App。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2132464555163083148.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2132464555163083148/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2132464555163083148/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Frederick James（@frederickjames）">
+<meta property="article:published_time" content="2026-12-14T13:15:43.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我的 Agent fredbot 如何用 iOS App 创造被动收入（2.5k MRR）">
+<meta name="twitter:description" content="独立开发者 Frederick James（@frederickjames）复盘他的 Agent「fredbot」如何几乎全自动地运营一款健康与身心状态类 iOS App，做到约 2,500 美元 MRR：人选细分领域、定价并做 V1，fredbot 跑在 Hetzner VPS 上的 Claude Code 里，用自研的 slideshow.sh 生成并发布 TikTok 内容，用 reception.sh 处理用户反馈、追加销售和挽留流失。他也坦白局限：营销像抽奖、流失率高、远程 Agent 编译发布 iOS 构建很难，下一步打算转向 B2C Web App。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2132464555163083148/cover.jpg">
+<title>我的 Agent fredbot 如何用 iOS App 创造被动收入（2.5k MRR）</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+
+.pair.quote{margin-left:1rem;padding:.6rem .9rem;background:#f7f7f7;border-radius:6px;font-style:italic}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>我的 Agent fredbot 如何用 iOS App 创造被动收入（2.5k MRR）</h1>
+<p class="meta">Frederick James（@frederickjames）　发布（北京时间）：2026-12-14 21:15<br>原帖：<a href="https://x.com/frederickjames/status/2132464555163083148">https://x.com/frederickjames/status/2132464555163083148</a><br>X Article：<a href="https://x.com/i/article/2132335839107788800">https://x.com/i/article/2132335839107788800</a><br>英文原题：How my agent, fredbot, created passive income from iOS apps ($2.5k MRR).<br>原文为英文，下为逐段原文及中文译文。 原文中的「hatWW」一行按接口返回原样保留。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>独立开发者 Frederick James（@frederickjames）复盘他的 Agent「fredbot」如何几乎全自动地运营一款健康与身心状态类 iOS App，做到约 2,500 美元 MRR：人选细分领域、定价并做 V1，fredbot 跑在 Hetzner VPS 上的 Claude Code 里，用自研的 slideshow.sh 生成并发布 TikTok 内容，用 reception.sh 处理用户反馈、追加销售和挽留流失。他也坦白局限：营销像抽奖、流失率高、远程 Agent 编译发布 iOS 构建很难，下一步打算转向 B2C Web App。</p>
+<ol>
+<li>App 本身不特别，细分领域决定一切：健康与身心状态（痛点明确、趋势增长）；定价为终身 49.99 美元、每周 6.99 美元、年度退出优惠 24.99 美元，并按各国 GDP 做购买力平价本地化；原生 SwiftUI、Cloudflare R2、本地数据库且无需登录。</li><li>fredbot 的配置：每月 14 欧元的 Hetzner VPS + 在自定义框架中运行的 Claude Code（通过 Anthropic 创业公司计划免费，否则至少每月 100 美元）；slideshow.sh 提供 TikTok API 自动发帖，reception.sh 通过 MCP 让 Agent 处理 100% 的用户问题，并发优惠、折扣来转化和防流失。</li><li>营销流程：生成 TikTok 幻灯片（后来改为蒙太奇视频），总是发到草稿箱以便选音乐、避免直接发布伤害触达；在越南时改用企业账号做地区定向，把受众拉回美国；每天分析爆款并尝试复刻。少数爆款带来了 95% 的订阅。</li><li>局限：营销感觉随机，几条帖子约 100 万播放但难以复刻，多数在 2 千到 2 万之间；流失率高，Reception 只挽回约 20%；iOS 编译构建是远程 Agent 的最大瓶颈，可选 Mac mini、Xcode Cloud + GitHub CI/CD 或本机后台构建。</li><li>对 Mu 的「过期啦」可对照：用 MCP 让 Agent 接管用户反馈和客服（Mu 已把 AI 客服交给 AI），在对话中用优惠挽留退款/流失用户，并注意定价本地化与细分领域选择。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2132464555163083148/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">We all have the same dream:</p><p class="zh">我们都有同一个梦想：</p></section>
+<section class="pair quote"><p class="en">&quot;Hey Claude, make me $10k mrr, make no mistakes.&quot;</p><p class="zh">“Hey Claude，帮我做到 1 万美元 MRR，别出错。”</p></section>
+<section class="pair"><p class="en">Well, I&#x27;ve done it (with a few caveats).</p><p class="zh">嗯，我做到了（但有一些前提条件）。</p></section>
+<section class="pair"><p class="en">This is exactly how, and, more importantly what, I&#x27;m doing next.</p><p class="zh">下面就是具体怎么做的，更重要的是，接下来我打算做什么。</p></section>
+<section class="pair"><h2 class="en">💽 Part One: The App</h2><h2 class="zh">💽 第一部分：App</h2></section>
+<section class="pair"><p class="en">The app isn&#x27;t special, but niche is everything.</p><p class="zh">这个 App 并不特别，但细分领域决定一切。</p></section>
+<section class="pair"><p class="en">1. Health &amp; wellness (painkiller, growing trend).</p><p class="zh">1. 健康与身心状态（解决痛点，趋势在增长）。</p></section>
+<section class="pair"><p class="en">2. Pricing:</p><p class="zh">2. 定价：</p></section>
+<ul class="bl"><li><p class="en">Lifetime $49.99</p><p class="zh">终身 49.99 美元</p></li><li><p class="en">Weekly $6.99</p><p class="zh">每周 6.99 美元</p></li><li><p class="en">Yearly Exit Offer $24.99</p><p class="zh">年度退出优惠 24.99 美元</p></li></ul>
+<section class="pair"><p class="en">3. All pricing localised to relative GDP (PP).</p><p class="zh">3. 所有定价都按当地相对 GDP 做本地化（购买力平价）。</p></section>
+<section class="pair"><p class="en">4. Native SwiftUI, liquid glass.</p><p class="zh">4. 原生 SwiftUI，液态玻璃（liquid glass）风格。</p></section>
+<section class="pair"><p class="en">5. Cloudflare R2 asset storage.</p><p class="zh">5. 用 Cloudflare R2 存资源。</p></section>
+<section class="pair"><p class="en">6. Local db (no sign-in or data sharing).</p><p class="zh">6. 本地数据库（无需登录，也不共享数据）。</p></section>
+<section class="pair"><p class="en">I chose the app niche, name, and made the V1. Agents are incredible, but I still don&#x27;t trust Claude for app review edge cases. Setting the foundations yourself yields better results.</p><p class="zh">App 的细分领域、名字是我选的，V1 也是我做的。Agent 很了不起，但我仍然不放心把 App 审核的边缘情况交给 Claude。自己打好基础，结果会更好。</p></section>
+<section class="pair"><h2 class="en">🤖 Part Two: Fredbot</h2><h2 class="zh">🤖 第二部分：Fredbot</h2></section>
+<section class="pair"><h2 class="en">1. Hetzner VPS</h2><h2 class="zh">1. Hetzner VPS</h2></section>
+<section class="pair"><p class="en">Check their site few times a day, and you&#x27;ll get the old hardware (best deals). Mine is 14 euro/mo (a tax deductible) and runs everything I possibly need it to!</p><p class="zh">一天多看几次他们的网站，就能抢到旧款硬件（最划算）。我这台每月 14 欧元（可以抵税），能跑我需要的一切！</p></section>
+<section class="pair"><h2 class="en">2. Claude Code.</h2><h2 class="zh">2. Claude Code。</h2></section>
+<section class="pair"><p class="en">Claude runs inside the VPS in a custom harness. This would be the biggest expense, at the very least $100/mo. But I get for free via Anthropic for startups program. I personally think this was all only possible this year with Opus 5.5. It&#x27;s so powerful, and importantly cheap to run on loops.</p><p class="zh">Claude 在 VPS 里的一套自定义运行框架中工作。这本该是最大的一笔开销，至少每月 100 美元。但我通过 Anthropic 的创业公司计划免费获得。我个人认为，这一切只有在今年有了 Opus 5.5 之后才成为可能。它非常强大，而且重要的是，放在循环里跑成本很低。</p></section>
+<section class="pair"><p class="en">This is, essentially, my own version of openclaw, with unique connectors. Such as...</p><p class="zh">本质上，这就是我自己版本的 openclaw，配上独特的连接器。比如……</p></section>
+<section class="pair"><h2 class="en">3. slideshow.sh for Tiktok API access.</h2><h2 class="zh">3. slideshow.sh：用于接入 TikTok API。</h2></section>
+<section class="pair"><p class="en">Slideshow is my own tool. I built it internally to work with fredbot, and decided to make it public. It&#x27;s a slideshow generation tool, as well as the TikTok API for a one time lifetime fee.</p><p class="zh">Slideshow 是我自己的工具。我最初在内部为配合 fredbot 而做，后来决定公开。它是一个幻灯片生成工具，同时也以一次性终身付费的方式提供 TikTok API。</p></section>
+<section class="pair"><p class="en">With the TikTok API, your agent can automate posting! Frebot always post to drafts, because direct can hurt reach.</p><p class="zh">有了 TikTok API，你的 Agent 就能自动发帖！Frebot 总是发到草稿箱，因为直接发布可能会伤害触达。</p></section>
+<section class="pair"><h2 class="en">4. reception.sh for conversion, feedback &amp; retention.</h2><h2 class="zh">4. reception.sh：用于转化、反馈和留存。</h2></section>
+<section class="pair"><p class="en">This is, arguably, the most important part of the setup. Again, there&#x27;s a pattern here, this is a tool that I was using in my own apps long before it was a SaaS that myself and @andilosing made!</p><p class="zh">这可以说是整套配置中最重要的部分。这里又有一个规律：这个工具在成为我和 @andilosing 一起做的 SaaS 之前很久，我就已经在自己的 App 里用了！</p></section>
+<section class="pair"><p class="en">I use it on all my apps for a very good reasons:</p><p class="zh">我在所有 App 里都用它，理由很充分：</p></section>
+<section class="pair"><p class="en">1. Automates user feedback.</p><p class="zh">1. 自动处理用户反馈。</p></section>
+<section class="pair"><p class="en">Reception has an MCP. So my agent handles 100% of user issues!</p><p class="zh">Reception 有 MCP，所以我的 Agent 能处理 100% 的用户问题！</p></section>
+<section class="pair"><p class="en">2. Upsells &amp; converts users.</p><p class="zh">2. 追加销售并转化用户。</p></section>
+<section class="pair"><p class="en">Sends them offers and discounts. In the chat &amp; via app notifications.</p><p class="zh">在聊天里以及通过 App 通知给他们发送优惠和折扣。</p></section>
+<section class="pair"><p class="en">3. Prevents churn.</p><p class="zh">3. 防止流失。</p></section>
+<section class="pair"><p class="en">User raises an issue or wants refund via the chat, we give them a special discount and/or fix their issues!</p><p class="zh">用户在聊天里提出问题或想退款时，我们给他们特别折扣，和/或解决他们的问题！</p></section>
+<section class="pair"><p class="en">For iOS apps, specifically, compiling builds is the biggest bottleneck.</p><p class="zh">对 iOS App 来说，编译构建尤其是最大的瓶颈。</p></section>
+<section class="pair"><p class="en">There&#x27;s a few options:</p><p class="zh">有几种选择：</p></section>
+<ul class="bl"><li><p class="en">Put fredbot on a dedicated mac mini (easiest).</p><p class="zh">把 fredbot 放在一台专门的 Mac mini 上（最简单）。</p></li><li><p class="en">Use xcode cloud + github cicd for remote builds.</p><p class="zh">用 Xcode Cloud + GitHub CI/CD 做远程构建。</p></li><li><p class="en">Trigger builds locally on own device in background.</p><p class="zh">在自己的设备上后台触发构建。</p></li><li><p class="en">Move to a web product (more on this later).</p><p class="zh">转向 Web 产品（后面再谈）。</p></li></ul>
+<section class="pair"><p class="en">An honorable mention for this setup here goes to @oliverhenry who did a similar setup with openclaw and his bot, Larry! I took a lot of inspiration from him here, thank you for paving the way king 🫡</p><p class="zh">这套配置还要特别提一下 @oliverhenry，他用 openclaw 和他的机器人 Larry 做了类似的配置！我从他那里获得了很多启发，谢谢你开路，王者 🫡</p></section>
+<section class="pair"><h2 class="en">💰 Part Three: Marketing</h2><h2 class="zh">💰 第三部分：营销</h2></section>
+<section class="pair"><p class="en">The workflow is this:</p><p class="zh">工作流程是这样的：</p></section>
+<section class="pair"><p class="en">1. fredbot generates slideshows with slideshow.sh.</p><p class="zh">1. fredbot 用 slideshow.sh 生成幻灯片。</p></section>
+<section class="pair"><p class="en">Generations are via pinterest, GPT image, or unsplash.</p><p class="zh">素材来自 Pinterest、GPT 图像生成或 Unsplash。</p></section>
+<section class="pair"><p class="en">However, slideshows were not consistently converting. I had a few outliers and those generated 95% of the subs. Recently, fredbot started videos (slideshow.sh is just TikTok API and so does videos as well!).</p><p class="zh">不过，幻灯片的转化并不稳定。我有少数几个爆款，它们带来了 95% 的订阅。最近，fredbot 开始做视频了（slideshow.sh 其实就是 TikTok API，所以也能发视频！）。</p></section>
+<section class="pair"><p class="en">These come in a montage format. Aesthetic, often motivational, images stitched together. We&#x27;ll see of this works better, it&#x27;s still early days.</p><p class="zh">这些视频是蒙太奇形式，把有美感、常常带激励性的图片拼接在一起。看看这样效果会不会更好，目前还为时尚早。</p></section>
+<section class="pair"><p class="en">2. Always posts to drafts.</p><p class="zh">2. 总是发到草稿箱。</p></section>
+<section class="pair"><p class="en">This is because you can then choose the music. But, more importantly direct can hurt the reach a lot, I think. slideshow.sh comes with telegram integration, so I&#x27;m notified whenever a post hits my drafts.</p><p class="zh">因为这样之后可以自己选音乐。但更重要的是，我觉得直接发布可能会大大伤害触达。slideshow.sh 带有 Telegram 集成，所以每当有帖子进入我的草稿箱，我都会收到通知。</p></section>
+<section class="pair"><p class="en">3. The TT account setups.</p><p class="zh">3. TikTok 账号设置。</p></section>
+<section class="pair"><p class="en">I&#x27;ve done a few setups for different reasons.</p><p class="zh">出于不同原因，我做过几种设置。</p></section>
+<section class="pair"><p class="en">When I was in the UK, out of laziness, I just had a standard setup, no VPNs nothing. I&#x27;d get mostly UK, Canada, US and Europe. I was fine with that.</p><p class="zh">在英国时，因为懒，我就用了标准设置，没用 VPN 之类的。受众大多来自英国、加拿大、美国和欧洲。我觉得这样也可以。</p></section>
+<section class="pair"><p class="en">However, I&#x27;m currently in Vietnam, and I started getting 95% vietnamese audience. I swapped to a business setup, to get region targeting, and now I can choose whatever audience I want! (I obviously go with US).</p><p class="zh">不过我现在在越南，受众开始有 95% 是越南人。我换成了企业账号设置，以便做地区定向，现在我想要什么受众就能选什么受众！（我当然选美国）。</p></section>
+<section class="pair"><p class="en">4. The learning loop.</p><p class="zh">4. 学习循环。</p></section>
+<section class="pair"><p class="en">Each day, fredbot checks what posts performed well (our own posts, but also others within the niche). If we get outliers, it tries to recreate them. slideshow.sh comes with a load of blueprints for most niche&#x27;s, this means when generating agents have context of viral posts right away, but the best results come after experimentation.</p><p class="zh">每天，fredbot 都会查看哪些帖子表现好（我们自己的帖子，也包括细分领域里其他人的帖子）。如果出现爆款，它就尝试复刻。slideshow.sh 为大多数细分领域提供了大量蓝图，这意味着生成时 Agent 一开始就能了解爆款帖子的情况，但最好的结果还是来自不断试验。</p></section>
+<section class="pair"><h2 class="en">🔜 What&#x27;s next?</h2><h2 class="zh">🔜 接下来呢？</h2></section>
+<section class="pair"><p class="en">There are big limitations with the setup and the app.</p><p class="zh">这套配置和这个 App 都有很大的局限。</p></section>
+<section class="pair"><p class="en">1. Marketing feels completely random. I had a few posts do ~1 million, but struggling to replicate these, even with fredbot doing it almost 1:1. Most fall between ~2 to 20k.</p><p class="zh">1. 营销感觉完全随机。我有几条帖子达到约 100 万播放，但即使 fredbot 几乎 1:1 复刻，也很难重现。大多数帖子在约 2 千到 2 万之间。</p></section>
+<section class="pair"><p class="en">2. Churn is high. Reception managed to save ~20% of the churns, but the app is simply a leaky bucket. I&#x27;m not convinced there&#x27;s much myself or fredbot can do to solve this (health and wellness is an impulse niche, sudden motivation etc). But with new year coming up, I&#x27;ll keep going till then.</p><p class="zh">2. 流失率很高。Reception 挽回了约 20% 的流失，但这个 App 本身就是个漏水的桶。我不确信我或 fredbot 能为此做多少（健康与身心状态是个冲动型细分领域，动机来得突然等等）。不过新年快到了，在那之前我会继续做下去。</p></section>
+<section class="pair"><p class="en">hatWW</p><p class="zh">hatWW</p></section>
+<section class="pair"><p class="en">3. Apple ecosystem is a nightmare. Compiling and releasing builds is so much harder than it should be when using fully remote agents. I plan to use this exact setup but with a B2C web app. This will allow me to explore new possibilities technically on the product itself, which has always been the point of this project.</p><p class="zh">3. 苹果生态是一场噩梦。使用完全远程的 Agent 时，编译和发布构建比应有的难度要难得多。我打算用这套配置做一个 B2C Web App。这将让我在产品本身的技术层面探索新的可能性，而这始终是这个项目的意义所在。</p></section>
+<section class="pair"><p class="en">Fredbot is proof of a future we often talk about, but rarely see. Post-agentic income is here, and we&#x27;re so early. I believe this is societal shifting stuff. But for now, let&#x27;s appmaxx.</p><p class="zh">Fredbot 证明了我们常谈却很少见到的未来。后 Agent 时代的收入已经到来，而我们还处在非常早期。我相信这是会改变社会的事。但眼下，让我们继续把 App 做到极致（appmaxx）。</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><video controls playsinline preload="none" poster="https://blog.vanemu.com/x-readable/media/2132464555163083148/2132435826349109248.jpg" src="https://blog.vanemu.com/x-readable/media/2132464555163083148/2132435826349109248.mp4"></video><p class="caption">配图（视频）</p></figure>
+</div>
+</body>
+</html>

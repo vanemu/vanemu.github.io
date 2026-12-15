@@ -1,5 +1,5 @@
 {
-  "count": 182,
+  "count": 184,
   "items": [
     {
       "id": "2103142706134294775",
@@ -1456,6 +1456,22 @@
       "url": "https://x.com/betomoedano/status/2131803435733270741",
       "tweet_url": "https://x.com/betomoedano/status/2131803435733270741",
       "author": "betomoedano"
+    },
+    {
+      "id": "2132464555163083148",
+      "title_zh": "我的 Agent fredbot 如何用 iOS App 创造被动收入（2.5k MRR）",
+      "public_path": "articles/2132464555163083148.html",
+      "url": "https://x.com/frederickjames/status/2132464555163083148",
+      "tweet_url": "https://x.com/frederickjames/status/2132464555163083148",
+      "author": "frederickjames"
+    },
+    {
+      "id": "2125881503905460570",
+      "title_zh": "使用 Xcode 多 Agent 并行开发时，最快的编译方式",
+      "public_path": "articles/2125881503905460570.html",
+      "url": "https://x.com/waylybaye/status/2125881503905460570",
+      "tweet_url": "https://x.com/waylybaye/status/2125881503905460570",
+      "author": "waylybaye"
     }
   ]
 }
