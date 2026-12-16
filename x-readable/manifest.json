@@ -1,5 +1,5 @@
 {
-  "count": 184,
+  "count": 185,
   "items": [
     {
       "id": "2103142706134294775",
@@ -1472,6 +1472,14 @@
       "url": "https://x.com/waylybaye/status/2125881503905460570",
       "tweet_url": "https://x.com/waylybaye/status/2125881503905460570",
       "author": "waylybaye"
+    },
+    {
+      "id": "2132737146096353512",
+      "title_zh": "我如何用 Claude Code 构建 App：10 条建议",
+      "public_path": "articles/2132737146096353512.html",
+      "url": "https://x.com/addyosmani/status/2132737146096353512",
+      "tweet_url": "https://x.com/addyosmani/status/2132737146096353512",
+      "author": "addyosmani"
     }
   ]
 }
