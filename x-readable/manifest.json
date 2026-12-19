@@ -1,5 +1,5 @@
 {
-  "count": 185,
+  "count": 186,
   "items": [
     {
       "id": "2103142706134294775",
@@ -1480,6 +1480,14 @@
       "url": "https://x.com/addyosmani/status/2132737146096353512",
       "tweet_url": "https://x.com/addyosmani/status/2132737146096353512",
       "author": "addyosmani"
+    },
+    {
+      "id": "2133665154470683001",
+      "title_zh": "2027 年 AI 将迎来 10 倍加速",
+      "public_path": "articles/2133665154470683001.html",
+      "url": "https://x.com/eladgil/status/2133665154470683001",
+      "tweet_url": "https://x.com/eladgil/status/2133665154470683001",
+      "author": "eladgil"
     }
   ]
 }
