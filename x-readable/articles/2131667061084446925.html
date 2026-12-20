@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI 实践者 @0xCodez 系统梳理了 OpenAI 12 月 11 日发布的 GPT-6.3 Astra 完整提示词实战指南：核心范式从「写步骤和长规则」转向「删冗余规则 + 定义清晰结果与自动验收 + 让它长时运行并自检」。文章覆盖 Codex/ChatGPT Work/API 选型与 medium 强度默认策略、AGENTS.md 瘦身与三条保命系统规则、Persistent（∞）24 小时持久模式与手机中途纠偏（steer）、原生音视频输入与自审渲染成片、网站/3D/视频/多子代理实战，以及 10 条可直接套用的结构化提示词。">
+<meta name="author" content="Codez（@0xCodez）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2131667061084446925.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="GPT-6.3 Astra 完整提示词实战课程：榨干 OpenAI 最强模型的 101% 潜能">
+<meta property="og:description" content="AI 实践者 @0xCodez 系统梳理了 OpenAI 12 月 11 日发布的 GPT-6.3 Astra 完整提示词实战指南：核心范式从「写步骤和长规则」转向「删冗余规则 + 定义清晰结果与自动验收 + 让它长时运行并自检」。文章覆盖 Codex/ChatGPT Work/API 选型与 medium 强度默认策略、AGENTS.md 瘦身与三条保命系统规则、Persistent（∞）24 小时持久模式与手机中途纠偏（steer）、原生音视频输入与自审渲染成片、网站/3D/视频/多子代理实战，以及 10 条可直接套用的结构化提示词。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2131667061084446925.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2131667061084446925/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2131667061084446925/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Codez（@0xCodez）">
+<meta property="article:published_time" content="2026-12-12T08:26:46.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT-6.3 Astra 完整提示词实战课程：榨干 OpenAI 最强模型的 101% 潜能">
+<meta name="twitter:description" content="AI 实践者 @0xCodez 系统梳理了 OpenAI 12 月 11 日发布的 GPT-6.3 Astra 完整提示词实战指南：核心范式从「写步骤和长规则」转向「删冗余规则 + 定义清晰结果与自动验收 + 让它长时运行并自检」。文章覆盖 Codex/ChatGPT Work/API 选型与 medium 强度默认策略、AGENTS.md 瘦身与三条保命系统规则、Persistent（∞）24 小时持久模式与手机中途纠偏（steer）、原生音视频输入与自审渲染成片、网站/3D/视频/多子代理实战，以及 10 条可直接套用的结构化提示词。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2131667061084446925/cover.jpg">
+<title>GPT-6.3 Astra 完整提示词实战课程：榨干 OpenAI 最强模型的 101% 潜能</title>
+<style>
+
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.4em 0 .6em;}
+h3{font-size:1.05rem;margin:1.15em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+blockquote{margin:0 0 1em;padding:.6em .9em;border-left:3px solid #c45c26;background:#faf7f4;color:#333;white-space:pre-wrap;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img,.fig video{display:block;width:100%;max-width:680px;height:auto;border:0;}
+.caption{margin:.5em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.1em;}
+.pair .fig{flex:1 1 220px;margin:0;}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.2em;}
+.gallery figure{flex:1 1 140px;margin:0;max-width:220px;}
+.gallery img{display:block;width:100%;height:auto;border:0;border-radius:4px;}
+.gallery .caption{font-size:.8rem;margin:.3em 0 0;}
+ul,ol{margin:0 0 1em;padding-left:1.4em;}
+li{margin:0 0 .45em;}
+pre{background:#f6f6f6;padding:.8em;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;border-radius:6px;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;}
+table{border-collapse:collapse;width:100%;margin:0 0 1em;font-size:.92rem;}
+th,td{border:1px solid #ddd;padding:.4em .55em;vertical-align:top;}
+.note{color:#555;font-size:.92rem;margin:0 0 1em;}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair h3.en,.pair h3.zh{font-size:1.05rem;margin:1.05em 0 .35em}.pair h3.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;}
+
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}.guide p{margin:0 0 .7em;}.guide ol{margin:0;}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:#f3f6fa;border:1px solid #dbe3ec;}
+
+ul.bl{padding-left:1.4em}ul.bl li p{margin:0 0 .3em}ul.bl li .zh{padding-left:.85rem;border-left:3px solid #c45c26}
+.pair{margin:0 0 1.5rem}.pair .en{margin:0 0 .6rem;color:#444}.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a}
+
+.pair.quote{margin-left:1rem;padding:.6rem .9rem;background:#f7f7f7;border-radius:6px;font-style:italic}
+.pair h2.en,.pair h2.zh{font-size:1.2rem;margin:1.2em 0 .4em}.pair h2.zh{padding-left:.85rem;border-left:3px solid #c45c26}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>GPT-6.3 Astra 完整提示词实战课程：榨干 OpenAI 最强模型的 101% 潜能</h1>
+<p class="meta">Codez（@0xCodez）　发布（北京时间）：2026-12-12 16:26<br>原帖：<a href="https://x.com/0xCodez/status/2131667061084446925">https://x.com/0xCodez/status/2131667061084446925</a><br>X Article：<a href="https://x.com/i/article/2131645813109460992">https://x.com/i/article/2131645813109460992</a><br>英文原题：GPT-6.3 Astra - how to get 101% of the best OpenAI model ( full prompting course)<br>原文为英文，下为逐段原文及中文译文。</p>
+<div class="guide">
+<h2>导读</h2>
+<p>AI 实践者 @0xCodez 系统梳理了 OpenAI 12 月 11 日发布的 GPT-6.3 Astra 完整提示词实战指南：核心范式从「写步骤和长规则」转向「删冗余规则 + 定义清晰结果与自动验收 + 让它长时运行并自检」。文章覆盖 Codex/ChatGPT Work/API 选型与 medium 强度默认策略、AGENTS.md 瘦身与三条保命系统规则、Persistent（∞）24 小时持久模式与手机中途纠偏（steer）、原生音视频输入与自审渲染成片、网站/3D/视频/多子代理实战，以及 10 条可直接套用的结构化提示词。</p>
+<ol>
+<li>给 6.3 写提示词先做减法：把过去为弱模型打补丁的宽泛排版、代码风格和前端审美规则逐条测试删除，只保留架构约定、安全边界、接口格式和产品设计 token；同时加上「允许反驳」「遇阻绕行」「长任务每 60 秒报进度」三条系统规则。</li><li>用「结果 + 自动验收」代替步骤清单：按 Goal / Context / Output / Boundary / Verify 结构下达目标；默认用 medium 思考强度（核心基准最高分且单任务成本最低，Terminal-Bench 4.1 仅 $4.40，约为 Claude Fable 5.2 的 1/11）。</li><li>Persistent（∞）模式与中途纠偏：只在有可自动验收的标准（测试、编译、截图）或明确时间预算时开启，避免空烧一周额度；长任务中途可用 Enter 直接 steer 纠偏而不忘初衷。</li><li>原生音视频与自我 QA 闭环：6.3 原生吃音视频 token，可先凭音频定位关键秒数再高帧率细看，并让它在生成视频、3D 或 UI 后亲自看成片/Playwright 截图做 QA（例如抓出 60fps 里 24fps 的手部卡顿）。</li><li>对 Mu 个人工作流的直接启发：Mu 目前已全面用 Codex/Claude 画页面并直接开发「过期啦」与「一物」，文章里的「AGENTS.md 瘦身审计」「设计简报 + Playwright 桌面/移动端自检」以及「双方案独立 worktree 并排对比」三条工作流可以直接落地；同时注意 Matt Shumer 提到的短板——做泛个人助理时易丢目标，必须靠清晰 Verify 和同线程自审兜底。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/cover.jpg" alt="封面"></figure>
+<section class="pair"><p class="en">GPT-6.3 Astra is the best model OpenAI has ever shipped, and 99% of people are prompting it like it&#x27;s still GPT-6.2</p><p class="zh">GPT-6.3 Astra 是 OpenAI 迄今为止发布过最强的模型，但 99% 的人还在用 GPT-6.2 的方式给它写提示词。</p></section>
+<section class="pair"><p class="en">half pasted their old AGENTS.md, 400 lines of rules written for weaker models, and now wonder why Astra feels &quot;careful&quot;</p><p class="zh">一半人把旧的 AGENTS.md 直接粘了进来——那是为更弱模型写的 400 行规矩——然后纳闷为什么 Astra 用起来畏手畏脚。</p></section>
+<section class="pair"><p class="en">the other half type one vague line, flip Persistent mode on for everything and burn a week of limits by Sunday</p><p class="zh">另一半人随手敲一句含糊的需求，什么活都把 Persistent（持久）模式打开，结果到了周日就把一整周的额度烧光了。</p></section>
+<section class="pair"><p class="en">OpenAI shipped it on December 11:</p><p class="zh">OpenAI 在 12 月 11 日发布了它：</p></section>
+<section class="pair"><p class="en">Before the alpha, follow my Substack for more: substack.com/@0xmovez</p><p class="zh">进入正题前，欢迎关注我的 Substack 获取更多内容：substack.com/@0xmovez</p></section>
+<section class="pair"><p class="en">If you think Astra is just &quot;6.2 with better benchmarks&quot;, you&#x27;re not alone. I thought the same for the first hour.</p><p class="zh">如果你以为 Astra 只是「跑分更高的 6.2」，你并不孤单。我头一个小时也是这么想的。</p></section>
+<section class="pair"><p class="en">But 6.3 wasn&#x27;t built to answer prompts better. It was built to take a goal, watch and listen to its own work, and keep going for up to 24 hours until the goal is met.</p><p class="zh">但 6.3 并不是为了「更好地回答提示词」而造的。它的设计目标是：接下一个目标，自己看、自己听自己的产出，并持续运转长达 24 小时，直到目标真正达成。</p></section>
+<section class="pair"><p class="en">On Terminal-Bench 4.1 it scores 67.3% at $4.40 per task. Claude Fable 5.2 scores 65.8% at $49.98. Same job, about 11x cheaper.</p><p class="zh">在 Terminal-Bench 4.1 上它拿到 67.3% 的成绩，单任务成本 $4.40；Claude Fable 5.2 是 65.8%，单任务成本 $49.98。同样的活，便宜了大约 11 倍。</p></section>
+<section class="pair"><p class="en">And the people who got it a week early already moved their whole workflow. Matt Shumer burned 450 billion tokens testing it in one week. Another ripped 250,000 lines of code out of her repos in a single 12-hour run.</p><p class="zh">提前一周拿到内测的人已经把整套工作流都迁过去了。Matt Shumer 一周烧了 4500 亿 token 做测试；另一位开发者在单次 12 小时运行里，直接从代码库里删掉了 25 万行冗余代码。</p></section>
+<section class="pair"><p class="en">In this article, I&#x27;ll show you exactly how:</p><p class="zh">在这篇文章里，我会手把手带你掌握：</p></section>
+<ul class="bl"><li><p class="en">where to run Astra (Codex, ChatGPT Work, API) and which seat costs what</p><p class="zh">在哪里跑 Astra（Codex、ChatGPT Work、API）以及不同席位的成本</p></li><li><p class="en">the 3 lines in your AGENTS.md that are making 6.3 dumber, and how Astra deletes them itself</p><p class="zh">你的 AGENTS.md 里让 6.3 变笨的那 3 类规则，以及如何让 Astra 自己把它们删掉</p></li><li><p class="en">how to write a prompt as outcome + verification instead of a list of steps</p><p class="zh">如何用「结果 + 验收标准」写提示词，而不是列一长串步骤</p></li><li><p class="en">Persistent mode: the ∞ button, /persistent, the 24h deadline in the API and when NOT to use it</p><p class="zh">Persistent 模式：∞ 按钮、/persistent、API 里的 24 小时截止时间，以及什么时候不该开它</p></li><li><p class="en">how to steer a run mid-flight from your phone without breaking it</p><p class="zh">如何在任务跑到一半时用手机中途纠偏（steer），而不打断整个运行</p></li><li><p class="en">native audio and video: feeding it recordings and making it watch its own renders</p><p class="zh">原生音频和视频输入：直接喂给它录音，并让它自己审查渲染出的成片</p></li><li><p class="en">design, 3D and video prompts that produced the viral demos of launch day</p><p class="zh">发布当天刷屏演示背后的设计、3D 与视频提示词</p></li><li><p class="en">10 copy-paste prompts, real costs and your first evening plan</p><p class="zh">10 条即拷即用的提示词、真实成本，以及你的第一个上手之夜计划</p></li></ul>
+<section class="pair"><p class="en">One evening of setup. So bookmark this, you&#x27;ll come back to it.</p><p class="zh">只需一个晚上的配置。先收藏起来，你后面一定会回来翻。</p></section>
+<section class="pair"><h2 class="en">What Changed in GPT-6.3 Astra</h2><h2 class="zh">GPT-6.3 Astra 到底变了什么</h2></section>
+<section class="pair"><p class="en">Three things are new, and each one changes how you should write prompts. Everything else in this guide hangs on this picture.</p><p class="zh">有三件事是全新的，而且每一件都会改变你写提示词的方式。这篇指南后面的所有内容都建立在这张图之上。</p></section>
+<ul class="bl"><li><p class="en">GPT-6.3 Astra (medium effort) - daily driver for hard work: multi-file bugs, design, docs, research</p><p class="zh">GPT-6.3 Astra（medium 思考强度）——攻克硬骨头的主力：跨文件修 bug、设计、文档、研究</p></li><li><p class="en">GPT-6.3 Astra (Persistent ∞) - one goal, many attempts, up to 24h, checks itself against your criteria</p><p class="zh">GPT-6.3 Astra（Persistent ∞ 持久模式）——单一目标、多轮尝试、最长 24 小时，按你的标准自我验收</p></li><li><p class="en">GPT-6.3 Astra (Ultra / subagents) - splits a big task into parallel agents, finishes faster</p><p class="zh">GPT-6.3 Astra（Ultra / 子代理 subagents）——把大任务拆成并行代理，更快交付</p></li><li><p class="en">GPT-6.2 Sol - OpenAI&#x27;s own pick for everyday coding, the cheap lane</p><p class="zh">GPT-6.2 Sol——OpenAI 官方推荐的日常编码模型，走低成本快车道</p></li><li><p class="en">You - write the outcome and the check, steer when something changes, judge the result</p><p class="zh">你——定义结果与验收标准、情况变化时中途纠偏、最终评判交付质量</p></li></ul>
+<section class="pair"><p class="en">The short version of OpenAI&#x27;s own guide: write less, verify more, let it run longer.</p><p class="zh">OpenAI 官方指南的一句话总结：少写规则、多做验收、让它跑久一点。</p></section>
+<section class="pair"><h2 class="en">01. Setting Up GPT-6.3 Astra</h2><h2 class="zh">01. 配置 GPT-6.3 Astra</h2></section>
+<section class="pair"><p class="en">Option A · Codex app or CLI (subscription):</p><p class="zh">方案 A · Codex 应用或 CLI（订阅制）：</p></section>
+<section class="pair"><p class="en">This is where the viral demos came from. Update first, the model only shows up on fresh builds.</p><p class="zh">网上刷屏的演示基本都出自这里。先升级到最新版本，这个模型只在新版客户端里出现。</p></section>
+<pre class="prompt"><code># CLI (Codex CLI 0.177.x shipped Dec 11)
+npm install -g @openai/codex@latest
+codex
+/model        # pick gpt-6.3-astra
+
+# Desktop app: update, then open the model picker under the composer
+# If you see the Power slider, open Advanced and choose GPT-6.3 Astra</code></pre>
+<section class="pair"><p class="en">Plus, Pro and Business get 3x the Astra usage they had on 6.2. That&#x27;s the main reason you can afford to make it your default now.</p><p class="zh">Plus、Pro 和 Business 套餐拿到的 Astra 额度是 6.2 时期的 3 倍。这就是你现在可以放心把它设为默认主力模型的最主要原因。</p></section>
+<section class="pair"><p class="en">Option B · ChatGPT Work (browser, desktop, mobile):</p><p class="zh">方案 B · ChatGPT Work（网页、桌面、移动端）：</p></section>
+<section class="pair"><p class="en">Same model, built for documents, slides, research and connected sources like Drive and Slack. Use it when the output is a file, not a diff.</p><p class="zh">同一个模型，专门面向文档、幻灯片、研究以及 Drive、Slack 等已连接数据源。当你的产出是一个文件而不是代码 diff 时，用它。</p></section>
+<section class="pair"><p class="en">Option C · API (pay per token):</p><p class="zh">方案 C · API（按 token 付费）：</p></section>
+<section class="pair"><p class="en">One number people miss: the API gives you a 1.05M token context, but Codex runs Astra with a 272,000 token default context. Huge monorepo dumps belong in the API or in a well-scoped Codex thread, not in one giant prompt.</p><p class="zh">很多人忽略了一个数字：API 提供 105 万 token 上下文，但 Codex 默认给 Astra 跑的是 27.2 万 token 上下文。超大 monorepo 一次性灌进去适合走 API，或者在 Codex 里把线程范围切干净，不要塞进一条巨无霸提示词里。</p></section>
+<section class="pair"><p class="en">Which model for which job:</p><p class="zh">什么活该用什么模型：</p></section>
+<ul class="bl"><li><p class="en">bug that spans several services, a migration, design, video, research - GPT-6.3 Astra</p><p class="zh">跨多个服务的 bug、架构迁移、设计、视频、深度研究 —— GPT-6.3 Astra</p></li><li><p class="en">editing one file, drafting a report, everyday chores - GPT-6.2 Sol (OpenAI&#x27;s own recommendation)</p><p class="zh">改单个文件、起草报告、日常杂活 —— GPT-6.2 Sol（OpenAI 官方推荐）</p></li><li><p class="en">fast writing, screenshots, computer use - GPT-6.1 Terra</p><p class="zh">快速写作、截屏处理、电脑操控（computer use）—— GPT-6.1 Terra</p></li></ul>
+<section class="pair"><p class="en">Theo&#x27;s take after one day says enough about where this lands:</p><p class="zh">Theo 用了一天后的评价，足以说明它的定位：</p></section>
+<section class="pair"><p class="en">Effort matters more than people think. OpenAI says that at medium effort, the setting most people actually use, 6.3 had the top scores and the lowest cost per task on its key benchmarks. Start there. Go high only when the task needs deep planning, and keep max for things you can&#x27;t verify any other way.</p><p class="zh">思考强度（effort）比大家以为的更关键。OpenAI 表示，在大多数人实际使用的 medium 强度下，6.3 在核心基准上拿到了最高分，同时单任务成本最低。默认从 medium 开始；只有任务确实需要深度规划时再开 high，把 max 留给那些除此之外没法验证的难题。</p></section>
+<section class="pair"><h2 class="en">02. Rewriting AGENTS.md for Astra</h2><h2 class="zh">02. 为 Astra 重写你的 AGENTS.md</h2></section>
+<section class="pair"><p class="en">This is the step that pays off fastest, and it&#x27;s the opposite of what most people do with a new model.</p><p class="zh">这是回报最快的一步，但恰恰与大多数人换新模型时的做法相反。</p></section>
+<section class="pair"><p class="en">OpenAI&#x27;s prompting guide for 6.3 opens with one instruction: start with your existing prompt and try removing broad rules about formatting, coding style and frontend design, one at a time.</p><p class="zh">OpenAI 的 6.3 提示词指南开篇只有一条指令：从你现有的提示词出发，试着把关于排版格式、编码风格和前端设计的宽泛规则一条条删掉。</p></section>
+<section class="pair"><p class="en">Those rules were patches for weaker models. On 6.3 they do the reverse: they pin a smarter model to a worse default.</p><p class="zh">那些规则本来是给更弱模型打的补丁。放到 6.3 上反而起反作用：它们会把一个更聪明的模型钉死在更平庸的默认表现上。</p></section>
+<ul class="bl"><li><p class="en">cut first: &quot;always end with a summary and next steps&quot;, &quot;use bullet points&quot;, generic code style lectures, long frontend taste rules</p><p class="zh">最先删掉：「每次结尾必须给总结和下一步」「请使用项目符号列表」、泛泛的代码风格说教、冗长的前端审美规则</p></li><li><p class="en">cut next: &quot;stop and ask before every change&quot; rules on tasks that have tests</p><p class="zh">接着删掉：在「有自动化测试覆盖的任务」上要求「每次改动前先停下来问我」的规则</p></li><li><p class="en">keep: architecture conventions, security boundaries, output formats your app parses, design tokens of an existing product</p><p class="zh">必须保留：架构约定、安全边界、你程序需要解析的严格输出格式、现有产品的设计 token</p></li></ul>
+<section class="pair"><p class="en">OpenAI&#x27;s Eric Lim posted the same advice on launch night, plus one line people skip: start with medium effort.</p><p class="zh">OpenAI 的 Eric Lim 在发布当晚也发了同样的建议，外加一句大家常跳过的话：从 medium 强度起步。</p></section>
+<section class="pair"><p class="en">Make Astra audit its own rules:</p><p class="zh">让 Astra 自己审计它的规则：</p></section>
+<section class="pair"><p class="en">Don&#x27;t do this by hand. Point Astra at the official guide and let it review your setup. Vox posted the idea that went around on day one:</p><p class="zh">别手动一行行删。直接把 Astra 指向官方指南，让它自己审查你的配置。Vox 第一天就发出了这个刷屏思路：</p></section>
+<section class="pair"><p class="en">My version of that audit, tightened for Codex:</p><p class="zh">这是我针对 Codex 收紧后的审计提示词版本：</p></section>
+<pre class="prompt pair"><div class="en">Read https://developers.openai.com/api/docs/guides/latest-model
+(section &quot;Prompting best practices&quot;).
+
+Then review AGENTS.md, every skill under .agents/ and any OpenAI API
+calls in this repo against it.
+
+Flag, with file and line:
+1. Broad rules on formatting, code style or frontend design that the
+   guide says to test-remove. Rank them by how much they constrain you.
+2. Configs still using Pro mode or Ultrafast.
+3. Rules that make you stop for confirmation on tasks that have tests.
+4. Tasks with no way to verify the result.
+
+For each: quote my line, quote the guide, propose the smallest diff.
+List security and permission rules separately and do NOT touch them.
+Show me the plan first. Change nothing yet.</div><div class="zh">阅读 https://developers.openai.com/api/docs/guides/latest-model（「Prompting best practices」章节）。
+
+对照它审查本仓库的 AGENTS.md、.agents/ 下所有 skill 以及 OpenAI API 调用。
+
+带文件名和行号标出：
+1. 指南建议测试删除的宽泛格式、代码风格或前端设计规则，按束缚程度排序。
+2. 仍在使用 Pro 模式或 Ultrafast 的配置。
+3. 在有测试的任务上仍要求停下来求确认的规则。
+4. 没有结果验收方式的任务。
+
+每项引用我的原话与指南原话，给出最小 diff。安全和权限规则单独列出且不要改动。先给我看方案，暂不修改。</div></pre>
+<section class="pair"><p class="en">Fix the configs that will break:</p><p class="zh">修掉会直接报错的旧配置：</p></section>
+<section class="pair"><p class="en">Pro mode and Ultrafast are gone on 6.3. Old configs fail, they don&#x27;t silently fall back.</p><p class="zh">6.3 上已经移除了 Pro 模式和 Ultrafast。旧配置会直接失败，不会静默回退。</p></section>
+<pre class="prompt"><code># In Codex: let the OpenAI Docs skill migrate the project
+$openai-docs migrate this project to gpt-6.3-astra
+
+# Responses API
+model: &quot;gpt-6.2-astra&quot;  -&gt;  &quot;gpt-6.3-astra&quot;
+reasoning: {&quot;mode&quot;: &quot;pro&quot;}  -&gt;  remove &quot;mode&quot; (defaults to standard)
+service_tier: &quot;ultrafast&quot;  -&gt;  &quot;fast&quot; or omit
+
+# Agents API, saved agent: set service_tier &quot;fast&quot; or &quot;auto&quot;
+# in the SAME request as the model change, or the update fails</code></pre>
+<section class="pair"><p class="en">Then run your evals on the same tasks, one removed rule at a time. If quality holds, the rule stays deleted.</p><p class="zh">然后在同一批任务上跑你的评测（evals），每次只删一条规则。只要质量没掉，这条规则就永久删除。</p></section>
+<section class="pair"><p class="en">The &quot;less rules&quot; idea is also why this post exploded the night before launch. Gabriel&#x27;s master prompt for fixing vibe-coded projects has 11K bookmarks, and its core line is that every hard rule costs the model IQ.</p><p class="zh">「少写规则」这个理念，也是发布前夜这条帖子爆火的原因。Gabriel 修复 vibe-coding 项目的超级提示词拿了 1.1 万收藏，核心观点就是：每多加一条硬规则，都在消耗模型的智商。</p></section>
+<section class="pair"><p class="en">Owen Gretzinger ran it on Astra and begged everyone to do the same:</p><p class="zh">Owen Gretzinger 在 Astra 上跑了一遍，力劝所有人都试试：</p></section>
+<section class="pair"><p class="en">Then add back the 3 lines that actually help:</p><p class="zh">然后再加回真正有用的那 3 行：</p></section>
+<section class="pair"><p class="en">Deleting is half the job. OpenAI&#x27;s guide also quotes its own Codex system prompt, and three of those rules fix the most common agent failures:</p><p class="zh">删减只完成了一半。OpenAI 指南还引用了自家 Codex 系统提示词，其中有三条专门治最常见的 Agent 翻车：</p></section>
+<section class="pair"><p class="en">caving under pushback, stalling at the first blocker, and going silent for an hour. Vox pulled them out overnight and the post took off:</p><p class="zh">被质疑就秒怂让步、遇到第一个障碍就卡死停工、以及埋头干活一小时杳无音信。Vox 连夜把这三条拎出来发帖，直接爆了：</p></section>
+<pre class="prompt pair"><div class="en">## Working style (AGENTS.md)
+- When I push back, judge it on the merits. Defend your reasoning if
+  it still holds, investigate if unsure, name the exact mistake if wrong.
+- If your approach hits an obstacle, change approach inside the task
+  scope and keep going. Stop only for my instructions, a policy, or a
+  real technical dependency.
+- On long runs, post a short progress update about every 60 seconds,
+  at a natural break, then continue.</div><div class="zh">## 工作风格（AGENTS.md）
+- 当我反驳你时，按事实和逻辑判断。站得住脚就坚持推理，不确定就去查证，真错了就点出具体错误。
+- 遇到障碍时，在任务范围内换条路继续推进。只有在需要我决策、触及策略或遇到真正的技术依赖阻塞时才停下来。
+- 长时间运行时，大约每隔 60 秒在自然断点发一条简短进度更新，然后继续。</div></pre>
+<section class="pair"><h2 class="en">03. Prompting Astra with Outcomes</h2><h2 class="zh">03. 用「结果」而不是「步骤」提示 Astra</h2></section>
+<section class="pair"><p class="en">Astra is better at figuring out how. Your job moved to saying what, for whom, and how you&#x27;ll know it&#x27;s done.</p><p class="zh">Astra 已经非常擅长自己想出「怎么做」。你的工作转向了说清楚「做什么」「给谁用」以及「怎么算做完」。</p></section>
+<section class="pair"><p class="en">The shape that works:</p><p class="zh">行之有效的结构：</p></section>
+<pre class="prompt pair"><div class="en">GOAL      Users on Safari can export the report as PDF again.
+CONTEXT   Broke after the Dec 3 deploy. Repro: /reports/42 -&gt; Export.
+          Logs in @logs/safari-export.txt. Old working commit: a1f9c2e.
+OUTPUT    A fix + regression test + 3-line note for the changelog.
+BOUNDARY  Don&#x27;t change the public API. Don&#x27;t touch billing/.
+VERIFY    Repro passes in Playwright WebKit. Full test suite green.
+          If a blocker hits one part, finish the rest and tell me
+          exactly what you couldn&#x27;t do and why.</div><div class="zh">GOAL（目标）      Safari 用户又能正常把报表导出为 PDF。
+CONTEXT（背景）   12 月 3 日发布后坏掉。复现：/reports/42 -&gt; Export。日志在 @logs/safari-export.txt。上次正常提交：a1f9c2e。
+OUTPUT（产出）    修复代码 + 回归测试 + 3 行更新日志。
+BOUNDARY（边界）  不改公开 API，不碰 billing/ 目录。
+VERIFY（验收）    Playwright WebKit 复现通过，全量测试全绿。若某部分受阻，完成其余部分并明确告诉我卡在哪、为什么。</div></pre>
+<section class="pair"><p class="en">That last line is lifted from how OpenAI tunes its own Codex system prompt: finish the parts you can, explain the part you can&#x27;t. Without it, Astra either stops early or quietly swaps in a different result.</p><p class="zh">最后那一行直接取自 OpenAI 调教自家 Codex 系统提示词的方法：能做的部分做完，做不了的部分说清楚。没有这句，Astra 要么提前停工，要么悄悄塞给你一个偷换概念的替代结果。</p></section>
+<section class="pair"><p class="en">Describe the look and feel, let it pick the tools:</p><p class="zh">描述观感与体验，让它自己选工具：</p></section>
+<section class="pair"><p class="en">Pavel Rabtsevich burned 18B tokens as an early tester. His biggest change: he stopped naming tools and settings in his prompts.</p><p class="zh">早期测试者 Pavel Rabtsevich 烧了 180 亿 token。他最大的改变是：不再在提示词里指定具体工具和参数。</p></section>
+<section class="pair"><p class="en">OpenAI says the same for animation: treat WebGL and Blender as examples, not requirements, and describe how the motion should feel. Their example is a character&#x27;s foot that should stay planted until the next step.</p><p class="zh">OpenAI 对动画也给出同样建议：把 WebGL 和 Blender 当成参考示例而非硬性要求，重点描述动作应该是什么感觉——比如他们举的例子：「角色落地的那只脚在迈出下一步前要稳稳踩在地面上。」</p></section>
+<section class="pair"><p class="en">Tell it you&#x27;re unsure:</p><p class="zh">不确定时，直接告诉它你不确定：</p></section>
+<section class="pair"><p class="en">Gegam&#x27;s 6.2 guide (3.2K bookmarks) found something that works even better on 6.3. &quot;Fix X&quot; gets a literal patch.</p><p class="zh">Gegam 在 6.2 指南（3.2K 收藏）里发现的规律，在 6.3 上效果更好。说「修复 X」，它会给你打一个字面补丁；</p></section>
+<section class="pair"><p class="en">&quot;Something is wrong here and I don&#x27;t know why, help me figure it out&quot; gets real diagnosis.</p><p class="zh">说「这里出问题了，我不知道原因，帮我查清楚」，它才会做真正的根因诊断。</p></section>
+<section class="pair"><p class="en">Let it push back:</p><p class="zh">允许它反驳你：</p></section>
+<section class="pair"><p class="en">6.3 is trained to defend its reasoning when you challenge it, if the evidence supports it. Give it permission explicitly, or it will cave to a bad suggestion to please you:</p><p class="zh">6.3 经过训练，当你质疑它时，只要证据站得住脚，它就会坚持自己的推理。但你必须明确给它授权，否则它还是会为了讨好你而向糟糕的建议妥协：</p></section>
+<pre class="prompt pair"><div class="en">If my suggestion conflicts with what you see in the code or data,
+say so and explain why. If you&#x27;re unsure, investigate before you
+answer. If you were wrong, name the exact mistake and fix it.</div><div class="zh">如果我的建议与你在代码或数据里看到的事实冲突，直接指出并解释原因。不确定就先调查再答。如果你之前错了，点出具体错误并修正。</div></pre>
+<section class="pair"><p class="en">Short prompts still work when the goal is clear. This FPS took 18 minutes from one line, all caps included:</p><p class="zh">当目标足够清晰时，短提示词依然威力惊人。这个 FPS 游戏只用了一句话（连全大写都保留着），18 分钟做完：</p></section>
+<section class="pair"><p class="en">The lesson isn&#x27;t &quot;write short prompts&quot;. It&#x27;s that a clear outcome beats a long procedure.</p><p class="zh">这里的教训不是「提示词越短越好」，而是「清晰的结果胜过冗长的步骤」。</p></section>
+<section class="pair"><h2 class="en">04. Running Persistent Mode</h2><h2 class="zh">04. 用好 Persistent（持久）模式</h2></section>
+<section class="pair"><p class="en">Persistent mode is the headline feature, and it&#x27;s the easiest way to waste a week of limits.</p><p class="zh">Persistent 模式是这次的头号卖点，也是最容易把一周额度挥霍一空的功能。</p></section>
+<section class="pair"><p class="en">It gives one request far more time than even max effort: Astra questions its own assumptions, tries again, checks against your criteria, and keeps going for hours. In the API the window is 24 hours.</p><p class="zh">它给单次请求远超 max 强度的运行时间：Astra 会质疑自己的假设、换方案重试、对照你的标准自检，持续运转数小时。在 API 里这个窗口长达 24 小时。</p></section>
+<section class="pair"><p class="en">Turn it on:</p><p class="zh">开启方式：</p></section>
+<ul class="bl"><li><p class="en">Desktop app: Settings › General › Persistent mode, then ∞ in the model picker</p><p class="zh">桌面端应用：Settings › General › Persistent mode，然后在模型选择器里点 ∞</p></li><li><p class="en">Codex app, CLI or IDE: type /persistent or /goal, both start Persistent mode on supported models</p><p class="zh">Codex 应用、CLI 或 IDE：输入 /persistent 或 /goal，两者都会在支持的模型上启动持久模式</p></li><li><p class="en">Not sure what &quot;done&quot; is yet? Start with /plan, let it interview you, then turn the plan into a goal</p><p class="zh">还没想清楚「做完」的标准是什么？先用 /plan 让它采访你，再把计划转成 /goal</p></li></ul>
+<section class="pair"><p class="en">Eric Provencher from OpenAI&#x27;s Codex team says read the docs before you try it:</p><p class="zh">OpenAI Codex 团队的 Eric Provencher 建议：动手之前先读文档：</p></section>
+<section class="pair"><p class="en">Why the extra time is worth it:</p><p class="zh">为什么多花这点时间值得：</p></section>
+<section class="pair"><p class="en">On KernelGen 1P it went from 60.8% at max effort to 76.5% in Persistent mode. On hard open math problems, 67.3% to 78.5%.</p><p class="zh">在 KernelGen 1P 上，它从 max 强度的 60.8% 跃升到 Persistent 模式的 76.5%；在困难开放数学题上，从 67.3% 升至 78.5%。</p></section>
+<section class="pair"><p class="en">And here&#x27;s what that looks like on a real task. Same request, animate a proof about Navier–Stokes: about 25 minutes in Persistent mode vs 7 minutes in Ultra.</p><p class="zh">放到真实任务里差距长这样：同一个需求——给纳维-斯托克斯（Navier–Stokes）方程证明做动画——Persistent 模式跑约 25 分钟，对比 Ultra 模式 7 分钟的效果：</p></section>
+<section class="pair"><p class="en">The goal template from OpenAI&#x27;s own docs:</p><p class="zh">OpenAI 官方文档给出的目标模板：</p></section>
+<pre class="prompt pair"><div class="en">/goal Migrate this codebase from JavaScript to TypeScript.
+
+Outcome:      Same behavior, every file in .ts, strict mode on.
+Constraints:  No explicit `any`. Don&#x27;t change public exports.
+              Don&#x27;t upgrade dependencies unless a type needs it.
+Verification: tsc --strict passes with zero errors.
+              Full test suite passes. Report the diff stats.
+
+Send a short update when you finish each package or change
+direction. If nothing changed, skip the update.</div><div class="zh">/goal 把这个代码库从 JavaScript 迁移到 TypeScript。
+
+结果：行为不变，所有文件转为 .ts，开启 strict 模式。
+约束：禁止显式 `any`；不改公开导出；除非类型需要否则不升级依赖。
+验收：tsc --strict 零报错；全量测试通过；汇报 diff 统计。
+
+每迁完一个包或改变方向发一条简短进度；无变化则跳过汇报。</div></pre>
+<section class="pair"><p class="en">If the goal has no check, Astra can&#x27;t tell good from good enough, and Persistent mode keeps going on your tokens.</p><p class="zh">如果目标里没有验收标准，Astra 就分不清「够好」和「还没好」，Persistent 模式就会一直烧着你的 token 跑下去。</p></section>
+<section class="pair"><p class="en">OpenAI says it plainly: Persistent mode can use substantially more tokens, so you can hit limits sooner.</p><p class="zh">OpenAI 说得很直白：Persistent 模式会消耗显著更多的 token，所以你会更快触及额度上限。</p></section>
+<section class="pair"><p class="en">What testers ran with it:</p><p class="zh">早期测试者拿它跑了些什么：</p></section>
+<section class="pair"><p class="en">Notice the pattern. Each of these had something Astra could check by itself: the game plays, the code compiles, 1,200 test matches finish.</p><p class="zh">注意这里的共同规律：每一个都有 Astra 能自己验证的标准——游戏能玩、代码能编译、1,200 场测试对局能跑完。</p></section>
+<section class="pair"><p class="en">What 30 minutes of Persistent buys you:</p><p class="zh">30 分钟的 Persistent 模式能买到什么：</p></section>
+<section class="pair"><p class="en">On launch night Jason (jxnlco, who works at OpenAI) asked people to drop prompts, and ran them in Codex with Astra in Persistent mode for 30 minutes each. The replies are the best free prompt library for 6.3 right now:</p><p class="zh">发布当晚，在 OpenAI 工作的 Jason（jxnlco）向网友征集提示词，每条都在 Codex 里用 Astra Persistent 模式跑 30 分钟。那条帖子的回复区就是目前 6.3 最好的免费提示词库：</p></section>
+<section class="pair"><p class="en">The prompts that came back with something impressive all had the same shape: one concrete artifact, hard technical constraints, and a built-in test the result has to survive.</p><p class="zh">最终交出惊艳成果的提示词都有相同的骨架：一个具体交付物、硬性技术约束，以及产出必须通过的内置检验。</p></section>
+<pre class="prompt pair"><div class="en">[Persistent, 30 min budget]
+Build &lt;one artifact&gt; as &lt;single file / repo / printable parts&gt;.
+Hard constraints: &lt;tech&gt;, &lt;no external assets&gt;, &lt;perf target&gt;.
+It counts as done only when &lt;a test it must survive: sim passes,
+60fps on a laptop GPU, every part prints without supports&gt;.
+Record a 20s capture of the result, watch it, fix what looks wrong.
+If time runs out, ship the best working version + a list of gaps.</div><div class="zh">[Persistent 模式，30 分钟预算]
+构建 &lt;单个交付物&gt;（单文件 / 仓库 / 可 3D 打印部件）。
+硬约束：&lt;技术栈&gt;、&lt;零外部素材&gt;、&lt;性能目标&gt;。
+只有通过 &lt;必须经受的检验：模拟跑通、笔记本 GPU 60fps、无需支撑可打印&gt; 才算完成。
+录一段 20 秒成片亲自看完，修掉看着不对劲的地方。时间到就交付当前最好能跑的版本 + 缺口清单。</div></pre>
+<section class="pair"><p class="en">A single-file Three.js scene: a clockwork lighthouse on a stormy sea, Gerstner-wave ocean shader, the boat and buoy riding the same waves in JS, meshing brass gears, volumetric beam, day/storm sliders, bloom, no external assets.</p><p class="zh">单文件 Three.js 场景：暴风雨海面上的发条灯塔、Gerstner 波浪海洋着色器、在 JS 里随同一套波浪起伏的小船与浮标、咬合旋转的黄铜齿轮、体积光束、昼夜/风暴滑块、辉光效果、零外部素材。</p></section>
+<section class="pair"><p class="en">Done in 28 minutes:</p><p class="zh">28 分钟完工：</p></section>
+<section class="pair"><p class="en">A real-time path tracer from scratch in WebGPU compute shaders, one HTML file, no libraries:</p><p class="zh">用 WebGPU 计算着色器从零手写实时路径追踪器，单个 HTML 文件、零外部库：</p></section>
+<section class="pair"><p class="en">Cornell box, glass dragon, gold bunny, a prism casting a spectral rainbow, water caustics, fog, BVH built on the GPU, ReSTIR for 1,000 emissive tiles:</p><p class="zh">康奈尔盒、玻璃龙、黄金兔、投射光谱彩虹的棱镜、水体焦散、雾效、GPU 上构建 BVH，以及面向 1,000 块发光瓷砖的 ReSTIR：</p></section>
+<section class="pair"><p class="en">And an open one: &quot;make a 3D simulation of this and make something new&quot; pointed at a Cornell textile post.</p><p class="zh">还有一个开放式题目：指向一篇康奈尔纺织研究帖子，要求「给它做一个 3D 模拟，并基于它创造一样新东西」。</p></section>
+<section class="pair"><p class="en">Astra built a loom simulation plus a lamp design inspired by it, in 30 minutes:</p><p class="zh">Astra 在 30 分钟内做出了织布机模拟，外加一款受其启发的灯具设计：</p></section>
+<section class="pair"><p class="en">Notice what the weak prompts in that thread had in common: &quot;solve this famous open problem, make no mistakes&quot;. No check Astra can run, no partial result that counts. Persistent can&#x27;t fix a goal that has no finish line.</p><p class="zh">对比一下那个帖子里表现很弱的提示词，共同点是什么：「解决这个著名开放难题，不要出错。」没有 Astra 能跑的检验，也没有算数的阶段性成果。Persistent 模式救不了一个没有终点线的目标。</p></section>
+<section class="pair"><p class="en">And the longest one-prompt run I&#x27;ve seen so far is from Dominik Kundel on OpenAI&#x27;s DevX team: a 40-second sunset drive through a forest, rendered by a GPU renderer Astra wrote from scratch in C++ or Rust.</p><p class="zh">目前我见过最长的一次单提示词运行，来自 OpenAI DevX 团队的 Dominik Kundel：一段 40 秒的日落穿林驾车短片，由 Astra 用 C++ 或 Rust 从零手写的 GPU 渲染器渲染出来。</p></section>
+<section class="pair"><p class="en">One prompt, Persistent, a 6-hour budget written right into the prompt:</p><p class="zh">一条提示词、Persistent 模式，把 6 小时预算直接写进提示词里：</p></section>
+<section class="pair"><p class="en">Look at how little it says. The scene, the camera, the light, the look, the tool constraint (&quot;create your own renderer&quot;), and the time: &quot;Work on this for 6h to get the best possible result you can achieve&quot;.</p><p class="zh">看看它写得多简短：场景、机位、光线、质感、工具约束（「自己写一个渲染器」），外加时间预算：「在这个项目上投入 6 小时，做出你能达到的最好结果。」</p></section>
+<section class="pair"><p class="en">When the check is taste, put the time budget in the prompt and the model treats the full budget as its job.</p><p class="zh">当验收标准是「审美与品味」时，把时间预算写进提示词，模型就会把整个预算当成它的工作周期认真打磨。</p></section>
+<section class="pair"><h2 class="en">05. Steering Long Runs</h2><h2 class="zh">05. 中途引导（Steering）长任务</h2></section>
+<section class="pair"><p class="en">The old habit was: wait for the agent to finish, then correct it. With 6.3 that habit costs you hours.</p><p class="zh">过去的老习惯是：等 Agent 跑完，再提修改意见。到了 6.3，这个习惯会浪费你几个小时。</p></section>
+<section class="pair"><p class="en">Astra is built to take new input mid-task and fold it into the same run without forgetting the original goal.</p><p class="zh">Astra 天生支持在任务中途接收新指令，并把它自然融入当前运行，而不会忘掉最初的目标。</p></section>
+<section class="pair"><p class="en">Steer vs queue in Codex:</p><p class="zh">Codex 里的「中途引导（Steer）」与「排队（Queue）」：</p></section>
+<ul class="bl"><li><p class="en">CLI: press Enter while it works to steer the current turn, Tab to queue for the next one</p><p class="zh">CLI：运行中按 Enter 直接引导当前轮次，按 Tab 排进下一轮队列</p></li><li><p class="en">Desktop app: Settings › General › Follow-up behavior sets the default</p><p class="zh">桌面应用：在 Settings › General › Follow-up behavior 中设置默认行为</p></li><li><p class="en">Need a status recap? Ask in the same thread (&quot;how much longer?&quot;) or open a side chat so you don&#x27;t disturb the main run</p><p class="zh">想看进度汇报？直接在同一线程里问（「还要多久？」），或者开一个侧边对话，免得打扰主任务</p></li></ul>
+<section class="pair"><p class="en">Dominik Kundel directed OpenAI&#x27;s own launch video this way, mostly from one Codex thread in Persistent mode. His breakdown is the best real-world manual for this feature so far:</p><p class="zh">Dominik Kundel 就是这样在单个 Persistent 模式的 Codex 线程里，基本独立导完了 OpenAI 自家的发布宣传片。他的复盘是目前这项功能最好的实战手册：</p></section>
+<section class="pair"><p class="en">What he actually did:</p><p class="zh">他实际是怎么操作的：</p></section>
+<ul class="bl"><li><p class="en">first cut: Astra came back with 14 ideas in 18 minutes, then a 52-second cut with sound effects, about 30M tokens (40M with research)</p><p class="zh">初剪：Astra 用 18 分钟给出 14 个创意，接着产出一段带音效的 52 秒初剪，耗费约 3000 万 token（含调研 4000 万）</p></li><li><p class="en">before bed: 5 messages in 8 minutes, ending with a deadline and permission to split work: &quot;You can use subagents to divide and conquer. In total for all things you have 6.5h&quot;</p><p class="zh">睡前：8 分钟内连发 5 条指令，最后给了一个截止时间并授权拆分任务：「你可以用子代理分头干。全部事情总共给你 6.5 小时。」</p></li><li><p class="en">45 minutes later, from his phone: one more steer asking for an ImageGen reference for the robot arm scene</p><p class="zh">45 分钟后，在手机上：又补了一条中途引导，要求给机械臂镜头加一张 ImageGen 参考图</p></li><li><p class="en">5.5 hours in: both cuts ready with every change, on time</p><p class="zh">跑到 5.5 小时：两个剪辑版本全部按要求修改完毕，准时交付</p></li></ul>
+<section class="pair"><p class="en">Steering prompt that keeps the run on track:</p><p class="zh">让任务不跑偏的中途引导提示词：</p></section>
+<pre class="prompt pair"><div class="en">Steer, don&#x27;t restart: keep the original goal and all finished work.
+New constraint: no team plays three away games in a row.
+Re-check only the parts this affects, then continue where you were.
+Deadline unchanged: everything ready for review by 07:00.</div><div class="zh">中途引导，不要重来：保留原目标和所有已完成的工作。
+新增约束：任何球队不得连续打三场客场。
+只重新检查受此影响的部分，然后从当前进度继续。
+截止时间不变：07:00 前全部准备好待审。</div></pre>
+<section class="pair"><p class="en">In the API, mid-turn steering goes over WebSockets with ws.response.steer(...). A steer doesn&#x27;t extend the 24h deadline. To renew it, append a configuration_update item with the persistent setting again.</p><p class="zh">在 API 中，轮次中途引导通过 WebSockets 的 ws.response.steer(...) 发送。一次 steer 不会延长 24 小时截止时间；如需续期，要再追加一条带 persistent 设置的 configuration_update 项。</p></section>
+<section class="pair"><p class="en">Gegam called this out back in his 6.2 guide: with Claude, a side question became the new main goal, while Astra kept its original one. His first impressions of 6.3 say it got even more diligent:</p><p class="zh">Gegam 早在 6.2 指南里就指出过：用 Claude 时，插一句旁支问题常常会喧宾夺主变成新主目标，而 Astra 会牢牢守住原目标。他对 6.3 的初体验是——它变得更敬业了：</p></section>
+<section class="pair"><h2 class="en">06. Using Audio and Video Input</h2><h2 class="zh">06. 使用原生音频与视频输入</h2></section>
+<section class="pair"><p class="en">Until now models transcribed audio and sampled frames with tools. 6.3 takes sound and video in directly, as tokens.</p><p class="zh">以前模型处理音视频，靠的是外挂工具转文字、抽帧。6.3 直接把声音和视频作为原生 token 吃进去。</p></section>
+<section class="pair"><p class="en">That means two new prompt moves: send it real recordings as input, and ask it to check rendered output the way a human reviewer would.</p><p class="zh">这带来了两种全新玩法：把真实录音直接喂给它作为输入，以及让它像人类审片员一样亲自验收自己渲染出来的成片。</p></section>
+<section class="pair"><p class="en">Audio in the API:</p><p class="zh">API 中的音频能力：</p></section>
+<ul class="bl"><li><p class="en">each recording up to 20 minutes, files up to 100 MiB (50 MiB inline)</p><p class="zh">单段录音最长 20 分钟，文件上限 100 MiB（内联传输上限 50 MiB）</p></li><li><p class="en">wav, mp3, m4a, webm, ogg and raw pcm (8–48 kHz)</p><p class="zh">支持 wav、mp3、m4a、webm、ogg 以及原始 pcm（8–48 kHz）</p></li><li><p class="en">for an hour-long call: split into four 15-minute clips, run them in parallel, add each clip&#x27;s start time to the timestamps</p><p class="zh">一小时的通话怎么处理：切成 4 段 15 分钟片段并行跑，把每段起始时间加回到时间戳里</p></li><li><p class="en">asking several questions about one recording? keep instructions + audio identical and put the question last so prompt caching kicks in</p><p class="zh">围绕同一段录音连续提多个问题？保持「指令 + 音频」前缀完全不变，把问题放在最后，这样就能命中 prompt caching（提示词缓存）</p></li></ul>
+<section class="pair"><p class="en">Video in the API:</p><p class="zh">API 中的视频能力：</p></section>
+<pre class="prompt"><code>response = client.responses.create(
+    model=&quot;gpt-6.3-astra&quot;,
+    tools=[{&quot;type&quot;: &quot;video_read&quot;, &quot;execution&quot;: &quot;server&quot;}],
+    input=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;input_video_reference&quot;, &quot;execution&quot;: &quot;server&quot;,
+         &quot;file_id&quot;: &quot;file-xyz789&quot;},
+        {&quot;type&quot;: &quot;input_text&quot;, &quot;text&quot;:
+         &quot;Listen for the presenter to say the price changed. Read the &quot;
+         &quot;price on screen just before and after. Monthly or annual?&quot;},
+    ]}],
+)</code></pre>
+<section class="pair"><p class="en">That prompt pattern is straight from OpenAI&#x27;s docs and it&#x27;s the key trick: use the audio to find the moment, then let Astra zoom into a few seconds at a higher frame rate instead of reading the whole video.</p><p class="zh">上面这个提示词套路直接出自 OpenAI 官方文档，也是最核心的技巧：先靠音频定位关键时刻，再让 Astra 用更高的帧率放大细看那几秒，而不是通篇逐帧硬啃整个视频。</p></section>
+<section class="pair"><p class="en">Real things people did with it on day one:</p><p class="zh">发布第一天大家拿它干的真事：</p></section>
+<section class="pair"><p class="en">And Thomas Ricouard from the Codex team used video and audio understanding to animate a Blender reconstruction of the Crystal Palace, checking its own animation as it went:</p><p class="zh">Codex 团队的 Thomas Ricouard 就利用音视频理解能力，在 Blender 里重建并动画化了水晶宫（Crystal Palace），一边做一边自己看动画做检查：</p></section>
+<section class="pair"><p class="en">Michael Wall&#x27;s piece is the one to read if you work with sound. He fed Astra 500+ of his own tracks, had it flag labeling errors in his catalog and asked it to &quot;translate&quot; spoken words in a 20-year-old recording.</p><p class="zh">如果你和音频打交道，Michael Wall 这篇必读。他把 500 多首自己的曲目喂给 Astra，让它挑出曲库里的标签错误，还让它「破译」了一段 20 年前老录音里的模糊人声。</p></section>
+<section class="pair"><p class="en">Make it QA its own renders:</p><p class="zh">让它亲自给自己的渲染做 QA：</p></section>
+<pre class="prompt pair"><div class="en">After each render, watch the full clip with audio before you report.
+Check: motion between frames (no jitter, no frame-rate mismatch),
+contact points (feet planted, hands touching keys), audio in sync
+with on-screen hits, text readable for 2+ seconds.
+List what you found with timestamps, fix it, render again.
+Only stop when a second full watch finds nothing.</div><div class="zh">每次渲染完成后，先带声音完整看一遍再汇报。
+检查项：帧间运动（无抖动、无帧率错配）、接触点（脚踩实、手触键）、音画踩点同步、文字停留 ≥2 秒可读。
+带时间戳列出发现的问题，修复后重新渲染，直到第二次通看无问题才停。</div></pre>
+<section class="pair"><p class="en">This is where most people leave quality on the table. Kundel&#x27;s run caught a stutter only because Astra watched the piano demo: the hands moved at 24 fps inside a 60 fps video. Every frame looked fine, the motion didn&#x27;t.</p><p class="zh">这是大多数人白白丢掉质量的地方。Kundel 那次运行之所以抓出一个卡顿 bug，正是因为 Astra 亲自看了钢琴演示视频：60 fps 的成片里，双手却按 24 fps 在动。单看每一帧都没毛病，但动起来不对劲。</p></section>
+<section class="pair"><h2 class="en">07. Building Sites, 3D and Video</h2><h2 class="zh">07. 做网站、3D 与视频</h2></section>
+<section class="pair"><p class="en">The most bookmarked launch posts weren&#x27;t benchmarks. They were games, brands, circuit boards and films built in one thread.</p><p class="zh">发布当天收藏量最高的帖子根本不是跑分表，而是在一个线程里直接做出来的游戏、品牌、电路板和短片。</p></section>
+<section class="pair"><p class="en">OpenAI says reviewers preferred 6.3&#x27;s sites over 6.2&#x27;s in nearly four of five comparisons across 855 website prompts.</p><p class="zh">OpenAI 表示，在 855 个网站提示词的盲测对比中，评审员有近五分之四的次数更偏爱 6.3 做的网站胜过 6.2。</p></section>
+<section class="pair"><p class="en">The rule for design prompts:</p><p class="zh">设计类提示词的铁律：</p></section>
+<section class="pair"><p class="en">Describe the audience, the product and the feeling. Give one real reference. Delete the 40-line &quot;design rules&quot; block you wrote for GPT-5.5, which is exactly the kind of broad frontend instruction OpenAI says to test-remove.</p><p class="zh">描述清楚受众、产品和氛围，给一张真实参考图。把你当年为 GPT-5.5 写的那 40 行「设计规范」删掉——那正是 OpenAI 建议拿来逐条测试删除的宽泛前端规则。</p></section>
+<pre class="prompt pair"><div class="en">Build the landing page for Tidepool, a tide-tracking app for
+surfers in Portugal. Audience: locals who check conditions at 6am
+on their phone. Feeling: calm, salty, a bit nerdy about data.
+Reference: the attached photo of Nazaré at dawn.
+
+Make the first screen the actual forecast, not marketing.
+Generate real images, no stock-looking filler.
+Before you finish, screenshot desktop and mobile with Playwright,
+look at them, fix anything that overlaps or feels generic.</div><div class="zh">为葡萄牙冲浪者常用的潮汐 App「Tidepool」做落地页。受众：早上 6 点拿手机查浪况的本地人。质感：平静、带海风咸味、对数据有点极客。参考：附带的黎明时分纳扎雷海滩照片。
+
+首屏直接上真实潮汐预报，不做营销口号。生成真实配图，不要图库感填充图。结束前用 Playwright 截桌面与移动端图亲自检查并修掉重叠和敷衍感。</div></pre>
+<section class="pair"><p class="en">The most viewed demo of launch night (1.2M views) came from someone who trains these models at OpenAI.</p><p class="zh">发布当晚浏览量最高的演示（120 万次浏览）来自 OpenAI 内部训练这批模型的工程师。</p></section>
+<section class="pair"><p class="en">Astra rebuilt the Sutro Baths, a San Francisco bathhouse that burned down in 1966, by first finding the historic building plans and hundreds of old photos. Research first, then Blender:</p><p class="zh">Astra 重建了 1966 年焚毁的旧金山苏特罗浴场（Sutro Baths）：先自己去搜历史建筑图纸和上百张老照片，调研完毕再进 Blender 建模：</p></section>
+<section class="pair"><p class="en">3D and games:</p><p class="zh">3D 与游戏：</p></section>
+<section class="pair"><p class="en">Astra writes Python for Blender and Three.js, generates its own assets and plays its own builds.</p><p class="zh">Astra 会写 Blender 和 Three.js 的 Python/JS 脚本，自己生成素材，还能自己试玩自己打包出来的版本。</p></section>
+<section class="pair"><p class="en">Matt Shumer&#x27;s destruction game was a one-shot.</p><p class="zh">Matt Shumer 做的破坏类小游戏是一次性（one-shot）跑通的。</p></section>
+<section class="pair"><p class="en">Theo built a full browser game and spent hours playing it.</p><p class="zh">Theo 做了一款完整的浏览器游戏，自己玩了好几个小时。</p></section>
+<section class="pair"><p class="en">Overnight the game demos got bigger. A war-torn city in a storm with zombie hordes: 80 meshes generated through Blender Python scripts, audio synthesized by the model, 9.86 MB in the browser.</p><p class="zh">过了一夜，游戏演示的规模更大了。一座暴雨中战火纷飞、丧尸成群的城市：80 个模型网格全部用 Blender Python 脚本生成，音频由模型自己合成，浏览器打包体积仅 9.86 MB。</p></section>
+<section class="pair"><p class="en">50 minutes and, by the author&#x27;s count, 2% of the $200 Pro quota:</p><p class="zh">耗时 50 分钟，按作者估算只消耗了 $200 Pro 套餐额度的 2%：</p></section>
+<section class="pair"><p class="en">Amir Mushich ran the same Blender prompt on 6.2 and 6.3 on an RTX 4070 laptop.</p><p class="zh">Amir Mushich 在一台 RTX 4070 笔记本上，用同一条 Blender 提示词分别跑了 6.2 和 6.3。</p></section>
+<section class="pair"><p class="en">6.3 nailed the hand angle that 6.2, Fable 5.2 and Gemini Neon missed, and after cache it used 8.6% fewer input tokens.</p><p class="zh">6.3 精准拿捏住了 6.2、Fable 5.2 和 Gemini Neon 都没做对的手部角度，而且命中缓存后输入 token 还少了 8.6%。</p></section>
+<section class="pair"><p class="en">Rigging still felt better on 6.2, which is a useful reminder to compare outputs instead of trusting hype.</p><p class="zh">不过骨骼绑定（rigging）在 6.2 上体感依然更好——这提醒我们，永远要实测对比结果，别盲信吹捧。</p></section>
+<section class="pair"><p class="en">Hardware and engineering:</p><p class="zh">硬件与工程：</p></section>
+<section class="pair"><p class="en">Someone from the team that trained it showed a board laid out in about 6 hours in KiCAD 10, harness-free, mostly by writing files directly.</p><p class="zh">训练团队里的一位成员展示了一块在 KiCAD 10 里耗时约 6 小时布好的电路板，几乎不靠外挂框架，主要是直接读写工程文件完成的。</p></section>
+<section class="pair"><p class="en">The launch post adds 3D-to-2D technical drawings and dense assemblies.</p><p class="zh">官方发布文章里还补充了 3D 转 2D 工程图纸和高密度装配体案例。</p></section>
+<section class="pair"><p class="en">Styles you can steal:</p><p class="zh">可以直接「偷」的视觉风格库：</p></section>
+<section class="pair"><p class="en">Peter Gostev published 630 reusable visual styles for C++ videos made with 6.3. Point your agent at the repo and pick a style by name instead of describing one.</p><p class="zh">Peter Gostev 开源了 630 套用 6.3 制作的 C++ 视频可复用视觉风格。把你的 Agent 指向这个仓库，直接报风格名字，不用自己费劲描述。</p></section>
+<pre class="prompt pair"><div class="en">Clone https://github.com/petergpt/cpp-3d-styles and read the style
+index. Make a 20-second C++ animation explaining how a CPU cache
+works, in the style that fits a technical explainer best.
+Tell me which style you picked and why, render it, watch it, fix it.</div><div class="zh">克隆 https://github.com/petergpt/cpp-3d-styles 并阅读风格索引。选一个最适合技术科普的风格，制作一段 20 秒的 C++ 动画来解释 CPU 缓存如何工作。告诉我你选了哪种风格及原因，渲染出来、自己看完、修好问题。</div></pre>
+<section class="pair"><p class="en">Gabriel Chua from OpenAI shared the one-shot prompt behind his &quot;hello world&quot; video. It&#x27;s worth stealing for its shape: a role, an emotional target, hard limits, and complete freedom inside them:</p><p class="zh">OpenAI 的 Gabriel Chua 分享了他那条「hello world」宣传片背后的一句话提示词。它的结构非常值得照搬：角色定位、情绪目标、硬性限制，以及框架内的完全自由：</p></section>
+<pre class="prompt pair"><div class="en">You are GPT-6.3 Astra. Introduce yourself to the world in one
+continuous, unbroken cinematic shot. Leave viewers awestruck by what
+you can help them do and eager to start today.
+Limits: no ImageGen, no skills, no past chats. No on-screen text
+except &quot;GPT-6.3 Astra&quot; in the final frame.
+You have full creative freedom and can use multiple agents. Surprise me.</div><div class="zh">你是 GPT-6.3 Astra。用一个一镜到底、不间断的电影级长镜头向世界介绍你自己，让观众为你能帮他们做到的事震撼并迫不及待想今天就用起来。
+限制：不用 ImageGen、不用 skills、不看历史对话。画面中除最后一帧「GPT-6.3 Astra」外不出现任何文字。
+你拥有完全创作自由，可调用多代理。给我惊喜。</div></pre>
+<section class="pair"><p class="en">(Paraphrased slightly; his exact wording is in the reply under his post.)</p><p class="zh">（略有转述；他的原话在他那条帖子的回复里。）</p></section>
+<section class="pair"><p class="en">More from launch day worth opening: the flexible circuit demo, Keegan&#x27;s 3-day build and a pelican that disappears when you pause the video.</p><p class="zh">发布日其他值得点开的案例：柔性电路演示、Keegan 的 3 天构建记录，以及「一按暂停就会消失的鹈鹕」视频。</p></section>
+<section class="pair"><h2 class="en">08. Building Agents with GPT-6.3 Astra</h2><h2 class="zh">08. 用 GPT-6.3 Astra 构建多代理系统</h2></section>
+<section class="pair"><p class="en">One Astra is good. Several Astras on different approaches, judged against the same criteria, is how testers got the best results.</p><p class="zh">一个 Astra 已经很强；同时开几个 Astra 走不同方案、用同一套标准评判，才是测试者们拿到最佳效果的秘诀。</p></section>
+<section class="pair"><p class="en">Can&#x27;t decide between two ideas? Build both:</p><p class="zh">两个方案拿不准？干脆两个都做出来：</p></section>
+<section class="pair"><p class="en">Pavel ran 617 subagents in one week. His best trick: when torn between two ideas, give each to a different agent and look at both versions side by side.</p><p class="zh">Pavel 一周跑了 617 个子代理。他最好用的一招是：在两个点子之间犹豫不决时，分别交给两个代理同时做，然后把成品并排摆在一起看。</p></section>
+<pre class="prompt pair"><div class="en">I can&#x27;t decide between a card layout and a dense table for the
+orders page. Spin up two subagents, one per option, each in its own
+worktree. Same data, same acceptance criteria: loads under 1s with
+5,000 rows, works on a 390px phone, keyboard navigable.
+When both are done, screenshot them side by side, score each
+criterion, and recommend one. Don&#x27;t merge anything.Copy</div><div class="zh">订单页我在卡片布局和紧凑表格之间拿不准。起两个子代理、各自独立 worktree，各做一个方案。相同数据和验收标准：5,000 行 1 秒内加载、390px 手机可用、支持键盘导航。做完并排截图、逐项打分并推荐一个，不要合并。</div></pre>
+<section class="pair"><p class="en">Run parallel chats in separate worktrees, never on the same files. And on a laptop, turn on Prevent sleep while running.</p><p class="zh">并行对话一定要跑在独立的 git worktree 里，绝不要同时改同一批文件。用笔记本跑时，记得开启「运行时防止休眠」。</p></section>
+<section class="pair"><p class="en">At scale:</p><p class="zh">规模化运行：</p></section>
+<section class="pair"><p class="en">Ben Davis had hundreds of 6.3 instances rendering 3D at once and had Astra build the load balancer for his home server too.</p><p class="zh">Ben Davis 同时起了几百个 6.3 实例并发渲染 3D，还顺手让 Astra 给自家家庭服务器写了负载均衡器。</p></section>
+<section class="pair"><p class="en">Audit in the same thread, not in a fresh one:</p><p class="zh">在同一个线程里做审计，别新开线程：</p></section>
+<section class="pair"><p class="en">Gegam&#x27;s advice from the 6.2 days holds even more now: ask Astra to audit its own work directly, in the thread that has all the context. It finds product gaps, not just bugs.</p><p class="zh">Gegam 在 6.2 时代的建议现在更管用：直接在拥有完整上下文的当前线程里让 Astra 审计自己的作品。它不仅能抓 bug，还能揪出产品层面的缺口。</p></section>
+<pre class="prompt pair"><div class="en">Audit what you just built as if you&#x27;re the senior engineer who
+has to own it in production. Rank the top 10 issues by impact:
+bugs, missing states, security, performance, and product gaps
+the spec never mentioned. For each, show evidence (file:line,
+a failing command, or a screenshot). Then fix the top 3 and
+prove each fix. Leave the rest as a list for me.</div><div class="zh">以「上线后必须自己背锅维护的资深工程师」视角审计你刚刚构建的东西。按影响列出前 10 大问题：bug、缺失状态、安全、性能，以及需求文档漏掉的产品缺口。每条给出证据（文件:行号、失败命令或截图）。修好前 3 项并验证每个修复，其余列成清单给我。</div></pre>
+<section class="pair"><p class="en">Claire Vo asked 6.3 which vendors her product could replace with in-house tools. About 6 hours later it had rebuilt $16K worth of dev tools and SaaS:</p><p class="zh">Claire Vo 问 6.3：自家产品里有哪些外部付费工具可以自研替代。大约 6 小时后，它直接重写了价值 1.6 万美元的开发工具与 SaaS：</p></section>
+<section class="pair"><p class="en">Replit&#x27;s team found the meta version: 6.3 is now writing the agent harness prompts in their continual learning pipeline.</p><p class="zh">Replit 团队则玩出了元编程版本：现在直接由 6.3 在他们的持续学习流水线里编写 Agent 框架提示词。</p></section>
+<section class="pair"><h2 class="en">10 Prompts for GPT-6.3 Astra</h2><h2 class="zh">10 条 GPT-6.3 Astra 实战提示词</h2></section>
+<section class="pair"><p class="en">Ten prompts that cover 90% of what I use Astra for. Each one has a goal, a boundary and a check.</p><p class="zh">这 10 条提示词覆盖了我日常用 Astra 90% 的场景。每一条都包含目标、边界和验收标准。</p></section>
+<section class="pair"><h2 class="en">1 · AGENTS.md audit</h2><h2 class="zh">1 · AGENTS.md 规则审计</h2></section>
+<section class="pair"><p class="en">Run once per repo, right after you switch to 6.3. Codex, medium effort.</p><p class="zh">切到 6.3 后，每个仓库第一时间跑一遍。Codex，medium 强度。</p></section>
+<pre class="prompt pair"><div class="en">Read https://developers.openai.com/api/docs/guides/latest-model
+(Prompting best practices). Review AGENTS.md and .agents/ against it.
+Flag broad formatting, style and frontend rules to test-remove, Pro or
+Ultrafast configs, confirmation rules on tested tasks, and tasks with
+no way to verify. Quote both lines, propose the smallest diff.
+List security rules separately and don&#x27;t touch them. Plan first.</div><div class="zh">阅读 https://developers.openai.com/api/docs/guides/latest-model（Prompting best practices），对照审查 AGENTS.md 和 .agents/。标出可测试删除的宽泛排版/风格/前端规则、Pro 或 Ultrafast 配置、有测试任务的确认规则、无验收任务；引用双方原话并给最小 diff。安全规则单列不动，先出方案。</div></pre>
+<section class="pair"><h2 class="en">2 · Intent first</h2><h2 class="zh">2 · 先对齐意图（Intent first）</h2></section>
+<section class="pair"><p class="en">For any messy project or vague ask. Inspired by gabriel1&#x27;s master prompt.</p><p class="zh">适合任何一团乱麻的项目或含糊需求。灵感来自 gabriel1 的超级提示词。</p></section>
+<pre class="prompt pair"><div class="en">Before doing anything, read everything I&#x27;ve written about this
+project, newest first. Tell me in 3 sentences what I&#x27;m actually
+trying to achieve and who it&#x27;s for. List what you&#x27;d question.
+Then propose the simplest version that reaches that goal, and how
+we&#x27;d prove it works. Wait for my OK.Copy</div><div class="zh">动手之前，按从新到旧读完我关于这个项目写的所有内容。用 3 句话告诉我我真正想达成什么、面向谁，列出你会质疑的地方。然后提出能达成目标的最简版本及验证方法，等我点头再干。</div></pre>
+<section class="pair"><h2 class="en">3 · Outcome + verify (bug)</h2><h2 class="zh">3 · 结果 + 验收（修 bug）</h2></section>
+<pre class="prompt pair"><div class="en">GOAL: [what should be true when you&#x27;re done]
+CONTEXT: [repro steps, logs, last good commit]
+BOUNDARY: [what must not change]
+VERIFY: reproduce first, fix, re-run the repro, run the smallest
+relevant test suite, report commands and results.
+If a blocker hits one part, finish the rest and explain what&#x27;s left.Copy</div><div class="zh">GOAL：[完成时应该成立的状态]
+CONTEXT：[复现步骤、日志、上次正常提交]
+BOUNDARY：[绝不能改动的部分]
+VERIFY：先复现、修复、重跑复现、跑最小相关测试集，汇报命令和结果。某部分受阻则完成其余并说明剩余项。</div></pre>
+<section class="pair"><h2 class="en">4 · Persistent goal</h2><h2 class="zh">4 · Persistent 持久目标</h2></section>
+<section class="pair"><p class="en">Codex, ∞ on. Only when the check is automatic.</p><p class="zh">Codex 开启 ∞。仅在验收可以全自动执行时使用。</p></section>
+<pre class="prompt pair"><div class="en">/goal [outcome in one sentence].
+Constraints: [tools, boundaries, things to avoid].
+Verification: [tests, metric, screenshot check] must pass.
+Deadline: ready for review by [time]. Use subagents if it helps.
+Update me when you finish a stage or change direction.Copy</div><div class="zh">/goal [一句话说明最终结果]。
+约束：[工具、边界、禁止事项]。
+验收：[测试、指标、截图检查] 必须全部通过。
+截止时间：[时间] 前准备好待审。有帮助的话可以用子代理。
+每完成一个阶段或改变方向时向我汇报。</div></pre>
+<section class="pair"><h2 class="en">5 · Overnight batch</h2><h2 class="zh">5 · 过夜批量任务</h2></section>
+<pre class="prompt pair"><div class="en">Here&#x27;s all my feedback for tonight, in priority order:
+1. [...]  2. [...]  3. [...]
+You have [N] hours. Use subagents to divide the work.
+Don&#x27;t wait for me. When something needs my decision, make the
+safest reversible choice, note it, and keep going.
+Morning report: what changed, what you chose for me, what&#x27;s left.Copy</div><div class="zh">这是今晚的全部反馈，按优先级排序：
+1. [...]  2. [...]  3. [...]
+给你 [N] 小时，可用子代理分头干。不要等我；需要我决策时选最安全可逆的方案并记下来继续。明早汇报：改了什么、替我选了什么、还剩什么。</div></pre>
+<section class="pair"><h2 class="en">6 · Audio review</h2><h2 class="zh">6 · 音频审查</h2></section>
+<pre class="prompt pair"><div class="en">Listen to the attached recording. [Who is speaking, what it is.]
+Give me: the 5 moments that matter most (mm:ss + quote), tone
+shifts, background events, and anything a transcript would miss.
+Mark unsure speakers as unknown. No summary paragraph.Copy</div><div class="zh">听附带录音。[谁在说话，是什么内容。]
+给我：最重要的 5 个时刻（mm:ss + 原话）、语气转折、背景事件，以及纯文字转录会漏掉的信息。不确定的说话人标 unknown，不要总结段落。</div></pre>
+<section class="pair"><h2 class="en">7 · Video breakdown</h2><h2 class="zh">7 · 视频逐帧拆解</h2></section>
+<pre class="prompt pair"><div class="en">Watch the attached video with sound. [What happens in it.]
+Find [the moment / the mistake / the change] using the audio to
+narrow the search, then inspect those seconds at a higher frame rate.
+Answer with timestamps and what you saw frame by frame.
+Then make a 30s explainer clip with arrows and a voiceover.Copy</div><div class="zh">带声音观看附带视频。[里面发生了什么。]
+先靠音频缩小范围，找到 [关键瞬间/错误/变化]，再以更高帧率细看那几秒。给出时间戳和逐帧所见，然后做一段带箭头标注和旁白的 30 秒讲解短片。</div></pre>
+<section class="pair"><h2 class="en">8 · Design brief</h2><h2 class="zh">8 · 设计简报</h2></section>
+<pre class="prompt pair"><div class="en">Build [product] for [audience] who [situation].
+It should feel [3 words]. Reference: [one real image or site].
+First screen = the real product, not marketing.
+Before finishing: Playwright screenshots on desktop + 390px mobile,
+look at them, fix overlaps and anything generic. Show me both.Copy</div><div class="zh">为 [处于某种情境的受众] 构建 [产品]。
+整体质感：[3 个形容词]。参考：[一张真实图片或网站]。
+首屏就是真实产品界面，不要营销落地页。
+完成前用 Playwright 截取桌面端和 390px 移动端页面，亲自检查并修复重叠和敷衍感，两张图都展示给我。</div></pre>
+<section class="pair"><h2 class="en">9 · Two options side by side</h2><h2 class="zh">9 · 双方案并排对比</h2></section>
+<pre class="prompt pair"><div class="en">Build [option A] and [option B] in two subagents, separate worktrees,
+same data and acceptance criteria: [criteria].
+Screenshot both side by side, score every criterion, recommend one.
+Don&#x27;t merge.Copy</div><div class="zh">用两个子代理在独立的 worktree 中分别实现 [方案 A] 和 [方案 B]，使用同一份数据和验收标准：[标准]。把两者并排截图，按每条标准打分并推荐一个。不要合并。</div></pre>
+<section class="pair"><h2 class="en">10 · Self-audit</h2><h2 class="zh">10 · 自我审计</h2></section>
+<pre class="prompt pair"><div class="en">Audit what you just built as the engineer who owns it in production.
+Top 10 issues by impact with evidence (file:line, failing command,
+screenshot). Include product gaps the spec missed.
+Fix the top 3, prove each fix, list the rest for me.Copy</div><div class="zh">以生产环境负责人的视角审计你刚做的东西。按影响列 Top 10 问题并附证据（文件:行号、失败命令、截图），包含文档漏掉的产品缺口。修掉前 3 项并证明修好了，其余列给我。</div></pre>
+<section class="pair"><h2 class="en">Where Astra Still Breaks</h2><h2 class="zh">Astra 依然会翻车的地方</h2></section>
+<section class="pair"><p class="en">Hype was loud overnight, so here&#x27;s the most useful counterweight. Matt Shumer says he spent 450 billion tokens on Astra in one week, and his review is the most balanced one so far:</p><p class="zh">一夜之间吹捧铺天盖地，这里放一份最冷静的平衡参照。Matt Shumer 说他一周在 Astra 上烧了 4500 亿 token，他的评价是目前最中肯的：</p></section>
+<ul class="bl"><li><p class="en">great: software engineering, 3D, communication, design taste, Persistent for long tasks</p><p class="zh">强项：软件工程、3D、沟通表达、设计品味、处理长任务的 Persistent 模式</p></li><li><p class="en">weak: as a personal agent, it loses sight of goals, simplifies problems instead of solving them, and is lazy unless pushed</p><p class="zh">弱项：当作「个人助理型 Agent」时容易丢掉大目标、倾向于把问题简化糊弄过去而不是真解决、不逼它就容易偷懒</p></li><li><p class="en">his setup: Opus 5.5 managing 6.3 workers</p><p class="zh">他的组合拳：用 Opus 5.5 当经理，调度底下的 6.3 干活</p></li></ul>
+<section class="pair"><p class="en">Every one of those weaknesses is what the steps above fight: a written outcome keeps the goal in sight, a Verify line stops it from simplifying the problem away, and a self-audit pushes it past &quot;good enough&quot;.</p><p class="zh">你会发现，它的每一个弱项正好对应前面讲的方法：写明「结果」防止丢目标、加上「Verify 验收」防止它偷工减料把问题简化掉、最后用「自我审计」把它从「凑合能用」推向真正过关。</p></section>
+<section class="pair"><h2 class="en">Your First Evening with Astra</h2><h2 class="zh">你与 Astra 的第一个上手之夜</h2></section>
+<ul class="bl"><li><p class="en">Update Codex and switch to GPT-6.3 Astra at medium effort (5 min)</p><p class="zh">升级 Codex，把模型切到 GPT-6.3 Astra，思考强度选 medium（5 分钟）</p></li><li><p class="en">Run prompt 1 on your main repo, review the plan, apply the safe deletions (20 min)</p><p class="zh">在你的主力仓库上跑一遍提示词 1，审查方案，执行安全的规则删减（20 分钟）</p></li><li><p class="en">Rewrite your next real task as Goal / Context / Output / Boundary / Verify and run it (30 min)</p><p class="zh">把你手头下一个真实任务改写成 Goal / Context / Output / Boundary / Verify 结构并跑起来（30 分钟）</p></li><li><p class="en">Drop one recording or screen video into Codex and ask prompt 6 or 7 (10 min)</p><p class="zh">往 Codex 里拖一段录音或录屏，试试提示词 6 或 7（10 分钟）</p></li><li><p class="en">Turn on Persistent mode in Settings › General, start one /goal with a test-based check (5 min)</p><p class="zh">在 Settings › General 里打开 Persistent 模式，用带自动化测试验收的 /goal 跑一个小任务（5 分钟）</p></li><li><p class="en">Steer it once from your phone before bed, read the morning report (5 min)</p><p class="zh">睡前用手机中途引导它一次，第二天早上看晨报（5 分钟）</p></li></ul>
+<section class="pair"><h2 class="en">Conclusion:</h2><h2 class="zh">结语：</h2></section>
+<section class="pair"><p class="en">Prompting 6.3 is mostly deleting.</p><p class="zh">给 6.3 写提示词，核心工作其实是做减法。</p></section>
+<section class="pair"><p class="en">The rules you wrote for weaker models now hold Astra back, and the step lists you wrote to babysit them are the slowest way to use it.</p><p class="zh">当年为了照顾更弱模型写下的条条框框，现在反而拖住了 Astra 的后腿；一步步保姆式列清单，更是用它最慢的方式。</p></section>
+<section class="pair"><p class="en">What&#x27;s left for you is small and hard: a clear outcome, a real check, and the judgment to say &quot;that&#x27;s not it&quot; when it isn&#x27;t.</p><p class="zh">留给你的事很少，但很难：定义一个清晰的结果、立一条真能跑的验收标准，以及在它没到位时有眼光说一句「不对，不是这个」。</p></section>
+<section class="pair"><p class="en">Say what done looks like. Let Astra find the way. Make it watch its own work.</p><p class="zh">说清「做完长什么样」，让 Astra 自己找路，再让它亲自看一遍自己的成品。</p></section>
+<section class="pair"><p class="en">Covers (pick one; A is my pick)</p><p class="zh">封面候选（任选其一，我个人选 A）</p></section>
+<h2>文中配图</h2><p class="note">以下为原文中的图片/视频（X 接口不返回它们在正文中的具体位置，故集中放在文末）。</p><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131646339419144192.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131649926622752769.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131647555775627264.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131650508972580864.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131647006384730112.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131650242839728128.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131652905883090944.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131650154755219456.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131651979210346496.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131646487910051840.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131655933205807104.jpg" alt="配图" loading="lazy"></figure><figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2131667061084446925/2131648757586374656.jpg" alt="配图" loading="lazy"></figure>
+</div>
+</body>
+</html>
