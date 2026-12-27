@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作者 Tobia Donadon（@tobiadonadon_）针对 AI 生成 App 普遍千篇一律、充满模板感的问题，打造了一套 Claude Code 设计 Skill。核心流程是用具体视觉意象替代空泛的“极简/高级”提示词，先探索 3 个不同方向再选型，并在真实 iPhone 分辨率下渲染与自查去模板化，让 AI 既快又能做出辨识度。">
+<meta name="author" content="Tobia Donadon（@tobiadonadon_）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2106430529113301163.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="如何避免 AI 生成的 App 充满模板感（AI Slop）">
+<meta property="og:description" content="作者 Tobia Donadon（@tobiadonadon_）针对 AI 生成 App 普遍千篇一律、充满模板感的问题，打造了一套 Claude Code 设计 Skill。核心流程是用具体视觉意象替代空泛的“极简/高级”提示词，先探索 3 个不同方向再选型，并在真实 iPhone 分辨率下渲染与自查去模板化，让 AI 既快又能做出辨识度。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2106430529113301163.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2106430529113301163/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2106430529113301163/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Tobia Donadon（@tobiadonadon_）">
+<meta property="article:published_time" content="2026-10-03T16:12:48.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何避免 AI 生成的 App 充满模板感（AI Slop）">
+<meta name="twitter:description" content="作者 Tobia Donadon（@tobiadonadon_）针对 AI 生成 App 普遍千篇一律、充满模板感的问题，打造了一套 Claude Code 设计 Skill。核心流程是用具体视觉意象替代空泛的“极简/高级”提示词，先探索 3 个不同方向再选型，并在真实 iPhone 分辨率下渲染与自查去模板化，让 AI 既快又能做出辨识度。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2106430529113301163/cover.jpg">
+<title>如何避免 AI 生成的 App 充满模板感（AI Slop）</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+h3{font-size:1.05rem;margin:1.2em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img{display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:6px;}
+.caption{margin:.45em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li{margin:0 0 .85em;}
+ul.bl li p{margin:0 0 .35em;}
+ul.bl li .en{color:#444;}
+ul.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f4f4f4;padding:1px 4px;border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>如何避免 AI 生成的 App 充满模板感（AI Slop）</h1>
+<p class="meta">Tobia Donadon（@tobiadonadon_）　发布（北京时间）：2026-10-04 00:12<br>原帖：<a href="https://x.com/tobiadonadon_/status/2106430529113301163">https://x.com/tobiadonadon_/status/2106430529113301163</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>作者 Tobia Donadon（@tobiadonadon_）针对 AI 生成 App 普遍千篇一律、充满模板感的问题，打造了一套 Claude Code 设计 Skill。核心流程是用具体视觉意象替代空泛的“极简/高级”提示词，先探索 3 个不同方向再选型，并在真实 iPhone 分辨率下渲染与自查去模板化，让 AI 既快又能做出辨识度。</p>
+<ol>
+<li><strong>从具体视觉意象出发，而非空泛形容词：</strong>别让 AI 做“干净、极简、高级”，而是给定贴合产品的真实意象（如跑步 App 像田径跑道、睡眠 App 像入睡的村庄、植物 App 像剪纸），以此统领字体、布局、色彩、插画与动效。</li>
+<li><strong>强制先出 3 个方向再定稿：</strong>AI 设计最大的问题是过早锁定第一稿；先生成并对比 3 个完全不同的方向再深入，能显著降低平庸和可预测感。</li>
+<li><strong>真机分辨率渲染 + 自查批判循环：</strong>用 Apple 字体在真实 iPhone 分辨率下渲染，再跑一轮专门针对“AI 模板味”的批判审查（通用组件、层级弱、间距不均、重复卡片、多余渐变），不达标就迭代。</li>
+<li><strong>对 Mu 产品设计的直接启发：</strong>这与你一贯喜欢用真实物件隐喻表达产品结构（如「罐头架」、以及「一物」的物件记忆感）高度契合，可直接把 <code>concept → directions → design → render → critique → refine</code> 流程沉淀进你的 Claude/Codex 设计 Skill。</li>
+</ol>
+</div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2106430529113301163/cover.jpg" alt="封面：基于不同视觉概念生成的 4 款差异化 App 界面示例"></figure>
+<div class="pair"><p class="en">AI is getting insanely good at building apps, the problem is that they look like a template, extremely basic.</p><p class="zh">AI 现在做 App 的能力已经强得离谱，但问题在于，它们看起来都像套出来的模板，极其基础平庸。</p></div>
+<div class="pair"><p class="en">Same rounded cards.<br>Same soft gradients.<br>Same dashboard layout.<br>Same UI with no real idea behind it.</p><p class="zh">一样的圆角卡片。<br>一样的柔和渐变。<br>一样的仪表盘布局。<br>一样的 UI，背后却没有任何真正的想法。</p></div>
+<div class="pair"><p class="en">So I made a Claude Code skill that redesigns app interfaces specifically to avoid that.</p><p class="zh">所以我做了一个专门用来重设计 App 界面的 Claude Code Skill，目标就是避开这种模板感。</p></div>
+<h2>一、从具体的概念意象出发</h2>
+<div class="pair"><p class="en">Instead of telling Claude to make something “clean”, “minimal” or “premium”, the skill starts by finding a visual concept that actually fits the app.</p><p class="zh">这个 Skill 不会让 Claude 去做“干净”、“极简”或“高级”的界面，而是先为 App 找到一个真正贴合它的视觉概念。</p></div>
+<div class="pair"><p class="en">A running app can be built around an athletics track.<br>A sleep app can feel like a village slowly going to sleep.<br>A plant app can look like a paper cut-out.<br>An Italian learning app can borrow from Neapolitan playing cards.</p><p class="zh">跑步 App 可以围绕田径跑道来构建。<br>睡眠 App 可以呈现出村庄缓缓入睡的氛围。<br>植物 App 可以采用纸艺剪纸的质感。<br>意大利语学习 App 可以借鉴那不勒斯传统扑克牌的视觉语言。</p></div>
+<div class="pair"><p class="en">That concept becomes the base for the typography, layout, colors, illustrations and motion.</p><p class="zh">这个核心概念会成为字体排版、布局结构、配色方案、插画风格与动效设计的共同基石。</p></div>
+<div class="pair"><p class="en">The goal is to stop designing from generic UI patterns and start from an actual idea.</p><p class="zh">目标是停止从通用 UI 套件里拼凑界面，转而从一个真正有生命力的想法出发。</p></div>
+<h2>二、绝不直接采用第一稿</h2>
+<div class="pair"><p class="en">One of the biggest problems with AI design is that it commits way too early.</p><p class="zh">AI 做设计最大的问题之一，就是过早敲定方向。</p></div>
+<div class="pair"><p class="en">You give it a prompt, it creates one direction, and then everything gets built around that first answer.</p><p class="zh">你给它一个提示词，它给出一个方向，接下来所有页面都围着这第一份答案一路做下去。</p></div>
+<div class="pair"><p class="en">This skill forces Claude to explore three different directions first.</p><p class="zh">而这个 Skill 会强制 Claude 先探索三种截然不同的设计方向。</p></div>
+<div class="pair"><p class="en">Only after comparing them does it continue with one.</p><p class="zh">只有在横向对比完这三种方向之后，它才会选定其中一个继续深入。</p></div>
+<div class="pair"><p class="en">That alone makes the final result feel much less predictable.</p><p class="zh">单是这一步，就足以让最终成品摆脱千篇一律的既视感。</p></div>
+<h2>三、渲染并自我挑刺</h2>
+<div class="pair"><p class="en">Once the screens are designed, they’re rendered at real iPhone resolution using Apple’s fonts.</p><p class="zh">界面设计完成后，会使用 Apple 原生字体在真实的 iPhone 分辨率下进行渲染。</p></div>
+<div class="pair"><p class="en">Then another critique pass looks for the usual signs of AI-generated UI.</p><p class="zh">接着，再跑一轮专门的批判审查，排查 AI 生成 UI 常见的典型破绽。</p></div>
+<div class="pair"><p class="en">Generic component patterns, weak hierarchy, inconsistent spacing, repetitive cards, unnecessary gradients, layouts that feel like templates instead of products.</p><p class="zh">比如：千篇一律的通用组件模式、视觉层级薄弱、间距不一致、重复堆砌的卡片、毫无必要的渐变，以及看起来像模板而非真实产品的布局。</p></div>
+<div class="pair"><p class="en">If something feels too generic, it gets another pass.</p><p class="zh">只要有任何地方显得过于平庸套路，就会再打回重改一轮。</p></div>
+<div class="pair"><p class="en">the workflow is:<br>concept → directions → design → render → critique → refine.</p><p class="zh">整套工作流就是：<br>概念（concept）→ 多方向探索（directions）→ 设计（design）→ 渲染（render）→ 批判审查（critique）→ 精修打磨（refine）。</p></div>
+<h2>四、重点不是让 AI 画得“更好看”</h2>
+<div class="pair"><p class="en">the point isn’t prettier AI, I didn’t make this because AI can’t create attractive interfaces.<br>It can.</p><p class="zh">重点并不是让 AI 画得“更漂亮”——我做这个 Skill 并不是因为 AI 做不出好看的界面。它其实能做到。</p></div>
+<div class="pair"><p class="en">The problem is that attractive and different are not the same thing.</p><p class="zh">问题在于，“好看”和“有辨识度”根本不是一回事。</p></div>
+<div class="pair"><p class="en">A lot of AI-generated apps look polished in isolation, but put ten of them next to each other and they start feeling like the same product.</p><p class="zh">很多 AI 生成的 App 单独拿出来看都挺精致，但把十个并排放一起，它们就像同一个模子刻出来的产品。</p></div>
+<div class="pair"><p class="en">The images above are all built to avoid that.<br>Different apps should feel like different worlds.</p><p class="zh">上面的示例图正是为了打破这种同质化而做的。<br>不同的 App，本就应该让人走进截然不同的世界。</p></div>
+<div class="pair"><p class="en">That’s basically what the skill is for:<br>keeping the speed of AI-generated design, without ending up with something that looks like AI generated it.</p><p class="zh">这基本就是这个 Skill 存在的意义：<br>既保留 AI 生成设计的超高效率，又不至于交出一眼就能看穿的“AI 味”成品。</p></div>
+</div>
+</body>
+</html>
