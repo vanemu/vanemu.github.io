@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="受 Midjourney v9 发布启发，资深重度用户 @takimunk 写下长文拆解自己为何始终离不开 Midjourney。他用编程语言的「Python（命令式）vs SQL（声明式）」来区分两类图像生成模型，指出 Midjourney 的不可替代性在于它像一座可探索的「美学潜空间数据库（aesthetics.db）」，能带来模糊脑海画面突然具象化的「共鸣瞬间」。">
+<meta name="author" content="central dogma specialist（@takimunk）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2132609709865681329.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Midjourney 美学数据库：aesthetics.db 里究竟藏着什么？">
+<meta property="og:description" content="受 Midjourney v9 发布启发，资深重度用户 @takimunk 写下长文拆解自己为何始终离不开 Midjourney。他用编程语言的「Python（命令式）vs SQL（声明式）」来区分两类图像生成模型，指出 Midjourney 的不可替代性在于它像一座可探索的「美学潜空间数据库（aesthetics.db）」，能带来模糊脑海画面突然具象化的「共鸣瞬间」。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2132609709865681329.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2132609709865681329/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2132609709865681329/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="central dogma specialist（@takimunk）">
+<meta property="article:published_time" content="2026-12-14T22:52:31.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Midjourney 美学数据库：aesthetics.db 里究竟藏着什么？">
+<meta name="twitter:description" content="受 Midjourney v9 发布启发，资深重度用户 @takimunk 写下长文拆解自己为何始终离不开 Midjourney。他用编程语言的「Python（命令式）vs SQL（声明式）」来区分两类图像生成模型，指出 Midjourney 的不可替代性在于它像一座可探索的「美学潜空间数据库（aesthetics.db）」，能带来模糊脑海画面突然具象化的「共鸣瞬间」。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2132609709865681329/cover.jpg">
+<title>Midjourney 美学数据库：aesthetics.db 里究竟藏着什么？</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+h3{font-size:1.05rem;margin:1.2em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img{display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:6px;}
+.caption{margin:.45em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li{margin:0 0 .85em;}
+ul.bl li p{margin:0 0 .35em;}
+ul.bl li .en{color:#444;}
+ul.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f4f4f4;padding:1px 4px;border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Midjourney 美学数据库：aesthetics.db 里究竟藏着什么？</h1>
+<div class="meta">作者：central dogma specialist（@takimunk） · 原题：midjourney: what's inside aesthetics.db? · 原文：<a href="https://x.com/takimunk/status/2132609709865681329">https://x.com/takimunk/status/2132609709865681329</a></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/media/2132609709865681329/cover.jpg" alt="Midjourney 美学数据库：aesthetics.db 里究竟藏着什么？"></div>
+<div class="guide">
+<h2>导读</h2>
+<p>受 Midjourney v9 发布启发，资深重度用户 @takimunk 写下长文拆解自己为何始终离不开 Midjourney。他用编程语言的「Python（命令式）vs SQL（声明式）」来区分两类图像生成模型，指出 Midjourney 的不可替代性在于它像一座可探索的「美学潜空间数据库（aesthetics.db）」，能带来模糊脑海画面突然具象化的「共鸣瞬间」。</p>
+<ol>
+<li>命令式 vs 声明式生成：GPT Image、Flux 等擅长精准改图与指令遵循（Python 式），但往往以整体视觉平庸为代价；Midjourney 则是声明式「查询潜空间」（SQL 式），留出意外惊喜的空间。</li>
+<li>用参数切出潜空间平面：参数、个性化设置与参考图共同切出多维空间的一个截面，再用提示词揭示这个平面上的图像；<code>--repeat</code>、<code>{permutations}</code>、<code>--sref random</code> 只适合在已有好概念后再放大搜索。</li>
+<li>概念（Concept）比提示词更重要：真正稀缺的是把某种感受压缩成视觉的「概念」（如「城市即数据结构」、读佩列文小说或宇宙主义文集时捕捉到的画面），而不是堆砌关键词。</li>
+<li>警惕 Midjourney 常见套路：黑洞、电脑前的复杂界面、巨物奇观、极简建筑等都是模型在查询过于泛化时的默认视觉回退；卡壳时不如出门走走，避免陷入疲惫的抽卡循环。</li>
+</ol>
+</div>
+<div class="pair"><p class="en">friends were creating a marketing campaign for their first project that was destined to fail (social app). one of them, after some research, bought the entry-level midjourney sub to craft pieces. after the project died, he was happy to upgrade his sub and spend 2+ hours a day generating just for fun.</p><p class="zh">几个朋友曾为他们第一个注定失败的项目（一款社交 App）筹备营销活动。其中一人做了一番调研后，买了 Midjourney 的入门订阅来做物料。项目黄了之后，他反而乐呵呵地升级了订阅，每天花两个多小时纯粹为了好玩而不断生图。</p></div>
+<div class="pair"><p class="en">&quot;if there is a cohort of the most autistic midjourney users i would proudly place myself above the 0.95 quantile&quot; - central dogma specialist</p><p class="zh">“如果存在一个最执迷于 Midjourney 的重度用户群体，我会自豪地把自己排在 95% 分位以上。”—— central dogma specialist</p></div>
+<div class="pair"><p class="en">what made me stay was a new kind of experience. the tool felt like a super early prototype, a glimpse into the universal interface for the imagination. when after dozens of failed generations i finally saw the blurry analog visions from my head materialize on the screen i was astonished, to say the least.</p><p class="zh">真正让我留下来的是某种全新的体验。这个工具像一个极早期的原型，让人窥见了「通往想象力的通用接口」。在经历几十次失败的生成后，当我终于看到脑海中模糊而带有胶片质感的画面真切地浮现在屏幕上时，那种震撼简直难以言表。</p></div>
+<div class="pair"><p class="en">i'd call this feeling midjourney resonance - the ideasthetic moment full of joy when you see your vision clearly. why don't i get this feeling with other models? what makes this tool so special?</p><p class="zh">我把这种感觉称为「Midjourney 共鸣」——当你清晰看见脑中构想成真时，那种充满喜悦的通感瞬间。为什么我在其他模型上找不到这种感觉？究竟是什么让这个工具如此特别？</p></div>
+<h2>图像生成的两条路径 <span style="font-weight:400;color:#666;font-size:.88em">(two paths for generation)</span></h2>
+<div class="pair"><p class="en">the first explanation that comes to my mind is a concept from programming. Imagine Python and SQL, the core distinction between these languages is that the first one is imperative while the second one is declarative. it means that in Python you write the algorithm describing each step of transforming raw input to the target output precisely. in SQL you are just setting constraints and boundaries, describing the shape of the output.</p><p class="zh">我脑海里第一个浮现的解释来自编程概念。想想 Python 和 SQL：这两种语言最核心的区别在于，前者是命令式（imperative），后者是声明式（declarative）。也就是说，用 Python 时你需要写清算法，精确描述从原始输入到目标输出的每一步变换；而用 SQL 时，你只是设定约束和边界，描述输出应有的形态。</p></div>
+<div class="pair"><p class="en">the same can be said for image models, there are plenty of them. gpt image, nano banana, grok imagine, flux etc are extremely good at the pythonic approach to making targeted edits, render text and change env. but as in programming there are tradeoffs. here it's incredible instruction-following at the cost of overall visual mediocrity.</p><p class="zh">图像模型也是如此，市面上已经有很多选择。GPT Image、Nano Banana、Grok Imagine、Flux 等都非常擅长「Python 式」的路径——定向编辑、渲染文字、修改场景环境。但就像编程一样，凡事皆有权衡：在这里，极致的指令遵循能力，换来的往往是整体视觉表现的平庸。</p></div>
+<div class="pair"><p class="en">the second approach on the other hand allows you to query the latent space for images. the result often doesn't look exactly like what you described (that's totally ok!). it's even better not to be too precise and leave room for surprises.</p><p class="zh">而第二种路径，则允许你在潜空间中「查询」图像。结果往往不会完全照搬你的文字描述（这完全没关系！）。甚至最好不要描述得过于死板，给意外之喜留出空间。</p></div>
+<div class="pair"><p class="en">surprisingly, there is only one aesthetics.db and it's midjourney! quite insane that nobody else even comes close (imo).</p><p class="zh">令人惊讶的是，世界上唯一的 <code>aesthetics.db</code>（美学数据库）就是 Midjourney！在我看来，至今竟然没有其他产品能接近它的高度，这实在太疯狂了。</p></div>
+<h2>美学数据库：如何查询潜空间 <span style="font-weight:400;color:#666;font-size:.88em">(aesthetics.db)</span></h2>
+<div class="pair"><p class="en">so a prompt in aesthetic query language consists of the text and a number of optional arguments. i love the idea that in the limit with a proper combination it is possible to find any image. any image. by setting parameters, personalization, references you kinda create a cross-section of the multidimensional space. then, by writing and submitting a text prompt you unveil what lies on this plane.</p><p class="zh">因此，一条「美学查询语言」的提示词由文本和若干可选参数组成。我很迷恋这个想法：在极限情况下，只要组合得当，你几乎可以找到任何一张图像——任何图像。通过设定参数、个性化偏好和参考图，你相当于在多维潜空间里切出了一个截面；随后，输入并提交文本提示词，就能揭开这个平面上蕴藏的画面。</p></div>
+<div class="pair"><p class="en">there are infinite diamonds in the latent space mine. the diamond, however, is in the eye of the miner. by applying your taste to filter the output and iterating in the right direction (+ofc with some luck) you can reach the gem field, a fuzzy &quot;space of bangers&quot; where your ideas converge with visuals. the goal of the creative process is to reach this place.</p><p class="zh">潜空间矿脉里埋藏着无穷无尽的钻石，但什么是钻石，取决于矿工自己的眼光。用你的审美去筛选输出，沿着正确方向持续迭代（当然还需要一点运气），你就能抵达「宝石富矿区」——一片模糊却惊艳的「神图空间」，在那里你的想法与视觉彻底交汇。整个创作过程的目标，就是抵达这片区域。</p></div>
+<div class="pair"><p class="en">you can definitely automate and expand the search with --repeat, {permutations}, --sref random, but it's easy to turn the whole thing into a boring grid search. so only scale it up once you have a promising input.</p><p class="zh">你当然可以用 <code>--repeat</code>、<code>{permutations}</code>、<code>--sref random</code> 来自动化并扩大搜索范围，但这很容易把整件事变成枯燥的网格搜索。所以，只在你已经找到有潜力的输入之后，再去放大规模。</p></div>
+<h2>概念：比提示词更底层的输入 <span style="font-weight:400;color:#666;font-size:.88em">(concepts)</span></h2>
+<div class="pair"><p class="en">by input i mean not just a text prompt but something more general. a concept, an idea with a shape. an obscure spell that helps you to compress a specific feeling into a visual. a developer for the latent images left by a lifetime of exposure.</p><p class="zh">我所说的「输入」不只是文本提示词，而是更宽泛的东西：一个概念，一个有形状的念头；一句隐秘的咒语，能帮你把某种特定感受压缩成视觉画面；一瓶显影液，用来冲洗出一生阅历在脑海中留下的潜在影像。</p></div>
+<div class="pair"><p class="en">coming up with a new concept can be as hard as hearing Col Do Ma Ma Daqua's song. there is no recipe here. and that's what makes everything fun!</p><p class="zh">想出一个新概念，有时就像听见《极乐迪斯科》里「Col Do Ma Ma Daqua」的歌声一样困难。这里没有标准配方，而这正是它最迷人的地方！</p></div>
+<div class="pair"><p class="en">in the hunt for concepts i usually read books, listen to music while generating or go for a walk in observation mode. inspiration can come from any kind of experience. let me share a few examples of the concepts that found me.</p><p class="zh">为了寻找概念，我通常会读书、边听音乐边生图，或者切换到「观察模式」出门散步。灵感可能来自任何一种生活体验。下面分享几个「主动找上门来」的概念案例。</p></div>
+<div class="pair"><p class="en">the images you saw earlier are my explorations of the idea that city is a data structure</p><p class="zh">前面看到的那些图像，是我围绕「城市是一种数据结构」这一想法所做的视觉探索。</p></div>
+<div class="pair"><p class="en">Zizako Mindo postcards. looks like he lives in 2005 and crafts almost all of his postcards for Nao. i don't know if they have ever met</p><p class="zh">Zizako Mindo 的明信片：他仿佛生活在 2005 年，几乎把所有明信片都寄给了 Nao，而我甚至不知道他们是否见过面。</p></div>
+<div class="pair"><p class="en">last summer i couldn't stop reading Victor Pelevin's novel &quot;The Caretaker&quot;. between chapters i got lucky and found the exact look of &quot;the room of eternal dread&quot; and a &quot;glorious swordsman&quot;</p><p class="zh">去年夏天我沉迷于维克多·佩列文的小说《看守人》（The Caretaker）。在章节间隙，我幸运地生出了「永恒恐惧之室」和「荣耀剑客」精准无比的视觉模样。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/media/2132609709865681329/img-1.jpg" alt="Midjourney 概念探索配图 1"></div>
+<div class="pair"><p class="en">i also spend a lot of time digging into the &quot;feel the agi&quot; feeling. during one of those explorations i stumbled upon the word &quot;motherboard&quot; and saw a tangle of lifeless silicon circuits that somehow felt &quot;alive&quot; in their own way</p><p class="zh">我也花了不少时间去挖掘「感受 AGI（feel the agi）」这种氛围。在某次探索中，我偶然撞见「motherboard（主板）」这个词，看到一团毫无生命的硅基电路，竟以它自己的方式透出一种「活着」的质感。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/media/2132609709865681329/img-2.jpg" alt="Midjourney 概念探索配图 2"></div>
+<div class="pair"><p class="en">another concept that came from a book. inspired by the Anthology of Cosmism (Vernadsky, Fedorov, Tsiolkovsky, others) i tried to feel the cosmos</p><p class="zh">另一个概念同样来自书本。受《宇宙主义文选》（维尔纳茨基、费奥多罗夫、齐奥尔科夫斯基等人）的启发，我试着去感受宇宙本身。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/media/2132609709865681329/img-3.jpg" alt="Midjourney 概念探索配图 3"></div>
+<div class="pair"><p class="en">sometimes it's overwhelmingly difficult to find new directions, so you go in circles, repeating yourself. but that's a mandatory part of the process i guess</p><p class="zh">有时候寻找新方向会难到让人崩溃，你会不断原地打转、重复自己。但我想，这也是创作必经的一部分。</p></div>
+<h2>常见套路与视觉回退 <span style="font-weight:400;color:#666;font-size:.88em">(clichés)</span></h2>
+<div class="pair"><p class="en">there are well-known midjourney clichés. some were found by the community while others are kinda the model's visual fallback if the query is too generic or something. i will briefly list these</p><p class="zh">Midjourney 里有一些人尽皆知的视觉套路。有些是社区玩烂的梗，另一些则像是查询过于宽泛时模型的默认视觉回退。我简单列举几个：</p></div>
+<ul class="bl">
+<li><p class="en">black holes</p><p class="zh">黑洞</p></li>
+<li><p class="en">somebody working with a computer, complex interface</p><p class="zh">某人在电脑前工作、面前是复杂的全息/科幻界面</p></li>
+<li><p class="en">ultra large scale everything</p><p class="zh">万物皆巨物（超宏大尺度）</p></li>
+<li><p class="en">minimalistic architecture</p><p class="zh">极简主义建筑</p></li>
+<li><p class="en">etc, etc</p><p class="zh">等等，不一而足</p></li>
+</ul>
+<div class="pair"><p class="en">whenever i find myself stuck in the existing concepts i go touch grass. otherwise the tool starts to feel like a big exhausting gacha machine.</p><p class="zh">每当我发现自己困在既有概念里打转时，我就会出门透透气（touch grass）。否则这个工具很快就会变成一台令人精疲力竭的巨型抽卡机。</p></div>
+<h2>结语 <span style="font-weight:400;color:#666;font-size:.88em">(conclusion)</span></h2>
+<div class="pair"><p class="en">my experience with midjourney made me realize that we are so early in the coming years with AI we will be able to explore our imagination in ways never seen before. people sharing their unique perception of the whole thing (life) will start something like creative third impact. i hope to participate! 💙thank you for reading!! i'll write more 100%!</p><p class="zh">使用 Midjourney 的经历让我意识到，我们仍处在极早期阶段。未来几年，借助 AI，我们将以前所未有的方式探索想象力。当每个人开始分享自己对整个世界（与生活）的独特感知时，或许会引发一场「创造力的第三次冲击」。我希望能身在其中！💙 感谢阅读！我一定会继续写下去！</p></div>
+</div></body></html>

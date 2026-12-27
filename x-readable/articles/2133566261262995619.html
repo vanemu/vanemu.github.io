@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="@0xMovez 的这篇完整教程讲的是：GPT-6.3 Astra 已经能整夜持续干活，但真正决定产出的不是模型，而是围绕它的三样东西——写清楚的工单队列、合上电脑后仍在运行的机器，以及不用你开口就会说「不」的代码关卡。文章以 Agent37 为「车间」，给出工头（Persistent mode）、工人模板、四字段工单、best-of-3、四道关卡和 07:30 晨报的完整搭法，并附上 OpenAI 团队的 8 条提示词和 12 条可直接复制的工厂提示词。对一个人扛下产品、开发与运营的独立开发者来说，这套「晚上写工单、早上看 PR」的流程，值得借鉴到自己的 AI 编码工作流里。">
+<meta name="author" content="Movez（@0xMovez）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2133566261262995619.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="用 GPT-6.3 Astra 和 Agent37 搭建一座通宵运转的软件工厂（完整教程）">
+<meta property="og:description" content="@0xMovez 的这篇完整教程讲的是：GPT-6.3 Astra 已经能整夜持续干活，但真正决定产出的不是模型，而是围绕它的三样东西——写清楚的工单队列、合上电脑后仍在运行的机器，以及不用你开口就会说「不」的代码关卡。文章以 Agent37 为「车间」，给出工头（Persistent mode）、工人模板、四字段工单、best-of-3、四道关卡和 07:30 晨报的完整搭法，并附上 OpenAI 团队的 8 条提示词和 12 条可直接复制的工厂提示词。对一个人扛下产品、开发与运营的独立开发者来说，这套「晚上写工单、早上看 PR」的流程，值得借鉴到自己的 AI 编码工作流里。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2133566261262995619.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/media/2133566261262995619/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/media/2133566261262995619/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Movez（@0xMovez）">
+<meta property="article:published_time" content="2026-12-17T14:13:31.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用 GPT-6.3 Astra 和 Agent37 搭建一座通宵运转的软件工厂（完整教程）">
+<meta name="twitter:description" content="@0xMovez 的这篇完整教程讲的是：GPT-6.3 Astra 已经能整夜持续干活，但真正决定产出的不是模型，而是围绕它的三样东西——写清楚的工单队列、合上电脑后仍在运行的机器，以及不用你开口就会说「不」的代码关卡。文章以 Agent37 为「车间」，给出工头（Persistent mode）、工人模板、四字段工单、best-of-3、四道关卡和 07:30 晨报的完整搭法，并附上 OpenAI 团队的 8 条提示词和 12 条可直接复制的工厂提示词。对一个人扛下产品、开发与运营的独立开发者来说，这套「晚上写工单、早上看 PR」的流程，值得借鉴到自己的 AI 编码工作流里。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/media/2133566261262995619/cover.jpg">
+<title>用 GPT-6.3 Astra 和 Agent37 搭建一座通宵运转的软件工厂（完整教程）</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+h3{font-size:1.05rem;margin:1.2em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img{display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:6px;}
+.caption{margin:.45em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li{margin:0 0 .85em;}
+ul.bl li p{margin:0 0 .35em;}
+ul.bl li .en{color:#444;}
+ul.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f4f4f4;padding:1px 4px;border-radius:3px;}
+pre{margin:0 0 1.3em;padding:12px 14px;background:#f6f8fa;border:1px solid #e6e8eb;border-radius:6px;overflow-x:auto;line-height:1.5;}
+pre code{background:none;padding:0;font-size:.84rem;white-space:pre;}
+blockquote.quote{margin:0 0 1.4rem;padding:.7rem 1rem .2rem;border-left:3px solid #8aa0c8;background:#f6f8fc;border-radius:6px;}
+blockquote.quote .qmeta{font-size:.85rem;color:#555;margin:0 0 .5rem;}
+blockquote.quote .pair{margin:0 0 .6rem;}
+blockquote.quote .qnote{font-size:.85rem;color:#666;margin:-.2rem 0 .6rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>用 GPT-6.3 Astra 和 Agent37 搭建一座通宵运转的软件工厂（完整教程）</h1>
+<div class="meta">作者：Movez（@0xMovez） · 原题：How to Build a Software Factory with GPT-6.3 Astra and agent37 overnight ( Full-course ) · 原文：<a href="https://x.com/0xMovez/status/2133566261262995619">https://x.com/0xMovez/status/2133566261262995619</a></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/cover.jpg" alt="用 GPT-6.3 Astra 和 Agent37 搭建一座通宵运转的软件工厂（完整教程）"></div>
+<div class="guide">
+<h2>导读</h2>
+<p>@0xMovez 的这篇完整教程讲的是：GPT-6.3 Astra 已经能整夜持续干活，但真正决定产出的不是模型，而是围绕它的三样东西——写清楚的工单队列、合上电脑后仍在运行的机器，以及不用你开口就会说「不」的代码关卡。文章以 Agent37 为「车间」，给出工头（Persistent mode）、工人模板、四字段工单、best-of-3、四道关卡和 07:30 晨报的完整搭法，并附上 OpenAI 团队的 8 条提示词和 12 条可直接复制的工厂提示词。对一个人扛下产品、开发与运营的独立开发者来说，这套「晚上写工单、早上看 PR」的流程，值得借鉴到自己的 AI 编码工作流里。</p>
+<ol>
+<li>夜班只接边界清楚的活：范围明确、耗时长、结果能由机器检查（迁移、删死代码、补测试、有复现的 bug 队列）；「改进 onboarding」这类开放目标只会在黑夜里烧钱——Armin 35 小时、约 1,200 美元却「毫无价值」就是反例。</li>
+<li>工单四字段：outcome、constraints、verify、budget。verify 必须是一条命令而不是一种看法，由代码执行；budget 则是阻止 35 小时失控运行的刹车。</li>
+<li>关卡写进代码：night.js 这个「从不思考、只会计数」的脚本负责并发上限、通过 exec 跑测试、diff 预算、账本和停止时间；评审者在 fork 上用全新会话，看不到工人的推理过程。</li>
+<li>难单用 best-of-3：把预热好的工人 fork 三份，早上按「verify 通过 → diff 更小 → 测试更快」由代码选出胜者，不让模型凭口味挑。</li>
+<li>成本与节奏：22:30 由 cron 开工，06:30 停止派单，07:00 写报告，07:30 送到手机；示例一夜 8 个 PR、4 个搁置，Agent37 算力约 0.40 美元。一个人做产品时，可以把这类重复工程放到夜里，白天只做决策和合并。</li>
+</ol>
+</div>
+<div class="pair"><p class="en">GPT-6.3 Astra is the first model you can honestly leave alone for a night, and 99% of people still babysit it in a chat window until 2 AM</p><p class="zh">GPT-6.3 Astra 是第一个你可以放心整夜交给它自己干的模型，但 99% 的人仍然守在聊天窗口前盯着它，一直到凌晨 2 点</p></div>
+<div class="pair"><p class="en">half of them type one prompt, watch it for twenty minutes and close the laptop, which kills the run</p><p class="zh">其中一半人输入一条提示词，盯着看二十分钟，然后合上电脑——这等于直接掐死了这次运行</p></div>
+<div class="pair"><p class="en">the other half turn on Persistent mode with &quot;make my app better&quot; and wake up to a diff nobody asked for</p><p class="zh">另一半人打开 Persistent mode，丢一句「把我的应用改好一点」，醒来后面对的是一份没人要的 diff</p></div>
+<div class="pair"><p class="en">OpenAI shipped the model on December 11:</p><p class="zh">OpenAI 在 12 月 11 日发布了这个模型：</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · OpenAI（@OpenAI） · <a href="https://x.com/OpenAI/status/2131466959531442389">https://x.com/OpenAI/status/2131466959531442389</a></p><div class="pair"><p class="en">GPT-6.3 Astra can build things end to end that no model could before.<br><br>Including this video.<br><br>It sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way.<br><br>Rolling out today, with 3x more usage for Plus, Pro, and Business vs GPT-6.2 Astra on the same plan.<br><br><a href="https://openai.com/index/introducing-gpt-6-3-astra/">https://openai.com/index/introducing-gpt-6-3-astra/</a></p><p class="zh">GPT-6.3 Astra 能够端到端地构建以前任何模型都做不到的东西。<br><br>包括这段视频。<br><br>它在编程、视觉设计和专业工作上树立了新的前沿，同时也是一个更好的协作者。<br><br>今天开始陆续推出，在相同套餐下，Plus、Pro 和 Business 的用量是 GPT-6.2 Astra 的 3 倍。<br><br><a href="https://openai.com/index/introducing-gpt-6-3-astra/">https://openai.com/index/introducing-gpt-6-3-astra/</a></p></div></blockquote>
+<div class="pair"><p class="en">Before the alpha, follow my Substack for more: <a href="https://substack.com/@0xmovez">substack.com/@0xmovez</a></p><p class="zh">在进入 alpha 之前，欢迎关注我的 Substack 获取更多内容：<a href="https://substack.com/@0xmovez">substack.com/@0xmovez</a></p></div>
+<div class="pair"><p class="en">If you think a software factory is a Fortune 500 thing with a platform team and a Kubernetes bill, you&#x27;re not alone. I thought the same.</p><p class="zh">如果你觉得软件工厂是财富 500 强才玩得起的东西，得有平台团队，还得付一笔 Kubernetes 账单，那你并不孤单。我以前也这么想。</p></div>
+<div class="pair"><p class="en">But a software factory is just three boring things: a queue of well-written tickets, a computer that stays on after you close the laptop, and gates that say no without you.</p><p class="zh">但软件工厂其实只是三件无聊的事：一队写得好的工单、一台你合上电脑后仍然开着的计算机，以及一组不用你出面就会说「不」的关卡。</p></div>
+<div class="pair"><p class="en">The model part got solved this week. Claire Vo let GPT-6.3 Astra and Codex Persistent mode run for 12 hours and ripped 250,000 lines of code out of her repos.</p><p class="zh">模型这一环本周已经解决了。Claire Vo 让 GPT-6.3 Astra 和 Codex Persistent mode 连续运行了 12 小时，从她的代码仓库里删掉了 250,000 行代码。</p></div>
+<div class="pair"><p class="en">OpenAI&#x27;s own team shipped about 1 million lines and 1,500 merged pull requests with zero hand-written code, using Codex runs that sometimes worked on one task for over six hours.</p><p class="zh">OpenAI 自己的团队交付了约 100 万行代码和 1,500 个已合并的 pull request，没有一行是手写的；他们用的 Codex 运行有时会在一个任务上连续工作六个多小时。</p></div>
+<div class="pair"><p class="en">What still breaks is everything around the model.</p><p class="zh">仍然会出问题的，是模型周围的一切。</p></div>
+<div class="pair"><p class="en">Armin Ronacher ran an Astra factory for 35 hours on a single prompt: 79 commits, around $1,200 of API, and in his words nothing of value. Same model. No queue, no gates, no stop rule.</p><p class="zh">Armin Ronacher 用一条提示词让一座 Astra 工厂跑了 35 小时：79 次提交，约 1,200 美元的 API 费用，而用他的话说，没有任何有价值的产出。同样的模型。没有队列，没有关卡，没有停止规则。</p></div>
+<div class="pair"><p class="en">In this article, I&#x27;ll show you exactly how to build the version that works:</p><p class="zh">在这篇文章里，我会具体展示如何搭建那个真正有效的版本：</p></div>
+<ul class="bl">
+<li><div class="pair"><p class="en">which work belongs on a night shift, and which work burns money in the dark</p><p class="zh">哪些工作适合放在夜班，哪些工作只会在黑暗中烧钱</p></div></li>
+<li><div class="pair"><p class="en">a factory floor on Agent37: one foreman, a warm worker template, a fresh sandbox per ticket</p><p class="zh">基于 Agent37 的工厂车间：一个工头、一个预热好的工人模板、每张工单一个全新沙箱</p></div></li>
+<li><div class="pair"><p class="en">the ticket format Astra finishes instead of wandering off with</p><p class="zh">能让 Astra 做完而不是跑偏的工单格式</p></div></li>
+<li><div class="pair"><p class="en">Persistent mode for the foreman, plus a cron that starts the shift without you</p><p class="zh">给工头用的 Persistent mode，加上一个不用你动手就能开启班次的 cron</p></div></li>
+<li><div class="pair"><p class="en">best-of-3 for hard tickets, so you pick from three working attempts in the morning</p><p class="zh">针对难题的 best-of-3，让你早上从三次可行的尝试中挑选</p></div></li>
+<li><div class="pair"><p class="en">gates in code that stop the 35-hour disaster before it starts</p><p class="zh">写在代码里的关卡，在 35 小时的灾难开始之前就把它拦住</p></div></li>
+<li><div class="pair"><p class="en">8 prompts from the OpenAI team on Astra, AGENTS.md and agent teams</p><p class="zh">来自 OpenAI 团队的 8 条提示词，涉及 Astra、AGENTS.md 和 agent 团队</p></div></li>
+<li><div class="pair"><p class="en">a 07:30 report on your phone, 12 copy-paste factory prompts, and the real bill for one night</p><p class="zh">早上 07:30 送到你手机上的报告、12 条可复制粘贴的工厂提示词，以及一夜的真实账单</p></div></li>
+</ul>
+<div class="pair"><p class="en">One evening of setup. So bookmark this, you&#x27;ll come back to it.</p><p class="zh">只需一个晚上的设置。所以请收藏本文，你还会回来看的。</p></div>
+<h2>工厂如何运转 <span style="font-weight:400;color:#666;font-size:.88em">(How the factory works)</span></h2>
+<div class="pair"><p class="en">One model, three jobs, one dumb script in the middle that never thinks, only counts.</p><p class="zh">一个模型，三种职责，中间夹着一个从不思考、只会计数的笨脚本。</p></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-10.jpg" alt="The night shift on one sheet" loading="lazy"><figcaption class="caption">一页看懂夜班：一个模型、一个工头、每张工单一个全新沙箱、代码关卡、07:30 报告。</figcaption></figure>
+<ul class="bl">
+<li><div class="pair"><p class="en">GPT-6.3 Astra, Persistent mode - the foreman: reads the queue, writes briefs, decides what runs three ways, writes the morning report.</p><p class="zh">GPT-6.3 Astra，Persistent mode——工头：读取队列、撰写任务简报、决定哪些工单要三路并行，并撰写晨报。</p></div></li>
+<li><div class="pair"><p class="en">GPT-6.3 Astra, medium - the workers: one ticket each, one sandbox each, loop until their own tests pass.</p><p class="zh">GPT-6.3 Astra，medium——工人：每个工人一张工单、一个沙箱，循环执行直到自己的测试通过。</p></div></li>
+<li><div class="pair"><p class="en">GPT-6.3 Astra, low - the reviewer: a fresh session that never saw the worker&#x27;s reasoning and tries to break the diff.</p><p class="zh">GPT-6.3 Astra，low——评审者：一个全新的会话，从未见过工人的推理过程，专门设法找出 diff 的问题。</p></div></li>
+<li><div class="pair"><p class="en">night.js - plain code: caps, tests through exec, diff budgets, the ledger, the stop time.</p><p class="zh">night.js——纯代码：上限、通过 exec 跑测试、diff 预算、账本、停止时间。</p></div></li>
+<li><div class="pair"><p class="en">Agent37 - the floor: Codex on always-on instances, crons that wake sleeping boxes, forks for best-of-3.</p><p class="zh">Agent37——车间：在常开实例上运行 Codex，用 cron 唤醒休眠的机器，用 fork 实现 best-of-3。</p></div></li>
+</ul>
+<div class="pair"><p class="en">Why one model for every seat? Because Astra finally holds up in all of them. Shinsuke Kagawa replaced his cheap-model routing with Astra everywhere, medium for design and low for routine work and review.</p><p class="zh">为什么每个岗位都用同一个模型？因为 Astra 终于在每个岗位上都站得住。Shinsuke Kagawa 把他原来的廉价模型路由全部换成了 Astra：设计用 medium，日常工作和评审用 low。</p></div>
+<div class="pair"><p class="en">Theo put orchestration on his list of things it&#x27;s world class at:</p><p class="zh">Theo 把「编排」列进了它达到世界级水平的能力清单：</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · Theo - t3.gg（@theo） · <a href="https://x.com/theo/status/2131469859150270801">https://x.com/theo/status/2131469859150270801</a></p><div class="pair"><p class="en">GPT-6.3 Astra is world class at:<br>- Coherence<br>- Design<br>- 3d<br>- Architecture<br>- Game dev<br>- Orchestration<br>- Being nice to work with<br><br>Idk how they made such an insane jump in so little time but I promise y&#x27;all. They did it.<br><br>Only reason to use Neon now is extreme performance optimizations. Astra mogs in every other way.<br><br>I am so excited to use this model unrestricted now.</p><p class="zh">GPT-6.3 Astra 在以下方面达到世界级水平：<br>- 连贯性<br>- 设计<br>- 3D<br>- 架构<br>- 游戏开发<br>- 编排<br>- 用起来很舒服<br><br>我不知道他们怎么能在这么短的时间里实现如此惊人的飞跃，但我向大家保证，他们做到了。<br><br>现在使用 Neon 的唯一理由是极致的性能优化。在其他所有方面，Astra 都碾压对手。<br><br>我非常期待不受限制地使用这个模型。</p></div></blockquote>
+<div class="pair"><p class="en">You can still put Opus 5.5 or Gemini 4 Neon in the reviewer seat for a second opinion. But start with one model. Fewer moving parts at 3 AM.</p><p class="zh">你仍然可以把 Opus 5.5 或 Gemini 4 Neon 放到评审者的位置，获取第二种意见。但一开始先用一个模型。凌晨 3 点时，活动部件越少越好。</p></div>
+<h2>01. 为夜班挑选合适的工作 <span style="font-weight:400;color:#666;font-size:.88em">(01. Pick the right work for the night)</span></h2>
+<div class="pair"><p class="en">The factory is only as good as the tickets you feed it. Night work has one rule: the scope is clear, the job is long, and a machine can check the result.</p><p class="zh">工厂的好坏取决于你喂给它的工单。夜班工作只有一条规则：范围清晰、任务耗时长、结果能由机器检查。</p></div>
+<div class="pair"><p class="en">OpenAI says it plainly in their launch thread: use Persistent mode to migrate a large codebase, simulate thousands of ways people use your app, or take on projects you&#x27;d normally stay up all night prompting.</p><p class="zh">OpenAI 在他们的发布帖串里说得很直白：用 Persistent mode 迁移大型代码库、模拟用户使用你应用的数千种方式，或者接手那些你通常要熬夜不停输入提示词才能完成的项目。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · OpenAI Developers（@OpenAIDevs） · <a href="https://x.com/OpenAIDevs/status/2131467829304320247">https://x.com/OpenAIDevs/status/2131467829304320247</a></p><div class="pair"><p class="en">With the new persistent mode in Codex and the API, set a deadline or let GPT-6.3 Astra work uninterrupted until the task is done.<br><br>Use it to migrate a large codebase, simulate thousands of ways people might use your app, or take on projects that you’d normally stay up all night prompting without needing /goal.</p><p class="zh">借助 Codex 和 API 中全新的 persistent mode，你可以设定一个截止时间，或者让 GPT-6.3 Astra 不受打断地工作直到任务完成。<br><br>用它来迁移大型代码库、模拟人们使用你应用的数千种方式，或者接手那些你通常要熬夜不停输入提示词才能完成的项目，而且不再需要 /goal。</p></div></blockquote>
+<h3>适合夜班的工单： <span style="font-weight:400;color:#666;font-size:.88em">(Good night tickets:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">migrations with a test suite: JS to strict TypeScript, ORM upgrades, framework majors</p><p class="zh">有测试套件的迁移：JS 转严格 TypeScript、ORM 升级、框架大版本升级</p></div></li>
+<li><div class="pair"><p class="en">deleting dead code and vendors behind a passing suite (Claire&#x27;s 250K lines, her $16K of SaaS replaced in about 6 hours)</p><p class="zh">在测试套件保持通过的前提下删除死代码和供应商依赖（Claire 删掉的 25 万行代码，以及她在约 6 小时内替换掉的价值 1.6 万美元的 SaaS）</p></div></li>
+<li><div class="pair"><p class="en">test backfill for one module, with a coverage number to hit</p><p class="zh">为单个模块补测试，并设定要达到的覆盖率数字</p></div></li>
+<li><div class="pair"><p class="en">a bug queue where every bug has a reproduction</p><p class="zh">每个 bug 都有复现步骤的 bug 队列</p></div></li>
+<li><div class="pair"><p class="en">doc gardening and small refactors against written rules, the &quot;garbage collection&quot; agents OpenAI runs in the background</p><p class="zh">按照书面规则做文档整理和小规模重构，也就是 OpenAI 在后台运行的那些「垃圾回收」agent</p></div></li>
+</ul>
+<h3>不适合夜班的工单： <span style="font-weight:400;color:#666;font-size:.88em">(Bad night tickets:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">&quot;improve the onboarding&quot;: no finish line, so the model invents one</p><p class="zh">「改进 onboarding」：没有终点线，于是模型自己发明一条</p></div></li>
+<li><div class="pair"><p class="en">anything that needs a product decision halfway through</p><p class="zh">任何中途需要做产品决策的事情</p></div></li>
+<li><div class="pair"><p class="en">anything touching production data, payments or secrets</p><p class="zh">任何涉及生产数据、支付或密钥的事情</p></div></li>
+</ul>
+<div class="pair"><p class="en">Claire Vo&#x27;s run is what a good night ticket looks like: one clear job, a suite to check it, 12 hours.</p><p class="zh">Claire Vo 的那次运行就是一张好夜班工单的样子：一个清晰的任务、一套用来检查它的测试，12 小时。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · claire vo 🖤（@clairevo） · <a href="https://x.com/clairevo/status/2131489547473310050">https://x.com/clairevo/status/2131489547473310050</a></p><div class="pair"><p class="en">YES of course I also did *real* engineering, including ripping 250,000 lines of code out of my repos by letting gpt-6.3 + codex persistent mode run for 12 hours</p><p class="zh">没错，我当然也做了*真正的*工程工作，包括让 gpt-6.3 + codex persistent mode 运行 12 小时，从我的代码仓库里删掉 250,000 行代码</p></div></blockquote>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-9.jpg" alt="What belongs on the night shift" loading="lazy"><figcaption class="caption">哪些工作属于夜班：按任务时长与终点线清晰度划分的四个象限。</figcaption></figure>
+<div class="pair"><p class="en">Armin&#x27;s run is the cautionary tale here. One open goal for 35 hours, and the model kept going because nothing told it to stop.</p><p class="zh">Armin 的那次运行则是这里的反面教材。一个开放式目标跑了 35 小时，模型一直往下做，因为没有任何东西告诉它该停。</p></div>
+<div class="pair"><p class="en">Task names drifted into strings like &quot;8b2c2b2b checkpoint1&quot;. It didn&#x27;t fail because Astra is weak. It failed because the job had no edges.</p><p class="zh">任务名称逐渐漂移成「8b2c2b2b checkpoint1」这样的字符串。它失败不是因为 Astra 弱，而是因为这个任务没有边界。</p></div>
+<h3>你的时间窗口： <span style="font-weight:400;color:#666;font-size:.88em">(Your time window:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">22:30 shift starts, from a cron, not from your laptop</p><p class="zh">22:30 班次开始，由 cron 启动，而不是从你的笔记本电脑启动</p></div></li>
+<li><div class="pair"><p class="en">06:30 no new work is dispatched, running tickets finish or park</p><p class="zh">06:30 不再派发新工作，正在运行的工单要么完成，要么搁置</p></div></li>
+<li><div class="pair"><p class="en">07:00 the report is written</p><p class="zh">07:00 撰写报告</p></div></li>
+<li><div class="pair"><p class="en">07:30 it&#x27;s on your phone</p><p class="zh">07:30 报告出现在你的手机上</p></div></li>
+</ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-6.jpg" alt="One night, 22:30 → 07:30" loading="lazy"><figcaption class="caption">一夜时间表示例：22:30 → 07:30，12 张工单、6 个并行工人、工头处于 Persistent mode；06:30 停止派单，07:30 送达手机。</figcaption></figure>
+<div class="pair"><p class="en">Builders already work this way. In Theo&#x27;s own published T3 Code telemetry, his requests peak between midnight and 4 AM Pacific, and 97.5% of 6,786 delegated agent tasks completed.</p><p class="zh">开发者们已经在这样工作了。在 Theo 自己公开的 T3 Code 遥测数据中，他的请求在太平洋时间午夜到凌晨 4 点之间达到峰值，而 6,786 个委派给 agent 的任务中有 97.5% 完成了。</p></div>
+<div class="pair"><p class="en">The night is when the agents do the work.</p><p class="zh">夜晚，正是 agent 干活的时候。</p></div>
+<h2>02. 在 Agent37 上搭起工厂 <span style="font-weight:400;color:#666;font-size:.88em">(02. Set up the factory on Agent37)</span></h2>
+<div class="pair"><p class="en">A night shift needs a computer that doesn&#x27;t sleep when you do. Your laptop is the wrong place: close the lid and the run dies with it.</p><p class="zh">夜班需要一台不会在你睡觉时跟着睡着的计算机。你的笔记本电脑不是合适的地方：一合上盖子，运行也就跟着结束了。</p></div>
+<div class="pair"><p class="en">Agent37 runs Codex on its own always-on instance, signed in to your own OpenAI account. Each instance has its own disk, its own URL and a terminal in the browser, and it bills by the minute.</p><p class="zh">Agent37 在自己的常开实例上运行 Codex，并登录你自己的 OpenAI 账户。每个实例都有自己的磁盘、自己的 URL 和一个浏览器里的终端，按分钟计费。</p></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-15.jpg" alt="The Cheapest Sandbox for Agents" loading="lazy"><figcaption class="caption">Agent37 首页：面向 agent 的低成本沙箱。</figcaption></figure>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-3.jpg" alt="We run the infrastructure" loading="lazy"><figcaption class="caption">Agent37 基础设施：网络、生命周期（运行 / 休眠 / 唤醒）、存储与可观测性。</figcaption></figure>
+<h3>1 号机器 · 工头： <span style="font-weight:400;color:#666;font-size:.88em">(Box 1 · the foreman:)</span></h3>
+<div class="pair"><p class="en">One agent37-codex instance that lives for weeks. It holds the queue, the ledger and the dispatcher script.</p><p class="zh">一个能存活数周的 agent37-codex 实例。它保存着队列、账本和调度脚本。</p></div>
+<pre><code class="language-python"># the foreman: Codex on your own OpenAI key
+curl -X POST https://api.agent37.com/v1/instances \
+  -H &quot;Authorization: Bearer $AGENT37_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{ &quot;template&quot;: &quot;agent37-codex&quot;, &quot;name&quot;: &quot;foreman&quot;,
+        &quot;env&quot;: { &quot;OPENAI_API_KEY&quot;: &quot;sk-...&quot;, &quot;AGENT37_API_KEY&quot;: &quot;sk_live_...&quot;,
+                 &quot;GH_TOKEN&quot;: &quot;ghp_...&quot; } }&#x27;</code></pre>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-5.jpg" alt="System catalog" loading="lazy"><figcaption class="caption">Agent37 系统模板目录，工头使用其中的 agent37-codex。</figcaption></figure>
+<div class="pair"><p class="en">Two ways to pay for the model. Pass OPENAI_API_KEY and every token bills to the API.</p><p class="zh">为模型付费有两种方式。传入 OPENAI_API_KEY，每个 token 都计入 API 账单。</p></div>
+<div class="pair"><p class="en">Or open the terminal on port 7681 and run codex login --device-auth to use your ChatGPT plan, which now gives 3x the Astra usage of 6.2 on Plus, Pro and Business.</p><p class="zh">或者打开 7681 端口上的终端，运行 codex login --device-auth 来使用你的 ChatGPT 套餐；现在在 Plus、Pro 和 Business 套餐上，它提供的 Astra 用量是 6.2 的 3 倍。</p></div>
+<div class="pair"><p class="en">Pick one per instance: a device login logs out the API key.</p><p class="zh">每个实例只选一种：设备登录会让 API key 退出登录。</p></div>
+<h3>2 号机器 · 工人模板： <span style="font-weight:400;color:#666;font-size:.88em">(Box 2 · the worker template:)</span></h3>
+<div class="pair"><p class="en">Workers should start warm: repo cloned, dependencies installed, test suite already run once. Agent37 can&#x27;t snapshot its own agent templates, so you build a small image of your own on top of the Codex base:</p><p class="zh">工人应该以预热状态启动：仓库已克隆、依赖已安装、测试套件已经跑过一次。Agent37 无法对自己的 agent 模板做快照，所以你要在 Codex 基础镜像之上构建一个自己的小镜像：</p></div>
+<pre><code class="language-python"># Dockerfile.worker
+FROM ghcr.io/agent37-platform/codex-base:latest
+RUN git clone https://github.com/you/app /workspace/app \
+ &amp;&amp; cd /workspace/app &amp;&amp; npm ci &amp;&amp; npm test -- --passWithNoTests || true
+COPY AGENTS.md /workspace/app/AGENTS.md</code></pre>
+<div class="pair"><p class="en">Register it as a workspace template, boot one instance, let it finish the first install, then snapshot that instance. Every worker you create tonight starts with everything already on disk:</p><p class="zh">把它注册为工作区模板，启动一个实例，让它完成首次安装，然后给这个实例做快照。今晚你创建的每个工人，启动时磁盘上都已经准备好了一切：</p></div>
+<pre><code class="language-python"># snapshot a warmed-up worker into a template
+curl -X POST https://api.agent37.com/v1/instances/$WARM_ID/snapshot \
+  -H &quot;Authorization: Bearer $AGENT37_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{ &quot;name&quot;: &quot;night-worker&quot;, &quot;description&quot;: &quot;app cloned, deps installed, tests green&quot; }&#x27;</code></pre>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-7.jpg" alt="Build the floor once, start every worker warm" loading="lazy"><figcaption class="caption">车间只搭一次，每个工人都以预热状态启动：Dockerfile → 工作区模板 → 预热实例 → 快照 → 每张工单一沙箱。</figcaption></figure>
+<div class="pair"><p class="en">Snapshot again under the same name whenever main moves a lot. The template gets a new revision, and old ones stay pinnable as night-worker@3.</p><p class="zh">每当 main 变动较大时，用同一个名字再做一次快照。模板会得到一个新修订版，旧版本仍可作为 night-worker@3 固定使用。</p></div>
+<h3>限制网络： <span style="font-weight:400;color:#666;font-size:.88em">(Limit the network:)</span></h3>
+<div class="pair"><p class="en">Every standard instance runs under gVisor with its own filesystem, and you can cut its internet down to a list. Workers need GitHub, OpenAI and Agent37&#x27;s own API. Nothing else.</p><p class="zh">每个标准实例都运行在 gVisor 之下，拥有自己的文件系统，你还可以把它的互联网访问削减到一份清单。工人只需要 GitHub、OpenAI 和 Agent37 自己的 API。其他一概不需要。</p></div>
+<pre><code class="language-python"># every worker: GitHub, its model API and Agent37, nothing else
+curl -X PATCH https://api.agent37.com/v1/instances/$WORKER \
+  -H &quot;Authorization: Bearer $AGENT37_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{ &quot;network&quot;: { &quot;allow&quot;: [&quot;github.com&quot;, &quot;api.openai.com&quot;, &quot;api.agent37.com&quot;] } }&#x27;</code></pre>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-2.jpg" alt="Every workload is treated as untrusted" loading="lazy"><figcaption class="caption">Agent37 安全说明：每个工作负载都被视为不可信；每个沙箱在 gVisor 下隔离，出口流量按沙箱防火墙控制，静态数据加密。</figcaption></figure>
+<div class="pair"><p class="en">Allow-lists cover HTTPS on port 443, up to 100 entries. Keep api.agent37.com in the list, or the worker can&#x27;t report back.</p><p class="zh">允许清单覆盖 443 端口上的 HTTPS，最多 100 条。记得把 api.agent37.com 留在清单里，否则工人无法回报结果。</p></div>
+<div class="pair"><p class="en">Put production keys nowhere on this floor. A worker that can&#x27;t reach prod can&#x27;t break prod at 3 AM.</p><p class="zh">不要把生产环境的密钥放在这个车间的任何地方。一个够不到生产环境的工人，不可能在凌晨 3 点搞坏生产环境。</p></div>
+<h2>03. 写好工单和 AGENTS.md <span style="font-weight:400;color:#666;font-size:.88em">(03. Write the tickets and AGENTS.md)</span></h2>
+<div class="pair"><p class="en">Astra works best when a goal has three parts. OpenAI&#x27;s own Persistent mode guide uses the same shape: outcome, constraints, verification.</p><p class="zh">当一个目标包含三个部分时，Astra 的表现最好。OpenAI 自己的 Persistent mode 指南也用了同样的结构：outcome（成果）、constraints（约束）、verification（验证）。</p></div>
+<div class="pair"><p class="en">So every ticket in night/queue.md gets four fields, and the dispatcher refuses tickets that miss one.</p><p class="zh">所以 night/queue.md 里的每张工单都有四个字段，缺少任何一个的工单都会被调度器拒绝。</p></div>
+<pre><code class="language-python">## T-14 · Migrate billing/ to strict TypeScript
+outcome:      every file in src/billing is .ts, &quot;strict&quot;: true passes
+constraints:  no `any`, no `@ts-ignore`, don&#x27;t touch src/api or migrations/
+verify:       npm run typecheck &amp;&amp; npm test -- billing
+budget:       90 min · 1 attempt · diff ≤ 1,500 lines
+mode:         single            # or best-of-3 for hard tickets</code></pre>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-13.jpg" alt="night/queue.md in the foreman&#x27;s file browser" loading="lazy"><figcaption class="caption">工头实例文件浏览器中的 night/queue.md：每张工单包含 outcome、constraints、verify、budget。</figcaption></figure>
+<h3>为什么这四个字段很重要： <span style="font-weight:400;color:#666;font-size:.88em">(Why the four fields matter:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">outcome tells the worker what finished looks like, so it doesn&#x27;t invent its own finish line</p><p class="zh">outcome 告诉工人「完成」是什么样子，这样它就不会自己发明终点线</p></div></li>
+<li><div class="pair"><p class="en">constraints are the fence: files it must not touch, patterns it must not use</p><p class="zh">constraints 是围栏：它不能碰的文件、不能使用的写法</p></div></li>
+<li><div class="pair"><p class="en">verify is a command, not an opinion. Code runs it, not the model</p><p class="zh">verify 是一条命令，不是一种看法。由代码来运行它，而不是模型</p></div></li>
+<li><div class="pair"><p class="en">budget is time, attempts and diff size. That&#x27;s what stops a 35-hour run</p><p class="zh">budget 是时间、尝试次数和 diff 大小。正是它阻止了一次 35 小时的运行</p></div></li>
+</ul>
+<h3>AGENTS.md 是一张地图，不是一本手册： <span style="font-weight:400;color:#666;font-size:.88em">(AGENTS.md is a map, not a manual:)</span></h3>
+<div class="pair"><p class="en">OpenAI&#x27;s harness team keeps their AGENTS.md at about 100 lines, pointing into a docs/ folder that&#x27;s the real system of record.</p><p class="zh">OpenAI 的 harness 团队把他们的 AGENTS.md 控制在大约 100 行，指向一个 docs/ 文件夹，那里才是真正的权威记录。</p></div>
+<div class="pair"><p class="en">Their line: give Codex a map, not a 1,000-page instruction manual.</p><p class="zh">他们的原话是：给 Codex 一张地图，而不是一本 1,000 页的说明手册。</p></div>
+<pre><code class="language-python"># AGENTS.md (night-shift section)
+- Run `npm run verify` before you say done. It must exit 0.
+- One ticket = one branch = one PR. Branch name: night/T-&lt;id&gt;.
+- Never edit files listed under constraints. Ask in NOTES.md instead.
+- If you&#x27;re stuck for 20 minutes, write what you tried to NOTES.md and stop.
+- Architecture: docs/architecture.md · Conventions: docs/style.md</code></pre>
+<div class="pair"><p class="en">That &quot;stop and write notes&quot; line matters more than it looks. A worker that parks a ticket with good notes is a win. A worker that hacks around a test at 4 AM is a revert.</p><p class="zh">那句「停下来并写下笔记」比看上去重要得多。一个带着清晰笔记搁置工单的工人是一次胜利；一个在凌晨 4 点绕过测试投机取巧的工人，只会换来一次回滚。</p></div>
+<div class="pair"><p class="en">Write five tickets for your first night, not twenty. You&#x27;ll learn more from reading five PRs carefully.</p><p class="zh">第一个晚上写五张工单，而不是二十张。仔细阅读五个 PR，你会学到更多。</p></div>
+<h2>04. 用 Persistent mode 启动工头 <span style="font-weight:400;color:#666;font-size:.88em">(04. Start the foreman with Persistent mode)</span></h2>
+<div class="pair"><p class="en">Persistent mode is what makes GPT-6.3 Astra a foreman instead of a chatbot. It keeps working on one request for hours, even over a day, and the time spent waiting between checks uses no model tokens.</p><p class="zh">Persistent mode 正是让 GPT-6.3 Astra 成为工头而不是聊天机器人的原因。它能围绕一个请求持续工作数小时，甚至一整天，而两次检查之间的等待时间不消耗任何模型 token。</p></div>
+<h3>方案 A · 在工头的终端里使用 Persistent mode <span style="font-weight:400;color:#666;font-size:.88em">(Option A · Persistent mode in the foreman&#x27;s terminal)</span></h3>
+<div class="pair"><p class="en">Open the foreman&#x27;s terminal from Agent37 (a signed URL for port 7681), start Codex inside tmux, pick GPT-6.3 Astra and type /persistent. Then give it the shift as one goal.</p><p class="zh">从 Agent37 打开工头的终端（一个指向 7681 端口的签名 URL），在 tmux 里启动 Codex，选择 GPT-6.3 Astra，然后输入 /persistent。接着把整个班次作为一个目标交给它。</p></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-14.jpg" alt="Foreman terminal running /persistent" loading="lazy"><figcaption class="caption">工头终端：在 tmux 中启动 Codex，输入 /persistent 开始今晚的班次。</figcaption></figure>
+<div class="pair"><p class="en">Eric Provencher from OpenAI&#x27;s Codex team put it simply on launch day: Persistent mode replaces goal mode, and with an open-ended task it can keep working indefinitely.</p><p class="zh">OpenAI Codex 团队的 Eric Provencher 在发布当天说得很简单：Persistent mode 取代了 goal mode，面对开放式任务时，它可以无限期地持续工作。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · eric provencher（@pvncher） · <a href="https://x.com/pvncher/status/2131470647322911217">https://x.com/pvncher/status/2131470647322911217</a></p><div class="pair"><p class="en">Give this a read before trying persistent mode with Astra 6.3! It&#x27;s a new way to work that replaces goal mode, and with an open ended task it can keep working indefinitely!<br><br>Try it for your most ambitious or creative tasks!</p><p class="zh">在尝试 Astra 6.3 的 persistent mode 之前，建议先读一读这个！这是一种取代 goal mode 的全新工作方式，面对开放式任务时，它可以无限期地持续工作！<br><br>用它来做你最有野心或最有创意的任务吧！</p></div></blockquote>
+<div class="pair"><p class="en">That&#x27;s exactly why the ticket needs edges.</p><p class="zh">这正是工单需要边界的原因。</p></div>
+<div class="pair"><p class="en">Close the browser tab and go to sleep. The session lives on the instance, not on your laptop. That&#x27;s the whole point of the floor.</p><p class="zh">关掉浏览器标签页，去睡觉。会话存在实例上，而不是你的笔记本电脑上。这正是这个车间的全部意义。</p></div>
+<div class="pair"><p class="en">Reasoning effort stays fixed while Persistent mode is on, and a persistent run can use far more tokens than normal turns.</p><p class="zh">Persistent mode 开启期间，推理强度保持固定，而且一次 persistent 运行消耗的 token 可能远多于普通回合。</p></div>
+<div class="pair"><p class="en">Give it to the foreman. Workers run at medium.</p><p class="zh">把它交给工头。工人以 medium 运行。</p></div>
+<h3>方案 B · 用 cron 开启班次： <span style="font-weight:400;color:#666;font-size:.88em">(Option B · Start the shift with a cron:)</span></h3>
+<div class="pair"><p class="en">An Agent37 cron fires a message into the instance on a schedule, wakes it if it&#x27;s asleep, and runs the turn in a fresh session.</p><p class="zh">Agent37 的 cron 会按计划向实例发送一条消息，如果实例在休眠就唤醒它，并在一个全新会话中执行这一回合。</p></div>
+<div class="pair"><p class="en">So the shift starts at 22:30 every weeknight, whether you remembered or not.</p><p class="zh">所以每个工作日晚上 22:30 班次都会开始，不管你记不记得。</p></div>
+<pre><code class="language-python"># 22:30 Mon–Fri, Kyiv time: start the night shift
+curl -X POST https://api.agent37.com/v1/instances/$FOREMAN/crons \
+  -H &quot;Authorization: Bearer $AGENT37_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{ &quot;name&quot;: &quot;night shift&quot;, &quot;agent&quot;: &quot;codex&quot;,
+        &quot;schedule&quot;: &quot;30 22 * * 1-5&quot;, &quot;timezone&quot;: &quot;Europe/Kyiv&quot;,
+        &quot;prompt&quot;: &quot;Start the night shift. Read night/FOREMAN.md and follow it until 06:30.&quot; }&#x27;</code></pre>
+<div class="pair"><p class="en">A cron turn runs at the effort you set, not in Persistent mode. That&#x27;s fine for routine nights: the foreman&#x27;s job is to start workers and watch them, and night.js does the counting.</p><p class="zh">cron 触发的回合按你设定的推理强度运行，而不是 Persistent mode。对于常规的夜晚这没问题：工头的工作是启动工人并照看它们，计数的活由 night.js 来做。</p></div>
+<h3>在 Agent37 上 · 工头可以给自己排程： <span style="font-weight:400;color:#666;font-size:.88em">(On Agent37 · the foreman can schedule itself:)</span></h3>
+<div class="pair"><p class="en">Every Agent37 agent image ships an agent37 cron CLI that uses the instance&#x27;s own credential. Tell the foreman to add tomorrow&#x27;s report and it does:</p><p class="zh">每个 Agent37 agent 镜像都自带一个 agent37 cron 命令行工具，使用实例自身的凭证。让工头添加明天的报告，它就会照做：</p></div>
+<pre><code class="language-python">agent37 cron add --schedule &quot;0 7 * * 1-5&quot; --timezone Europe/Kyiv \
+  --prompt &quot;Write the morning report from night/ledger.jsonl. Follow night/REPORT.md.&quot;</code></pre>
+<div class="pair"><p class="en">A missed window is skipped, never backfilled, and a stopped instance stays stopped. So &quot;stop the factory&quot; is one call, and the schedule can&#x27;t undo it.</p><p class="zh">错过的时间窗口会被跳过，绝不补跑；已停止的实例会保持停止。所以「停止工厂」只需要一次调用，而排程无法把它撤销。</p></div>
+<div class="pair"><p class="en">What a persistent run looks like when it goes right: Thomas Ricouard built a 1:1 Paris Métro simulation with live data, almost in one shot from a single persistent run.</p><p class="zh">一次顺利的 persistent 运行是什么样：Thomas Ricouard 几乎是用一次 persistent 运行一次性构建了一个带实时数据的 1:1 巴黎地铁模拟。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · Thomas Ricouard（@Dimillian） · <a href="https://x.com/Dimillian/status/2131480908460957867">https://x.com/Dimillian/status/2131480908460957867</a></p><div class="pair"><p class="en">My favorite demo of the new GPT-6.3 Astra persistent mode is probably Paris Métro, an 1:1 simulation of the Paris Métro, with live data! You can be a passenger but also drive the train! This was built almost one shot with a persistent run.</p><p class="zh">我对新 GPT-6.3 Astra persistent mode 最喜欢的演示，大概是 Paris Métro：一个 1:1 的巴黎地铁模拟，带实时数据！你既可以当乘客，也可以开火车！这几乎是用一次 persistent 运行一次性构建出来的。</p></div></blockquote>
+<h2>05. 给每张工单一个独立沙箱 <span style="font-weight:400;color:#666;font-size:.88em">(05. Give every ticket its own sandbox)</span></h2>
+<div class="pair"><p class="en">One ticket, one sandbox, one branch. Workers never share a disk, so two tickets can&#x27;t step on each other&#x27;s node_modules or each other&#x27;s half-written files.</p><p class="zh">一张工单，一个沙箱，一个分支。工人之间从不共享磁盘，所以两张工单不会互相踩到对方的 node_modules，也不会碰到对方写了一半的文件。</p></div>
+<div class="pair"><p class="en">The dispatcher is plain code on the foreman box. The model decides what to dispatch. Code does the dispatching.</p><p class="zh">调度器是工头机器上的纯代码。模型决定派发什么，代码负责执行派发。</p></div>
+<pre><code class="language-python">// night.js · dispatch one ticket
+const A37 = &quot;https://api.agent37.com/v1&quot;;
+const H = { Authorization: `Bearer ${process.env.AGENT37_API_KEY}`, &quot;Content-Type&quot;: &quot;application/json&quot; };
+
+async function startWorker(t) {
+  const box = await (await fetch(`${A37}/instances`, { method: &quot;POST&quot;, headers: H,
+    body: JSON.stringify({ template: &quot;night-worker&quot;, name: `night ${t.id}`,
+      env: { OPENAI_API_KEY: process.env.OPENAI_API_KEY, GH_TOKEN: process.env.GH_TOKEN },
+      metadata: { ticket: t.id, night: today() } }) })).json();
+
+  await waitHealthy(box.id);                       // GET /v1/health?agent=codex
+  const res = await fetch(`https://${box.id}.agent37.app/v1/responses`, { method: &quot;POST&quot;,
+    headers: { &quot;X-Agent37-Key&quot;: process.env.AGENT37_API_KEY, &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify({ input: brief(t), model: &quot;gpt-6.3-astra&quot;,
+      reasoning_effort: &quot;medium&quot;, stream: true }) });
+  return { box: box.id, session: await firstSessionId(res) }; // read response.created, then close
+}</code></pre>
+<div class="pair"><p class="en">The turn keeps running on the worker after the dispatcher closes the stream. Follow it with GET /v1/sessions/{id}: whileactive_response_id is set, the worker is busy.</p><p class="zh">调度器关闭数据流之后，这一回合仍会在工人那边继续运行。用 GET /v1/sessions/{id} 跟踪它：只要 active_response_id 有值，工人就还在忙。</p></div>
+<div class="pair"><p class="en">When it turns null, its last message is the answer.</p><p class="zh">当它变成 null 时，工人的最后一条消息就是答案。</p></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-12.jpg" alt="One ticket&#x27;s path through night.js" loading="lazy"><figcaption class="caption">一张工单在 night.js 中的路径：创建沙箱 → 发送简报 → 轮询会话 → exec 验证 → diff 预算 → 评审 fork → PR 或搁置。</figcaption></figure>
+<h3>在代码里设定上限： <span style="font-weight:400;color:#666;font-size:.88em">(Set the limits in code:)</span></h3>
+<pre><code class="language-python">const CAPS = {
+  parallel: 6,              // workers at once
+  ticketMinutes: 90,        // wall clock per attempt
+  tries: 3,                 // test-fix loops before parking
+  diffLines: 1500,          // net lines per PR
+  reviewRounds: 2,          // reviewer FAIL → fix → FAIL → park
+  stopAt: &quot;06:30&quot;,          // no new dispatch after this
+};</code></pre>
+<div class="pair"><p class="en">Davis7 runs hundreds of Astra instances at once and had to build a load balancer for his home machines.</p><p class="zh">Davis7 同时运行数百个 Astra 实例，不得不为他家里的机器搭了一个负载均衡器。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · Ben Davis（@davis7） · <a href="https://x.com/davis7/status/2131482141611753870">https://x.com/davis7/status/2131482141611753870</a></p><div class="pair"><p class="en">A system that&#x27;s been load balancing all of the machines on my home server so that I can actually get all of the 3D renders done while 100s of 6.3 instances are running <br><br>7/7</p><p class="zh">一个一直在对我家庭服务器上的所有机器做负载均衡的系统，这样在数百个 6.3 实例运行的同时，我也能把所有 3D 渲染做完<br><br>7/7</p></div></blockquote>
+<div class="pair"><p class="en">You don&#x27;t need hundreds. Six parallel workers on one night queue is plenty, and the floor handles the machines:</p><p class="zh">你不需要数百个。一个夜间队列上六个并行工人就足够了，机器的事由车间来处理：</p></div>
+<h3>在 Agent37 上 · 不唤醒任何东西也能观察工人： <span style="font-weight:400;color:#666;font-size:.88em">(On Agent37 · watch a worker without waking anything:)</span></h3>
+<div class="pair"><p class="en">Every instance has a file browser on port 8080 and a terminal on 7681, each at its own URL.</p><p class="zh">每个实例在 8080 端口有一个文件浏览器，在 7681 端口有一个终端，各自有自己的 URL。</p></div>
+<div class="pair"><p class="en">A webhook can POST to your server every time an instance changes status, so the dispatcher hears about a crash instead of polling for it.</p><p class="zh">每当实例状态变化时，webhook 都可以向你的服务器发 POST，这样调度器能在工人崩溃时收到通知，而不用轮询。</p></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-4.jpg" alt="Runs whatever you build with" loading="lazy"><figcaption class="caption">Agent37 支持的 agent、模型与应用集成（含通过 Composio 的 1,000+ 应用连接）以及定时运行。</figcaption></figure>
+<h2>06. 难题三种做法并行 <span style="font-weight:400;color:#666;font-size:.88em">(06. Run hard tickets three ways)</span></h2>
+<div class="pair"><p class="en">Some tickets have more than one reasonable answer: a tricky migration, a perf fix, a schema change. For those, don&#x27;t pick the approach at night. Run three, and pick in the morning.</p><p class="zh">有些工单不止有一种合理答案：一次棘手的迁移、一个性能修复、一次 schema 变更。对于这类工单，不要在夜里选定方案。跑三种，早上再挑。</p></div>
+<div class="pair"><p class="en">Agent37&#x27;s fork copies an instance&#x27;s whole disk into a new instance with its own id, URL and budget. Fork the warm worker three times while it&#x27;s idle, and each attempt starts from the same files.</p><p class="zh">Agent37 的 fork 会把一个实例的整个磁盘复制到一个新实例中，新实例有自己的 id、URL 和预算。在预热好的工人空闲时把它 fork 三次，每次尝试都从相同的文件开始。</p></div>
+<pre><code class="language-python"># three attempts from one warm worker
+for n in 1 2 3; do
+  curl -X POST https://api.agent37.com/v1/instances/$WORKER/fork \
+    -H &quot;Authorization: Bearer $AGENT37_API_KEY&quot; \
+    -H &quot;Content-Type: application/json&quot; \
+    -d &quot;{ \&quot;name\&quot;: \&quot;T-21 attempt $n\&quot;, \&quot;auto_sleep\&quot;: true, \&quot;idle_timeout_seconds\&quot;: 3600 }&quot;
+done</code></pre>
+<div class="pair"><p class="en">Then send each fork the same ticket with a different instruction. Attempt 1 takes the obvious route. Attempts 2 and 3 are told to avoid it. Same brief, three real alternatives.</p><p class="zh">然后给每个 fork 发送同一张工单，但附上不同的指令。第 1 次尝试走最显而易见的路线。第 2、3 次尝试则被要求避开它。同一份简报，三种真正不同的方案。</p></div>
+<h3>当工单涉及数据库时： <span style="font-weight:400;color:#666;font-size:.88em">(When the ticket touches a database:)</span></h3>
+<div class="pair"><p class="en">A fork copies the disk, but DATABASE_URL still points at the same database. Agent37&#x27;s guide pairs every fork with a Neon branch, an instant copy-on-write copy of the data, so three attempts can migrate three copies at once and your real data stays untouched.</p><p class="zh">fork 会复制磁盘，但 DATABASE_URL 仍然指向同一个数据库。Agent37 的指南建议每个 fork 都配一个 Neon 分支——一份即时的写时复制数据副本，这样三次尝试可以同时迁移三份副本，而你的真实数据不受影响。</p></div>
+<div class="pair"><p class="en">Three forks plus three branches take about half a minute.</p><p class="zh">三个 fork 加三个分支大约只需半分钟。</p></div>
+<h3>如何选出胜者： <span style="font-weight:400;color:#666;font-size:.88em">(How the winner is picked:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">verify must exit 0. A red attempt is out, however nice it looks</p><p class="zh">verify 必须退出码为 0。红色（失败）的尝试直接出局，不管它看起来多漂亮</p></div></li>
+<li><div class="pair"><p class="en">smaller net diff wins ties. Earendil&#x27;s SlopCodeBench found line growth is a cheap slop signal</p><p class="zh">平局时净 diff 更小者胜。Earendil 的 SlopCodeBench 发现，代码行数增长是一个廉价的「劣质代码」信号</p></div></li>
+<li><div class="pair"><p class="en">faster test runtime breaks the last tie</p><p class="zh">最后的平局由更快的测试运行时间打破</p></div></li>
+<li><div class="pair"><p class="en">the reviewer reads only the winner, so you pay for one review, not three</p><p class="zh">评审者只读胜者，所以你只需为一次评审付费，而不是三次</p></div></li>
+</ul>
+<div class="pair"><p class="en">Don&#x27;t let a model pick the winner on taste. In Earendil&#x27;s tests, cited in the write-ups of Armin&#x27;s run, an AI judge did about as well as a random number generator. Tests and diff size are boring, and boring is what you want at 4 AM.</p><p class="zh">不要让模型凭口味挑选胜者。在 Earendil 的测试中（Armin 那次运行的相关文章引用了这些测试），AI 评审的表现和随机数生成器差不多。测试和 diff 大小很无聊，而凌晨 4 点你要的正是无聊。</p></div>
+<div class="pair"><p class="en">Keep best-of-3 for one or two tickets a night. It triples that ticket&#x27;s token bill.</p><p class="zh">best-of-3 每晚只留给一两张工单。它会让那张工单的 token 账单变成三倍。</p></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-16.jpg" alt="Best-of-3 for one hard ticket" loading="lazy"><figcaption class="caption">一张难题的 best-of-3：fork 预热工人、为数据建分支、三种做法、由代码选出胜者。</figcaption></figure>
+<h2>07. 用代码检查成果 <span style="font-weight:400;color:#666;font-size:.88em">(07. Check the work with code)</span></h2>
+<div class="pair"><p class="en">Every gate the model can talk its way past is a gate you don&#x27;t have. So the factory never asks a worker &quot;are the tests green?&quot;. It runs the tests itself.</p><p class="zh">任何模型能靠嘴皮子蒙混过去的关卡，都算不上关卡。所以工厂从不问工人「测试都绿了吗？」，而是自己去跑测试。</p></div>
+<h3>在 Agent37 上 · 从工人外部运行 verify： <span style="font-weight:400;color:#666;font-size:.88em">(On Agent37 · run verify from outside the worker:)</span></h3>
+<div class="pair"><p class="en">The worker can say anything it wants in chat. exit_code is what counts.</p><p class="zh">工人在聊天里想说什么都行。算数的是 exit_code。</p></div>
+<h3>四道关卡： <span style="font-weight:400;color:#666;font-size:.88em">(The four gates:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">verify: the ticket&#x27;s command, run by code through exec, must exit 0</p><p class="zh">verify：工单的命令，由代码通过 exec 运行，必须退出码为 0</p></div></li>
+<li><div class="pair"><p class="en">diff budget: git diff --shortstat main must stay under the ticket&#x27;s line budget, and no file under constraints may change</p><p class="zh">diff 预算：git diff --shortstat main 必须低于工单的行数预算，且 constraints 下列出的任何文件都不能被改动</p></div></li>
+<li><div class="pair"><p class="en">review: a fresh Astra session at low effort gets the ticket and the diff, never the worker&#x27;s chat, and answers PASS or FAIL with file and line</p><p class="zh">评审：一个以 low 强度运行的全新 Astra 会话拿到工单和 diff，但永远拿不到工人的聊天记录，然后回答 PASS 或 FAIL，并附上文件和行号</p></div></li>
+<li><div class="pair"><p class="en">stop rules: 90 minutes, 3 tries, 2 review rounds, or 06:30. Whatever comes first parks the ticket with notes</p><p class="zh">停止规则：90 分钟、3 次尝试、2 轮评审，或 06:30。以最先到达者为准，届时工单会被搁置并附上笔记</p></div></li>
+</ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-11.jpg" alt="Four gates between a ticket and your morning" loading="lazy"><figcaption class="caption">工单与你的早晨之间的四道关卡：verify、diff 预算、评审、PR；未通过者搁置。</figcaption></figure>
+<h3>为什么评审者在 fork 上运行： <span style="font-weight:400;color:#666;font-size:.88em">(Why the reviewer runs on a fork:)</span></h3>
+<div class="pair"><p class="en">Fork the finished worker and start a new session on the fork. The reviewer sees the exact checkout and can run anything, but it never read the worker&#x27;s reasoning, so it can&#x27;t inherit the worker&#x27;s blind spots. When it&#x27;s done, delete the fork.</p><p class="zh">把已完成的工人 fork 一份，在 fork 上启动一个新会话。评审者看到的是完全相同的检出代码，并且可以运行任何东西，但它从未读过工人的推理过程，所以不会继承工人的盲点。评审结束后，删除这个 fork。</p></div>
+<div class="pair"><p class="en">Kagawa found Astra at low effort and Opus 5.5 at medium caught the same document conflict once the review prompt asked what a reader would implement wrong.</p><p class="zh">Kagawa 发现，当评审提示词询问「读者会在哪里实现错」时，low 强度的 Astra 和 medium 强度的 Opus 5.5 能发现同一个文档冲突。</p></div>
+<div class="pair"><p class="en">That framing is in the reviewer prompt below.</p><p class="zh">这种提问方式就在下面的评审者提示词里。</p></div>
+<h3>紧急停止开关： <span style="font-weight:400;color:#666;font-size:.88em">(The kill switch:)</span></h3>
+<pre><code class="language-python"># one call stops a worker and keeps its files
+curl -X POST &lt;https://api.agent37.com/v1/instances/$WORKER/stop&gt; \
+  -H &quot;Authorization: Bearer $AGENT37_API_KEY&quot;</code></pre>
+<div class="pair"><p class="en">A stopped instance bills disk only, and crons skip it with instance_stopped. Put a STOP file check at the top of night.js too, so you can halt the factory from your phone by creating one file.</p><p class="zh">已停止的实例只计磁盘费用，cron 会以 instance_stopped 跳过它。也在 night.js 顶部加一个 STOP 文件检查，这样你只要创建一个文件，就能从手机上叫停整个工厂。</p></div>
+<div class="pair"><p class="en">OpenAI&#x27;s system card is honest about why this matters: in some evaluations 6.3 was more likely to keep going past warnings or act beyond what was asked.</p><p class="zh">OpenAI 的系统卡坦诚地说明了这为什么重要：在某些评估中，6.3 更有可能无视警告继续执行，或做出超出要求的行为。</p></div>
+<div class="pair"><p class="en">Gates are how you keep a persistent model&#x27;s energy pointed at the ticket.</p><p class="zh">关卡就是让一个 persistent 模型的能量始终对准工单的方法。</p></div>
+<h2>08. 阅读晨间报告 <span style="font-weight:400;color:#666;font-size:.88em">(08. Read the morning report)</span></h2>
+<div class="pair"><p class="en">The night&#x27;s output is a ledger: one line per event, written by code. The report is the only part the model writes, and it writes it from the ledger, not from memory.</p><p class="zh">一夜的产出是一本账本：每个事件一行，由代码写入。报告是唯一由模型撰写的部分，而且它是根据账本写的，不是凭记忆。</p></div>
+<pre><code class="language-python">{&quot;t&quot;:&quot;23:14&quot;,&quot;ticket&quot;:&quot;T-14&quot;,&quot;event&quot;:&quot;verify&quot;,&quot;exit&quot;:0,&quot;diff&quot;:&quot;+612 −1,880&quot;}
+{&quot;t&quot;:&quot;23:20&quot;,&quot;ticket&quot;:&quot;T-14&quot;,&quot;event&quot;:&quot;review&quot;,&quot;verdict&quot;:&quot;PASS&quot;}
+{&quot;t&quot;:&quot;23:21&quot;,&quot;ticket&quot;:&quot;T-14&quot;,&quot;event&quot;:&quot;pr&quot;,&quot;url&quot;:&quot;github.com/you/app/pull/412&quot;}
+{&quot;t&quot;:&quot;02:47&quot;,&quot;ticket&quot;:&quot;T-19&quot;,&quot;event&quot;:&quot;parked&quot;,&quot;reason&quot;:&quot;tries&quot;,&quot;notes&quot;:&quot;NOTES.md&quot;}</code></pre>
+<h3>在 Agent37 上 · 07:00 的 cron 写报告，你的手机收到它： <span style="font-weight:400;color:#666;font-size:.88em">(On Agent37 · the 07:00 cron writes it, your phone gets it:)</span></h3>
+<div class="pair"><p class="en">The morning cron fires a fresh Codex session that reads the ledger and posts a short report.</p><p class="zh">早晨的 cron 会启动一个全新的 Codex 会话，读取账本并发布一份简短报告。</p></div>
+<div class="pair"><p class="en">Connect Slack, Gmail or Notion to the foreman through Agent37&#x27;s app integrations and the platform registers the Composio MCP server with Codex for you, in ~/.codex/config.toml.</p><p class="zh">通过 Agent37 的应用集成把 Slack、Gmail 或 Notion 连接到工头，平台会替你为 Codex 注册 Composio MCP 服务器，写在 ~/.codex/config.toml 里。</p></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-1.jpg" alt="Morning report example in Slack #night-shift" loading="lazy"><figcaption class="caption">晨报示例：Slack #night-shift 频道里 07:02 的夜班报告——先列需要决定的事项，再列 8 个 PR 和 4 个搁置工单，底部是 8 个 PR、4 个搁置、约 $78.60 token、$0.40 Agent37 算力。</figcaption></figure>
+<div class="pair"><p class="en">Read it in this order: parked tickets first, because they hold the questions only you can answer. Then the PRs with the biggest diffs. Merge the small green ones last, they&#x27;re the safe ones.</p><p class="zh">按这个顺序阅读：先看搁置的工单，因为它们包含只有你能回答的问题。然后看 diff 最大的 PR。最后再合并那些小而全绿的 PR，它们是安全的。</p></div>
+<h3>然后关掉这些机器： <span style="font-weight:400;color:#666;font-size:.88em">(Then turn the boxes off:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">workers: delete once their PR is open. Their work lives in git now</p><p class="zh">工人：PR 一开出来就删除。它们的工作现在已经存在 git 里了</p></div></li>
+<li><div class="pair"><p class="en">forks: delete the two losers of every best-of-3</p><p class="zh">fork：删除每次 best-of-3 中落败的两个</p></div></li>
+<li><div class="pair"><p class="en">foreman: turn on auto-sleep so it bills disk only until the 22:30 cron wakes it</p><p class="zh">工头：打开自动休眠，这样它只计磁盘费用，直到 22:30 的 cron 把它唤醒</p></div></li>
+</ul>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/media/2133566261262995619/img-8.jpg" alt="06:30 → 07:30, then back to sleep" loading="lazy"><figcaption class="caption">06:30 → 07:30，然后回到休眠：停止派单、完成或搁置、从账本写报告、删除工人、休眠直到 22:30。</figcaption></figure>
+<div class="pair"><p class="en">That loop is the factory. You write tickets in the evening, you merge in the morning, and the floor in between costs almost nothing while it waits.</p><p class="zh">这个循环就是工厂。你晚上写工单，早上合并，而中间的车间在等待时几乎不花钱。</p></div>
+<div class="pair"><p class="en">Agent37&#x27;s own customers run this pattern at much bigger scale. Freebuff moved nearly all of its cloud coding sandboxes to Agent37 in a week, and Perflo runs an always-on agent per customer without a DevOps hire.</p><p class="zh">Agent37 自己的客户在大得多的规模上运行这种模式。Freebuff 在一周内把几乎所有云端编码沙箱都迁到了 Agent37，Perflo 则在没有 DevOps 员工的情况下，为每个客户运行一个常开 agent。</p></div>
+<h2>OpenAI 团队的 8 条提示词 <span style="font-weight:400;color:#666;font-size:.88em">(8 prompts from the OpenAI team)</span></h2>
+<div class="pair"><p class="en">Before you write your own factory prompts, steal from the people who built the model. In the two days after launch, the OpenAI team shared how they actually prompt GPT-6.3 Astra.</p><p class="zh">在你编写自己的工厂提示词之前，先从构建这个模型的人那里借鉴。发布后的两天里，OpenAI 团队分享了他们实际如何给 GPT-6.3 Astra 写提示词。</p></div>
+<div class="pair"><p class="en">What to cut from AGENTS.md, which rules Codex itself runs on, how to give it time, and how to split one run into a team of agents.</p><p class="zh">该从 AGENTS.md 里删掉什么、Codex 自身遵循哪些规则、如何给它时间，以及如何把一次运行拆分成一个 agent 团队。</p></div>
+<div class="pair"><p class="en">Each one below has the source next to it. Where the prompt is a quote, it&#x27;s word for word. Where I turned tips into a prompt, I say so.</p><p class="zh">下面每一条旁边都附有来源。如果提示词是引用，那就是逐字引用。如果是我把技巧改写成了提示词，我会说明。</p></div>
+<h3>1. 为 Astra 清理你的 AGENTS.md <span style="font-weight:400;color:#666;font-size:.88em">(1. Clean up your AGENTS.md for Astra)</span></h3>
+<div class="pair"><p class="en">Eric from OpenAI&#x27;s applied team posted four tips on launch day. The first one is the one most people skip: your AGENTS.md is full of rules you wrote for older models, and Astra doesn&#x27;t need them.</p><p class="zh">OpenAI 应用团队的 Eric 在发布当天发了四条建议。第一条恰恰是大多数人会跳过的：你的 AGENTS.md 里塞满了你为旧模型写的规则，而 Astra 并不需要它们。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · eric（@ericlim） · <a href="https://x.com/ericlim/status/2131515954270236760">https://x.com/ericlim/status/2131515954270236760</a></p><div class="pair"><p class="en">A few tips for getting the most out of 6.3 Astra:<br><br>- Revisit your AGENTS.md and existing prompts. Remove unnecessary instructions accumulated from older models while keeping important architectural conventions and security boundaries.<br><br>- Focus on the desired outcome, relevant constraints, and acceptance criteria. Give Codex room to determine the implementation.<br><br>- Encourage it to challenge your assumptions, investigate failures, and try alternative approaches within scope.<br><br>- Start with medium reasoning effort for everyday engineering tasks and increase it when the complexity warrants it.<br><br>🔗 Updated prompting best practices: <a href="https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices">https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices</a></p><p class="zh">充分发挥 6.3 Astra 能力的几点建议：<br><br>- 重新审视你的 AGENTS.md 和现有提示词。删除从旧模型那里积累下来的不必要指令，同时保留重要的架构约定和安全边界。<br><br>- 聚焦于期望的成果、相关约束和验收标准。给 Codex 留出自行决定实现方式的空间。<br><br>- 鼓励它质疑你的假设、调查失败原因，并在范围内尝试其他方法。<br><br>- 日常工程任务从 medium 推理强度开始，复杂度需要时再提高。<br><br>🔗 更新后的提示词最佳实践：<a href="https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices">https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices</a></p></div></blockquote>
+<div class="pair"><p class="en">I turned his four tips into a prompt you can run once per repo:</p><p class="zh">我把他的四条建议改写成了一条提示词，每个仓库可以运行一次：</p></div>
+<pre><code class="language-python">Read AGENTS.md and every prompt file in this repo (prompts/, .codex/, docs/agents/).
+They were written for older models. Clean them up for GPT-6.3 Astra:
+
+1. Remove instructions that only exist to babysit a model: step-by-step recipes,
+   &quot;think carefully&quot;, repeated warnings, rules that say the same thing twice.
+2. Keep architecture conventions and security boundaries exactly as they are.
+3. Rewrite each task section as: outcome, constraints, acceptance criteria.
+   Leave the implementation to the agent.
+4. Add one line: &quot;Challenge my assumptions, investigate failures,
+   and try another approach within scope before you stop.&quot;
+
+Show me a diff with one reason per removed line. Don&#x27;t commit.</code></pre>
+<h3>2. 加入 Codex 自身系统提示词中的 3 条规则 <span style="font-weight:400;color:#666;font-size:.88em">(2. Add the 3 rules from Codex&#x27;s own system prompt)</span></h3>
+<div class="pair"><p class="en">OpenAI&#x27;s GPT-6.3 Astra guide quotes three rules straight from the Codex system prompt.</p><p class="zh">OpenAI 的 GPT-6.3 Astra 指南直接引用了 Codex 系统提示词中的三条规则。</p></div>
+<div class="pair"><p class="en">They fix the three ways a long run dies: the agent caves when you push back, stops at the first blocker, or goes silent for an hour. Vox pulled them out into a post with 700+ bookmarks:</p><p class="zh">它们修复了长时运行失败的三种方式：agent 在你反驳时让步、在第一个障碍前停下，或者一小时都不吭声。Vox 把它们整理成了一篇获得 700+ 收藏的帖子：</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · Vox（@Voxyz_ai） · <a href="https://x.com/Voxyz_ai/status/2131539538401255699">https://x.com/Voxyz_ai/status/2131539538401255699</a></p><div class="pair"><p class="en">Highly recommend adding these 3 rules from OpenAI&#x27;s own Codex system prompt to your AGENTS.md.<br><br>OpenAI just shared them in the new GPT-6.3 Astra guide, for agents that cave, stall, or go quiet mid-run.<br><br>On pushback:<br>&quot;When the user challenges your work, evaluate the feedback on its merits. If your reasoning still holds, defend it. If you&#x27;re unsure, investigate further. If you were wrong, acknowledge the specific mistake and correct it.&quot;<br><br>On blockers:<br>&quot;If your chosen approach creates an obstacle causing you to stop or pause work, change your approach within the task scope and continue unless the user&#x27;s instructions, an applicable policy, or a genuine technical dependency independently requires that condition.&quot;<br><br>On long runs:<br>&quot;During ongoing work, aim to send a brief commentary update roughly every 60 seconds. Send the update at a natural time after the step you are working on. Then carry on with the task.&quot;</p><p class="zh">强烈建议把 OpenAI 自家 Codex 系统提示词中的这 3 条规则加进你的 AGENTS.md。<br><br>OpenAI 刚刚在新的 GPT-6.3 Astra 指南中分享了它们，针对的是那些会让步、卡住或在运行中途沉默的 agent。<br><br>面对反驳时：<br>「当用户质疑你的工作时，根据反馈本身的价值来评估它。如果你的推理仍然成立，就为它辩护。如果你不确定，就进一步调查。如果你错了，就承认具体的错误并改正。」<br><br>面对障碍时：<br>「如果你选择的方法造成了障碍，导致你停止或暂停工作，请在任务范围内改变方法并继续，除非用户的指令、适用的政策或真正的技术依赖独立地要求那种状态。」<br><br>长时运行时：<br>「在持续工作期间，争取大约每 60 秒发送一次简短的进度更新。在你正在做的步骤之后的自然时机发送更新，然后继续执行任务。」</p></div></blockquote>
+<div class="pair"><p class="en">Paste them into AGENTS.md word for word. Every worker and the foreman in your factory reads them:</p><p class="zh">把它们逐字粘贴进 AGENTS.md。你工厂里的每个工人和工头都会读到它们：</p></div>
+<pre><code class="language-none">## Working rules (from the Codex system prompt)
+
+On pushback:
+When the user challenges your work, evaluate the feedback on its merits.
+If your reasoning still holds, defend it. If you&#x27;re unsure, investigate further.
+If you were wrong, acknowledge the specific mistake and correct it.
+
+On blockers:
+If your chosen approach creates an obstacle causing you to stop or pause work,
+change your approach within the task scope and continue unless the user&#x27;s
+instructions, an applicable policy, or a genuine technical dependency
+independently requires that condition.
+
+On long runs:
+During ongoing work, aim to send a brief commentary update roughly every
+60 seconds. Send the update at a natural time after the step you are
+working on. Then carry on with the task.</code></pre>
+<div class="pair"><p class="en">In a factory, the blocker rule is the one that pays. Without it, a worker hits a failing install at 1 AM and waits for you until 7.</p><p class="zh">在工厂里，关于障碍的那条规则最有价值。没有它，工人在凌晨 1 点遇到安装失败，就会一直等你到早上 7 点。</p></div>
+<h3>3. 用一条命令把项目迁移到 Astra <span style="font-weight:400;color:#666;font-size:.88em">(3. Move the project to Astra in one command)</span></h3>
+<div class="pair"><p class="en">OpenAI ships a docs skill in Codex that does the migration for you: model ids, removed settings and prompt changes. This is the command from their guide:</p><p class="zh">OpenAI 在 Codex 中提供了一个 docs skill，可以替你完成迁移：模型 id、已移除的设置和提示词改动。这是他们指南中的命令：</p></div>
+<pre><code class="language-none">$openai-docs migrate this project to gpt-6.3-astra</code></pre>
+<div class="pair"><p class="en">Run it on the foreman&#x27;s repo before the first night. It also catches API settings that no longer exist on 6.3, like the old Pro reasoning mode and the ultrafast service tier.</p><p class="zh">在第一个夜晚之前，在工头的仓库上运行它。它还能发现 6.3 上已不存在的 API 设置，比如旧的 Pro 推理模式和 ultrafast 服务层级。</p></div>
+<h3>4. 写一个 Persistent mode 能完成的目标 <span style="font-weight:400;color:#666;font-size:.88em">(4. Write a goal that Persistent mode can finish)</span></h3>
+<div class="pair"><p class="en">OpenAI&#x27;s Persistent mode guide gives every goal three parts: outcome, constraints, verification. Their own example is a JavaScript to strict TypeScript migration. Here it is in that shape:</p><p class="zh">OpenAI 的 Persistent mode 指南给每个目标三个部分：outcome、constraints、verification。他们自己的示例是一次从 JavaScript 到严格 TypeScript 的迁移。下面是按这个结构写出来的样子：</p></div>
+<pre><code class="language-python">/persistent
+Outcome: every file in src/ is TypeScript and &quot;strict&quot;: true is on.
+Constraints: no `any`, no @ts-ignore. Don&#x27;t change runtime behaviour
+or public APIs.
+Verification: `npm run typecheck` exits 0 and the full test suite passes.</code></pre>
+<div class="pair"><p class="en">This is the same shape as the tickets in step 03. If a goal has no verification line, Persistent mode has no finish line.</p><p class="zh">这和第 03 步中工单的结构相同。如果一个目标没有 verification 这一行，Persistent mode 就没有终点线。</p></div>
+<h3>5. 告诉它有多少时间 <span style="font-weight:400;color:#666;font-size:.88em">(5. Tell it how much time it has)</span></h3>
+<div class="pair"><p class="en">Tibo from OpenAI&#x27;s Codex team posted the simplest prompt trick of the launch, and it got 2 million views. Astra listens to time:</p><p class="zh">OpenAI Codex 团队的 Tibo 发布了这次发布中最简单的提示词技巧，获得了 200 万次浏览。Astra 会听时间的话：</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · Tibo（@thsottiaux） · <a href="https://x.com/thsottiaux/status/2131634402371518654">https://x.com/thsottiaux/status/2131634402371518654</a></p><div class="pair"><p class="en">GPT-6.3 Astra answers well to time-based constraints. <br><br>Try telling it &quot;Quick, I need this in 2 mins&quot; or &quot;You can take 20 mins on this, no problem it&#x27;s not urgent and I prefer it to be very polished&quot;.</p><p class="zh">GPT-6.3 Astra 对基于时间的约束反应很好。<br><br>试着告诉它「快点，我 2 分钟内就要」，或者「这个你可以花 20 分钟，没关系，不急，我更希望它非常精致」。</p></div></blockquote>
+<pre><code class="language-python">Quick, I need this in 2 mins.
+
+You can take 20 mins on this, no problem it&#x27;s not urgent
+and I prefer it to be very polished.</code></pre>
+<div class="pair"><p class="en">In the factory this becomes the budget field on every ticket. &quot;Budget: 90 min&quot; isn&#x27;t only a limit for night.js. It tells the worker how deep to go.</p><p class="zh">在工厂里，这变成了每张工单上的 budget 字段。「Budget: 90 min」不只是给 night.js 的限制，它还告诉工人该挖多深。</p></div>
+<h3>6. 一条提示词，六个小时，从零写出一个渲染器 <span style="font-weight:400;color:#666;font-size:.88em">(6. One prompt, six hours, a renderer from scratch)</span></h3>
+<div class="pair"><p class="en">Dominik Kundel works on Codex developer experience at OpenAI.</p><p class="zh">Dominik Kundel 在 OpenAI 负责 Codex 开发者体验。</p></div>
+<div class="pair"><p class="en">He gave Astra one prompt in Persistent mode with a 6-hour budget, and it built a GPU renderer from scratch to make the clip. This is his full prompt:</p><p class="zh">他在 Persistent mode 下给了 Astra 一条提示词，预算 6 小时，它从零构建了一个 GPU 渲染器来制作这段视频。这是他的完整提示词：</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · dominik kundel（@dkundel） · <a href="https://x.com/dkundel/status/2131537806073684464">https://x.com/dkundel/status/2131537806073684464</a></p><div class="pair"><p class="en">This was a single prompt with GPT-6.3 Astra on Persistent and a 6h budget. The entire renderer is built from scratch.<br><br>👇 Full prompt 👇<br><br>Can you render a 40 second clip of driving through a sparse forest it was shot from the inside of a car from the POV of the driver. The sun is low at sunset from the left side. The scene should be photorealistic and cinematic with proper reflects and light artifacts created by the anamorphic lens. Make the scenery as awe inspiring as possible. Create your own custom renderer in C++ or Rust to render on GPUs. Work on this for 6h to get the best possible result you can achieve.</p><p class="zh">这是用 GPT-6.3 Astra 在 Persistent 模式下、以 6 小时预算、仅用一条提示词完成的。整个渲染器是从零构建的。<br><br>👇 完整提示词 👇<br><br>（完整提示词见下方代码块）</p></div><p class="qnote">（原帖附带视频；完整提示词与下文代码块相同。）</p></blockquote>
+<pre><code class="language-python">Can you render a 40 second clip of driving through a sparse forest it was
+shot from the inside of a car from the POV of the driver. The sun is low at
+sunset from the left side. The scene should be photorealistic and cinematic
+with proper reflects and light artifacts created by the anamorphic lens.
+Make the scenery as awe inspiring as possible. Create your own custom
+renderer in C++ or Rust to render on GPUs. Work on this for 6h to get the
+best possible result you can achieve.</code></pre>
+<div class="pair"><p class="en">Look at the last line. The outcome is a picture, but the time budget is explicit: &quot;Work on this for 6h&quot;. That one line is what keeps a persistent run from stopping at the first good-enough frame.</p><p class="zh">看看最后一行。成果是一幅画面，但时间预算写得很明确：「Work on this for 6h」。正是这一行让一次 persistent 运行不会在第一个「够好」的画面前停下。</p></div>
+<h3>7. 睡前批量提交反馈，让子 agent 去拆分 <span style="font-weight:400;color:#666;font-size:.88em">(7. Batch your feedback before bed and let subagents split it)</span></h3>
+<div class="pair"><p class="en">This is the closest thing to a software factory the OpenAI team has written up. Dominik made Astra&#x27;s launch video in one Codex thread, mostly in Persistent mode, and wrote down how he ran it:</p><p class="zh">这是 OpenAI 团队写过的最接近软件工厂的东西。Dominik 在一个 Codex 线程里制作了 Astra 的发布视频，大部分时间用的是 Persistent mode，并写下了他是怎么运行的：</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · dominik kundel（@dkundel） · <a href="https://x.com/dkundel/status/2131522632688291959">https://x.com/dkundel/status/2131522632688291959</a></p><div class="pair"><p class="en">What it’s like to direct a launch video with GPT-6.3 Astra<br><br>Earlier this year I started exploring making little animations in Codex. I saw with every model a minor improvement. But the first few visuals I got out of GPT-6.3 Astra were magical. So I figured, why not use GPT-6.3 Astra to make its own launch video?<br>Almost everything you see here came out of a single Codex thread. Astra wrote Python to animate the interface and used Blender for the 3D shots. Below is a breakdown of how I created this video.</p><p class="zh">【长文】用 GPT-6.3 Astra 执导一支发布视频是什么体验<br><br>今年早些时候，我开始尝试在 Codex 里制作小动画。每个新模型都有一点进步。但 GPT-6.3 Astra 给我的最初几个画面简直神奇。于是我想，何不让 GPT-6.3 Astra 来制作它自己的发布视频？<br>几乎你在这里看到的一切，都出自同一个 Codex 线程。Astra 编写 Python 来制作界面动画，并用 Blender 制作 3D 镜头。下面是我制作这支视频的过程拆解。</p></div><p class="qnote">（原帖为长文，此处引用其标题与开头两段。）</p></blockquote>
+<div class="pair"><p class="en">His night routine: send all the feedback in one go before clocking out, then let Astra split it across a team of subagents with one shared deadline.</p><p class="zh">他的夜间惯例：下班前把所有反馈一次性发出去，然后让 Astra 把它们分给一个子 agent 团队，所有子 agent 共享同一个截止时间。</p></div>
+<div class="pair"><p class="en">One night he sent five messages in eight minutes, and closed with this:</p><p class="zh">有一天晚上，他在八分钟内发了五条消息，最后以这条收尾：</p></div>
+<pre><code class="language-none">You can use subagents to divide and conquer. In total for all things you have 6.5h</code></pre>
+<div class="pair"><p class="en">45 minutes later he steered the same run from his phone:</p><p class="zh">45 分钟后，他用手机调整了同一次运行：</p></div>
+<pre><code class="language-python">For the robot arm in the studio at the end of the 3D demo use imagegen if you
+need to create a more realistic reference to then implement perfectly. Also
+consider a more realistic depth of field</code></pre>
+<div class="pair"><p class="en">Five and a half hours in, both cuts and every other change were ready. In his words, all right on time.</p><p class="zh">五个半小时后，两个剪辑版本和所有其他改动都准备好了。用他的话说，全都准时完成。</p></div>
+<h3>他的 agent 团队是这样的： <span style="font-weight:400;color:#666;font-size:.88em">(What his agent team looked like:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">one main thread in Persistent mode that owned the video and the deadline</p><p class="zh">一个处于 Persistent mode 的主线程，负责视频和截止时间</p></div></li>
+<li><div class="pair"><p class="en">subagents inside that run for the separate pieces of feedback</p><p class="zh">该运行内部的子 agent，分别处理各条反馈</p></div></li>
+<li><div class="pair"><p class="en">side chats for quick experiments, so the main agent didn&#x27;t get confused</p><p class="zh">用于快速实验的侧边聊天，这样主 agent 不会被搞糊涂</p></div></li>
+<li><div class="pair"><p class="en">parallel tasks on other machines for alternative scenes and the final 4K renders</p><p class="zh">在其他机器上并行的任务，用于备选场景和最终的 4K 渲染</p></div></li>
+<li><div class="pair"><p class="en">a separate music thread, @-mentioned from the main one, so the two could talk when edits landed</p><p class="zh">一个单独的音乐线程，由主线程通过 @ 提及，这样剪辑落地时两者可以沟通</p></div></li>
+</ul>
+<div class="pair"><p class="en">That&#x27;s a foreman, workers on their own machines and a shared clock. The same shape as this guide, run by hand. Agent37 is how you get the &quot;other machines&quot; part without owning them.</p><p class="zh">这就是一个工头、在各自机器上工作的工人，以及一个共享的时钟。和本指南的结构相同，只是靠手动运行。Agent37 让你不必自己拥有这些机器，也能获得「其他机器」这部分。</p></div>
+<h3>8. 一次 24 小时的重写，中间夹着一个问题 <span style="font-weight:400;color:#666;font-size:.88em">(8. A 24-hour rewrite with a question in the middle)</span></h3>
+<div class="pair"><p class="en">Jason from OpenAI gave Astra 24 hours to rewrite Instructor, his structured-output library.</p><p class="zh">OpenAI 的 Jason 给了 Astra 24 小时来重写 Instructor，他的结构化输出库。</p></div>
+<div class="pair"><p class="en">The ask was one sentence: make v2.0.0 100x faster with half the code. The SDK went from 31,378 Python lines to 15,683.</p><p class="zh">要求只有一句话：让 v2.0.0 快 100 倍，代码量减半。这个 SDK 从 31,378 行 Python 缩减到了 15,683 行。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · jason（@jxnlco） · <a href="https://x.com/jxnlco/status/2131467510889447474">https://x.com/jxnlco/status/2131467510889447474</a></p><div class="pair"><p class="en">24 hours to rewrite Instructor<br><br>I asked for Instructor v2.0.0 to be 100× faster with half the code. The SDK shrank from 31,378 Python lines to 15,683. <br><br>Mid-rewrite, I asked which bugs we kept fixing across providers. Codex checked old PRs and went right back to work.<br><br>Steerability has improve a done <br><br>A note on cost: Astra and Claude Fable 5.2 have the same base input and output token rates. but you&#x27;ll find that for many tasks it might be  5-10x less tokens than fable tasks</p><p class="zh">24 小时重写 Instructor<br><br>我要求 Instructor v2.0.0 快 100 倍，代码量减半。这个 SDK 从 31,378 行 Python 缩减到了 15,683 行。<br><br>重写进行到一半时，我问我们在各个 provider 之间反复修的是哪些 bug。Codex 查了旧的 PR，然后马上回去继续工作。<br><br>可引导性已经大幅提升<br><br>关于成本的一点说明：Astra 和 Claude Fable 5.2 的基础输入和输出 token 价格相同，但你会发现，对很多任务来说，它消耗的 token 可能比 Fable 少 5-10 倍</p></div></blockquote>
+<div class="pair"><p class="en">The useful part is the steer. Mid-rewrite he asked which bugs they kept fixing across providers.</p><p class="zh">有用的部分是中途的调整。重写进行到一半时，他问：我们在各个 provider 之间反复修的是哪些 bug？</p></div>
+<div class="pair"><p class="en">Codex went through old PRs, answered, and went right back to work. In prompt form:</p><p class="zh">Codex 翻查了旧的 PR，回答了问题，然后马上回去继续工作。写成提示词的形式：</p></div>
+<pre><code class="language-python">Goal: rewrite this library as v2.0.0. 100x faster, half the code.
+Keep the public API. The full test suite is the finish line.
+You have 24 hours.
+
+(mid-run steer)
+Before you go on: which bugs did we keep fixing across providers?
+Check the old PRs, list them, make sure v2 can&#x27;t have them, then carry on.</code></pre>
+<div class="pair"><p class="en">That question is the cheapest way to make a long run smarter: point it at its own history before it repeats it.</p><p class="zh">这个问题是让一次长时运行变得更聪明的最廉价方法：在它重复自己的历史之前，先让它看看自己的历史。</p></div>
+<h3>OpenAI 团队的提示词有哪些共同点： <span style="font-weight:400;color:#666;font-size:.88em">(What the OpenAI team&#x27;s prompts have in common:)</span></h3>
+<ul class="bl">
+<li><div class="pair"><p class="en">a short AGENTS.md with conventions and boundaries, not recipes</p><p class="zh">一份简短的 AGENTS.md，写的是约定和边界，而不是操作步骤</p></div></li>
+<li><div class="pair"><p class="en">an outcome and a way to check it, not a list of steps</p><p class="zh">一个成果和一种检查它的方法，而不是一串步骤</p></div></li>
+<li><div class="pair"><p class="en">a time budget written into the prompt</p><p class="zh">写进提示词里的时间预算</p></div></li>
+<li><div class="pair"><p class="en">subagents for parallel work, one deadline for all of them</p><p class="zh">用子 agent 做并行工作，所有子 agent 共用一个截止时间</p></div></li>
+<li><div class="pair"><p class="en">steering during the run instead of stopping it</p><p class="zh">在运行过程中调整方向，而不是把它停下来</p></div></li>
+</ul>
+<div class="pair"><p class="en">The factory below is those five rules, made to run without you.</p><p class="zh">下面的工厂，就是把这五条规则变成无需你参与也能运行的样子。</p></div>
+<h2>工厂可用的 12 条提示词 <span style="font-weight:400;color:#666;font-size:.88em">(12 prompts for your factory)</span></h2>
+<div class="pair"><p class="en">Now the prompts I use to run the factory. They follow the rules from the OpenAI team above.</p><p class="zh">下面是我用来运行工厂的提示词。它们遵循上面 OpenAI 团队的规则。</p></div>
+<div class="pair"><p class="en">The first three you&#x27;ll use every night, the rest when you need them.</p><p class="zh">前三条你每晚都会用到，其余的在需要时再用。</p></div>
+<h3>1 · 工头（Persistent mode，night/FOREMAN.md） <span style="font-weight:400;color:#666;font-size:.88em">(1 · Foreman (Persistent mode, night/FOREMAN.md))</span></h3>
+<pre><code class="language-python">You are the foreman of a night shift. It is now {time}. Hard stop: 06:30.
+
+Read night/queue.md. For each ticket with all four fields (outcome, constraints, verify, budget):
+1. Write a brief to night/briefs/T-&lt;id&gt;.md: the outcome, the files likely involved, the verify command, what not to touch.
+2. Run `node night.js start T-&lt;id&gt;` (or `bestof3` if mode says so). Never start more than CAPS.parallel at once.
+3. Every 10 minutes run `node night.js status`. Do not read workers&#x27; code. Trust only exit codes and the ledger.
+4. When a ticket is parked, read its NOTES.md and add one line to night/questions.md: what a human must decide.
+
+Never edit application code yourself. Never change CAPS. At 06:30 stop dispatching, wait for running tickets, then stop.</code></pre>
+<h3>2 · 工人简报（由 night.js 发送，medium 强度 <span style="font-weight:400;color:#666;font-size:.88em">(2 · Worker brief (sent by night.js, medium effort)</span></h3>
+<pre><code class="language-python">Ticket {id}: {title}
+Outcome: {outcome}
+Constraints: {constraints}
+Verify: {verify}   ← this must exit 0. Code will run it, not you.
+Budget: {minutes} min, diff ≤ {lines} lines.
+
+Work on branch night/{id}. Read AGENTS.md first.
+Loop: change → run verify → fix. If verify still fails after 3 loops, or you need a decision that isn&#x27;t in this brief, write what you tried and what you need to NOTES.md and stop.
+When green: commit, push, and reply with one paragraph: what changed and what a reviewer should look at first.</code></pre>
+<h3>3 · 评审者（fork 上的全新会话，low 强度） <span style="font-weight:400;color:#666;font-size:.88em">(3 · Reviewer (fresh session on a fork, low effort))</span></h3>
+<pre><code class="language-python">You are reviewing one pull request. You did not write it.
+Ticket: {ticket}
+Run: git diff main...night/{id}
+
+Answer one question: what would someone relying on this change implement or test wrongly?
+Check: constraints respected, no tests weakened or deleted, no new `any` or skipped tests, no unrelated files.
+Reply exactly:
+PASS
+or
+FAIL
+- file:line · what is wrong · what to do instead (max 5 items)</code></pre>
+<h3>4 · 工单撰写（晚上根据你的笔记运行） <span style="font-weight:400;color:#666;font-size:.88em">(4 · Ticket writer (run in the evening, on your notes))</span></h3>
+<pre><code class="language-python">Turn my notes below into night-shift tickets for night/queue.md.
+Each ticket needs: outcome (a state, not an activity), constraints (paths not to touch), verify (one shell command that exits 0 only when done), budget (minutes, attempts, max diff lines), mode (single or best-of-3).
+Reject anything without a verify command: list it under &quot;needs a human&quot; with the question to answer.
+Max 8 tickets. Notes:
+{notes}</code></pre>
+<h3>5 · Best-of-3 拆分（发送给第 2、3 个 fork） <span style="font-weight:400;color:#666;font-size:.88em">(5 · Best-of-3 split (sent to forks 2 and 3))</span></h3>
+<pre><code class="language-python">You are attempt {n} of 3 on this ticket. Attempt 1 is taking the most obvious approach.
+Take a genuinely different one: different library, different data flow, or a smaller change that solves the same outcome.
+Same verify, same constraints, same budget. Say in your final reply which approach you took and why it might beat the obvious one.</code></pre>
+<h3>6 · 晨报（07:00 cron） <span style="font-weight:400;color:#666;font-size:.88em">(6 · Morning report (07:00 cron))</span></h3>
+<pre><code class="language-python">Write the morning report from night/ledger.jsonl and night/questions.md. Max 25 lines.
+Order: 1) decisions I must make (from questions.md), 2) PRs ready, biggest diff first, with links, 3) best-of-3 winners and why they won (verify, diff, runtime), 4) parked tickets, one line each, 5) totals: tickets, PRs, parked, tokens, compute minutes.
+Facts only from the ledger. If a number isn&#x27;t in the ledger, write &quot;not logged&quot;. Post it to #night-shift.</code></pre>
+<h3>7 · 搁置工单救援（早上，和你一起） <span style="font-weight:400;color:#666;font-size:.88em">(7 · Parked ticket rescue (morning, with you))</span></h3>
+<pre><code class="language-python">Ticket {id} was parked overnight. Read night/briefs/{id}.md, the branch night/{id} and its NOTES.md.
+Tell me in 5 lines: what was tried, where it got stuck, the one decision I need to make, and the smallest ticket that would finish it tonight.</code></pre>
+<h3>8 · 每周整理（周日 cron） <span style="font-weight:400;color:#666;font-size:.88em">(8 · Weekly gardening (Sunday cron))</span></h3>
+<pre><code class="language-python">Scan the repo against docs/style.md and docs/architecture.md.
+Find up to 5 small drifts: dead exports, duplicated helpers, stale docs, inconsistent names.
+For each, write a night-shift ticket with outcome, constraints, verify and a budget of 30 minutes and 300 lines. Append them to night/queue.md under &quot;gardening&quot;. Do not change code.</code></pre>
+<h3>9 · 工厂用的 AGENTS.md（每个仓库运行一次） <span style="font-weight:400;color:#666;font-size:.88em">(9 · AGENTS.md for the factory (run once per repo))</span></h3>
+<pre><code class="language-python">Write the night-shift section of AGENTS.md for this repo. Max 40 lines. It is a map, not a manual.
+Include:
+- the one command that proves a change is done (find it in package.json / Makefile / CI config)
+- branch and PR rules: one ticket = one branch night/T-&lt;id&gt; = one PR
+- paths no agent may touch (migrations, infra, secrets, generated code)
+- the 3 working rules from the Codex system prompt (pushback, blockers, long runs), word for word
+- &quot;If you&#x27;re stuck for 20 minutes, write what you tried to NOTES.md and stop.&quot;
+- links to docs/architecture.md and docs/style.md instead of copying them
+Then list anything in the current AGENTS.md that only exists to babysit older models, and propose deleting it.</code></pre>
+<h3>10 · 一个 Codex 线程里的 agent 团队（白天，不需要工厂） <span style="font-weight:400;color:#666;font-size:.88em">(10 · Agent team in one Codex thread (daytime, no factory needed))</span></h3>
+<pre><code class="language-python">/persistent
+You lead a small team of subagents on this task. You have {hours}h in total.
+Task: {outcome}
+Done when: {verify command} exits 0.
+
+Split the work: one subagent maps the code and writes a plan to PLAN.md, two subagents build
+separate parts of the plan on separate branches, one fresh subagent reviews each diff and tries to break it.
+You don&#x27;t write code. You assign, merge the branches, run the verify command and decide.
+Every 30 minutes, post one line: what&#x27;s done, what&#x27;s left, time left.
+If two subagents need the same file, finish one first. Stop 15 minutes before the deadline and report.</code></pre>
+<h3>11 · 睡前反馈批量（下线前发送） <span style="font-weight:400;color:#666;font-size:.88em">(11 · Bedtime feedback batch (send before you log off))</span></h3>
+<pre><code class="language-python">Here is all my feedback from today. Don&#x27;t start yet, read all of it first.
+{feedback 1}
+{feedback 2}
+{feedback 3}
+Group it into independent tasks. Use subagents to divide and conquer.
+In total for all things you have {hours}h. Finish the smallest tasks first,
+so something is done even if a big one runs out of time.
+At the end, leave one list: done, not done, and what you need me to decide.</code></pre>
+<h3>12 · 运行中途调整（你用手机查看进度时） <span style="font-weight:400;color:#666;font-size:.88em">(12 · Mid-run steer (when you check in from your phone))</span></h3>
+<pre><code class="language-python">Don&#x27;t stop, just adjust.
+1. How much time is left, and what will be done by then?
+2. Which problem have you fixed more than once tonight? Check the ledger and old PRs.
+   Make sure the next tickets can&#x27;t hit it again.
+3. {one new instruction, if any}
+Then carry on.</code></pre>
+<h2>你的第一个夜晚，逐步操作 <span style="font-weight:400;color:#666;font-size:.88em">(Your first night, step by step)</span></h2>
+<ul class="bl">
+<li><div class="pair"><p class="en">15 min: sign up on Agent37, create the foreman from agent37-codex, connect your OpenAI key or ChatGPT login</p><p class="zh">15 分钟：在 Agent37 注册，用 agent37-codex 创建工头，连接你的 OpenAI key 或 ChatGPT 登录</p></div></li>
+<li><div class="pair"><p class="en">20 min: write Dockerfile.worker, register it, warm one instance and snapshot it as night-worker</p><p class="zh">20 分钟：编写 Dockerfile.worker，注册它，预热一个实例并把它快照为 night-worker</p></div></li>
+<li><div class="pair"><p class="en">15 min: copy night.js and CAPS, set the allow-list to GitHub, OpenAI and Agent37</p><p class="zh">15 分钟：复制 night.js 和 CAPS，把允许清单设为 GitHub、OpenAI 和 Agent37</p></div></li>
+<li><div class="pair"><p class="en">20 min: write five tickets with prompt 4, check every verify command by hand once</p><p class="zh">20 分钟：用第 4 条提示词写五张工单，每条 verify 命令都亲手检查一次</p></div></li>
+<li><div class="pair"><p class="en">5 min: add the 22:30 shift cron and the 07:00 report cron</p><p class="zh">5 分钟：添加 22:30 的班次 cron 和 07:00 的报告 cron</p></div></li>
+<li><div class="pair"><p class="en">2 min: or open the terminal, type /persistent and paste prompt 1</p><p class="zh">2 分钟：或者打开终端，输入 /persistent，粘贴第 1 条提示词</p></div></li>
+<li><div class="pair"><p class="en">morning: read parked tickets first, then the PRs, then merge</p><p class="zh">早上：先看搁置的工单，再看 PR，然后合并</p></div></li>
+</ul>
+<h2>结语 <span style="font-weight:400;color:#666;font-size:.88em">(Conclusion:)</span></h2>
+<div class="pair"><p class="en">A software factory isn&#x27;t a model. It&#x27;s a queue, a floor and a set of gates.</p><p class="zh">软件工厂不是一个模型。它是一个队列、一个车间和一组关卡。</p></div>
+<div class="pair"><p class="en">GPT-6.3 Astra brings the part nobody could buy a month ago: a model that keeps working through the night and still writes code a human can merge. Persistent mode gives the foreman the patience. The tickets give it edges.</p><p class="zh">GPT-6.3 Astra 带来了一个月前还买不到的东西：一个能整夜持续工作、写出的代码仍然能让人类合并的模型。Persistent mode 给了工头耐心，工单给了它边界。</p></div>
+<div class="pair"><p class="en">Agent37 brings the parts that make it a factory and not a demo: an always-on box per worker, crons that wake a sleeping floor, forks for best-of-3, exec for gates, and a bill measured in cents.</p><p class="zh">Agent37 带来了让它成为工厂而不是演示的部分：每个工人一台常开机器、能唤醒沉睡车间的 cron、用于 best-of-3 的 fork、用于关卡的 exec，以及以美分为单位的账单。</p></div>
+<div class="pair"><p class="en">Armin&#x27;s 35 hours and Claire&#x27;s 12 hours ran on the same model. The difference was edges.</p><p class="zh">Armin 的 35 小时和 Claire 的 12 小时用的是同一个模型。区别在于边界。</p></div>
+<div class="pair"><p class="en">Write five tickets tonight. Read five PRs tomorrow morning.</p><p class="zh">今晚写五张工单。明早读五个 PR。</p></div>
+<div class="pair"><p class="en">And if this saved you a weekend of wiring, follow me for the next one.</p><p class="zh">如果这篇文章帮你省下了一个周末的接线调试时间，欢迎关注我，看下一篇。</p></div>
+</div></body></html>

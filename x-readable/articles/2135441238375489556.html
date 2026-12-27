@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="作者 grant（@gwevans6）过去一年在 AI 生成 UI 上做了 7,000+ 次修改，并用 Opus 5.6 复盘了 4,000+ 次 Claude Code 会话，提炼出 AI 最常反复犯的 UI 错误与具体修正规则。清单覆盖文案、界面减法、布局、交互行为、一致性与设计流程六个维度，可直接沉淀为提示词或设计评审规范。">
+<meta name="author" content="grant（@gwevans6）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2135441238375489556.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="修正 7,000+ 次 AI 生成 UI 后，我总结出的 6 大避坑清单">
+<meta property="og:description" content="作者 grant（@gwevans6）过去一年在 AI 生成 UI 上做了 7,000+ 次修改，并用 Opus 5.6 复盘了 4,000+ 次 Claude Code 会话，提炼出 AI 最常反复犯的 UI 错误与具体修正规则。清单覆盖文案、界面减法、布局、交互行为、一致性与设计流程六个维度，可直接沉淀为提示词或设计评审规范。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2135441238375489556.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="grant（@gwevans6）">
+<meta property="article:published_time" content="2026-12-22T18:24:00.000Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="修正 7,000+ 次 AI 生成 UI 后，我总结出的 6 大避坑清单">
+<meta name="twitter:description" content="作者 grant（@gwevans6）过去一年在 AI 生成 UI 上做了 7,000+ 次修改，并用 Opus 5.6 复盘了 4,000+ 次 Claude Code 会话，提炼出 AI 最常反复犯的 UI 错误与具体修正规则。清单覆盖文案、界面减法、布局、交互行为、一致性与设计流程六个维度，可直接沉淀为提示词或设计评审规范。">
+<title>修正 7,000+ 次 AI 生成 UI 后，我总结出的 6 大避坑清单</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+ul.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li{margin:0 0 .85em;}
+ul.bl li p{margin:0 0 .35em;}
+ul.bl li .en{color:#444;}
+ul.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f4f4f4;padding:1px 4px;border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>修正 7,000+ 次 AI 生成 UI 后，我总结出的 6 大避坑清单</h1>
+<p class="meta">grant（@gwevans6）　发布（北京时间）：2026-12-23 02:24<br>原帖：<a href="https://x.com/gwevans6/status/2135441238375489556">https://x.com/gwevans6/status/2135441238375489556</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>作者 grant（@gwevans6）过去一年在 AI 生成 UI 上做了 7,000+ 次修改，并用 Opus 5.6 复盘了 4,000+ 次 Claude Code 会话，提炼出 AI 最常反复犯的 UI 错误与具体修正规则。清单覆盖文案、界面减法、布局、交互行为、一致性与设计流程六个维度，可直接沉淀为提示词或设计评审规范。</p>
+<ol>
+<li><strong>去“AI 味”从删文案和去装饰开始：</strong>删掉不影响操作的副标签、口号、眉标、补零编号，禁用发光/渐变/<code>IconSparkles</code>/彩色左边框，徽章只留给必须注意的异常态。</li>
+<li><strong>布局与交互的硬约束：</strong>每个视图一个视觉主角、一个实心主按钮；杜绝布局抖动（选中态不改字重）；绝不嵌套边框和弹窗；长列表默认摘要 + Show more；筛选和 Tab 进 URL。</li>
+<li><strong>改版前先出 3 个结构方案：</strong>大改版前在设计工具里对比 3 种不同结构，参考 Mobbin 最佳实践，交付前先自我挑刺再做减法，并清理僵尸代码。</li>
+<li><strong>对 Mu 工作流的直接价值：</strong>你现在直接让 Claude / Codex 画页面（用于「过期啦」与「一物」），可以直接把这 6 类规则提炼成 UI Prompt / CLAUDE.md 约束，一次性消掉大部分 AI 廉价感返工。</li>
+</ol>
+</div>
+<div class="pair"><p class="en">I've corrected AI generated UI over 7,000 times in the last 12 months.</p><p class="zh">过去 12 个月里，我已经对 AI 生成的 UI 做了超过 7,000 次修改。</p></div>
+<div class="pair"><p class="en">I had Opus 5.6 look at 4,000+ of my Claude Code sessions to find what I repeat most. Here are the mistakes that AI makes again and again, and how to fix them:</p><p class="zh">我让 Opus 5.6 复盘了 4,000 多次我的 Claude Code 会话，找出我重复纠正最多的地方。以下是 AI 反复犯的错误，以及对应的修正方法：</p></div>
+<h2>一、文案（Text）</h2>
+<ul class="bl">
+<li><p class="en">Delete all text the user can act without. Don't over-explain, especially with sublabels.</p><p class="zh">删掉所有不影响用户操作的文字。不要过度解释，尤其不要滥用副标签（sublabel）。</p></li>
+<li><p class="en">Use words customers understand, with one term per concept on every surface. Don't leak codebase details or tech jargon into the UI.</p><p class="zh">使用客户能听懂的词，每个概念在所有界面保持唯一术语。不要把代码库细节或技术行话泄露到 UI 里。</p></li>
+<li><p class="en">Put helpful but secondary explanations in tooltips, not directly on the page as sublabels or walls of text.</p><p class="zh">有帮助但次要的解释放进提示框（tooltip），不要直接堆在页面上当副标签或大段文字墙。</p></li>
+<li><p class="en">Show each fact once per page.</p><p class="zh">同一条信息在每个页面只展示一次。</p></li>
+<li><p class="en">HTML inputs only need 1 label. Don't add a sublabel except when displaying an error code.</p><p class="zh">HTML 输入框只需要 1 个标签。除了展示错误提示外，不要额外加副标签。</p></li>
+<li><p class="en">Write plain, literal copy. No slogans, cute headings, or &quot;X, not Y&quot; phrasing.</p><p class="zh">写直白、字面意思清晰的文案。不要写口号、卖萌标题，也不要用“是 X，而不是 Y”这种套话。</p></li>
+<li><p class="en">Buttons name the exact action (&quot;Create X&quot;, not &quot;Submit&quot;).</p><p class="zh">按钮要写明具体动作（例如“创建 X”，而不是笼统的“提交”）。</p></li>
+<li><p class="en">No eyebrow labels, zero-padded numbering (&quot;01&quot;, &quot;02&quot;), or all caps.</p><p class="zh">不要用眉标（eyebrow label）、补零编号（“01”、“02”）或全大写字母。</p></li>
+<li><p class="en">Never join words with separator characters (`word · word`, `a | b`). Use a layout that fits the content.</p><p class="zh">不要用分隔符硬拼词汇（如 `word · word`、`a | b`），改用契合内容结构的排版。</p></li>
+</ul>
+<h2>二、克制减法（Less UI）</h2>
+<ul class="bl">
+<li><p class="en">Be as minimal as reasonably possible. A page shouldn't feel busy or overwhelm the user with text or busy UI.</p><p class="zh">在合理范围内尽量极简。页面不应显得拥挤，也不要用过多文字或繁杂元素压迫用户。</p></li>
+<li><p class="en">Delete low-value data: unnecessary counts or timestamps, KPI tiles, and share bars, unless the user can act on them.</p><p class="zh">删掉低价值数据：不必要的计数、时间戳、KPI 卡片和分享栏，除非用户能基于它们采取行动。</p></li>
+<li><p class="en">Use the fewest borders possible, and never nest them.</p><p class="zh">尽量少用边框，且绝对不要嵌套边框。</p></li>
+<li><p class="en">Never use a colored left border as an accent.</p><p class="zh">不要用彩色左边框来做强调装饰。</p></li>
+<li><p class="en">Use a badge only for an exception the user must notice, never for the default case or plain metadata.</p><p class="zh">徽章（badge）只用于用户必须注意的异常状态，绝不用于默认状态或普通元数据。</p></li>
+<li><p class="en">Use color only for meaning.</p><p class="zh">颜色只用来传递语义。</p></li>
+<li><p class="en">No glows, gradients, pulsing dots, or decorative icons.</p><p class="zh">不要用发光效果、渐变、呼吸脉动圆点或纯装饰性图标。</p></li>
+<li><p class="en">Never use `IconSparkles`. Pick an icon that matches the meaning.</p><p class="zh">绝对不要用 `IconSparkles`（星星闪光图标）。选一个真正匹配语义的图标。</p></li>
+<li><p class="en">Hide a section that doesn't apply. Show an empty state with a CTA only when the user can add the missing data.</p><p class="zh">不适用的模块直接隐藏。只有当用户可以自行补充缺失数据时，才展示带行动按钮（CTA）的空状态。</p></li>
+</ul>
+<h2>三、布局（Layout）</h2>
+<ul class="bl">
+<li><p class="en">Use the proximity principle in all designs: related items sit close together, and larger gaps between groups give the page visual breaks.</p><p class="zh">所有设计都遵循亲密性原则：相关元素靠得更近，分组之间用更大的间距制造视觉呼吸感。</p></li>
+<li><p class="en">Put each control next to the thing it changes.</p><p class="zh">把每个控件放在它所改变的对象旁边。</p></li>
+<li><p class="en">Keep the main content above the fold on a 14-inch laptop, and check narrow widths.</p><p class="zh">保证核心内容在 14 寸笔记本首屏可见，同时检查窄屏宽度下的表现。</p></li>
+<li><p class="en">Give each view one dominant element.</p><p class="zh">每个视图只保留一个视觉主角。</p></li>
+<li><p class="en">Use the shared page container. Inside it, use the available width before wrapping or truncating, and don't add extra max widths to text.</p><p class="zh">使用统一的页面容器。在容器内优先用足可用宽度再换行或截断，不要给文字额外乱加 max-width。</p></li>
+<li><p class="en">Align items exactly, and give sibling controls the same size.</p><p class="zh">元素要精确对齐，同级控件保持相同尺寸。</p></li>
+<li><p class="en">No layout shift: reserve space for loading, hover, and selected states, and never change font weight on selection.</p><p class="zh">杜绝布局抖动：为加载、悬停和选中态预留空间，且选中时绝不要改变字重。</p></li>
+</ul>
+<h2>四、交互行为（Behavior）</h2>
+<ul class="bl">
+<li><p class="en">Make the full row clickable, with a cue that is visible before hover.</p><p class="zh">让整行都可点击，并在悬停前就给出可点击的视觉线索。</p></li>
+<li><p class="en">Show a summary first, and cap long lists with &quot;Show more&quot;.</p><p class="zh">先展示摘要，长列表用“展开更多（Show more）”截断。</p></li>
+<li><p class="en">Use one skeleton that matches the final layout. Never chain skeletons or flash an empty state while loading.</p><p class="zh">只用一套与最终布局匹配的骨架屏。不要串联多层骨架屏，也不要在加载过程中闪现空状态。</p></li>
+<li><p class="en">Use one filled primary button per view.</p><p class="zh">每个视图只放一个实心主按钮。</p></li>
+<li><p class="en">Never nest modals. Find or propose a different mechanism.</p><p class="zh">绝对不要弹窗套弹窗（嵌套 modal），换用或提出其他交互方案。</p></li>
+<li><p class="en">Keep tabs and filters in the URL so views are shareable and survive a refresh.</p><p class="zh">把标签页和筛选条件同步到 URL 中，让视图可分享且刷新后状态不丢失。</p></li>
+</ul>
+<h2>五、一致性（Consistency）</h2>
+<ul class="bl">
+<li><p class="en">Reuse the existing component, and apply each change to all sibling pages.</p><p class="zh">复用现有组件，并把每次改动同步到所有同级页面。</p></li>
+<li><p class="en">Keep pages simple but not bland, with one strong visual anchor.</p><p class="zh">页面要简洁但不平淡，保留一个强视觉锚点。</p></li>
+<li><p class="en">Show logos instead of words whenever possible for brands, dependencies, and integrations.</p><p class="zh">涉及品牌、依赖项和第三方集成时，尽量展示 Logo 而不是纯文字。</p></li>
+<li><p class="en">Use monospace only for literal machine text (code, commands, IDs) and the existing button and badge themes. Dropdown and menu options use the body font.</p><p class="zh">等宽字体只用于真正的机器文本（代码、命令、ID）及既有的按钮/徽章主题；下拉框和菜单选项使用正文字体。</p></li>
+<li><p class="en">Draw charts with straight lines and square marks. Always show isolated points.</p><p class="zh">图表用直线和方形标记绘制，并始终显示孤立数据点。</p></li>
+</ul>
+<h2>六、设计工具与流程（Paper/Figma/Subframe &amp; process）</h2>
+<ul class="bl">
+<li><p class="en">For a large redesign, draw about 3 structurally different options in the design tool, then wait for a choice before coding.</p><p class="zh">做大型改版时，先在设计工具里画出大约 3 个结构不同的方案，等选定后再写代码。</p></li>
+<li><p class="en">Study Mobbin or an alternative to find inspiration and best practices.</p><p class="zh">多研究 Mobbin 或同类产品图库，寻找灵感与最佳实践。</p></li>
+<li><p class="en">Critique your own screen, then delete more, before showing it.</p><p class="zh">在拿给别人看之前，先自我挑刺，然后再删掉更多多余元素。</p></li>
+<li><p class="en">When removing UI, clean up any obsolete plumbing and zombie code wherever necessary.</p><p class="zh">移除 UI 时，顺手清理掉所有过时的底层逻辑与僵尸代码。</p></li>
+</ul>
+</div>
+</body>
+</html>
