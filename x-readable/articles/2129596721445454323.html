@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="bubbdex（@bubbubbdex）的英文长文：可靠的 AI Agent 不只靠模型，还靠模型周围的架构。文章以「修复登录问题」为例，给出 11 条工程法则，涵盖任务契约、可观测的 Harness、上下文/记忆/状态/历史的区分、基于证据的循环、依赖图、失败单元的定向退回、恢复对账、独立验证、人的审批位置与经过测试的改进，并附代码块、表格、配图与引用帖，中英逐段对照。">
+<meta name="author" content="bubbdex（@bubbubbdex）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2129596721445454323.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Harness、记忆、循环与图架构：构建可靠 AI Agent 的 11 条工程法则">
+<meta property="og:description" content="bubbdex（@bubbubbdex）的英文长文：可靠的 AI Agent 不只靠模型，还靠模型周围的架构。文章以「修复登录问题」为例，给出 11 条工程法则，涵盖任务契约、可观测的 Harness、上下文/记忆/状态/历史的区分、基于证据的循环、依赖图、失败单元的定向退回、恢复对账、独立验证、人的审批位置与经过测试的改进，并附代码块、表格、配图与引用帖，中英逐段对照。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2129596721445454323.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/assets/2129596721445454323/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/assets/2129596721445454323/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="bubbdex（@bubbubbdex）">
+<meta property="article:published_time" content="2026-12-06T15:19:59.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harness、记忆、循环与图架构：构建可靠 AI Agent 的 11 条工程法则">
+<meta name="twitter:description" content="bubbdex（@bubbubbdex）的英文长文：可靠的 AI Agent 不只靠模型，还靠模型周围的架构。文章以「修复登录问题」为例，给出 11 条工程法则，涵盖任务契约、可观测的 Harness、上下文/记忆/状态/历史的区分、基于证据的循环、依赖图、失败单元的定向退回、恢复对账、独立验证、人的审批位置与经过测试的改进，并附代码块、表格、配图与引用帖，中英逐段对照。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/assets/2129596721445454323/cover.jpg">
+<title>Harness、记忆、循环与图架构：构建可靠 AI Agent 的 11 条工程法则</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+h3{font-size:1.05rem;margin:1.2em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img{display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:6px;}
+.caption{margin:.45em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li{margin:0 0 .85em;}
+ul.bl li p{margin:0 0 .35em;}
+ul.bl li .en{color:#444;}
+ul.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+ul.src{padding-left:1.35em;margin:0 0 1em;}
+ul.src li{margin:0 0 .35em;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f4f4f4;padding:1px 4px;border-radius:3px;}
+pre{background:#f6f6f6;padding:.8em 1em;overflow:auto;border-radius:6px;border:1px solid #e6e6e6;white-space:pre-wrap;word-break:break-word;margin:0 0 1em;}
+pre code{background:none;padding:0;font-size:.84em;line-height:1.55;}
+.prompt-label{font-size:.9rem;color:#555;margin:0 0 .4em;}
+table.tbl{border-collapse:collapse;width:100%;margin:0 0 1.3em;font-size:.92rem;}
+table.tbl th,table.tbl td{border:1px solid #ddd;padding:.45em .6em;text-align:left;vertical-align:top;}
+table.tbl th{background:#f4f4f4;}
+table.tbl .zh-cell{color:#8a3f14;}
+.fig.video img{border:1px solid #e6e6e6;}
+blockquote.quote{margin:0 0 1.4rem;padding:.7rem 1rem .2rem;border-left:3px solid #8aa0c8;background:#f6f8fc;border-radius:6px;}
+blockquote.quote .qmeta{font-size:.85rem;color:#555;margin:0 0 .5rem;}
+blockquote.quote .pair{margin:0 0 .6rem;}
+blockquote.quote .qnote{font-size:.85rem;color:#666;margin:-.2rem 0 .6rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Harness、记忆、循环与图架构：构建可靠 AI Agent 的 11 条工程法则</h1>
+<div class="meta">作者：bubbdex（@bubbubbdex） · 原题：Harness, Memory, Loops &amp; Graphs: The Architecture of Reliable AI Agents · 发布：2026-12-06 23:19（北京时间） · 原文：<a href="https://x.com/bubbubbdex/status/2129596721445454323">https://x.com/bubbubbdex/status/2129596721445454323</a></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2129596721445454323/cover.jpg" alt="Harness、记忆、循环与图架构：构建可靠 AI Agent 的 11 条工程法则" loading="lazy"></div>
+<div class="guide">
+<h2>导读</h2>
+<p>bubbdex（@bubbubbdex）这篇英文长文讨论的是：可靠的 AI Agent 并不只取决于模型本身，而取决于模型周围的架构。作者以「一个 Agent 接到用户无法登录的报告，需要调查、修复、验证、更新文档并提交 PR」为贯穿案例，提出 11 条工程法则：从可评估的任务契约开始，构建可观测的 Harness，区分上下文、记忆、状态与历史，围绕证据设计循环，用图明确依赖，定向退回失败单元，把恢复当作对账，让验证足够独立，把人的决策放在关键边界，把运行证据变成经过测试的改进，以及先构建最小的完整系统。</p>
+<p>对已经把客服、设计、编码和日常运营大量交给 AI、并在 Grok Bot 等工作流中运行定时任务与长任务的 Mu 来说，这篇最值得借鉴的是「委托的标准」：成功时能看出结果为何可接受，失败时能指出还剩什么没解决，恢复时不必人工重建现场。文中关于持久化任务记录、幂等与对账、把验收检查放在执行者控制之外的建议，可以直接对照到书签长文入库、每日摘要这类自动化流程的验收与重跑设计上。</p>
+<ol>
+<li><strong>契约先于执行：</strong>把需求与工作假设分开，写清目标、约束、验收条件和交付物；被阻塞、预算耗尽和成功是三种不同结果，不能都报成「已完成」。</li>
+<li><strong>Harness 让失败可见：</strong>工具返回结构化结果（如区分「环境故障」与「应用失败」），完整日志单独保存；权限靠执行边界强制，而不是靠一句书面指令。</li>
+<li><strong>记忆要有范围、出处和过期机制：</strong>上下文窗口只是工作视图；任务记录保存已确认事实、被否定的假设及证据、下一步和未验证项，共享状态要定义所有权。</li>
+<li><strong>恢复即对账，验证要独立：</strong>外部操作结果未知时先查询是否已发生，避免重复创建；审查者需要明确标准和证据，批准要绑定到被检查的那个版本。</li>
+<li><strong>从小系统开始，按失败扩展：</strong>一份契约、一个 Agent、可复现环境、持久化记录、有边界的纠错循环、验证命令和带证据的交付物，就已覆盖大量工作；每个新增组件都应针对一个能描述的失败。</li>
+</ol>
+</div>
+<div class="pair"><p class="en">How to design agents that preserve context, coordinate work, recover from failures, and produce results you can verify.</p><p class="zh">如何设计能够保留上下文、协调工作、从失败中恢复，并产出可验证结果的 Agent。</p></div>
+<div class="pair"><p class="en">An agent can pass its tests and still miss the task. It can produce the right answer from stale information. It can recover from a timeout by repeating an action that already succeeded.</p><p class="zh">一个 Agent 可能通过了测试，却仍然没有完成任务。它可能基于过时的信息给出了正确答案。它也可能在超时后进行恢复时，重复执行一个其实已经成功的操作。</p></div>
+<div class="pair"><p class="en">These failures are difficult to fix through prompting alone because they involve more than the model’s next decision. They involve the environment, the state of the work, the quality of the checks, and the rules governing what happens next.</p><p class="zh">这些失败很难仅靠提示词来修复，因为它们涉及的不只是模型的下一步决策。它们还涉及运行环境、工作的状态、检查的质量，以及决定接下来发生什么的规则。</p></div>
+<div class="pair"><p class="en">Whether you work with ChatGPT, Claude, or Grok Bot, delegating longer tasks makes those surrounding mechanisms part of the workflow.</p><p class="zh">无论你使用的是 ChatGPT、Claude 还是 Grok Bot，把更长的任务委托出去，都会让这些外围机制成为工作流的一部分。</p></div>
+<div class="pair"><p class="en">The practical question is how to turn a request into a sequence of actions whose progress you can inspect, whose failures you can recover from, and whose result you can accept.</p><p class="zh">实际要解决的问题是：如何把一个请求转化为一连串动作，让你能够检查其进度、从失败中恢复，并认可其结果。</p></div>
+<div class="pair"><p class="en">That requires several connected pieces:</p><p class="zh">这需要几个相互关联的组成部分：</p></div>
+<table class="tbl">
+<thead><tr><th>Component</th><th>Responsibility</th></tr></thead>
+<tbody>
+<tr><td><strong>Contract</strong><br><span class="zh-cell">契约（Contract）</span></td><td>Defines the intended outcome, constraints, and acceptance conditions<br><span class="zh-cell">定义预期结果、约束条件和验收条件</span></td></tr>
+<tr><td><strong>Harness</strong><br><span class="zh-cell">Harness</span></td><td>Provides tools, execution boundaries, context delivery, and observation<br><span class="zh-cell">提供工具、执行边界、上下文传递和观测能力</span></td></tr>
+<tr><td><strong>Memory and state</strong><br><span class="zh-cell">记忆与状态</span></td><td>Preserve the knowledge and decisions needed across steps and sessions<br><span class="zh-cell">保存跨步骤、跨会话所需的知识和决定</span></td></tr>
+<tr><td><strong>Loops</strong><br><span class="zh-cell">循环（Loops）</span></td><td>Use evidence to guide corrections and decide when to stop<br><span class="zh-cell">利用证据指导修正，并决定何时停止</span></td></tr>
+<tr><td><strong>Graphs</strong><br><span class="zh-cell">图（Graphs）</span></td><td>Organize dependencies, handoffs, parallel work, and transitions<br><span class="zh-cell">组织依赖关系、交接、并行工作和状态转换</span></td></tr>
+<tr><td><strong>Recovery</strong><br><span class="zh-cell">恢复（Recovery）</span></td><td>Reconciles saved progress with what actually happened<br><span class="zh-cell">将保存的进度与实际发生的情况对账</span></td></tr>
+<tr><td><strong>Verification</strong><br><span class="zh-cell">验证（Verification）</span></td><td>Establishes whether the result satisfies the contract<br><span class="zh-cell">确定结果是否满足契约</span></td></tr>
+<tr><td><strong>Learning</strong><br><span class="zh-cell">学习（Learning）</span></td><td>Improves future runs through tested changes to the system<br><span class="zh-cell">通过经过测试的系统改动改进未来的运行</span></td></tr>
+</tbody>
+</table>
+<div class="pair"><p class="en">These are responsibilities, not a requirement to adopt eight separate services. A small implementation might use one agent, a few files, a test runner, and a script. More demanding work may justify a durable workflow engine and separate execution environments.</p><p class="zh">这些是职责划分，并不要求采用八个独立的服务。一个小型实现可能只用一个 Agent、几个文件、一个测试运行器和一个脚本。要求更高的工作，则可能值得引入持久化工作流引擎和独立的执行环境。</p></div>
+<div class="pair"><p class="en">The architecture should grow in response to failures you can identify.</p><p class="zh">架构应当随着你能够识别出的失败而逐步扩展。</p></div>
+<div class="pair"><p class="en">Consider a running example: an agent receives a report that some users cannot sign in. It must investigate the problem, prepare a fix, verify the affected behavior, update the relevant documentation, and produce a pull request.</p><p class="zh">来看一个贯穿全文的例子：一个 Agent 收到报告，说部分用户无法登录。它必须调查问题、准备修复、验证受影响的行为、更新相关文档，并提交一个 pull request。</p></div>
+<div class="pair"><p class="en">The interesting question is what allows that work to remain coherent when the first explanation is wrong, the session ends, or a tool returns an ambiguous result.</p><p class="zh">真正有意思的问题是：当最初的解释是错的、会话结束，或者工具返回了一个含义不明的结果时，是什么让这项工作仍然保持连贯。</p></div>
+<h2>1. Start with a contract the system can evaluate</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">1. 从一份系统能够评估的契约开始</h3>
+<div class="pair"><p class="en">“Fix the login issue” leaves several important decisions unresolved.</p><p class="zh">“修复登录问题”留下了几个重要决定没有解决。</p></div>
+<div class="pair"><p class="en">Which behavior is incorrect? Which behavior must remain unchanged? May the agent modify the authentication schema? Does completion mean a patch exists, the tests pass, or the reported failure has been reproduced and eliminated?</p><p class="zh">哪种行为是错误的？哪种行为必须保持不变？Agent 是否可以修改认证相关的数据库结构？“完成”是指存在一个补丁、测试通过，还是报告中的故障已被复现并消除？</p></div>
+<div class="pair"><p class="en">A useful contract makes those distinctions explicit.</p><p class="zh">一份有用的契约会把这些区别明确写出来。</p></div>
+<pre><code>objective:
+  Existing users can sign in regardless of email capitalization.
+
+constraints:
+  - Preserve the public API.
+  - Do not change the database schema.
+  - Preserve existing SSO behavior.
+
+acceptance:
+  - Reproduce the reported failure before changing production code.
+  - The reproduction passes after the fix.
+  - Relevant authentication and SSO checks pass.
+  - The final diff contains only changes necessary for this issue.
+
+delivery:
+  - Pull request with evidence and unresolved limitations.</code></pre>
+<div class="pair"><p class="en">This is enough structure to guide work without prescribing every edit.</p><p class="zh">这样的结构足以引导工作，又不必规定每一处修改。</p></div>
+<div class="pair"><p class="en">Overly detailed contracts can become another source of failure. A file list written before investigation may exclude the actual cause. An implementation plan can accidentally become more authoritative than the desired behavior.</p><p class="zh">过于详细的契约可能成为另一种失败来源。在调查之前写下的文件清单，可能会把真正的原因排除在外。一份实现计划可能会在无意中变得比期望的行为更具权威性。</p></div>
+<div class="pair"><p class="en">Separate requirements from working hypotheses.</p><p class="zh">把需求与工作假设分开。</p></div>
+<div class="fig video"><a href="https://x.com/bubbubbdex/status/2129596721445454323"><img src="https://blog.vanemu.com/x-readable/assets/2129596721445454323/v3.jpg" alt="视频预览：幻灯片「Extending existing tool calling agents is easy」（扩展现有的工具调用 Agent 很容易），展示输入经 Guardrail、Planner 等中间件进入 LLM，再调用搜索、报告、文件系统、子 Agent 等工具，经 Summarize 输出。" loading="lazy"></a><p class="caption">视频预览：幻灯片「Extending existing tool calling agents is easy」（扩展现有的工具调用 Agent 很容易），展示输入经 Guardrail、Planner 等中间件进入 LLM，再调用搜索、报告、文件系统、子 Agent 等工具，经 Summarize 输出。 <a href="https://x.com/bubbubbdex/status/2129596721445454323">在原 X 帖中观看视频</a></p></div>
+<div class="pair"><p class="en">Requirements define what must be true. Hypotheses describe how the agent currently expects to achieve it. The system should permit hypotheses to change while preserving the requirements.</p><p class="zh">需求定义了什么必须成立。假设描述了 Agent 当前打算如何实现它。系统应当允许假设发生变化，同时保持需求不变。</p></div>
+<div class="pair"><p class="en">When a proposed solution would change the requirements, the agent has reached a decision boundary. That boundary should be visible rather than silently absorbed into a revised plan.</p><p class="zh">当某个提议的解决方案会改变需求时，Agent 就到达了一个决策边界。这个边界应当被显式呈现，而不是被悄悄吸收进一份修改后的计划里。</p></div>
+<div class="pair"><p class="en">The contract also needs a definition of incomplete work. A blocked run, a budget-limited run, and a successful run are different outcomes. Reporting all three as “finished” destroys useful information.</p><p class="zh">契约还需要定义什么叫“未完成”。被阻塞的运行、受预算限制的运行和成功的运行是不同的结果。把三者都报告为“已完成”，会毁掉有用的信息。</p></div>
+<h2>2. Build a harness that makes the work observable</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">2. 构建一个让工作可观测的 Harness</h3>
+<div class="pair"><p class="en">The harness is the runtime around the model: the mechanisms that deliver context, execute tool calls, apply permissions, record events, and expose results.</p><p class="zh">Harness 是模型周围的运行时：负责传递上下文、执行工具调用、施加权限、记录事件并呈现结果的机制。</p></div>
+<div class="pair"><p class="en">A good harness makes useful actions straightforward and important failures visible.</p><p class="zh">好的 Harness 让有用的操作变得直接，让重要的失败变得可见。</p></div>
+<div class="pair"><p class="en">For the login issue, the agent needs more than repository access. It needs a reproducible environment, a way to run the application, a way to exercise the affected login path, and output that distinguishes an application failure from a broken test setup.</p><p class="zh">对于登录问题，Agent 需要的不只是代码仓库的访问权限。它需要一个可复现的环境、一种运行应用的方式、一种实际走一遍受影响登录路径的方式，以及能够区分“应用本身失败”和“测试环境搭建出错”的输出。</p></div>
+<div class="pair"><p class="en">If the database never started, a failed authentication test says little about the proposed fix.</p><p class="zh">如果数据库根本没有启动，那么认证测试失败这件事，对评估所提议的修复几乎说明不了什么。</p></div>
+<div class="pair"><p class="en">Tool interfaces should preserve that distinction:</p><p class="zh">工具接口应当保留这种区分：</p></div>
+<pre><code>{
+  &quot;status&quot;: &quot;environment_failure&quot;,
+  &quot;step&quot;: &quot;start_test_database&quot;,
+  &quot;reason&quot;: &quot;port_unavailable&quot;,
+  &quot;checks_executed&quot;: 0
+}</code></pre>
+<div class="pair"><p class="en">Compare this with a generic “command failed” response. The structured result gives the agent evidence for choosing the next action.</p><p class="zh">把这与一句笼统的“命令失败”响应比较一下。结构化的结果为 Agent 选择下一步动作提供了证据。</p></div>
+<div class="pair"><p class="en">The same principle applies to successful calls. A useful response identifies what happened, which resource was affected, and how the result can be checked.</p><p class="zh">同样的原则也适用于成功的调用。有用的响应会说明发生了什么、影响了哪个资源，以及如何检查这个结果。</p></div>
+<div class="pair"><p class="en">Tools that create resources should return resource identifiers. Tools that modify files should expose the relevant changes. Tools that run checks should preserve exit codes, failures, and enough diagnostic context to investigate them.</p><p class="zh">创建资源的工具应当返回资源标识符。修改文件的工具应当展示相关的改动。运行检查的工具应当保留退出码、失败信息，以及足以展开调查的诊断上下文。</p></div>
+<div class="pair"><p class="en">Summarization helps manage context, but it must retain the evidence needed for the next decision. Store full logs separately and return a concise result with a reference to them.</p><p class="zh">摘要有助于管理上下文，但它必须保留下一步决策所需的证据。把完整日志单独存储，返回一份简洁的结果，并附上指向完整日志的引用。</p></div>
+<div class="pair"><p class="en">Permissions belong in this runtime as well. A written instruction can communicate intent, but an execution boundary must enforce restrictions that need to hold even when the model makes a mistake.</p><p class="zh">权限同样属于这个运行时。书面指令可以传达意图，但对于那些即使模型出错也必须成立的限制，必须由执行边界来强制执行。</p></div>
+<div class="pair"><p class="en">If the agent must not modify production data, its environment should not contain credentials that allow it to do so.</p><p class="zh">如果 Agent 不得修改生产数据，那么它的环境中就不应该存在允许它这么做的凭据。</p></div>
+<h2>3. Separate context, memory, state, and history</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">3. 区分上下文、记忆、状态与历史</h3>
+<div class="pair"><p class="en">These terms are often treated as interchangeable. They serve different purposes.</p><p class="zh">这些术语常常被当作可以互换的。它们服务于不同的目的。</p></div>
+<div class="pair"><p class="en"><strong>Context</strong> is what the model receives for its current decision.</p><p class="zh"><strong>上下文（Context）</strong>是模型为当前决策所接收到的内容。</p></div>
+<div class="pair"><p class="en"><strong>Memory</strong> is retained knowledge that may be useful across tasks.</p><p class="zh"><strong>记忆（Memory）</strong>是可能在多个任务之间派上用场的、被保留下来的知识。</p></div>
+<div class="pair"><p class="en"><strong>Task state</strong> records where a particular piece of work stands.</p><p class="zh"><strong>任务状态（Task state）</strong>记录某一项具体工作进展到了哪里。</p></div>
+<div class="pair"><p class="en"><strong>Event history</strong> records what happened during execution.</p><p class="zh"><strong>事件历史（Event history）</strong>记录执行过程中发生了什么。</p></div>
+<div class="pair"><p class="en">For the login investigation:</p><p class="zh">以登录问题的调查为例：</p></div>
+<table class="tbl">
+<thead><tr><th>Information</th><th>Appropriate home</th></tr></thead>
+<tbody>
+<tr><td>Authentication architecture and conventions<br><span class="zh-cell">认证架构与惯例</span></td><td>Maintained documentation<br><span class="zh-cell">持续维护的文档</span></td></tr>
+<tr><td>Current failing reproduction<br><span class="zh-cell">当前失败的复现</span></td><td>Task state and test artifact<br><span class="zh-cell">任务状态与测试产物</span></td></tr>
+<tr><td>Rejected hypothesis and supporting evidence<br><span class="zh-cell">被否定的假设及支持证据</span></td><td>Decision record<br><span class="zh-cell">决策记录</span></td></tr>
+<tr><td>Commands executed and their results<br><span class="zh-cell">执行过的命令及其结果</span></td><td>Event history<br><span class="zh-cell">事件历史</span></td></tr>
+<tr><td>Current deployment configuration<br><span class="zh-cell">当前部署配置</span></td><td>Live source, queried when needed<br><span class="zh-cell">实时来源，需要时再查询</span></td></tr>
+<tr><td>Files relevant to the next edit<br><span class="zh-cell">下一步编辑相关的文件</span></td><td>Current context<br><span class="zh-cell">当前上下文</span></td></tr>
+</tbody>
+</table>
+<div class="pair"><p class="en">The context window is a working view of these sources. It should not become their only storage location.</p><p class="zh">上下文窗口是这些来源的一个工作视图。它不应该成为它们唯一的存储位置。</p></div>
+<div class="pair"><p class="en">A durable task record might contain:</p><p class="zh">一份持久化的任务记录可能包含：</p></div>
+<pre><code>phase: implement
+
+confirmed:
+  - Password login fails for mixed-case email input.
+  - The affected account exists.
+
+rejected:
+  - hypothesis: Account lookup fails because of whitespace.
+    evidence: Whitespace-only variation passes the reproduction.
+
+next:
+  - Inspect normalization at the authentication service boundary.
+
+unverified:
+  - SSO behavior after the proposed change.</code></pre>
+<div class="pair"><p class="en">The rejected hypothesis matters because restarting an investigation from the same initial evidence often produces the same first idea.</p><p class="zh">被否定的假设很重要，因为如果从同样的初始证据重新开始调查，往往会产生同样的第一个想法。</p></div>
+<div class="pair"><p class="en">However, saving every observation creates a different problem. Old assumptions become difficult to distinguish from confirmed facts, and retrieval supplies more material than the model can use.</p><p class="zh">然而，保存每一个观察结果会带来另一个问题。旧的假设变得难以与已确认的事实区分开来，而检索返回的材料也会超出模型能够利用的范围。</p></div>
+<div class="pair"><p class="en">Useful memory needs scope, provenance, and a way to become obsolete.</p><p class="zh">有用的记忆需要范围、来源出处，以及一种让它能够过时失效的方式。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · Andrej Karpathy（@karpathy） · 2025-06-25 23:54（北京时间） · <a href="https://x.com/karpathy/status/1937902205765607626">https://x.com/karpathy/status/1937902205765607626</a></p>
+<div class="pair"><p class="en">+1 for &quot;context engineering&quot; over &quot;prompt engineering&quot;.</p><p class="zh">为「上下文工程（context engineering）」而非「提示词工程（prompt engineering）」+1。</p></div>
+<div class="pair"><p class="en">People associate prompts with short task descriptions you&#x27;d give an LLM in your day-to-day use. When in every industrial-strength LLM app, context engineering is the delicate art and science of filling the context window with just the right information for the next step. Science because doing this right involves task descriptions and explanations, few shot examples, RAG, related (possibly multimodal) data, tools, state and history, compacting... Too little or of the wrong form and the LLM doesn&#x27;t have the right context for optimal performance. Too much or too irrelevant and the LLM costs might go up and performance might come down. Doing this well is highly non-trivial. And art because of the guiding intuition around LLM psychology of people spirits.</p><p class="zh">人们一提到提示词，想到的是日常使用中给 LLM 的简短任务描述。而在每一个工业级的 LLM 应用中，上下文工程是一门精细的艺术与科学：为下一步往上下文窗口里填入恰到好处的信息。说它是科学，是因为要做好这件事，涉及任务描述与解释、少样本示例、RAG、相关的（可能是多模态的）数据、工具、状态与历史、压缩……信息太少或形式不对，LLM 就没有合适的上下文来发挥最佳性能；信息太多或太不相关，LLM 的成本可能上升，性能可能下降。把这件事做好绝非易事。说它是艺术，则是因为其中有一种围绕「LLM 心理」（people spirits）的直觉在引导。</p></div>
+<div class="pair"><p class="en">On top of context engineering itself, an LLM app has to:<br>- break up problems just right into control flows<br>- pack the context windows just right<br>- dispatch calls to LLMs of the right kind and capability<br>- handle generation-verification UIUX flows<br>- a lot more - guardrails, security, evals, parallelism, prefetching, ...</p><p class="zh">除了上下文工程本身，一个 LLM 应用还必须：<br>- 把问题恰当地拆分成控制流<br>- 恰当地填充上下文窗口<br>- 把调用分派给类型和能力合适的 LLM<br>- 处理「生成—验证」的 UI/UX 流程<br>- 还有很多——护栏、安全、评估、并行、预取……</p></div>
+<div class="pair"><p class="en">So context engineering is just one small piece of an emerging thick layer of non-trivial software that coordinates individual LLM calls (and a lot more) into full LLM apps. The term &quot;ChatGPT wrapper&quot; is tired and really, really wrong.</p><p class="zh">所以，上下文工程只是一层正在兴起的、并不简单的软件中的一小块；这层软件把单个 LLM 调用（以及更多东西）协调成完整的 LLM 应用。「ChatGPT 套壳」这个说法已经过时，而且大错特错。</p></div>
+<div class="qnote">引用的帖子 · <a href="https://x.com/i/status/1935533422589399127">https://x.com/i/status/1935533422589399127</a></div>
+<div class="pair"><p class="en">I really like the term “context engineering” over prompt engineering. <br><br>It describes the core skill better: the art of providing all the context for the task to be plausibly solvable by the LLM.</p><p class="zh">比起提示词工程，我非常喜欢「上下文工程」这个说法。它更好地描述了核心技能：为任务提供全部上下文，使 LLM 有可能解决该任务的艺术。</p></div>
+</blockquote>
+<div class="pair"><p class="en">A repository convention may remain valid for months. A claim about the current deployment can expire within minutes. A decision about one issue should not automatically become a global rule.</p><p class="zh">一条代码仓库的惯例可能在几个月内都有效。一条关于当前部署的说法可能几分钟内就过期。针对某一个问题做出的决定，不应该自动变成全局规则。</p></div>
+<div class="pair"><p class="en">For shared task state, define ownership. A coordinator can own the current summary while workers return proposed updates. At larger scale, use versioning or transactional updates to prevent concurrent writes from silently replacing each other.</p><p class="zh">对于共享的任务状态，要定义所有权。协调者可以拥有当前的摘要，而各个工作者返回提议的更新。在更大规模下，使用版本控制或事务性更新，防止并发写入悄悄地相互覆盖。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2129596721445454323/p_HY3NcMeWsAA3iVq.png" alt="Anime character holding programming books in front of a bookshelf" loading="lazy"><p class="caption">配图：抱着一摞编程书的动漫角色，站在书架前。</p></div>
+<div class="pair"><p class="en">A shared file is sufficient only while its update discipline is sufficient.</p><p class="zh">只有当更新纪律足够可靠时，一个共享文件才是足够的。</p></div>
+<h2>4. Design loops around evidence</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">4. 围绕证据设计循环</h3>
+<div class="pair"><p class="en">A corrective loop has a simple shape:</p><p class="zh">一个纠错循环的形态很简单：</p></div>
+<pre><code>Produce → Check → Interpret failure → Correct → Check again</code></pre>
+<p class="caption" style="margin:-.6em 0 1.2em">中文对照：产出 → 检查 → 解读失败 → 修正 → 再次检查</p>
+<div class="pair"><p class="en">Its quality depends on the check and on the information carried into the next attempt.</p><p class="zh">它的质量取决于检查本身，以及被带入下一次尝试的信息。</p></div>
+<div class="pair"><p class="en">“Try harder” contains little useful feedback.</p><p class="zh">“再努力一点”几乎不包含有用的反馈。</p></div>
+<div class="pair"><p class="en">“The mixed-case password login passes, but the SSO callback now rejects an existing session” identifies both progress and a regression.</p><p class="zh">“混合大小写的密码登录通过了，但 SSO 回调现在拒绝了一个已有的会话”同时指出了进展和一处回归。</p></div>
+<div class="pair"><p class="en">Every loop should define:</p><p class="zh">每个循环都应当定义：</p></div>
+<ul class="bl">
+<li><div class="pair"><p class="en">The outcome it is pursuing.</p><p class="zh">它追求的结果。</p></div>
+</li>
+<li><div class="pair"><p class="en">The actions it may take.</p><p class="zh">它可以采取的动作。</p></div>
+</li>
+<li><div class="pair"><p class="en">The evidence used to assess progress.</p><p class="zh">用于评估进展的证据。</p></div>
+</li>
+<li><div class="pair"><p class="en">The feedback supplied after failure.</p><p class="zh">失败后提供的反馈。</p></div>
+</li>
+<li><div class="pair"><p class="en">The conditions under which it stops.</p><p class="zh">它停止的条件。</p></div>
+</li>
+</ul>
+<div class="pair"><p class="en">There are three common stopping conditions.</p><p class="zh">常见的停止条件有三种。</p></div>
+<div class="pair"><p class="en"><strong>Success:</strong> the required evidence satisfies the acceptance conditions.</p><p class="zh"><strong>成功：</strong>所需的证据满足验收条件。</p></div>
+<div class="pair"><p class="en"><strong>Budget:</strong> the run reaches an explicit limit on time, attempts, or spending.</p><p class="zh"><strong>预算：</strong>运行达到了明确的时间、尝试次数或花费上限。</p></div>
+<div class="pair"><p class="en"><strong>Stall:</strong> repeated attempts stop producing useful progress.</p><p class="zh"><strong>停滞：</strong>反复尝试不再产生有用的进展。</p></div>
+<div class="pair"><p class="en">These outcomes should remain distinct in the final report.</p><p class="zh">这些结果在最终报告中应当保持区分。</p></div>
+<div class="pair"><p class="en">Progress is not always a falling error count. A single remaining failure may be more important than ten resolved warnings. During investigation, rejecting a plausible hypothesis can be meaningful progress even though no test has changed.</p><p class="zh">进展并不总是错误数量的下降。剩下的一个失败，可能比已经解决的十个警告更重要。在调查过程中，否定一个看似合理的假设可能是有意义的进展，即使没有任何测试发生变化。</p></div>
+<div class="pair"><p class="en">Choose progress measures that fit the phase of work.</p><p class="zh">选择与工作阶段相匹配的进展衡量方式。</p></div>
+<div class="pair"><p class="en">For implementation, passing acceptance checks and a stable regression suite may be useful. For research, new relevant evidence and resolved contradictions may be better signals.</p><p class="zh">对于实现阶段，通过验收检查并保持回归测试套件稳定可能是有用的指标。对于研究阶段，新的相关证据和已解决的矛盾可能是更好的信号。</p></div>
+<div class="pair"><p class="en">When a loop stalls, reconsider something beyond the immediate output: the diagnosis, the environment, the task decomposition, or the adequacy of the check.</p><p class="zh">当循环陷入停滞时，要重新考虑眼前输出之外的东西：诊断、环境、任务拆分，或者检查本身是否充分。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · swyx (@thinkymachines shill account)（@swyx） · 2026-12-04 13:34（北京时间） · <a href="https://x.com/swyx/status/2128724609763877013">https://x.com/swyx/status/2128724609763877013</a></p>
+<div class="pair"><p class="en">🆕 Deep Dive on Grok Bot 1.0</p><p class="zh">🆕 Grok Bot 1.0 深度解析</p></div>
+<div class="pair"><p class="en">@poteto tells her bot to go talk to a coworker’s bot in Slack, figure out the change, and come back with a PR.</p><p class="zh">@poteto 让她的 bot 去 Slack 上和同事的 bot 沟通，弄清楚要做的改动，然后带着一个 PR 回来。</p></div>
+<div class="pair"><p class="en">We got Lauren and @mattyp at AI Engineer CODE to show us what happens when everyone on the team gets a bot.</p><p class="zh">我们请到了 AI Engineer CODE 的 Lauren 和 @mattyp，向我们展示当团队里每个人都拥有一个 bot 时会发生什么。</p></div>
+<div class="pair"><p class="en">02:35 Why agents are showing up as bots<br>04:10 Jira from Atlassian<br>07:22 What happens when the whole team has bots in Slack<br>09:05 Onboarding at Cursor without having to Slack your manager<br>09:38 What part of your job would you hire a bot for?<br>09:49 Turning feedback on X into work for a bot<br>11:36 What shipped in Grok Bot 1.0<br>12:37 The bot catches a performance idea Lauren missed in a meeting<br>13:45 The bot that brought a katana to a meeting<br>15:28 11,000 PRs in a month, and maybe fewer than 20% were new features<br>17:24 Lauren’s one-sentence “In Your Own Words” skill<br>24:13 Turn past sessions into skills<br>26:58 How to grade the same skill across models<br>31:44 What the harness still has to do<br>34:24 Two coworkers’ bots figure out a PR together<br>44:00 Why the bot gets its own VM<br>51:38 Why Matt’s walking demos beat more polished videos<br>58:05 Why the rewrite gets credit for what the team learned<br>1:01:19 How feedback gets straight to the engineers</p><p class="zh">02:35 为什么 Agent 正以 bot 的形式出现<br>04:10 来自 Atlassian 的 Jira<br>07:22 当整个团队都在 Slack 里拥有 bot 时会发生什么<br>09:05 在 Cursor 入职，不必再去 Slack 问经理<br>09:38 你工作中的哪一部分会雇一个 bot 来做？<br>09:49 把 X 上的反馈变成交给 bot 的工作<br>11:36 Grok Bot 1.0 发布了什么<br>12:37 bot 发现了 Lauren 在会议中漏掉的一个性能优化想法<br>13:45 那个带着武士刀来开会的 bot<br>15:28 一个月 11,000 个 PR，其中新功能可能不到 20%<br>17:24 Lauren 只有一句话的「In Your Own Words」技能<br>24:13 把过去的会话变成技能<br>26:58 如何跨模型给同一个技能打分<br>31:44 Harness 仍然必须做哪些事<br>34:24 两位同事的 bot 一起搞定一个 PR<br>44:00 为什么 bot 要有自己的虚拟机<br>51:38 为什么 Matt 边走边拍的演示胜过更精致的视频<br>58:05 为什么团队学到的东西要归功于那次重写<br>1:01:19 反馈如何直接送达工程师</p></div>
+<p class="qnote">该引用帖附带视频，可在原帖中观看。</p>
+</blockquote>
+<div class="pair"><p class="en">Repeatedly asking the same agent to repair the same artifact with the same evidence is rarely a useful escalation strategy.</p><p class="zh">反复要求同一个 Agent 用同样的证据去修复同一个产物，很少是一种有用的升级策略。</p></div>
+<h2>5. Use graphs to make dependencies explicit</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">5. 用图来明确依赖关系</h3>
+<div class="pair"><p class="en">A graph describes units of work and the relationships between them.</p><p class="zh">图描述的是工作单元以及它们之间的关系。</p></div>
+<div class="pair"><p class="en">For the login issue:</p><p class="zh">以登录问题为例：</p></div>
+<pre><code>Investigate
+    ↓
+Reproduce
+    ↓
+Implement
+    ↓
+Verify ──failure──→ Implement
+    ↓
+Prepare delivery
+    ↓
+Approval</code></pre>
+<p class="caption" style="margin:-.6em 0 1.2em">中文对照：调查 → 复现 → 实现 → 验证（失败则回到实现）→ 准备交付 → 审批</p>
+<div class="pair"><p class="en">Some stages can contain parallel work. Tests, type checks, and independent static checks may run concurrently when the environment supports it.</p><p class="zh">有些阶段可以包含并行的工作。当环境支持时，测试、类型检查和相互独立的静态检查可以同时运行。</p></div>
+<div class="pair"><p class="en">Other stages genuinely depend on prior results. A reliable regression test requires an understanding of the failure. A final delivery summary depends on the actual verification outcome.</p><p class="zh">另一些阶段则确实依赖于先前的结果。一个可靠的回归测试需要先理解故障。最终的交付总结依赖于实际的验证结果。</p></div>
+<div class="fig video"><a href="https://x.com/bubbubbdex/status/2129596721445454323"><img src="https://blog.vanemu.com/x-readable/assets/2129596721445454323/v2.jpg" alt="视频预览：一位胸前名牌写着「Robert LangChain」的演讲者在屏幕前讲解。" loading="lazy"></a><p class="caption">视频预览：一位胸前名牌写着「Robert LangChain」的演讲者在屏幕前讲解。 <a href="https://x.com/bubbubbdex/status/2129596721445454323">在原 X 帖中观看视频</a></p></div>
+<div class="pair"><p class="en">Before parallelizing work, inspect both data dependencies and side effects.</p><p class="zh">在并行化工作之前，要同时检查数据依赖和副作用。</p></div>
+<div class="pair"><p class="en">Two tasks may not consume each other’s output, yet still interfere because they modify the same file, use the same database, or require exclusive access to a browser session.</p><p class="zh">两个任务可能并不使用对方的输出，却仍然会相互干扰，因为它们修改同一个文件、使用同一个数据库，或者需要独占一个浏览器会话。</p></div>
+<div class="fig video"><a href="https://x.com/bubbubbdex/status/2129596721445454323"><img src="https://blog.vanemu.com/x-readable/assets/2129596721445454323/v1.jpg" alt="视频预览：AI Engineer Code Summit 现场访谈画面。" loading="lazy"></a><p class="caption">视频预览：AI Engineer Code Summit 现场访谈画面。 <a href="https://x.com/bubbubbdex/status/2129596721445454323">在原 X 帖中观看视频</a></p></div>
+<div class="pair"><p class="en">A useful dependency review asks:</p><p class="zh">一次有用的依赖审查会问：</p></div>
+<ul class="bl">
+<li><div class="pair"><p class="en">What information does this task require?</p><p class="zh">这个任务需要哪些信息？</p></div>
+</li>
+<li><div class="pair"><p class="en">What resources does it read or modify?</p><p class="zh">它读取或修改哪些资源？</p></div>
+</li>
+<li><div class="pair"><p class="en">What must remain stable while it runs?</p><p class="zh">在它运行期间，哪些东西必须保持稳定？</p></div>
+</li>
+</ul>
+<div class="pair"><p class="en">Handoffs should carry a compact work package:</p><p class="zh">交接应当携带一个紧凑的工作包：</p></div>
+<pre><code>objective: Verify the authentication fix.
+artifact: commit-or-diff-reference
+criteria: acceptance-contract-reference
+
+known_limitations:
+  - Production identity provider is unavailable in this environment.
+
+requested_output:
+  - Verdict for each criterion.
+  - Evidence references.
+  - Unverified behavior.</code></pre>
+<div class="pair"><p class="en">Passing the entire conversation forces the next worker to reconstruct current intent from abandoned ideas and superseded instructions.</p><p class="zh">传递整段对话，会迫使下一个工作者从已被放弃的想法和已被取代的指令中重建当前的意图。</p></div>
+<div class="pair"><p class="en">Pass authoritative artifacts and relevant decisions instead.</p><p class="zh">应当传递权威的产物和相关的决定。</p></div>
+<div class="pair"><p class="en">A graph also needs an explicit rule for combining results. Does every branch need to succeed? Can an optional branch fail while the run continues? What happens if one worker never returns?</p><p class="zh">图还需要一条明确的结果合并规则。是否每个分支都必须成功？某个可选分支失败时，整个运行能否继续？如果某个工作者一直没有返回，会发生什么？</p></div>
+<div class="pair"><p class="en">Those are workflow decisions. They should not be invented after the failure occurs.</p><p class="zh">这些是工作流层面的决定。它们不应该等到失败发生之后才被临时发明出来。</p></div>
+<h2>6. Return failed units without destabilizing successful work</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">6. 退回失败的单元，同时不破坏已成功的工作</h3>
+<div class="pair"><p class="en">Suppose implementation produces three changes: a normalization fix, a regression test, and a documentation update.</p><p class="zh">假设实现阶段产出了三处改动：一个规范化修复、一个回归测试和一次文档更新。</p></div>
+<div class="pair"><p class="en">The documentation check fails because it describes behavior the patch does not provide.</p><p class="zh">文档检查失败了，因为它描述了一种补丁并未提供的行为。</p></div>
+<div class="pair"><p class="en">Sending all three artifacts back for a broad rewrite creates unnecessary uncertainty. The correct code and test may change even though neither caused the rejection.</p><p class="zh">把三份产物全部退回去做大范围重写，会带来不必要的不确定性。正确的代码和测试也可能被改动，尽管它们都不是导致退回的原因。</p></div>
+<div class="pair"><p class="en">A targeted return should include:</p><p class="zh">一次有针对性的退回应当包含：</p></div>
+<pre><code>unit: authentication-documentation
+verdict: rejected
+
+reason:
+  The text claims that stored email values are rewritten.
+  The implementation only normalizes lookup input.
+
+evidence:
+  - documentation-reference
+  - implementation-reference
+
+scope:
+  - Correct the behavioral description.
+  - Preserve the verified implementation and regression test.</code></pre>
+<div class="pair"><p class="en">Scope is a default boundary, not a command to ignore a genuine shared cause.</p><p class="zh">范围是一个默认边界，而不是要求忽略真正的共同原因的命令。</p></div>
+<div class="pair"><p class="en">If investigation shows that the failure originates in an upstream assumption, the workflow should invalidate the affected downstream results and revisit that assumption.</p><p class="zh">如果调查表明失败源于某个上游假设，工作流应当使受影响的下游结果失效，并重新审视那个假设。</p></div>
+<div class="pair"><p class="en">This is where explicit dependencies pay off. They identify which previous conclusions remain usable after a change.</p><p class="zh">这正是显式依赖关系发挥作用的地方。它们能指出在发生变更之后，哪些先前的结论仍然可用。</p></div>
+<div class="pair"><p class="en">After local correction, verify the assembled result again. Independently correct components can still disagree at their boundaries.</p><p class="zh">局部修正之后，要再次验证组装起来的整体结果。各自独立来看都正确的组件，在它们的边界处仍然可能相互矛盾。</p></div>
+<h2>7. Treat recovery as reconciliation</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">7. 把恢复视为对账</h3>
+<div class="pair"><p class="en">A checkpoint records what the system believed at a particular moment. Recovery must establish what is true now.</p><p class="zh">检查点记录的是系统在某一时刻所认为的状态。恢复则必须确定现在的真实情况。</p></div>
+<div class="pair"><p class="en">Suppose the agent asks a tool to create a pull request. The request succeeds, but the connection fails before the response arrives.</p><p class="zh">假设 Agent 请求某个工具创建一个 pull request。请求成功了，但连接在响应到达之前就断开了。</p></div>
+<div class="pair"><p class="en">The saved state says “creation requested.” The external system already contains the pull request.</p><p class="zh">保存的状态写着“已请求创建”。而外部系统中其实已经有了这个 pull request。</p></div>
+<div class="pair"><p class="en">Blindly retrying can create a duplicate.</p><p class="zh">盲目重试可能会创建一个重复的 pull request。</p></div>
+<div class="pair"><p class="en">For actions with external effects, distinguish:</p><p class="zh">对于会产生外部影响的操作，要区分：</p></div>
+<pre><code>Planned → Submitted → Confirmed
+                 ↘ Outcome unknown</code></pre>
+<p class="caption" style="margin:-.6em 0 1.2em">中文对照：已计划 → 已提交 → 已确认<br>                 ↘ 结果未知</p>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2129596721445454323/p_HY3Ne3wXsAAXQX5.jpg" alt="Zooming Out: The Swiss Cheese of Quality" loading="lazy"><p class="caption">配图：Zooming Out: The Swiss Cheese of Quality（拉远视角：质量的瑞士奶酪模型）。多层防线——自动化评估、人工记录审查与早期访问计划、生产监控 / A/B 测试 / 用户反馈——各自有孔洞，层层叠加才能拦住漏网的失败。</p></div>
+<div class="pair"><p class="en">An unknown outcome requires reconciliation: query the external system using a stable identifier, determine whether the action occurred, and continue from the observed result.</p><p class="zh">结果未知时需要对账：使用一个稳定的标识符查询外部系统，确定该操作是否已经发生，然后从观察到的结果继续。</p></div>
+<div class="pair"><p class="en">Where supported, use idempotency keys. Otherwise, build an operation-specific way to find and reconcile previous attempts. A simple existence check may still race with another concurrent run, so important guarantees should be enforced by the system that owns the resource.</p><p class="zh">在支持的情况下，使用幂等键。否则，就针对具体操作构建一种查找并对账先前尝试的方法。简单的存在性检查仍可能与另一个并发运行发生竞争，因此重要的保证应当由拥有该资源的系统来强制执行。</p></div>
+<div class="pair"><p class="en">Recovery also needs to account for change.</p><p class="zh">恢复还需要考虑变化。</p></div>
+<div class="pair"><p class="en">Since the checkpoint:</p><p class="zh">自检查点以来：</p></div>
+<ul class="bl">
+<li><div class="pair"><p class="en">The branch may have advanced.</p><p class="zh">分支可能已经前进。</p></div>
+</li>
+<li><div class="pair"><p class="en">A human may have edited the artifact.</p><p class="zh">某个人可能已经编辑过产物。</p></div>
+</li>
+<li><div class="pair"><p class="en">Credentials may have expired.</p><p class="zh">凭据可能已经过期。</p></div>
+</li>
+<li><div class="pair"><p class="en">A previously verified source may have changed.</p><p class="zh">先前验证过的来源可能已经发生变化。</p></div>
+</li>
+<li><div class="pair"><p class="en">The acceptance criteria may have been revised.</p><p class="zh">验收标准可能已经被修订。</p></div>
+</li>
+</ul>
+<div class="pair"><p class="en">A restart should validate the assumptions required for the next action.</p><p class="zh">重启时应当验证下一步操作所依赖的假设。</p></div>
+<div class="pair"><p class="en">This is why durable state should reference artifact versions and evidence, rather than merely recording “verification passed.” A pass applies to a particular artifact under particular conditions.</p><p class="zh">这就是为什么持久化状态应当引用产物版本和证据，而不是仅仅记录“验证通过”。一次通过只适用于特定条件下的特定产物。</p></div>
+<h2>8. Make verification independent enough to be meaningful</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">8. 让验证足够独立，才有意义</h3>
+<div class="pair"><p class="en">Verification connects the work back to the contract.</p><p class="zh">验证把工作重新与契约联系起来。</p></div>
+<div class="pair"><p class="en">It usually needs several forms of evidence:</p><p class="zh">它通常需要几种形式的证据：</p></div>
+<table class="tbl">
+<thead><tr><th>Verification type</th><th>What it can establish</th></tr></thead>
+<tbody>
+<tr><td><strong>Structural checks</strong><br><span class="zh-cell">结构检查</span></td><td>Required fields, valid schemas, permitted file changes<br><span class="zh-cell">必填字段、合法的 schema、允许的文件改动</span></td></tr>
+<tr><td><strong>Behavioral checks</strong><br><span class="zh-cell">行为检查</span></td><td>The relevant workflow produces the expected outcome<br><span class="zh-cell">相关工作流产生了预期结果</span></td></tr>
+<tr><td><strong>Integration checks</strong><br><span class="zh-cell">集成检查</span></td><td>Components work together under specified conditions<br><span class="zh-cell">各组件在指定条件下能协同工作</span></td></tr>
+<tr><td><strong>Source checks</strong><br><span class="zh-cell">来源检查</span></td><td>Claims are supported by the cited material<br><span class="zh-cell">各项说法得到所引用材料的支持</span></td></tr>
+<tr><td><strong>Judgment-based review</strong><br><span class="zh-cell">基于判断的审查</span></td><td>Ambiguities, omissions, and tradeoffs against an explicit rubric<br><span class="zh-cell">对照明确的评分标准，发现歧义、遗漏和权衡</span></td></tr>
+</tbody>
+</table>
+<div class="pair"><p class="en">Each has limits.</p><p class="zh">每一种都有局限。</p></div>
+<div class="pair"><p class="en">A source link does not establish that the source supports the claim. A passing test establishes behavior within the conditions it exercises. A screenshot can demonstrate visible state while missing a broken interaction.</p><p class="zh">一个来源链接并不能证明该来源支持这一说法。一次通过的测试只能证明在它所覆盖的条件下的行为。一张截图可以展示可见的状态，却可能漏掉一个损坏的交互。</p></div>
+<div class="pair"><p class="en">Having Claude review a patch produced with ChatGPT, or asking Grok Bot to check another agent’s output, can add a useful perspective. The reviewer still needs explicit acceptance criteria and access to evidence; switching tools does not automatically make the review reliable.</p><p class="zh">让 Claude 审查用 ChatGPT 生成的补丁，或者让 Grok Bot 检查另一个 Agent 的输出，可以带来一个有用的视角。但审查者仍然需要明确的验收标准和获取证据的途径；更换工具并不会自动让审查变得可靠。</p></div>
+<div class="pair"><p class="en">“Does this patch satisfy each acceptance criterion?” is more actionable than “Review the quality.”</p><p class="zh">“这个补丁是否满足每一条验收标准？”比“评估一下质量”更具可操作性。</p></div>
+<div class="pair"><p class="en">Independence matters, too. If the same actor can freely rewrite the implementation, acceptance criteria, and final verdict, the evaluation can drift toward whatever is easiest to pass.</p><p class="zh">独立性同样重要。如果同一个执行者可以随意改写实现、验收标准和最终结论，评估就可能朝着最容易通过的方向漂移。</p></div>
+<blockquote class="quote"><p class="qmeta">引用帖 · Ado（@adocomplete） · 2026-12-04 07:54（北京时间） · <a href="https://x.com/adocomplete/status/2128638993021710526">https://x.com/adocomplete/status/2128638993021710526</a></p>
+<div class="pair"><p class="en">Advent of Claude 2026 - Day 3 - Claude Platform - Outcomes (beta)</p><p class="zh">Advent of Claude 2026 - 第 3 天 - Claude Platform - Outcomes（测试版）</p></div>
+<div class="pair"><p class="en">Hand a Managed Agents session a rubric instead of a prompt. A separate grader with its own context scores the work against your criteria and sends the agent back with notes until it passes or runs out of tries.</p><p class="zh">给一个 Managed Agents 会话一份评分标准（rubric），而不是一段提示词。一个拥有独立上下文的单独评分器会按照你的标准给工作打分，并带着修改意见把任务退回给 Agent，直到通过或用完尝试次数。</p></div>
+<p class="qnote">该引用帖附带视频，可在原帖中观看。</p>
+</blockquote>
+<div class="pair"><p class="en">That does not mean existing tests must never change. Tests can encode outdated requirements. Such changes should be explicit and reviewed against the intended behavior.</p><p class="zh">这并不意味着现有的测试永远不能修改。测试可能编码了过时的需求。这类修改应当是显式的，并对照预期行为进行审查。</p></div>
+<div class="pair"><p class="en">For consequential workflows, keep critical acceptance checks outside the executor’s unrestricted control.</p><p class="zh">对于后果重大的工作流，要把关键的验收检查放在执行者无法不受限制地控制的地方。</p></div>
+<div class="pair"><p class="en">Finally, bind approval to the artifact that was checked. If the code changes after verification, the previous verdict may no longer apply.</p><p class="zh">最后，把批准与被检查的那个产物绑定起来。如果代码在验证之后发生了变化，先前的结论可能就不再适用。</p></div>
+<h2>9. Place human decisions where they change the outcome</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">9. 把人的决策放在能改变结果的位置</h3>
+<div class="pair"><p class="en">Human involvement is most useful when the system reaches a decision that requires authority, unresolved intent, or acceptance of meaningful risk.</p><p class="zh">当系统到达一个需要授权、意图尚未明确，或需要接受重大风险的决策时，人的参与最为有用。</p></div>
+<div class="pair"><p class="en">Routine preparation can usually proceed before that point.</p><p class="zh">在此之前，例行的准备工作通常可以照常进行。</p></div>
+<div class="pair"><p class="en">An agent can investigate an issue, prepare a patch, run checks, and assemble a review package before requesting approval to release it.</p><p class="zh">Agent 可以调查问题、准备补丁、运行检查并整理出一份审查材料，然后才请求批准发布。</p></div>
+<div class="pair"><p class="en">The approval request should contain:</p><p class="zh">批准请求应当包含：</p></div>
+<ul class="bl">
+<li><div class="pair"><p class="en">The exact proposed action.</p><p class="zh">具体提议的操作。</p></div>
+</li>
+<li><div class="pair"><p class="en">The artifact or version being approved.</p><p class="zh">被批准的产物或版本。</p></div>
+</li>
+<li><div class="pair"><p class="en">Evidence supporting it.</p><p class="zh">支持它的证据。</p></div>
+</li>
+<li><div class="pair"><p class="en">Remaining uncertainty.</p><p class="zh">仍然存在的不确定性。</p></div>
+</li>
+<li><div class="pair"><p class="en">Expected consequences and available recovery options.</p><p class="zh">预期的后果以及可用的恢复方案。</p></div>
+</li>
+</ul>
+<div class="pair"><p class="en">Model confidence can be one input, but it should not substitute for this evidence.</p><p class="zh">模型的置信度可以作为一个输入，但它不应该替代这些证据。</p></div>
+<div class="pair"><p class="en">The consequences of error matter more: what could be affected, how quickly a mistake would be detected, and whether the action can be reversed.</p><p class="zh">更重要的是出错的后果：哪些东西可能受到影响、错误能多快被发现，以及该操作能否撤销。</p></div>
+<div class="pair"><p class="en">A single final approval is appropriate only when earlier actions remain inside the already authorized scope. Some workflows contain multiple consequential boundaries.</p><p class="zh">只有当先前的操作都保持在已经授权的范围内时，只做一次最终批准才是合适的。有些工作流包含多个后果重大的边界。</p></div>
+<div class="pair"><p class="en">The objective is to make necessary decisions easy to assess and avoid interruptions that add no information.</p><p class="zh">目标是让必要的决策易于评估，同时避免那些不带来任何新信息的打断。</p></div>
+<h2>10. Turn operational evidence into tested improvements</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">10. 把运行中的证据转化为经过测试的改进</h3>
+<div class="pair"><p class="en">A system improves when observed failures lead to changes that reduce future failures.</p><p class="zh">当观察到的失败带来能够减少未来失败的改变时，系统才会改进。</p></div>
+<div class="pair"><p class="en">That requires a separate loop:</p><p class="zh">这需要一个单独的循环：</p></div>
+<pre><code>Collect runs
+    ↓
+Identify recurring failure
+    ↓
+Establish likely cause
+    ↓
+Propose a targeted change
+    ↓
+Evaluate against representative cases
+    ↓
+Adopt or reject</code></pre>
+<p class="caption" style="margin:-.6em 0 1.2em">中文对照：收集运行记录 → 识别反复出现的失败 → 确定可能的原因 → 提出有针对性的改动 → 用有代表性的案例评估 → 采纳或拒绝</p>
+<div class="pair"><p class="en">The improvement might belong in a tool, a check, a document, a permission boundary, or the workflow itself.</p><p class="zh">改进可能属于某个工具、某项检查、某份文档、某个权限边界，或者工作流本身。</p></div>
+<div class="pair"><p class="en">If an agent repeatedly misunderstands a tool response, a clearer interface may help more than another instruction. If workers consistently overlap, task ownership may need revision. If a reviewer misses a class of defects, its rubric or evidence may be inadequate.</p><p class="zh">如果 Agent 反复误解某个工具的响应，一个更清晰的接口可能比再加一条指令更有帮助。如果工作者总是发生重叠，任务所有权可能需要重新划分。如果审查者漏掉了某一类缺陷，它的评分标准或证据可能不够充分。</p></div>
+<div class="pair"><p class="en">Avoid turning every incident into a permanent rule.</p><p class="zh">避免把每一次事故都变成一条永久规则。</p></div>
+<div class="pair"><p class="en">A local workaround can damage unrelated tasks. A rule introduced for one model or environment may become unnecessary later.</p><p class="zh">一个局部的权宜之计可能会损害不相关的任务。为某个模型或环境引入的规则，之后可能变得不再必要。</p></div>
+<div class="pair"><p class="en">Record why a rule exists and which cases justify it. When the system changes, test whether the rule still earns its cost.</p><p class="zh">记录一条规则为何存在，以及哪些案例证明它是合理的。当系统发生变化时，测试这条规则是否仍然值得它带来的成本。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2129596721445454323/p_HY2_0yGWIAAQUrt.jpg" alt="Comparison: Single-Turn vs Agent Evaluations" loading="lazy"><p class="caption">配图：Comparison: Single-Turn vs Agent Evaluations（单轮评估与 Agent 评估的对比）。单轮评估只对一次回答打分；Agent 评估要看工具、环境与任务执行后的结果，并用一组测试来判定。</p></div>
+<div class="pair"><p class="en">Useful evaluation includes both failures the change should fix and successful cases it must preserve.</p><p class="zh">有用的评估既包括这次改动应当修复的失败，也包括它必须保留的成功案例。</p></div>
+<div class="pair"><p class="en">Measure accepted outcomes, human repair effort, runtime, and cost across complete runs. A cheaper model call is not necessarily a cheaper finished task, and a faster workflow is not necessarily a better one if it increases review burden.</p><p class="zh">要在完整的运行范围内衡量被接受的结果、人工修补的工作量、运行时间和成本。一次更便宜的模型调用不一定意味着一个更便宜的完成任务；如果一个更快的工作流增加了审查负担，它也不一定更好。</p></div>
+<div class="pair"><p class="en">Changes to permissions, checks, and acceptance rules deserve particular care because they alter the mechanisms used to judge the system itself.</p><p class="zh">对权限、检查和验收规则的修改值得格外小心，因为它们改变的是用来评判系统本身的机制。</p></div>
+<h2>11. Build the smallest complete system first</h2>
+<h3 style="margin-top:-.3em;color:#555;font-weight:normal">11. 先构建最小的完整系统</h3>
+<div class="pair"><p class="en">A practical starting point is:</p><p class="zh">一个实用的起点是：</p></div>
+<pre><code>One task contract
+One agent
+A reproducible environment
+A durable task record
+A bounded correction loop
+A verification command
+A delivery artifact with evidence</code></pre>
+<p class="caption" style="margin:-.6em 0 1.2em">中文对照：一份任务契约<br>一个 Agent<br>一个可复现的环境<br>一份持久化的任务记录<br>一个有边界的纠错循环<br>一条验证命令<br>一份附带证据的交付产物</p>
+<div class="pair"><p class="en">This already covers a substantial amount of useful work.</p><p class="zh">这已经覆盖了相当多有用的工作。</p></div>
+<div class="pair"><p class="en">Add parallel workers when the task contains sufficiently independent units. Add durable orchestration when interruptions and long waits justify it. Add specialized review when it catches failures that existing checks miss.</p><p class="zh">当任务包含足够独立的单元时，再加入并行工作者。当中断和长时间等待足以证明其必要时，再加入持久化编排。当专门的审查能够发现现有检查遗漏的失败时，再加入专门的审查。</p></div>
+<div class="pair"><p class="en">Each component should address a failure you can describe and produce an improvement you can observe.</p><p class="zh">每个组件都应当针对一个你能够描述的失败，并产生一个你能够观察到的改进。</p></div>
+<div class="pair"><p class="en">For the login issue, the resulting architecture looks like this:</p><p class="zh">对于登录问题，最终的架构如下：</p></div>
+<pre><code>Contract
+   ↓
+Investigate → Reproduce → Implement
+                              ↓
+                           Verify
+                         ↙        ↘
+                  Correct          Prepare delivery
+                     ↑                    ↓
+                     └────────       Approval</code></pre>
+<p class="caption" style="margin:-.6em 0 1.2em">中文对照：契约 → 调查 → 复现 → 实现 → 验证；验证失败进入修正，修正后回到验证；验证通过则准备交付 → 审批</p>
+<div class="pair"><p class="en">The harness governs execution across the workflow. Task state preserves current progress and decisions. Event history records what happened. Recovery reconciles incomplete actions. Evaluation uses completed runs to test improvements.</p><p class="zh">Harness 管理整个工作流中的执行。任务状态保存当前的进度和决定。事件历史记录发生了什么。恢复机制对未完成的操作进行对账。评估利用已完成的运行来检验改进。</p></div>
+<div class="pair"><p class="en">The model supplies reasoning inside this structure: interpreting evidence, proposing explanations, choosing tools, and producing artifacts.</p><p class="zh">模型在这个结构内部提供推理能力：解读证据、提出解释、选择工具并生成产物。</p></div>
+<div class="pair"><p class="en">The implementation will differ across ChatGPT, Claude, and Grok Bot. In each case, the workflow must preserve decisions, expose failures, and make the result verifiable.</p><p class="zh">在 ChatGPT、Claude 和 Grok Bot 中，具体实现会有所不同。但无论哪种情况，工作流都必须保留决定、暴露失败，并让结果可验证。</p></div>
+<div class="pair"><p class="en">The standard for delegation is concrete: when a run succeeds, you can see why the result is acceptable; when it fails, you can identify what remains unresolved; and when it resumes, it can continue without asking you to reconstruct the work.</p><p class="zh">委托的标准是具体的：当一次运行成功时，你能看出为什么结果是可以接受的；当它失败时，你能指出还有什么没有解决；当它恢复时，它能继续下去，而不需要你重新拼凑之前的工作。</p></div>
+</div>
+</body>
+</html>
