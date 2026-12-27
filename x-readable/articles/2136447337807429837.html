@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sujay.（@Sujay__Raj）整理的一份完整 UI 审计提示词：让 Claude Code、Codex、Cursor 或 Antigravity 以资深产品设计师、UX 工程师和前端架构师的身份，对整个应用做 UI 模板感审计。提示词分 8 步：删冗余文字、消除视觉噪音、修正布局与层级、改进字体与间距、修正交互、统一全应用、实现前评审设计、实现并验证，并附重要规则、最终交付物和三个收尾自检问题。">
+<meta name="author" content="Sujay.（@Sujay__Raj）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2136447337807429837.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="Vibe Coder 必备：消除 AI 模板感（UI Slop）的完整审计提示词">
+<meta property="og:description" content="Sujay.（@Sujay__Raj）整理的一份完整 UI 审计提示词：让 Claude Code、Codex、Cursor 或 Antigravity 以资深产品设计师、UX 工程师和前端架构师的身份，对整个应用做 UI 模板感审计。提示词分 8 步：删冗余文字、消除视觉噪音、修正布局与层级、改进字体与间距、修正交互、统一全应用、实现前评审设计、实现并验证，并附重要规则、最终交付物和三个收尾自检问题。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2136447337807429837.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Sujay.（@Sujay__Raj）">
+<meta property="article:published_time" content="2026-12-25T13:01:53.000Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vibe Coder 必备：消除 AI 模板感（UI Slop）的完整审计提示词">
+<meta name="twitter:description" content="Sujay.（@Sujay__Raj）整理的一份完整 UI 审计提示词：让 Claude Code、Codex、Cursor 或 Antigravity 以资深产品设计师、UX 工程师和前端架构师的身份，对整个应用做 UI 模板感审计。提示词分 8 步：删冗余文字、消除视觉噪音、修正布局与层级、改进字体与间距、修正交互、统一全应用、实现前评审设计、实现并验证，并附重要规则、最终交付物和三个收尾自检问题。">
+<title>Vibe Coder 必备：消除 AI 模板感（UI Slop）的完整审计提示词</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+h3{font-size:1.05rem;margin:1.2em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img{display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:6px;}
+.caption{margin:.45em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul.bl,ol.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li,ol.bl li{margin:0 0 .85em;}
+ul.bl li p,ol.bl li p{margin:0 0 .35em;}
+ul.bl li .en,ol.bl li .en{color:#444;}
+ul.bl li .zh,ol.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+ul.src{padding-left:1.35em;margin:0 0 1em;}
+ul.src li{margin:0 0 .35em;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+blockquote.quote{margin:0 0 1.4rem;padding:.7rem 1rem .2rem;border-left:3px solid #8aa0c8;background:#f6f8fc;border-radius:6px;}
+blockquote.quote .qmeta{font-size:.85rem;color:#555;margin:0 0 .5rem;}
+blockquote.quote .pair{margin:0 0 .6rem;}
+blockquote.quote ul.bl{margin:0 0 .6em;}
+blockquote.quote .fig{margin:.6em 0 1em;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f4f4f4;padding:1px 4px;border-radius:3px;}
+pre{background:#f6f6f6;padding:.8em 1em;overflow:auto;border-radius:6px;border:1px solid #e6e6e6;white-space:pre-wrap;word-break:break-word;margin:0 0 1em;}
+pre code{background:none;padding:0;font-size:.84em;line-height:1.55;}
+.prompt-label{font-size:.9rem;color:#555;margin:0 0 .4em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Vibe Coder 必备：消除 AI 模板感（UI Slop）的完整审计提示词</h1>
+<p class="meta">Sujay.（@Sujay__Raj）　发布（北京时间）：2026-12-25 21:01<br>原帖：<a href="https://x.com/Sujay__Raj/status/2136447337807429837">https://x.com/Sujay__Raj/status/2136447337807429837</a></p>
+<div class="guide">
+<h2>导读</h2>
+<p>Sujay.（@Sujay__Raj）这条长帖指出，Vibe Coder 最大的错误是让 AI 改进 UI，却没有先定义什么才算好的 UI——于是你让 AI「做得更专业」，它只会再加一个渐变。他给出一段可直接交给 Claude Code、Codex、Cursor 或 Antigravity 的完整提示词，要求 AI 对整个应用做 UI 模板感（UI slop）审计，按 8 个步骤删掉多余文字、视觉噪音和不一致，同时保留现有功能、业务逻辑和品牌识别。</p>
+<p>Mu 现在更多是让 Codex 或 Claude 直接画页面、确认细节后开发，这段提示词正好可以作为「过期啦」和「一物」Web 页面与后台界面的统一审计规范：先让 AI 做减法而不是加装饰，大改版前先出三个结构不同的方案，交付时要求前后截图、响应式验证和回归测试结果，避免 AI 自称「已检查」却没有真正看过渲染页面。</p>
+<ol>
+<li><strong>先定义好 UI，再让 AI 改：</strong>卡片太多、徽章多余、渐变随意、留白过度、解释没人要、图标到处都是，是 AI 生成界面的典型症状；提示词要求每个可见元素都必须证明自己存在的理由。</li>
+<li><strong>文案与视觉做减法：</strong>删掉不影响完成任务的句子、重复标题和副标签，按钮写具体动作；去掉卡片套卡片、彩色左边框、渐变光晕和 <code>IconSparkles</code> 闪光图标，徽章只留给需要注意的异常状态。</li>
+<li><strong>布局、字体与交互的硬约束：</strong>每屏一个主导视觉元素，相关元素靠近；在 1440/1280/1024/768/390px 验证布局；选中态不改字重以免跳动；每个视图尽量只有一个实心主按钮，不嵌套弹窗，筛选和分页状态写进 URL。</li>
+<li><strong>改版前先评审：</strong>大改版用 Figma、Paper 或 Subframe 做出三个结构不同的方案并说明取舍，等你选定后再实现；小的、理由清楚的改进可以自行推进。</li>
+<li><strong>验证与交付：</strong>用相同数据和相同视口截取前后截图，检查加载、空、错误等状态，运行类型检查、lint、构建和测试；重要规则明确禁止用占位数据替换真实功能、禁止没有真正看过页面就声称已做视觉验证。</li>
+</ol>
+</div>
+<div class="pair"><p class="en">Every vibe coder&#x27;s UI slop removal prompt:</p><p class="zh">每个 Vibe Coder 都该备一份的 UI 模板感（UI slop）清除提示词：</p></div>
+<div class="pair"><p class="en">Your website works. Every feature is functional. But somehow, it still looks AI-generated.</p><p class="zh">你的网站能用，每个功能都正常。但不知怎么的，它看起来仍然像是 AI 生成的。</p></div>
+<div class="pair"><p class="en">Too many cards. Unnecessary badges. Random gradients. Excessive whitespace. Explanations nobody asked for. Icons everywhere.</p><p class="zh">卡片太多，徽章多余，渐变随意，留白过度，解释没人要，图标到处都是。</p></div>
+<div class="pair"><p class="en">You ask your AI coding assistant to make it look more professional.</p><p class="zh">你让 AI 编程助手把它做得更专业一点。</p></div>
+<div class="pair"><p class="en">It adds another gradient.</p><p class="zh">结果它又加了一个渐变。</p></div>
+<div class="pair"><p class="en">The biggest mistake vibe coders make is asking AI to improve their UI without defining what good UI actually means.</p><p class="zh">Vibe Coder 犯的最大错误，就是让 AI 改进 UI，却没有先定义什么才算好的 UI。</p></div>
+<div class="pair"><p class="en">Give Claude Code, Codex, Cursor or Antigravity this prompt.</p><p class="zh">把下面这段提示词交给 Claude Code、Codex、Cursor 或 Antigravity。</p></div>
+<h2>提示词</h2>
+<div class="pair"><p class="en">PROMPT</p></div>
+<div class="pair"><p class="en">Act as a Senior Product Designer, UX Engineer and Frontend Architect specialising in professional, production-grade web applications.</p><p class="zh">请以一名资深产品设计师、UX 工程师和前端架构师的身份行事，你专长于专业的、生产级的 Web 应用。</p></div>
+<div class="pair"><p class="en">Perform a comprehensive UI slop audit of my entire application.</p><p class="zh">对我的整个应用做一次全面的 UI 模板感（UI slop）审计。</p></div>
+<div class="pair"><p class="en">Inspect the actual source code, rendered pages, shared components, layouts, typography, spacing, interaction patterns and visual hierarchy.</p><p class="zh">检查实际的源代码、渲染后的页面、共享组件、布局、字体排印、间距、交互模式和视觉层级。</p></div>
+<div class="pair"><p class="en">Identify and eliminate unnecessary complexity, generic AI-generated design patterns, visual noise and inconsistencies.</p><p class="zh">找出并消除不必要的复杂度、千篇一律的 AI 生成设计模式、视觉噪音和不一致之处。</p></div>
+<div class="pair"><p class="en">Make the application feel intentional, refined, professional and easy to use.</p><p class="zh">让应用显得经过深思熟虑、精致、专业，并且易于使用。</p></div>
+<div class="pair"><p class="en">Preserve existing functionality, business logic, brand identity and established design patterns wherever appropriate.</p><p class="zh">在合适的地方，保留现有功能、业务逻辑、品牌识别和已经确立的设计模式。</p></div>
+<h2>第 1 步：删除不必要的文字</h2>
+<div class="pair"><p class="en">STEP 1 REMOVE UNNECESSARY TEXT</p></div>
+<ul class="bl">
+<li><p class="en">Remove every sentence users can complete their task without.</p><p class="zh">删除所有用户不看也能完成任务的句子。</p></li>
+<li><p class="en">Eliminate unnecessary descriptions, repetitive headings, sublabels and explanatory paragraphs.</p><p class="zh">去掉不必要的描述、重复的标题、副标签和解释性段落。</p></li>
+<li><p class="en">Use simple language customers understand.</p><p class="zh">使用客户能理解的简单语言。</p></li>
+<li><p class="en">Maintain one consistent term for each concept throughout the application.</p><p class="zh">在整个应用中，每个概念只使用一个统一的术语。</p></li>
+<li><p class="en">Remove internal engineering terminology, database terminology and implementation details from customer-facing interfaces.</p><p class="zh">从面向客户的界面中去掉内部工程术语、数据库术语和实现细节。</p></li>
+<li><p class="en">Move optional explanations into accessible tooltips or contextual help.</p><p class="zh">把可选的解释移到无障碍的提示框（tooltip）或上下文帮助中。</p></li>
+<li><p class="en">Display each piece of information only once per page.</p><p class="zh">每条信息在每个页面只显示一次。</p></li>
+<li><p class="en">Give every input one clear label. Remove redundant helper text unless essential for completion or error recovery.</p><p class="zh">给每个输入框一个清晰的标签。除非对完成操作或从错误中恢复必不可少，否则删除多余的辅助文字。</p></li>
+<li><p class="en">Replace generic button labels such as &quot;Submit&quot; with specific actions such as &quot;Create Project&quot;.</p><p class="zh">把「Submit」这类笼统的按钮文字，换成「Create Project」这类具体动作。</p></li>
+<li><p class="en">Remove marketing slogans, cute headings and unnecessary motivational copy.</p><p class="zh">删除营销口号、卖萌标题和不必要的励志文案。</p></li>
+<li><p class="en">Avoid artificial contrast phrases such as &quot;X, not Y&quot;.</p><p class="zh">避免「是 X，而不是 Y」这类刻意制造对比的句式。</p></li>
+<li><p class="en">Remove decorative eyebrow labels, unnecessary uppercase text and zero-padded numbering.</p><p class="zh">删除装饰性的眉标（eyebrow label）、不必要的全大写文字和补零编号。</p></li>
+<li><p class="en">Avoid joining unrelated information using dots, pipes or decorative separators. Organise it through proper layout and spacing.</p><p class="zh">避免用圆点、竖线或装饰性分隔符把不相关的信息连在一起，改用合理的布局和间距来组织。</p></li>
+</ul>
+<h2>第 2 步：消除视觉噪音</h2>
+<div class="pair"><p class="en">STEP 2 ELIMINATE VISUAL NOISE</p></div>
+<ul class="bl">
+<li><p class="en">Remove unnecessary cards, containers and decorative sections.</p><p class="zh">删除不必要的卡片、容器和装饰性区块。</p></li>
+<li><p class="en">Eliminate cards inside cards and nested borders.</p><p class="zh">消除卡片套卡片和嵌套边框。</p></li>
+<li><p class="en">Remove unnecessary KPI tiles, timestamps, counters, statistics and sharing controls that provide no actionable value.</p><p class="zh">删除不提供可操作价值的 KPI 磁贴、时间戳、计数器、统计数据和分享控件。</p></li>
+<li><p class="en">Use the minimum number of borders required to communicate structure.</p><p class="zh">只使用传达结构所必需的最少边框。</p></li>
+<li><p class="en">Never use coloured left borders as decorative accents.</p><p class="zh">绝不要把彩色左边框当作装饰性点缀。</p></li>
+<li><p class="en">Reserve badges for meaningful exceptions, warnings or states requiring attention.</p><p class="zh">徽章只留给有意义的例外、警告或需要注意的状态。</p></li>
+<li><p class="en">Remove badges displaying ordinary metadata or default states.</p><p class="zh">删除显示普通元数据或默认状态的徽章。</p></li>
+<li><p class="en">Use colour purposefully and consistently.</p><p class="zh">有目的、一致地使用颜色。</p></li>
+<li><p class="en">Remove unnecessary gradients, glows, excessive shadows, pulsing dots and decorative backgrounds.</p><p class="zh">删除不必要的渐变、光晕、过重的阴影、闪烁的圆点和装饰性背景。</p></li>
+<li><p class="en">Remove generic sparkle icons, including IconSparkles.</p><p class="zh">删除千篇一律的闪光图标，包括 IconSparkles。</p></li>
+<li><p class="en">Keep icons only when they improve recognition or communicate an action.</p><p class="zh">只有当图标能帮助识别或传达某个操作时，才保留它。</p></li>
+<li><p class="en">Hide sections that are irrelevant to the current user or context.</p><p class="zh">隐藏与当前用户或当前场景无关的区块。</p></li>
+<li><p class="en">Show empty states with actionable buttons only when users can provide the missing information.</p><p class="zh">只有当用户能够补上缺失的信息时，才在空状态中展示可操作的按钮。</p></li>
+<li><p class="en">Preserve a clear explanation when an empty result requires user attention.</p><p class="zh">当空结果需要用户注意时，保留一段清晰的说明。</p></li>
+</ul>
+<div class="pair"><p class="en">Every visible element must justify its existence.</p><p class="zh">每一个可见元素都必须证明自己存在的理由。</p></div>
+<h2>第 3 步：修正布局和视觉层级</h2>
+<div class="pair"><p class="en">STEP 3 FIX LAYOUT AND VISUAL HIERARCHY</p></div>
+<ul class="bl">
+<li><p class="en">Give every screen one dominant visual element.</p><p class="zh">让每个屏幕只有一个占主导地位的视觉元素。</p></li>
+<li><p class="en">Make the primary user task immediately identifiable.</p><p class="zh">让用户的主要任务一眼就能识别出来。</p></li>
+<li><p class="en">Apply the proximity principle throughout the application.</p><p class="zh">在整个应用中运用接近原则（proximity principle）。</p></li>
+<li><p class="en">Keep related elements close together and create larger gaps between unrelated groups.</p><p class="zh">让相关元素彼此靠近，在不相关的分组之间留出更大的间距。</p></li>
+<li><p class="en">Position controls directly beside the content they affect.</p><p class="zh">把控件放在它所影响的内容旁边。</p></li>
+<li><p class="en">Keep important information and primary actions visible without excessive scrolling.</p><p class="zh">让重要信息和主要操作无需大量滚动就能看到。</p></li>
+<li><p class="en">Check whether the main content is visible above the fold on a typical 14-inch laptop.</p><p class="zh">检查在常见的 14 英寸笔记本电脑上，主要内容是否出现在首屏。</p></li>
+<li><p class="en">Use the existing shared page container.</p><p class="zh">使用现有的共享页面容器。</p></li>
+<li><p class="en">Use available horizontal space before wrapping or truncating content.</p><p class="zh">在让内容换行或截断之前，先用上可用的横向空间。</p></li>
+<li><p class="en">Remove unnecessary maximum widths that create artificial whitespace.</p><p class="zh">删除那些制造人为留白的、不必要的最大宽度限制。</p></li>
+<li><p class="en">Align headings, labels, buttons, table columns and content precisely.</p><p class="zh">精确对齐标题、标签、按钮、表格列和内容。</p></li>
+<li><p class="en">Give sibling controls consistent heights and visual proportions.</p><p class="zh">让同级控件保持一致的高度和视觉比例。</p></li>
+<li><p class="en">Remove oversized headers, excessive padding and unnecessarily large sections.</p><p class="zh">删除过大的页头、过多的内边距和不必要的大区块。</p></li>
+<li><p class="en">Reserve sufficient space for loading, hover, active and selected states.</p><p class="zh">为加载、悬停、激活和选中状态预留足够的空间。</p></li>
+<li><p class="en">Prevent layout shifts during interaction.</p><p class="zh">防止交互过程中发生布局跳动。</p></li>
+<li><p class="en">Never change font weight on selection when it causes elements to move.</p><p class="zh">如果选中时改变字重会导致元素移动，就绝不要这样做。</p></li>
+<li><p class="en">Verify layouts at 1440px, 1280px, 1024px, 768px and 390px.</p><p class="zh">在 1440px、1280px、1024px、768px 和 390px 宽度下验证布局。</p></li>
+</ul>
+<h2>第 4 步：改进字体排印和间距</h2>
+<div class="pair"><p class="en">STEP 4 IMPROVE TYPOGRAPHY AND SPACING</p></div>
+<ul class="bl">
+<li><p class="en">Audit every font family, size, weight and line height.</p><p class="zh">审查每一种字体、字号、字重和行高。</p></li>
+<li><p class="en">Establish a clear and limited typography hierarchy.</p><p class="zh">建立清晰、层级数量有限的字体体系。</p></li>
+<li><p class="en">Remove unnecessary bold text and oversized typography.</p><p class="zh">删除不必要的粗体和过大的字号。</p></li>
+<li><p class="en">Avoid using multiple font sizes for information of equal importance.</p><p class="zh">避免对同等重要的信息使用多种字号。</p></li>
+<li><p class="en">Improve readability and text contrast.</p><p class="zh">提高可读性和文字对比度。</p></li>
+<li><p class="en">Standardise spacing using the existing design tokens.</p><p class="zh">使用现有的设计 token 统一间距。</p></li>
+<li><p class="en">Remove arbitrary margins and padding values.</p><p class="zh">删除随意设定的外边距和内边距数值。</p></li>
+<li><p class="en">Maintain consistent border radii across equivalent components.</p><p class="zh">在同类组件之间保持一致的圆角。</p></li>
+<li><p class="en">Use monospace fonts only for machine-readable content such as code, commands and identifiers, or established button and badge themes.</p><p class="zh">等宽字体只用于代码、命令和标识符这类机器可读内容，或已经确立的按钮和徽章样式。</p></li>
+<li><p class="en">Use the standard body font for dropdowns and menu options.</p><p class="zh">下拉框和菜单选项使用标准正文字体。</p></li>
+<li><p class="en">Align numerical values consistently in tables.</p><p class="zh">在表格中一致地对齐数值。</p></li>
+<li><p class="en">Improve information density without sacrificing readability.</p><p class="zh">在不牺牲可读性的前提下提高信息密度。</p></li>
+<li><p class="en">Eliminate excessive whitespace that forces users to scroll unnecessarily.</p><p class="zh">消除那些迫使用户做不必要滚动的过多留白。</p></li>
+</ul>
+<h2>第 5 步：修正交互和行为</h2>
+<div class="pair"><p class="en">STEP 5 FIX INTERACTIONS AND BEHAVIOUR</p></div>
+<ul class="bl">
+<li><p class="en">Make navigable rows clickable across their full available area.</p><p class="zh">让可导航的行在整个可用区域内都可以点击。</p></li>
+<li><p class="en">Provide a visible interaction cue before hover.</p><p class="zh">在悬停之前就提供可见的可交互提示。</p></li>
+<li><p class="en">Preserve independent row actions, keyboard access and text selection.</p><p class="zh">保留行内的独立操作、键盘访问和文本选择能力。</p></li>
+<li><p class="en">Display summaries before detailed information.</p><p class="zh">先展示摘要，再展示详细信息。</p></li>
+<li><p class="en">Collapse long lists using meaningful &quot;Show more&quot; controls.</p><p class="zh">用含义明确的「显示更多」控件折叠长列表。</p></li>
+<li><p class="en">Use one filled primary action per view wherever possible.</p><p class="zh">尽可能让每个视图只有一个实心的主要操作按钮。</p></li>
+<li><p class="en">Visually distinguish primary, secondary and destructive actions.</p><p class="zh">在视觉上区分主要操作、次要操作和破坏性操作。</p></li>
+<li><p class="en">Never nest modals. Replace them with an appropriate drawer, inline interaction or dedicated page.</p><p class="zh">绝不要嵌套弹窗，改用合适的抽屉、行内交互或独立页面。</p></li>
+<li><p class="en">Preserve relevant tabs, filters, sorting and pagination in the URL.</p><p class="zh">把相关的标签页、筛选、排序和分页状态保留在 URL 中。</p></li>
+<li><p class="en">Ensure refreshing or sharing a URL restores the expected view.</p><p class="zh">确保刷新或分享 URL 后，能恢复预期的视图。</p></li>
+<li><p class="en">Use one loading skeleton that accurately represents the final layout.</p><p class="zh">只使用一个能准确对应最终布局的加载骨架屏。</p></li>
+<li><p class="en">Eliminate chained skeletons, unnecessary spinners and loading flashes.</p><p class="zh">消除连环出现的骨架屏、不必要的加载转圈和加载闪烁。</p></li>
+<li><p class="en">Never display an empty state while data is still loading.</p><p class="zh">数据仍在加载时，绝不要显示空状态。</p></li>
+<li><p class="en">Provide clear feedback after user actions.</p><p class="zh">在用户操作之后给出清晰的反馈。</p></li>
+<li><p class="en">Prevent accidental duplicate submissions.</p><p class="zh">防止意外的重复提交。</p></li>
+<li><p class="en">Remove unnecessary animations and transitions that delay interaction.</p><p class="zh">删除会拖慢交互的不必要动画和过渡效果。</p></li>
+</ul>
+<h2>第 6 步：统一整个应用</h2>
+<div class="pair"><p class="en">STEP 6 STANDARDISE THE ENTIRE APPLICATION</p></div>
+<ul class="bl">
+<li><p class="en">Inventory all existing shared components before creating new ones.</p><p class="zh">在创建新组件之前，先盘点所有现有的共享组件。</p></li>
+<li><p class="en">Reuse existing buttons, inputs, tables, dropdowns, dialogs and navigation patterns.</p><p class="zh">复用现有的按钮、输入框、表格、下拉框、对话框和导航模式。</p></li>
+<li><p class="en">Identify duplicated components performing the same function.</p><p class="zh">找出承担相同功能的重复组件。</p></li>
+<li><p class="en">Apply improvements consistently across every sibling page.</p><p class="zh">把改进一致地应用到每一个同级页面。</p></li>
+<li><p class="en">Standardise headers, action placement, navigation and content alignment.</p><p class="zh">统一页头、操作按钮的位置、导航方式和内容对齐。</p></li>
+<li><p class="en">Maintain consistent hover, focus, disabled, selected and error states.</p><p class="zh">保持悬停、聚焦、禁用、选中和错误状态的一致性。</p></li>
+<li><p class="en">Use a consistent icon library, icon size and stroke width.</p><p class="zh">使用统一的图标库、图标尺寸和描边宽度。</p></li>
+<li><p class="en">Use recognisable brand logos for integrations, dependencies and external services wherever appropriate.</p><p class="zh">在合适的地方，为集成、依赖项和外部服务使用易于识别的品牌 Logo。</p></li>
+<li><p class="en">Preserve accessible names for logos and icon-only controls.</p><p class="zh">为 Logo 和纯图标控件保留无障碍名称（accessible name）。</p></li>
+<li><p class="en">Maintain one strong visual anchor on each screen.</p><p class="zh">每个屏幕保持一个强有力的视觉锚点。</p></li>
+<li><p class="en">Keep the interface simple without making every screen feel identical or bland.</p><p class="zh">保持界面简洁，但不要让每个屏幕都显得一模一样或平淡无味。</p></li>
+<li><p class="en">Remove unnecessary charts that provide no actionable insight.</p><p class="zh">删除不能提供可操作洞察的多余图表。</p></li>
+<li><p class="en">Use straight lines and square data markers for line charts where appropriate.</p><p class="zh">在合适的情况下，折线图使用直线和方形数据标记。</p></li>
+<li><p class="en">Always display isolated data points, including single-value datasets.</p><p class="zh">始终显示孤立的数据点，包括只有单个数值的数据集。</p></li>
+<li><p class="en">Ensure charts communicate information accurately without decorative distortion.</p><p class="zh">确保图表准确传达信息，而不是为了装饰而造成失真。</p></li>
+</ul>
+<h2>第 7 步：实现之前先评审设计</h2>
+<div class="pair"><p class="en">STEP 7 REVIEW THE DESIGN BEFORE IMPLEMENTATION</p></div>
+<ul class="bl">
+<li><p class="en">Study the application&#x27;s purpose, target audience and most important user tasks.</p><p class="zh">研究这个应用的目的、目标用户和最重要的用户任务。</p></li>
+<li><p class="en">Review relevant professional design references using Mobbin or suitable alternatives when available.</p><p class="zh">在可用的情况下，用 Mobbin 或合适的替代工具查阅相关的专业设计参考。</p></li>
+<li><p class="en">Identify proven interaction and layout patterns relevant to my product.</p><p class="zh">找出与我的产品相关、已被验证的交互和布局模式。</p></li>
+<li><p class="en">Preserve the product&#x27;s identity while applying appropriate design principles.</p><p class="zh">在应用合适的设计原则时，保留产品自身的识别度。</p></li>
+<li><p class="en">For large redesigns, create three structurally different design options using Figma, Paper, Subframe or an available design tool.</p><p class="zh">对于大型改版，用 Figma、Paper、Subframe 或可用的设计工具，做出三个结构不同的设计方案。</p></li>
+<li><p class="en">Explain the benefits and trade-offs of each option.</p><p class="zh">说明每个方案的优点和取舍。</p></li>
+<li><p class="en">Wait for my selection before implementing a major redesign.</p><p class="zh">等我做出选择之后，再实施重大改版。</p></li>
+<li><p class="en">Proceed independently with small, clearly justified improvements.</p><p class="zh">对于小的、理由清楚的改进，可以自行推进。</p></li>
+<li><p class="en">Critique your own design before presenting it.</p><p class="zh">在展示设计之前，先对自己的设计进行挑刺。</p></li>
+<li><p class="en">Perform a second simplification pass and remove anything that still lacks a clear purpose.</p><p class="zh">再做一轮简化，删掉所有仍然缺乏明确用途的东西。</p></li>
+</ul>
+<h2>第 8 步：实现并验证</h2>
+<div class="pair"><p class="en">STEP 8 IMPLEMENT AND VERIFY</p></div>
+<ul class="bl">
+<li><p class="en">Implement confirmed improvements incrementally.</p><p class="zh">逐步实现已经确认的改进。</p></li>
+<li><p class="en">Fix shared component issues at their source.</p><p class="zh">在源头修复共享组件的问题。</p></li>
+<li><p class="en">Remove obsolete styles, unused imports, redundant state and abandoned UI logic created by removed elements.</p><p class="zh">删除因元素被移除而遗留下来的过时样式、未使用的导入、多余状态和废弃的 UI 逻辑。</p></li>
+<li><p class="en">Verify that removed code has no remaining consumers.</p><p class="zh">确认被删除的代码已经没有其他地方在使用。</p></li>
+<li><p class="en">Preserve existing API contracts, database schemas, authentication and permissions.</p><p class="zh">保留现有的 API 约定、数据库结构、身份验证和权限设置。</p></li>
+<li><p class="en">Test all affected buttons, menus, forms, filters and interactions.</p><p class="zh">测试所有受影响的按钮、菜单、表单、筛选和交互。</p></li>
+<li><p class="en">Verify loading, empty, populated, error and disabled states.</p><p class="zh">验证加载中、空数据、有数据、错误和禁用等各种状态。</p></li>
+<li><p class="en">Capture before-and-after screenshots at equivalent viewport sizes using identical data.</p><p class="zh">在相同的视口尺寸下、使用相同的数据，截取改动前后的截图。</p></li>
+<li><p class="en">Check for overflow, clipping, alignment problems and layout shifts.</p><p class="zh">检查是否存在溢出、裁切、对齐问题和布局跳动。</p></li>
+<li><p class="en">Run existing type checks, lint checks, builds and relevant automated tests.</p><p class="zh">运行现有的类型检查、lint 检查、构建和相关的自动化测试。</p></li>
+<li><p class="en">Inspect the final rendered application visually before declaring completion.</p><p class="zh">在宣布完成之前，亲眼检查最终渲染出来的应用。</p></li>
+</ul>
+<h2>重要规则</h2>
+<div class="pair"><p class="en">IMPORTANT RULES</p></div>
+<ul class="bl">
+<li><p class="en">Do not introduce a new design system unnecessarily.</p><p class="zh">不要在没有必要的情况下引入新的设计系统。</p></li>
+<li><p class="en">Do not redesign unrelated features.</p><p class="zh">不要重新设计与本次任务无关的功能。</p></li>
+<li><p class="en">Do not introduce decorative elements to make the application appear premium.</p><p class="zh">不要为了让应用显得高级而加入装饰元素。</p></li>
+<li><p class="en">Do not remove useful functionality for visual simplicity.</p><p class="zh">不要为了视觉上的简洁而删掉有用的功能。</p></li>
+<li><p class="en">Do not hide essential information inside tooltips.</p><p class="zh">不要把必要的信息藏进提示框里。</p></li>
+<li><p class="en">Do not sacrifice accessibility for aesthetics.</p><p class="zh">不要为了美观而牺牲无障碍性。</p></li>
+<li><p class="en">Do not replace real functionality with mock data or placeholders.</p><p class="zh">不要用模拟数据或占位内容替换真实功能。</p></li>
+<li><p class="en">Do not install unnecessary dependencies.</p><p class="zh">不要安装不必要的依赖。</p></li>
+<li><p class="en">Do not modify production infrastructure or deploy changes.</p><p class="zh">不要修改生产环境的基础设施，也不要部署改动。</p></li>
+<li><p class="en">Do not claim visual verification without actually inspecting rendered screens.</p><p class="zh">没有真正检查过渲染后的页面，就不要声称已经做过视觉验证。</p></li>
+<li><p class="en">Every change must have a clear usability or maintainability justification.</p><p class="zh">每一处改动都必须有清晰的可用性或可维护性理由。</p></li>
+</ul>
+<h2>最终交付物</h2>
+<div class="pair"><p class="en">FINAL DELIVERABLE</p></div>
+<ol class="bl">
+<li><p class="en">Page-by-page UI slop audit.</p><p class="zh">逐页的 UI 模板感审计。</p></li>
+<li><p class="en">Prioritised list of usability and visual hierarchy issues.</p><p class="zh">按优先级排列的可用性与视觉层级问题清单。</p></li>
+<li><p class="en">Unnecessary elements identified and removed.</p><p class="zh">已识别并删除的不必要元素。</p></li>
+<li><p class="en">Before-and-after copy improvements.</p><p class="zh">文案改进的前后对比。</p></li>
+<li><p class="en">Components simplified, consolidated or reused.</p><p class="zh">被简化、合并或复用的组件。</p></li>
+<li><p class="en">Before-and-after screenshots.</p><p class="zh">改动前后的截图。</p></li>
+<li><p class="en">Responsive layout verification.</p><p class="zh">响应式布局验证。</p></li>
+<li><p class="en">Functional regression test results.</p><p class="zh">功能回归测试结果。</p></li>
+<li><p class="en">Obsolete code removed.</p><p class="zh">已删除的过时代码。</p></li>
+<li><p class="en">Remaining issues requiring manual design decisions.</p><p class="zh">仍需人工做设计决策的遗留问题。</p></li>
+</ol>
+<div class="pair"><p class="en">For every significant change, explain what was wrong, why it affected the user, what you changed and how you verified the improvement.</p><p class="zh">对于每一处重要改动，都要说明原来错在哪里、它为什么会影响用户、你改了什么，以及你是如何验证改进效果的。</p></div>
+<div class="pair"><p class="en">Before finishing, review every screen one final time and ask yourself:</p><p class="zh">完成之前，把每个屏幕最后再检查一遍，并问自己：</p></div>
+<div class="pair"><p class="en">Can the user understand this page within five seconds?</p><p class="zh">用户能在五秒内看懂这个页面吗？</p></div>
+<div class="pair"><p class="en">Can they immediately identify their next action?</p><p class="zh">他们能立刻知道下一步该做什么吗？</p></div>
+<div class="pair"><p class="en">Can anything else be removed without reducing usefulness?</p><p class="zh">还有什么可以删掉，而不会降低页面的有用性吗？</p></div>
+<div class="pair"><p class="en">If yes, simplify it again.</p><p class="zh">如果有，就再简化一次。</p></div>
+<div class="pair"><p class="en">The next time your AI-generated website looks unfinished, resist the temptation to add another card, another gradient or another animation.</p><p class="zh">下次当你的 AI 生成网站看起来还不完整时，忍住再加一张卡片、再加一个渐变或再加一个动画的冲动。</p></div>
+<div class="pair"><p class="en">Sometimes the best design improvement is deleting half of what your AI coding assistant generated.</p><p class="zh">有时候，最好的设计改进，就是删掉 AI 编程助手所生成内容的一半。</p></div>
+<div class="pair"><p class="en">Bookmark this before asking AI to make your website look premium again.</p><p class="zh">在再次让 AI 把你的网站做得「高级」之前，先收藏这篇。</p></div>
+</div>
+</body>
+</html>
