@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Egor（@hookmatters）分享了用 1–3 页 TikTok 轮播图在 30 天内零广告费斩获 1140 万自然播放（累计 5000 万+ 播放）和 6 万+ App 下载的完整增长系统，并给出 5 个配合 Claude Opus 5.6 从参考截图直接用代码生成、批量改版、筛选与复盘轮播图的提示词。">
+<meta name="author" content="Egor（@hookmatters）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2136858808030765206.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="零广告费斩获 5000 万播放与 6 万 App 下载：用 Opus 5.6 规模化复制 TikTok 轮播图增长系统">
+<meta property="og:description" content="Egor（@hookmatters）分享了用 1–3 页 TikTok 轮播图在 30 天内零广告费斩获 1140 万自然播放（累计 5000 万+ 播放）和 6 万+ App 下载的完整增长系统，并给出 5 个配合 Claude Opus 5.6 从参考截图直接用代码生成、批量改版、筛选与复盘轮播图的提示词。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2136858808030765206.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/assets/2136858808030765206/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/assets/2136858808030765206/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="Egor（@hookmatters）">
+<meta property="article:published_time" content="2026-12-26T16:16:55.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="零广告费斩获 5000 万播放与 6 万 App 下载：用 Opus 5.6 规模化复制 TikTok 轮播图增长系统">
+<meta name="twitter:description" content="Egor（@hookmatters）分享了用 1–3 页 TikTok 轮播图在 30 天内零广告费斩获 1140 万自然播放（累计 5000 万+ 播放）和 6 万+ App 下载的完整增长系统，并给出 5 个配合 Claude Opus 5.6 从参考截图直接用代码生成、批量改版、筛选与复盘轮播图的提示词。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/assets/2136858808030765206/cover.jpg">
+<title>零广告费斩获 5000 万播放与 6 万 App 下载：用 Opus 5.6 规模化复制 TikTok 轮播图增长系统</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+h3{font-size:1.05rem;margin:1.2em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img{display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:6px;}
+.caption{margin:.45em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul.bl,ol.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li,ol.bl li{margin:0 0 .85em;}
+ul.bl li p,ol.bl li p{margin:0 0 .35em;}
+ul.bl li .en,ol.bl li .en{color:#444;}
+ul.bl li .zh,ol.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f4f4f4;padding:1px 4px;border-radius:3px;}
+pre{background:#f6f6f6;padding:.8em 1em;overflow:auto;border-radius:6px;border:1px solid #e6e6e6;white-space:pre-wrap;word-break:break-word;margin:0 0 1em;}
+pre code{background:none;padding:0;font-size:.84em;line-height:1.55;}
+.prompt-label{font-size:.9rem;color:#555;margin:0 0 .4em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>零广告费斩获 5000 万播放与 6 万 App 下载：用 Opus 5.6 规模化复制 TikTok 轮播图增长系统</h1>
+<p class="meta">Egor（@hookmatters）　X Article　发布（北京时间）：2026-12-27 00:16<br>原题：How I Got 50M+ Views and 60,000+ App Downloads With $0 Ad Spend (Scale It With Opus 5.6)<br>原文：<a href="https://x.com/hookmatters/status/2136858808030765206">https://x.com/hookmatters/status/2136858808030765206</a></p>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2136858808030765206/cover.jpg" alt="零广告费斩获 5000 万播放与 6 万 App 下载：用 Opus 5.6 规模化复制 TikTok 轮播图增长系统" loading="lazy"></div>
+<div class="guide">
+<h2>导读</h2>
+<p>Egor（@hookmatters）这篇 X 长文拆解了一套零广告费的 TikTok 轮播图（Slideshow）消费级 App 增长系统：单账号 30 天跑出 1140 万自然播放、92.94 万点赞、4.68 万分享与 60,000+ 下载（累计 5000 万+ 播放），其中 92.3% 来自 For You 推荐流。文章的核心亮点在于用 Claude Opus 5.6 将爆款轮播图重构为「代码渲染模板」——不再用生图模型糊字，而是把文字与图标变量化，配合 5 个可直接复用的提示词完成选骨架、写模板、批量出题、严苛质检与数据复盘。</p>
+<p>对一个人同时推进「过期啦」与「一物」增长的 Mu 来说，这套打法很适合低成本试水短视频/图文自然流（不论是海外 TikTok 还是同类小红书/抖音图文）：尤其是「高密度排行榜 + 故意留一个引发讨论的争议排位」来拉满停留时长和分享，以及把下载引导直接放在主图而不是藏在最后一页，能把内容生产时间压缩到几分钟级别。</p>
+<ol>
+<li><strong>从小号身上找可复用骨架：</strong>大号 100 万播放证明人红，粉丝不到 1,000 的小号 100 万播放才证明形式有效；拆解时重点记录评论区大家在争论什么（争议感驱动分享）。</li>
+<li><strong>用代码而不是生图模型做模板：</strong>Opus 5.6 直接写代码输出 1080×1350 PNG，字迹锐利、网格一致，还能把渲染图与参考图并排自检纠偏；改版换贴片只需几分钟。</li>
+<li><strong>短页数 + 高密度 + 主图放 CTA 才能出下载：</strong>1–3 页短轮播图完播率高；主图塞满小图标/榜单拉高停留；把 CTA 放在第 1/主价值页而非第 7 页，并在 bio 放 2 秒能搜到的 App Store 词，实现约每 190 次播放换 1 次下载。</li>
+<li><strong>跑通一个模板就连续猛榨 30 天：</strong>每天发 2–3 条，用数据截图按 MILK / RETRY / KILL 分类迭代，别刚出一条好数据就换形式；多账号只在已有不同切入角度时横向扩展，不盲买手机墙。</li>
+</ol>
+</div>
+<div class="pair"><p class="en">11.4M organic views. 929.4K likes. 46.8K shares. 60,000+ app downloads.<br>One TikTok account. 30 days.</p><p class="zh">1140 万自然播放、92.94 万点赞、4.68 万次分享、60,000+ 次 App 下载。<br>一个 TikTok 账号，30 天。</p></div>
+<div class="pair"><p class="en">92.3% of that traffic came from the For You page. Almost nobody was searching for me. The format did the work.</p><p class="zh">其中 92.3% 的流量来自「为你推荐（For You）」页。几乎没人在主动搜我，真正起作用的是内容形式本身。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2136858808030765206/img1.jpg" alt="作者单月 TikTok 数据后台：11.4M 播放、929.4K 点赞、46.8K 分享，For You 流量占比 92.3%" loading="lazy"><p class="caption">作者单月 TikTok 数据后台：11.4M 播放、929.4K 点赞、46.8K 分享，For You 流量占比 92.3%</p></div>
+<div class="pair"><p class="en">I&#x27;m Egor, 20. I run organic UGC and TikTok slideshow growth for consumer apps (0% ad spend enjoyer).</p><p class="zh">我叫 Egor，20 岁，专门为消费级 App 做自然流量 UGC 和 TikTok 轮播图增长（零广告费爱好者）。</p></div>
+<div class="pair"><p class="en">It took me 1 full month of testing random ideas to find that winning format, and 1 month of running it into the ground to scale it. Opus 5.6 was not out yet, so I did all of it the slow way.</p><p class="zh">我花了整整 1 个月随机测试各种点子才找到那个跑通的爆款形式，又花了 1 个月把这套打法反复用到极致来放大规模。当时 Opus 5.6 还没发布，所以我全是用慢办法硬干出来的。</p></div>
+<div class="pair"><p class="en">Now you hand Claude one screenshot and get the whole slideshow back as finished, pixel-sharp PNGs built with code. You still need taste. You no longer need a designer.</p><p class="zh">而现在，你只需要给 Claude 一张截图，就能直接拿回一整套用代码渲染出的、像素级锐利的成品 PNG 轮播图。你依然需要审美判断，但不再需要设计师了。</p></div>
+<div class="pair"><p class="en">And do not skip Step 4. Most founders chase raw views and get zero installs. I will show you why 1 to 3 slides beat long carousels and how putting the CTA on the main slide drives actual downloads.</p><p class="zh">另外千万别跳过第 4 步。大多数创始人只盯着播放量，结果换来零安装。我会讲清楚为什么 1 到 3 页短轮播图胜过长轮播，以及把 CTA（行动号召）直接放在主页面上如何带来真实下载。</p></div>
+<div class="pair"><p class="en">Let&#x27;s get into it.</p><p class="zh">下面直接进入正题。</p></div>
+<h2>第 1 步：养号 2 天，从小账号身上「偷」骨架</h2>
+<div class="pair"><p class="en">Step 1: Warm up for 2 days and steal skeletons from small accounts</p></div>
+<div class="pair"><p class="en">A fresh account has no history. TikTok does not know who to show your posts to, and you do not know what your niche actually stops to read. Warm-up fixes both.</p><p class="zh">一个新号没有任何历史记录：TikTok 不知道该把你的内容推给谁，你也不知道你所在垂类的用户到底会为什么停下来看。养号可以同时解决这两个问题。</p></div>
+<div class="pair"><p class="en">What I run:</p><p class="zh">我的具体做法：</p></div>
+<ul class="bl"><li><p class="en">Fresh TikTok account (Gmail signup works best).</p><p class="zh">全新 TikTok 账号（用 Gmail 注册效果最好）。</p></li><li><p class="en">2 days of scrolling inside your niche: 4 sessions of 30 min or 8 sessions of 15 min.</p><p class="zh">在目标垂类里刷 2 天：4 次每次 30 分钟，或者 8 次每次 15 分钟。</p></li><li><p class="en">Like, save, comment, and follow like a real person.</p><p class="zh">像真人一样点赞、收藏、评论和关注。</p></li><li><p class="en">Search the exact words your target user types.</p><p class="zh">搜索你的目标用户真正会输入的关键词。</p></li><li><p class="en">Save every high-view slideshow that comes from a small account.</p><p class="zh">把所有来自小账号的高播放轮播图全部收藏下来。</p></li></ul>
+<div class="pair"><p class="en">Everyone treats warm-up like an algorithm ritual. It is really market research with your thumb.</p><p class="zh">大家都把养号当成一种玄学般的算法仪式，其实它本质上就是「用大拇指做市场调研」。</p></div>
+<div class="pair"><p class="en">A huge account getting 1M views proves the creator works. A tiny account getting 1M views proves the format works. Only save the second kind.</p><p class="zh">大号拿到 100 万播放，只证明这个创作者行；小号拿到 100 万播放，才证明这个形式本身行。只收藏第二种。</p></div>
+<div class="pair"><p class="en">For every slideshow you save, write down 5 things:</p><p class="zh">每收藏一条轮播图，都记下 5 件事：</p></div>
+<ol class="bl"><li><p class="en">The exact words on slide 1 (usually 1 to 5 words, pure curiosity gap).</p><p class="zh">第 1 页的准确文案（通常只有 1 到 5 个词，纯粹制造好奇心缺口）。</p></li><li><p class="en">Number of slides.</p><p class="zh">总页数。</p></li><li><p class="en">How much there is to read on the main slide.</p><p class="zh">主页面上有多少可供阅读的信息量。</p></li><li><p class="en">Where the app shows up.</p><p class="zh">App 出现在什么位置。</p></li><li><p class="en">What people are arguing about in the comments.</p><p class="zh">大家在评论区争论什么。</p></li></ol>
+<div class="pair"><p class="en">Number 5 is the one people skip, and it is the one that prints shares. A tier list everyone agrees with gets a scroll. A tier list with one spicy placement gets a comment war and 46.8K shares.</p><p class="zh">第 5 点是大多数人会跳过的一点，但它恰恰是疯狂制造分享的引擎。一张人人都同意的排行榜（Tier List）只会被划走；一张里头藏着一个「暴论排位」的排行榜，会引发评论区大战，带来 4.68 万次分享。</p></div>
+<div class="pair"><p class="en">Copy the skeleton (a 2-slide setup, a dense tier list, a ranking). Never copy the text, photos, or watermarks.</p><p class="zh">复制它的骨架（例如 2 页结构、高信息密度排行榜、排名图），但绝对不要复制文案、照片或水印。</p></div>
+<h2>第 2 步：用 Opus 5.6 把骨架重构为代码模板</h2>
+<div class="pair"><p class="en">Step 2: Rebuild the skeleton as a code template in Opus 5.6</p></div>
+<div class="pair"><p class="en">Opus 5.6 changed slideshows for two reasons:</p><p class="zh">Opus 5.6 彻底改变了轮播图制作，原因有两个：</p></div>
+<ul class="bl"><li><p class="en">It reads layouts properly: grid, spacing, font weight, and where the eye lands first.</p><p class="zh">它能真正读懂版式：网格、间距、字重，以及视线第一眼落在哪里。</p></li><li><p class="en">It is not an image model. It writes code that renders your slides.</p><p class="zh">它不是生图模型，而是写代码来渲染你的轮播图。</p></li></ul>
+<div class="pair"><p class="en">People hear the second point and think it is a limitation. It is the whole edge. Image models melt your typography and change the layout every generation. Code gives you razor-sharp text, the exact same grid on every slide, and instant one-word swaps without breaking anything.</p><p class="zh">很多人听到第二点会以为是局限，其实这正是全部优势所在。生图模型会把字体糊掉，而且每次生成都会走样；而代码能给你刀锋般锐利的排版、每一页分毫不差的网格，以及改一个词就立刻重出图、完全不破坏版式的能力。</p></div>
+<div class="pair"><p class="en">Open Claude with file creation turned on (or Claude Code), attach your fonts and app icon, and paste Prompt 1 first:</p><p class="zh">打开开启了文件创建功能的 Claude（或 Claude Code），附上你的字体文件和 App 图标，先粘贴提示词 1：</p></div>
+<p class="prompt-label"><strong>Prompt 1（设定制作人角色与语感）（英文原版提示词，可直接复制）</strong></p><pre><code>You are my slideshow producer for this whole session.
+
+My app: [name + what it does in one sentence]
+Who it is for: [age, situation, the problem they complain about]
+How they talk: [paste 5 real comments from your niche]
+Where the app appears: [on the main slide / as one item in the list]
+My call to action: [exact words]
+Attached: [fonts, app icon, any images I own]
+
+Rules:
+1. Output size is 1080x1350 PNG. Build slides with code, never describe them.
+2. Never invent a stat, a study, or a review. If you need a number, ask me.
+3. Never copy text, photos, or logos from a reference. Copy structure only.
+4. Write like the comments above. No corporate words, no &quot;unlock&quot;, no &quot;elevate&quot;.
+5. Stop after every step and wait for me to say go.</code></pre><div class="pair"><p class="zh"><strong>Prompt 1（设定制作人角色与语感） 中文对照：</strong><br>在本次整个会话中，你担任我的轮播图制作人。<br><br>我的 App：[名称 + 一句话说明它做什么]<br>目标用户：[年龄、处境、他们常抱怨的痛点]<br>他们的说话方式：[粘贴 5 条你所在垂类的真实评论]<br>App 出现的位置：[在主页面上 / 作为榜单中的某一项]<br>我的行动号召（CTA）：[准确文案]<br>附件：[字体文件、App 图标、我拥有的任何图片素材]<br><br>规则：<br>1. 输出尺寸为 1080x1350 PNG。用代码生成页面，绝不只做文字描述。<br>2. 绝不编造数据、研究或评论。如果需要数字，先问我。<br>3. 绝不照搬参考图的文案、照片或 Logo，只复用结构。<br>4. 按上面真实评论的口吻来写。不要企业腔，不要用 &quot;unlock&quot;（解锁）、&quot;elevate&quot;（提升）这类词。<br>5. 每完成一步就停下来，等我说继续。</p></div>
+<div class="pair"><p class="en">Those 5 real niche comments do more work than the rest of the prompt combined. That is where the voice comes from.</p><p class="zh">那 5 条来自垂类的真实评论，起到的作用比提示词里其余所有内容加起来还要大——真正的「人味与语感」就是从这里来的。</p></div>
+<div class="pair"><p class="en">Next, attach a screenshot of each slide from your saved reference and run Prompt 2:</p><p class="zh">接下来，把你收藏的参考轮播图每一页都截图附上，运行提示词 2：</p></div>
+<p class="prompt-label"><strong>Prompt 2（测量参考图并生成可复用代码模板）（英文原版提示词，可直接复制）</strong></p><pre><code>Attached: a slideshow that worked in my niche. I want its skeleton, not its content.
+
+Step 1. Measure it. For each slide list: canvas ratio, background color, grid, margins, font weight, text sizes, number of elements, and what the eye hits first.
+Step 2. Tell me in 3 lines why someone stops on slide 1 and why they stay on slide 2.
+Step 3. Build an empty template with code: same rhythm and density, my fonts, my colors, placeholder text, and placeholder images.
+Step 4. Render it. Put your render next to the reference, list every visible difference in spacing, weight, and alignment, fix them, and render again.
+
+Return the PNG and the script. Keep every text and image as a variable so we can swap them later. Stop there.</code></pre><div class="pair"><p class="zh"><strong>Prompt 2（测量参考图并生成可复用代码模板） 中文对照：</strong><br>附件：一条在我所在垂类跑通的轮播图。我要的是它的骨架，而不是它的内容。<br><br>第 1 步：测量它。为每一页列出：画布比例、背景色、网格、边距、字重、字号、元素数量，以及视线第一眼落点。<br>第 2 步：用 3 行话告诉我，为什么用户会在第 1 页停下来，以及为什么会在第 2 页停留。<br>第 3 步：用代码搭建一个空白模板：相同的节奏与信息密度，换上我的字体、我的配色、占位文案和占位图片。<br>第 4 步：渲染出来。把你的渲染结果和参考图并排对比，列出间距、字重和对齐上的每一处肉眼可见差异，修正后再重新渲染。<br><br>返回 PNG 和脚本代码。把所有文字和图片都做成变量，方便后续替换。做到这里就停下。</p></div>
+<div class="pair"><p class="en">Step 4 of that prompt is what separates clean slides from AI slop. Force Claude to inspect its own render next to the reference. The first pass is always slightly off, and it catches most alignment issues itself when you ask.</p><p class="zh">这条提示词里的第 4 步，正是区分「干净利落的成品」和「AI 垃圾图」的关键。逼着 Claude 把自己渲染出的图和参考图并排对照检查——第一版总会有点偏差，只要你要求它自检，它自己就能抓出绝大多数对齐问题。</p></div>
+<h2>第 3 步：把 1 个锁定模板裂变成 10 套轮播图，并毙掉烂稿</h2>
+<div class="pair"><p class="en">Step 3: Turn 1 locked template into 10 slideshows and kill the slop</p></div>
+<div class="pair"><p class="en">You do not need 10 creative ideas. You need 1 proven skeleton and 10 topics.</p><p class="zh">你不需要 10 个全新创意，你需要的是 1 个已验证有效的骨架，配 10 个选题。</p></div>
+<div class="pair"><p class="en">Run Prompt 3 on your locked template:</p><p class="zh">在锁定的模板上运行提示词 3：</p></div>
+<p class="prompt-label"><strong>Prompt 3（批量生成选题并自评筛掉平庸项）（英文原版提示词，可直接复制）</strong></p><pre><code>The template is locked. Do not change the layout.
+
+Give me 10 new topics for it. For each one:
+- slide 1 text, 1 to 5 words, a curiosity gap that does not give away slide 2
+- the full content of the main slide
+- the ONE placement or claim people will fight about in the comments
+- how my app fits in without sounding like an ad
+
+Then score your own list. Cut any topic where nobody would disagree and any topic that would work for every other app.
+Show me the 5 that survive. When I pick, render them.</code></pre><div class="pair"><p class="zh"><strong>Prompt 3（批量生成选题并自评筛掉平庸项） 中文对照：</strong><br>模板已锁定，不要改动版式。<br><br>为它生成 10 个新选题。每个选题包含：<br>- 第 1 页文案：1 到 5 个词，制造好奇心缺口，但不要剧透第 2 页<br>- 主页面的完整内容<br>- 那个会让人在评论区吵起来的争议排位或观点<br>- 我的 App 如何自然融入，听起来不像广告<br><br>然后给你自己的列表打分。删掉没人会反驳的选题，也删掉套在任何其他 App 上都成立的选题。<br>只把剩下的 5 个给我看。等我挑好后，再把它们渲染出来。</p></div>
+<div class="pair"><p class="en">Real example from this week: I had 3 finished tier lists and wanted fresh variations. I asked Claude to swap the pins. It replaced 12 to 13 out of 24 pins across all 3 tier lists and returned finished files in under 4 minutes. In a design tool, that is an entire evening.</p><p class="zh">本周的真实案例：我手头有 3 张做好的排行榜，想要新的变体。我让 Claude 换掉里面的图标贴片，它在不到 4 分钟内就把 3 张图里的 24 个图标替换了 12 到 13 个，并直接交回成品文件。如果放在设计软件里手工改，这得耗掉整整一个晚上。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2136858808030765206/img2.jpg" alt="同一套代码网格模板，一条提示词即可替换图标批量出图（the layout is code, so only the pins move）" loading="lazy"><p class="caption">同一套代码网格模板，一条提示词即可替换图标批量出图（the layout is code, so only the pins move）</p></div>
+<div class="pair"><p class="en">Because AI makes 10 slideshows as easily as 1, the bottleneck moved from making to choosing. Before anything gets posted, run Prompt 4:</p><p class="zh">因为 AI 做 10 套轮播图和做 1 套一样轻松，瓶颈就从「制作」转移到了「筛选」。任何内容发布之前，先跑一遍提示词 4：</p></div>
+<p class="prompt-label"><strong>Prompt 4（以凌晨 1 点刷手机的 19 岁观众视角严苛质检）（英文原版提示词，可直接复制）</strong></p><pre><code>Look at the rendered slides as a bored 19-year-old scrolling at 1am.
+
+For each slideshow answer:
+1. What do I read first, and do I understand it in one second?
+2. Which line sounds like a brand or an AI wrote it? Quote it.
+3. Is anything unreadable on a phone or hidden under the TikTok UI buttons?
+4. Would I send this to a friend? Who, and with what message?
+
+Verdict per slideshow: POST, FIX, or KILL. Give the exact fix. Be harsh.</code></pre><div class="pair"><p class="zh"><strong>Prompt 4（以凌晨 1 点刷手机的 19 岁观众视角严苛质检） 中文对照：</strong><br>把自己当成一个凌晨 1 点无聊刷手机的 19 岁年轻人，审视这些渲染出来的页面。<br><br>针对每套轮播图回答：<br>1. 我第一眼读到的是什么？我能在一秒内看懂吗？<br>2. 哪一句听起来像品牌方或 AI 写的？直接引用出来。<br>3. 手机上有没有看不清的地方，或者被 TikTok 界面按钮遮挡的内容？<br>4. 我会把它转发给朋友吗？发给谁？附带哪句话？<br><br>给每套轮播图下结论：POST（发）、FIX（改）或 KILL（毙掉）。给出具体改法，下手狠一点。</p></div>
+<div class="pair"><p class="en">Question 4 is the one I care about most. 46.8K shares did not happen because the design looked pretty. People sent the slideshow to a friend to start an argument.</p><p class="zh">第 4 个问题是我最看重的。那 4.68 万次分享并不是因为设计多好看，而是因为用户把这张图发给朋友，准备跟对方争论一番。</p></div>
+<div class="pair"><p class="en">Always check the final PNGs on your own phone at both high and low brightness. Opus gets a vote, you get the veto.</p><p class="zh">务必把最终生成的 PNG 发到自己手机上，在高亮度和低亮度下各检查一遍。Opus 有一票表决权，而你握有一票否决权。</p></div>
+<h2>第 4 步：播放量不能当饭吃，下载量才能</h2>
+<div class="pair"><p class="en">Step 4: Views do not pay the bills. Downloads do.</p></div>
+<div class="pair"><p class="en">The biggest trap in organic TikTok growth is optimizing for viral views that never turn into App Store searches.</p><p class="zh">TikTok 自然流量增长里最大的陷阱，就是一味优化爆款播放量，却根本无法转化为 App Store 搜索。</p></div>
+<div class="pair"><p class="en">Here is what actually drove 60,000+ downloads (~1 download per ~190 views) from 11.4M views without tanking reach:</p><p class="zh">下面这三点，才是真正让我们在不牺牲分发的前提下，从 1140 万播放里跑出 60,000+ 次下载（约每 190 次播放换来 1 次下载）的原因：</p></div>
+<ol class="bl"><li><p class="en">Keep it 1 to 3 slides max.<br>TikTok pushes slideshows off watch time and completion rate. With fewer slides, people spend more time on the post and almost everyone finishes it, so the algorithm keeps pushing it into bigger pools.</p><p class="zh">总页数控制在 1 到 3 页以内。<br>TikTok 推流轮播图看的是停留时长和完播率。页数少，大家花在单条帖子上的时间反而更集中、几乎人人都会看完，算法就会持续把它推向更大的流量池。</p></li><li><p class="en">Pack the main slide with things to read.<br>Dense visuals (like a tier list full of tiny icons) force viewers to pause, zoom in, and read every item. High dwell time per slide + high completion rate is the exact combo that travels.</p><p class="zh">把主页面塞满值得细看的内容。<br>高密度的视觉信息（比如布满小图标的排行榜）会迫使观众停下来、放大、逐条细读。单页高停留时长 + 高完播率，正是撬动传播的黄金组合。</p></li><li><p class="en">Put the CTA on the main value slide, not slide 7.<br>Most founders hide their app plug on the last slide where nobody reaches. Put the download CTA right on the main screen so every viewer sees it while reading, and make sure your bio has a clean App Store search term they can type in 2 seconds.</p><p class="zh">把行动号召（CTA）放在核心价值页，而不是第 7 页。<br>大多数创始人把 App 推广藏在没人翻得到的最后一页。应该把下载引导直接放在主屏幕上，让每个观众在阅读时一眼就能看到；同时确保主页简介（bio）里有一个干净好记的 App Store 搜索词，方便用户 2 秒内打出来。</p></li></ol>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2136858808030765206/img3.jpg" alt="没人会翻到第 7 页：把 CTA 直接放在观众停留阅读的第 1 页主图上" loading="lazy"><p class="caption">没人会翻到第 7 页：把 CTA 直接放在观众停留阅读的第 1 页主图上</p></div>
+<div class="pair"><p class="en">Post 2 to 3 times a day. Every few days, drop your analytics screenshots into Claude with Prompt 5 so you double down on formats that bring real traction instead of guessing:</p><p class="zh">每天发 2 到 3 条。每隔几天把数据后台截图丢给 Claude，配合提示词 5 复盘，把精力加倍押注在真正带来增长的形式上，而不是凭感觉瞎猜：</p></div>
+<p class="prompt-label"><strong>Prompt 5（数据复盘：猛榨 / 重试 / 放弃）（英文原版提示词，可直接复制）</strong></p><pre><code>Attached: analytics screenshots for my last [number] posts.
+
+Step 1. Make a table: post | hook | format | views | shares | saves | comments | retention | shares per 1,000 views.
+Step 2. Put each post in one row of this grid:
+- MILK: 50k+ views. Same skeleton, 2 to 3 variations a day.
+- RETRY: weak views, strong shares per 1,000. The main slide works, slide 1 does not. New hook.
+- KILL: weak views, weak shares. Drop the format.
+Step 3. Tell me the one thing the MILK posts share that the KILL posts do not.
+
+Use only numbers you can read in the screenshots. If one is cut off, write MISSING.
+If there are fewer than 10 posts, tell me it is too early to conclude.</code></pre><div class="pair"><p class="zh"><strong>Prompt 5（数据复盘：猛榨 / 重试 / 放弃） 中文对照：</strong><br>附件：我最近 [数量] 条帖子的数据后台截图。<br><br>第 1 步：做一张表：帖子 | 钩子 | 形式 | 播放量 | 分享数 | 收藏数 | 评论数 | 留存 | 每千次播放分享数。<br>第 2 步：把每条帖子归入下面三类之一：<br>- MILK（猛榨）：5 万+ 播放。沿用同一个骨架，每天做 2 到 3 个变体。<br>- RETRY（重试）：播放偏弱，但每千次播放分享数高。说明主页面有效、第 1 页不行，换新钩子。<br>- KILL（放弃）：播放和分享都弱。直接弃用这个形式。<br>第 3 步：告诉我「猛榨」类帖子共同拥有、而「放弃」类帖子没有的那唯一一件事。<br><br>只使用截图中能读到的数字。如果有数字被裁掉，写 MISSING。<br>如果帖子数少于 10 条，告诉我现在下结论还太早。</p></div>
+<div class="pair"><p class="en">Most people lose right here. They hit one good post, get bored, and chase a brand-new format. When mine hit, I ran the exact same skeleton 2 to 3 times a day for a full month straight. Boring as hell. 11.4M views.</p><p class="zh">大多数人都倒在这一步：刚跑出一条好帖子就腻了，转头去追全新形式。而我的模板跑通之后，我把一模一样的骨架每天发 2 到 3 次，整整连续发了一个月。无聊透顶，但拿下了 1140 万播放。</p></div>
+<h2>第 5 步：横向放大规模（别轻信买手机墙的噱头）</h2>
+<div class="pair"><p class="en">Step 5: Scale horizontally (without buying fake phone-farm hype)</p></div>
+<div class="pair"><p class="en">Everyone asks how many accounts you need and whether to build a phone farm.</p><p class="zh">大家总会问：到底需要多少个账号？要不要搭手机群控墙（phone farm）？</p></div>
+<div class="pair"><p class="en">Here is what a real setup looks like. On our Mental campaign, we ran 5 main accounts total: 2 UGC pages run by real people and 3 faceless slideshow pages running distinct formats. One single slideshow page alone drove ~50k downloads.</p><p class="zh">真实配置其实是这样的：在我们的 Mental 项目里，总共只运营了 5 个主力账号——2 个真人出镜的 UGC 号，加 3 个跑不同形式的不露脸轮播图账号。单靠其中 1 个轮播图账号，就带来了约 5 万次下载。</p></div>
+<div class="pair"><p class="en">What extra accounts actually fix: testing more angles in the same week.<br>What extra accounts never fix: a bad format. 20 phones posting a slideshow nobody finishes is just 20 accounts nobody watches. You did not scale distribution, you bought hardware.</p><p class="zh">多开账号真正解决的问题：在同一周内测试更多切入角度。<br>多开账号永远解决不了的问题：糟糕的内容形式。20 台手机一起发没人看完的轮播图，只会变成 20 个没人看的号——你并没有放大分发，你只是买了堆硬件。</p></div>
+<div class="pair"><p class="en">The simple scaling rule:</p><p class="zh">简单的扩量原则：</p></div>
+<ul class="bl"><li><p class="en">Prove one format on 1 account first (give it a full month before calling it dead).</p><p class="zh">先在 1 个账号上跑通 1 种形式（至少给足整整 1 个月再决定是否放弃）。</p></li><li><p class="en">Add a new account only when you have a distinct angle or adjacent niche for it.</p><p class="zh">只有当你有明确不同的切入角度或相邻垂类时，才增加新账号。</p></li><li><p class="en">Keep different content on each page, no lazy clones.</p><p class="zh">每个账号保持独立内容，绝不做偷懒式的复制搬运。</p></li></ul>
+<div class="pair"><p class="en">This is where Opus 5.6 beats a wall of phones. The hard part was never the phone. It was shipping enough sharp, distinct content to deserve a second account.</p><p class="zh">这正是 Opus 5.6 完胜一面手机墙的地方。难点从来不在手机本身，而在于你能否持续产出足够锋利、彼此区分的内容，配得上再开第二个账号。</p></div>
+<div class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2136858808030765206/img4.jpg" alt="作者总结的 6 步完整增长系统（the entire system）" loading="lazy"><p class="caption">作者总结的 6 步完整增长系统（the entire system）</p></div>
+<div class="pair"><p class="en">Most people will bookmark this and never open Claude. That is fine, it is why this still works.</p><p class="zh">大多数人会收藏这篇然后根本不打开 Claude。没关系，这也正是这套打法至今依然有效的原因。</p></div>
+<div class="pair"><p class="en">For the 1% who actually run it: go scroll your niche for 30 minutes right now and screenshot one high-view slideshow from an account with under 1,000 followers. That is your template.</p><p class="zh">给那 1% 真正会动手执行的读者：现在就去刷 30 分钟你的垂类内容，截下一条来自粉丝不到 1,000 的小账号、但播放量很高的轮播图——那就是你的模板。</p></div>
+<div class="pair"><p class="en">Follow me @hookmatters. I share what is working in organic consumer app growth while it is still working. Feel free to ask any questions - I answer everything I can!</p><p class="zh">欢迎关注我 @hookmatters。我只分享当下依然有效的消费级 App 自然增长打法。有任何问题尽管问——能答的我都会答！</p></div>
+</div>
+</body>
+</html>
