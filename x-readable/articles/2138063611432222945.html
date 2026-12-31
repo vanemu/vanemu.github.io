@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Claire Vo（@clairevo）回顾 2026 年消耗数千亿 token、与上百位技术团队负责人交流并创办多家 AI 原生业务的实战心得，整理了 75 条不按顺序排列的 AI 工作流技巧与反直觉经验——涵盖多模型分工、Skill 与评测体系、安全与 CI/CD、AI 味消除以及组织 AI 原生化。">
+<meta name="author" content="claire vo 🖤（@clairevo）">
+<link rel="canonical" href="https://blog.vanemu.com/x-readable/articles/2138063611432222945.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X 书签长文可读版">
+<meta property="og:title" content="75 条 AI 实战小技巧与工作流经验：从模型分工、Skill 沉淀到团队 AI 原生化">
+<meta property="og:description" content="Claire Vo（@clairevo）回顾 2026 年消耗数千亿 token、与上百位技术团队负责人交流并创办多家 AI 原生业务的实战心得，整理了 75 条不按顺序排列的 AI 工作流技巧与反直觉经验——涵盖多模型分工、Skill 与评测体系、安全与 CI/CD、AI 味消除以及组织 AI 原生化。">
+<meta property="og:url" content="https://blog.vanemu.com/x-readable/articles/2138063611432222945.html">
+<meta property="og:image" content="https://blog.vanemu.com/x-readable/assets/2138063611432222945/cover.jpg">
+<meta property="og:image:secure_url" content="https://blog.vanemu.com/x-readable/assets/2138063611432222945/cover.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:author" content="claire vo 🖤（@clairevo）">
+<meta property="article:published_time" content="2026-12-30T00:04:22.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="75 条 AI 实战小技巧与工作流经验：从模型分工、Skill 沉淀到团队 AI 原生化">
+<meta name="twitter:description" content="Claire Vo（@clairevo）回顾 2026 年消耗数千亿 token、与上百位技术团队负责人交流并创办多家 AI 原生业务的实战心得，整理了 75 条不按顺序排列的 AI 工作流技巧与反直觉经验——涵盖多模型分工、Skill 与评测体系、安全与 CI/CD、AI 味消除以及组织 AI 原生化。">
+<meta name="twitter:image" content="https://blog.vanemu.com/x-readable/assets/2138063611432222945/cover.jpg">
+<title>75 条 AI 实战小技巧与工作流经验：从模型分工、Skill 沉淀到团队 AI 原生化</title>
+<style>
+body{margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7;color:#1a1a1a;background:#fff;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:1.45rem;line-height:1.35;margin:0 0 12px;}
+h2{font-size:1.2rem;margin:1.5em 0 .6em;}
+h3{font-size:1.05rem;margin:1.2em 0 .45em;}
+.meta{color:#555;font-size:.92rem;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #eee;}
+.meta a{color:#0b57d0;}
+p{margin:0 0 1em;}
+a{color:#0b57d0;}
+.fig{margin:1.1em 0 1.4em;padding:0;}
+.fig img{display:block;width:100%;max-width:680px;height:auto;border:0;border-radius:6px;}
+.caption{margin:.45em 0 0;font-size:.88rem;color:#555;line-height:1.5;}
+ul.bl,ol.bl{padding-left:1.35em;margin:0 0 1.2em;}
+ul.bl li,ol.bl li{margin:0 0 .95em;}
+ul.bl li p,ol.bl li p{margin:0 0 .35em;}
+ul.bl li .en,ol.bl li .en{color:#444;}
+ul.bl li .zh,ol.bl li .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.pair{margin:0 0 1.4rem;}
+.pair .en{margin:0 0 .5rem;color:#444;}
+.pair .zh{margin:0;padding-left:.85rem;border-left:3px solid #c45c26;color:#1a1a1a;}
+.guide{margin:0 0 1.6em;padding:14px 16px;background:#fff8ee;border:1px solid #f0dcc0;border-left:4px solid #c45c26;border-radius:6px;}
+.guide h2{margin:0 0 .5em;font-size:1.1rem;color:#c45c26;}
+.guide p{margin:0 0 .7em;}
+.guide ol{margin:0;padding-left:1.3em;}
+.guide li{margin:0 0 .45em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>75 条 AI 实战小技巧与工作流经验：从模型分工、Skill 沉淀到团队 AI 原生化</h1>
+<div class="meta">作者：claire vo 🖤（<a href="https://x.com/clairevo">@clairevo</a>） · 原题：75 little hacks + tips to improve your use of AI in the new year · 发布：2026-12-30 · <a href="https://x.com/clairevo/status/2138063611432222945">原帖链接</a></div>
+<figure class="fig"><img src="https://blog.vanemu.com/x-readable/assets/2138063611432222945/cover.jpg" alt="75 条 AI 实战小技巧与工作流经验：从模型分工、Skill 沉淀到团队 AI 原生化" width="1000" height="400"></figure>
+<div class="guide">
+<h2>导读</h2>
+<p>Claire Vo（@clairevo）回顾 2026 年消耗数千亿 token、与上百位技术团队负责人交流并创办多家 AI 原生业务的实战心得，整理了 75 条不按顺序排列的 AI 工作流技巧与反直觉经验——涵盖多模型分工、Skill 与评测体系、安全与 CI/CD、AI 味消除以及组织 AI 原生化。</p>
+<ol>
+<li>「左移」思维与 Skill 化：不要只盯着修 AI 的产出（如改 PR），而要回溯修输入与提示词；把一切重复动作封装成 Skill（包括滤镜、提案、定价、脚本），并持续更新。</li>
+<li>模型按特长分工、定期刷新个人基准：常规 PR 评测里 Sonnet 性价比极高，别动辄上最贵模型；创意与设计仍是模型分水岭，可以用 Codex 审 Claude、多模型对抗式 Code Review。</li>
+<li>把「品味」变成 Agent 可访问的资产：AI 越容易写代码，越要补课 AI 出现前的经典设计与交互范式，并用 Pinterest 灵感板、X 书签（与你的「设计与动效图库」思路完全契合）喂给 Agent。</li>
+<li>动手造内部 AI 项目比采购更能长功力：作者建议从零重写自己的 AI 客服机器人、写定制编码 harness（对「过期啦」自建 AI 客服体系与一人 AI 研发流极具共鸣）；同时记得定期备份并分析本地编码会话日志。</li>
+<li>产品决策不能外包给 AI：哪怕代码本身没问题，也要定期亲手读代码，因为 AI 常常会做出糟糕的产品决策；对普通大众（99% 还没用上 Claude Code/Codex）而言，把 AI 能力封装成无感体验（如「一物」拍照即记）仍是巨大机会。</li>
+</ol>
+</div>
+<div class="pair"><p class="en">I spent 2026 burning an extraordinary amount of tokens, talking to 100s of leaders inside technology teams, and building (too?) many AI-native businesses.</p><p class="zh">2026 年这一整年，我烧掉了惊人数量的 token，和上百位科技团队的负责人聊过，也创办了（也许有点太多？）好几家 AI 原生公司。</p></div>
+<div class="pair"><p class="en">I learned a lot. A lot.</p><p class="zh">我学到了非常多。真的非常多。</p></div>
+<div class="pair"><p class="en">So here is a long list of tips, hacks, builds, and ideas for you to consider as you enter 2027, in no particular order. Hopefully they'll inspire a little in your own AI workflow.</p><p class="zh">所以趁着迈入 2027 年，我整理了一份很长的清单，里面全是各种实用技巧、偏方、搭建思路和灵感，不分先后。希望能给你的 AI 工作流带来一点启发。</p></div>
+<div class="pair"><p class="en">Enjoy!</p><p class="zh">请享用！</p></div>
+<h2>75 条实战清单</h2>
+<ol class="bl">
+<li><p class="en">decision model based clustering: use jev to do pairwise clustering of topics then semantic search to build neighborhoods then an expensive model to name those categories</p><p class="zh">基于决策模型的聚类：先用 jev 对主题做两两聚类，再用语义搜索构建邻域，最后让更贵的强模型给这些类别命名。</p></li>
+<li><p class="en">set up those old openclaw mac minis as a remote rendering engine for AI video gen</p><p class="zh">把闲置的旧 OpenClaw Mac mini 改造成远程渲染引擎，专门用来跑 AI 视频生成。</p></li>
+<li><p class="en">codex + claude are good at setting up their own cloud environments, use them and save your computer from worktree hell</p><p class="zh">Codex 和 Claude 都很擅长自己搭云端开发环境，直接用它们，把你的本地电脑从 git worktree 地狱里解救出来。</p></li>
+<li><p class="en">define @bot by role - give them cute names + a job</p><p class="zh">按角色来定义你的 @bot——给每个机器人起个可爱的名字，再明确它的职责。</p></li>
+<li><p class="en">review the prompt recommendations by @claudeai every time they release a new model and improve your skills + agents files</p><p class="zh">每次 @claudeai 发布新模型，都去读一遍官方的提示词建议，顺手升级你自己的 skills 和 agents 配置文件。</p></li>
+<li><p class="en">gemini neon 4 is the best PM of the bunch</p><p class="zh">这一批模型里，Gemini Neon 4 是最强的产品经理。</p></li>
+<li><p class="en">create a PR review agent with @eve and have it run validation in its own sandbox</p><p class="zh">用 @eve 搭一个 PR 审查 Agent，让它在自己的沙盒环境里跑完整验证。</p></li>
+<li><p class="en">@figma is still a daily driver. just clean up your layers and AI can do magic with it. AI can do this for you.</p><p class="zh">@figma 依然是日常主力工具。只要把图层整理干净，AI 就能用它变出魔法——而且整理图层这件事本身也可以交给 AI 做。</p></li>
+<li><p class="en">MCPs won over CLIs and APIs, I don't make the rules</p><p class="zh">MCP 赢过了 CLI 和传统 API，规则不是我定的，但现实就是如此。</p></li>
+<li><p class="en">make sure your @HyperFrames_ skills are up to date as they get better often</p><p class="zh">记得经常更新你的 @HyperFrames_ skills，它们迭代进步非常快。</p></li>
+<li><p class="en">gemini is a good coder, but hasn't post trained the slop out of UI</p><p class="zh">Gemini 写代码很不错，但后训练阶段还没把 UI 里的「AI 廉价味（slop）」洗干净。</p></li>
+<li><p class="en">claude is the best at hyperframes anitmations</p><p class="zh">做 HyperFrames 动效，Claude 是最强的。</p></li>
+<li><p class="en">codex is the best at video editing (short form and long form)</p><p class="zh">剪视频（不管短视频还是长视频），Codex 是最强的。</p></li>
+<li><p class="en">@buffer MCP totally worth it if you're managing lots of social channels</p><p class="zh">如果你要同时管很多社交媒体账号，@buffer 的 MCP 绝对物超所值。</p></li>
+<li><p class="en">regularly look for local secrets and clear them out of your environments</p><p class="zh">定期排查本地环境里残留的密钥/凭据，及时清理干净。</p></li>
+<li><p class="en">figure out a way to share COMMENTABLE html prototypes with your team. No slacking back and forth files.</p><p class="zh">想办法给团队分享「可以直接评论」的 HTML 原型，别再在 Slack 里来回传文件了。</p></li>
+<li><p class="en">Your desktop coding agents keep sessions on your computer, but not forever. This data is GOLD figure out a way to back it up before its purged</p><p class="zh">你电脑上的桌面编码 Agent 会保留会话记录，但不会永久保留。这些数据全是金矿，趁它被自动清理前想办法备份下来。</p></li>
+<li><p class="en">claude + codex can manage its own threads. regularly ask it to rename, reorganize, and archive stuff to keep your workspace clear.</p><p class="zh">Claude 和 Codex 都能管理自己的会话线程。定期让它们重命名、重新归类、归档旧对话，保持工作区清爽。</p></li>
+<li><p class="en">@devinai still goated</p><p class="zh">@devinai 依然封神。</p></li>
+<li><p class="en">but everyone is still building their custom coding agents in pi</p><p class="zh">但大家依然都在用 pi 来搭自己定制的编码 Agent。</p></li>
+<li><p class="en">all the models are good at coding. i recently did an eval for our common PRs and the best model was sonnet. SONNET!!! you're using overly powerful models</p><p class="zh">现在所有主流模型都很会写代码。我最近拿我们最常见的 PR 跑了一次评测，表现最好的是 Sonnet——居然是 SONNET！你平时用的模型都性能过剩了。</p></li>
+<li><p class="en">not all the models are good at creative tasks. this is where there is still a huge difference. figure out your own eval bench here.</p><p class="zh">但不是所有模型都擅长创意类任务。这才是目前差距依然巨大的地方，一定要在这里建一套自己的评测基准。</p></li>
+<li><p class="en">you are under utilizing evals! follow @HamelHusain and do what he says</p><p class="zh">你对评测（evals）的利用远远不够！去关注 @HamelHusain，照他说的做。</p></li>
+<li><p class="en">be very careful letting codex prompt itself. it gets overly specific and makes up requirements.</p><p class="zh">让 Codex 自己给自己写提示词时要格外小心：它会写得过于细碎，甚至凭空捏造需求。</p></li>
+<li><p class="en">give codex persistent mode a time budget similar to how you would give a teammate. it will go forever unless you say &quot;you have an hour&quot;</p><p class="zh">用 Codex 持久模式时，要像给人类同事派活一样给它设定时间预算。除非你明确说「给你一个小时」，否则它会一直跑下去没完没了。</p></li>
+<li><p class="en">@chatgpt image gen models are the best overlall but @midjourney is still the most fun and what I reach for most often</p><p class="zh">综合来看 @chatgpt 的生图模型最强，但 @midjourney 依然最好玩，也是我最常随手点开的。</p></li>
+<li><p class="en">agy + gemini is a really good researcher esp across web and files</p><p class="zh">agy 配合 Gemini 是非常强的研究助手，尤其擅长同时跨网页和本地文件做调研。</p></li>
+<li><p class="en">use video &gt; photos more. take a video of your bookcase then catalog all your books. beats taking pics, just have to go slowish</p><p class="zh">多用视频，少用照片。比如想整理书架，直接慢速扫拍一段视频让 AI 建目录，比一张张拍照片强太多，只要镜头移慢一点就行。</p></li>
+<li><p class="en">codex is the best business operator. it runs my books, etc.</p><p class="zh">Codex 是最强的业务运营管家，我的账目和日常经营事务都是它在跑。</p></li>
+<li><p class="en">don't let anyone tell you otherwise, you CAN replace 3p SaaS in your stack if you put your mind to it</p><p class="zh">别听别人忽悠，只要你下定决心，技术栈里的第三方 SaaS 完全可以自己动手替换掉。</p></li>
+<li><p class="en">have at least a few competing deep scan products running on your code base.</p><p class="zh">在你的代码库上，至少同时跑几家互相竞争的深度安全扫描工具。</p></li>
+<li><p class="en">cyber is a huge issue right now. you should have agents 24/7 on call scanning for probes and attacks and intervening immediately.</p><p class="zh">网络安全现在是大问题。你应该让 Agent 7×24 小时值守，实时扫描试探和攻击并第一时间介入处置。</p></li>
+<li><p class="en">the speed of your CI/CD is the foundation of your security practice</p><p class="zh">CI/CD 的速度，就是你整个安全实践的地基。</p></li>
+<li><p class="en">spend a little time every week improving your lints, test, and deterministic checks</p><p class="zh">每周花一点时间打磨你的 lint 规则、自动化测试和确定性检查。</p></li>
+<li><p class="en">learn to make more ambitious asks: &quot;improve our page load by as much as you can, then an additional 50%&quot;</p><p class="zh">学会向 AI 提更有野心的要求，比如：「把页面加载速度优化到你能做到的极限，然后再在此基础上多提速 50%」。</p></li>
+<li><p class="en">ask @zachdavis about oxlint</p><p class="zh">去向 @zachdavis 请教一下 oxlint 的用法。</p></li>
+<li><p class="en">cultivate taste your agent can access. i'm using @pinterest boards and x bookmarks alot.</p><p class="zh">培养一套你的 Agent 也能访问的「审美与品味库」。我自己重度依赖 @pinterest 灵感板和 X 书签。</p></li>
+<li><p class="en">what is happening to software engineering will FOR SURE happen to every other function. don't go through the ridiculous denial -&gt; acceptance cycle we saw, skip ahead and learn to 10x yourself</p><p class="zh">软件工程正在经历的一切，百分之百会发生在其他所有职能上。别再重演「否认 → 挣扎 → 接受」的荒唐周期了，直接快进，学会把自己的产出放大 10 倍。</p></li>
+<li><p class="en">no one is going to play your game but yourself and your kids</p><p class="zh">你用 AI 随手做出来的游戏，除了你自己和你的孩子，不会有别人玩的。</p></li>
+<li><p class="en">an exec that isn't a power user of AI is ngmi</p><p class="zh">如果一个高管自己都不是 AI 重度用户，那基本没戏（NGMI）。</p></li>
+<li><p class="en">your company needs to be storing and analyzing local ai sessions (claude code, etc.) to figure out ways you can improve overall use + reduce cost</p><p class="zh">你们公司需要把员工的本地 AI 会话（如 Claude Code 等）存下来并做分析，从中找出提升整体使用效率和压低成本的办法。</p></li>
+<li><p class="en">things every mature enteprise is investing in: model router, software factory, skills marketplace, MCP gateway, session telemetry</p><p class="zh">每家成熟企业现在都在投入的五件事：模型路由器、软件工厂、Skills 市场、MCP 网关、会话遥测。</p></li>
+<li><p class="en">we're in the golden age of hackable hardware. time to fix your tv, smart devices, buy fun little widgets</p><p class="zh">我们正处在「可折腾硬件」的黄金时代。是时候动手修修你的电视、改造智能家居、买点好玩的小硬件了。</p></li>
+<li><p class="en">every now and then you should read your code. not because the code is bad but because AI makes really bad product decisions.</p><p class="zh">隔三差五还是得亲手读一读代码——不是因为 AI 写的代码差，而是因为 AI 经常做出很糟糕的产品决策。</p></li>
+<li><p class="en">everyone can spot the writing / front end web design slop. i can still see your 3d / claude video slop</p><p class="zh">现在所有人一眼就能认出 AI 味文案和前端网页 slop；顺便说一句，你做的 3D 和 Claude 视频 slop 我也一样一眼就能看出来。</p></li>
+<li><p class="en">personal agent rankings: @bot dot duet muse</p><p class="zh">我的个人 Agent 排行榜：@bot、Dot、Duet、Muse。</p></li>
+<li><p class="en">all the moms love @instinct tho</p><p class="zh">不过妈妈们都很喜欢 @instinct。</p></li>
+<li><p class="en">creating ai gen influencers are a new hard skill. marketers should develop it.</p><p class="zh">打造 AI 生成虚拟网红已经成为一项新的硬技能，市场营销人员都应该去练。</p></li>
+<li><p class="en">@openclaw still has all the beautiful agent primitives laid out. good model for whatever you're building. keep studying it.</p><p class="zh">@openclaw 依然把所有优雅的 Agent 基础原语设计得明明白白。不管你在做什么项目，它都是极佳的范本，值得持续研究。</p></li>
+<li><p class="en">agent task coordination + orchestration (esp multi-agent or multi-player) is not solved. @vercel board gets kind of close but the agents have a hard time using it.</p><p class="zh">Agent 之间的任务协同与编排（尤其是多 Agent 或多人协作场景）目前还没解决。@vercel board 已经有点接近答案了，但 Agent 用起来还是挺费劲。</p></li>
+<li><p class="en">everyone's &quot;company brain&quot; is legitimately a curated set of markdown files. and no one is eval'ing whether they help. act accordingly.</p><p class="zh">大家嘴上说的「公司大脑」，本质上就是一堆精心整理的 Markdown 文件，而且几乎没人在评测它们到底有没有用。知道这点后，你该怎么做心里就有数了。</p></li>
+<li><p class="en">yes you can auto approve and merge PRs and stay SOC compliant</p><p class="zh">是的，你完全可以做到自动审批并合并 PR，同时依然满足 SOC 合规要求。</p></li>
+<li><p class="en">nothing beats codex computer use. I haven't really figured out how i'd use skydive, though.</p><p class="zh">论操控电脑（Computer Use），没有什么能打得过 Codex。不过 Skydive 怎么用我目前还没完全想明白。</p></li>
+<li><p class="en">AI is soooo good against unstructured deep research areas. geneaology, online presence audits, photo albumbs.</p><p class="zh">AI 在非结构化的深度调研领域强得离谱，比如族谱考证、全网个人/品牌形象审计、相册整理。</p></li>
+<li><p class="en">99% of people out there ARE NOT using claude code or codex. they are still thinking about web or mobile app chat/claude. there is opportunity in abstracting away AI for normies.</p><p class="zh">外面 99% 的人根本没在用 Claude Code 或 Codex，他们脑子里的 AI 还是网页版或手机 App 里的对话框。帮普通人把底层 AI 抽象掉、做成开箱即用的产品，这里面机会巨大。</p></li>
+<li><p class="en">ENCODE EVERYTHING IN SKILLS. YES EVEN THAT. Some ideas: beauty filters on videos/photos, customer pitches, creating slide decks, pricing, generating song lyrics. EVERYTHING!</p><p class="zh">把一切都编码成 SKILLS！对，连你想到的那个也算。举几个例子：视频/照片美颜滤镜、客户提案、做幻灯片、定价策略、写歌词——统统做成 Skill！</p></li>
+<li><p class="en">have @bot pull a list of hacks people are showing off every day on X and have it teach you how to replicate</p><p class="zh">让 @bot 每天自动抓取大家在 X 上晒的各种新玩法和黑科技，然后让它手把手教你复刻。</p></li>
+<li><p class="en">you can't tell your team to use AI and then complain when their writing has AI slop in it. Pick a lane.</p><p class="zh">你不能一边要求团队用 AI，一边又嫌弃他们写出来的东西有「AI 味」。二选一，别既要又要。</p></li>
+<li><p class="en">If you're serious about enteprise AI transformation you should at least know what Copilot does.</p><p class="zh">如果你是认真想推进企业级 AI 转型，那你至少得搞清楚 Copilot 到底能做什么。</p></li>
+<li><p class="en">10x 100x 1000x MOOOORRREEE still works as a prompt</p><p class="zh">「10 倍、100 倍、1000 倍，再多一点！！」这种激进加码式提示词，现在依然管用。</p></li>
+<li><p class="en">there is no perfect way to set up your AI engineering set up. factories, bots, yolo, BMAD, etc. People just like what you like.</p><p class="zh">AI 工程体系并没有所谓「唯一正确」的搭法——什么软件工厂、机器人、YOLO、BMAD，归根结底不过是各人喜欢各人的顺手方式。</p></li>
+<li><p class="en">That being said, a good clean codebase with high quality software engineering practices are the foundation you need.</p><p class="zh">话虽如此，一个干净整洁的代码库和扎实的软件工程实践，始终是你不可或缺的地基。</p></li>
+<li><p class="en">You should be having AI test ambitious things all the time (full product rebuild, complete re-architecture, etc.)</p><p class="zh">你应该一直让 AI 去试探那些极具野心的事（比如整套产品重写、彻底重构架构等等）。</p></li>
+<li><p class="en">Morning briefs are not that useful, let's admit it.</p><p class="zh">承认吧，晨报其实没那么有用。</p></li>
+<li><p class="en">The more AI makes it easy to build, the more you need to study (PRE-AI) great design practices, styles, interaction patterns, etc.</p><p class="zh">AI 让开发变得越容易，你就越需要去系统学习（AI 时代之前的）优秀设计实践、视觉风格和交互模式。</p></li>
+<li><p class="en">Models are getting blunted every day, and its hard to push them to do weird things. You can still go back to old models before they're deprecated.</p><p class="zh">模型正变得越来越「圆滑钝化」，越来越难逼它们做些古怪出格的事。趁老模型还没下线，你依然可以切回去用它们。</p></li>
+<li><p class="en">You should have a personal bench, but you should also update that bench monthly.</p><p class="zh">你应该维护一套自己的个人评测基准（personal bench），而且每个月都要更新它。</p></li>
+<li><p class="en">one of the highest impact thing you can do when making your team more AI native is cancel meetings, eliminate old artifacts, and revisit everything you thought &quot;necessary&quot;</p><p class="zh">想让团队更 AI 原生，ROI 最高的一件事就是：砍掉多余会议、淘汰老旧文档产物，把所有你曾经觉得「理所当然必须做」的流程全部重审一遍。</p></li>
+<li><p class="en">find internal projects to push your own understanding of how to build AI products. Rebuild your AI support bot from scratch, develop a custom harness for coding in your repo, train a model for internal use case. Maybe a vendor could do better but it won't teach you better.</p><p class="zh">找些内部项目来逼自己深化对「怎么做 AI 产品」的理解：从零重写你们的 AI 客服机器人、给自家代码库开发一套定制编码 harness、针对内部场景微调一个模型。外采供应商也许做得更好，但外采教会不了你真东西。</p></li>
+<li><p class="en">don't wait for the meeting recording. turn on transcription mode during the meeting and babble then ask live: what should we do?</p><p class="zh">别等会议结束再去导出录音了。开会时直接开着实时转写，想到什么就碎碎念，然后当场直接问 AI：「那我们现在该怎么办？」</p></li>
+<li><p class="en">shift left: don't fix outputs, fix inputs! don't rewrite the PR, figure out what would have output what you wanted in the first place. do this relentlessly.</p><p class="zh">坚持「左移」：别去修产出，去修输入！别亲手改写 PR，去追问「当初怎么给输入才能一次性产出我想要的结果」。这件事要毫不手软地死磕到底。</p></li>
+<li><p class="en">get your ego out of the way! everyone is learning. the more embarassed you are about it the less progess you're going to make.</p><p class="zh">把自尊心放一边！现在每个人都在摸索学习。你越不好意思露怯，进步就越慢。</p></li>
+<li><p class="en">i still do adversarial code reviews. typically codex reviewing claude or neon reviewing codex. idk why but that's my stack rank!</p><p class="zh">我依然在用「对抗式代码审查」，通常是让 Codex 审 Claude 写的代码，或者让 Neon 审 Codex。说不清具体原因，但这就是我实测出来的顺位！</p></li>
+<li><p class="en">score your PRs on risk + auto merge the ones that are low risk. risk can be blast radius, how easy it is to revert, hard rules around auth or privacy, etc. encode and eval this over time.</p><p class="zh">给每个 PR 做风险打分，低风险的直接自动合并。风险维度可以包括影响半径、回滚难易度、鉴权与隐私红线等，把这些规则编码下来并持续评测迭代。</p></li>
+<li><p class="en">get distracted by shiny objects, it's the best way to learn.</p><p class="zh">放任自己被闪闪发光的新玩意吸引分心吧，这是最好的学习方式。</p></li>
+</ol>
+<div class="pair"><p class="en">ok - that's it!</p><p class="zh">好了，就这些！</p></div>
+<div class="pair"><p class="en">glhf 😎</p><p class="zh">祝玩得开心、好运连连 😎</p></div>
+<div class="pair"><p class="en">and happy new year!</p><p class="zh">新年快乐！</p></div>
+</div>
+</body>
+</html>
